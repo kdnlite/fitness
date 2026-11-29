@@ -1,4 +1,4 @@
-import { json, bad, now, cleanEmail, PLANS, getContent, sendMail, activate, welcomeText, ensureSchema } from '../../_lib/kdn.js';
+import { json, bad, now, cleanEmail, PLANS, getContent, sendMail, activate, welcomeText, ensureSchema, referrer, REFER_DAYS } from '../../_lib/kdn.js';
 
 // Razorpay -> Settings -> Webhooks: URL https://kdnfitness.com/api/razorpay/webhook,
 // events payment.captured, payment.failed, refund.processed; same secret as RAZORPAY_WEBHOOK_SECRET.
@@ -21,7 +21,7 @@ function safeEqual(a, b) {
 async function checkAmount(db, plan, code, p) {
   const c = await getContent(db);
   const price = Math.round(Number(c.plans[plan]?.price || 0) * 100); // paise
-  let expected = price, days = 0, used = null;
+  let expected = price, days = 0, used = null, ref = null;
   if (code) {
     const cp = await db.prepare('SELECT * FROM coupons WHERE code=?').bind(code).first();
     const usable = cp && cp.active && !(cp.expires_at && cp.expires_at < now()) &&
@@ -31,6 +31,10 @@ async function checkAmount(db, plan, code, p) {
       if (cp.kind === 'percent') expected = Math.round(price * (100 - cp.value) / 100);
       else if (cp.kind === 'flat') expected = Math.max(0, price - cp.value * 100);
       else if (cp.kind === 'days') days = cp.value;
+    } else if (!cp) {
+      // A friend's KDN ID: full price, 7 extra days for both.
+      const r = await referrer(db, code);
+      if (r) { days = REFER_DAYS; ref = r; }
     }
   }
   const paid = Number(p.amount || 0);
@@ -41,7 +45,7 @@ async function checkAmount(db, plan, code, p) {
     const why = !price ? 'plan has no price' : !okCurrency ? `paid in ${p.currency}` : `paid ${r(paid)}, ${PLANS[plan]} plan costs ${r(expected)}${used ? ' after coupon ' + used : ''}`;
     return { ok: false, days: 0, coupon: null, note: `Not activated: ${why}. Check in Razorpay, then add the member yourself if it is fine.` };
   }
-  return { ok: true, days, coupon: used, note: null };
+  return { ok: true, days, coupon: used, ref, note: null };
 }
 
 export async function onRequestPost({ request, env }) {
@@ -64,6 +68,11 @@ export async function onRequestPost({ request, env }) {
     if (full) {
       await db.prepare("UPDATE payments SET status='refunded' WHERE ref=?").bind(pid).run();
       // A full refund of the payment that activated the member ends that membership.
+      if (pay && pay.coupon && pay.status === 'captured') {
+        const r = await db.prepare('SELECT id FROM users WHERE kdn_id=?').bind(String(pay.coupon).toUpperCase()).first();
+        if (r) await db.prepare("UPDATE users SET valid_until=valid_until-?, notes=COALESCE(NULLIF(notes,'') || char(10),'') || ?, updated_at=? WHERE id=?")
+          .bind(REFER_DAYS * 86400000, `${new Date().toISOString().slice(0, 10)}: -${REFER_DAYS} days, referred payment ${pid} was refunded.`, now(), r.id).run();
+      }
       if (pay && pay.email && pay.status === 'captured') {
         const t = now(), stamp = new Date(t).toISOString().slice(0, 10);
         await db.prepare("UPDATE users SET status='cancelled', notes=COALESCE(NULLIF(notes,'') || char(10),'') || ?, updated_at=? WHERE email=?")
@@ -87,8 +96,9 @@ export async function onRequestPost({ request, env }) {
 
   // The plan, coupon and email come from checkout notes, which a buyer could change.
   // So the amount actually paid is checked against the plan price before anything is activated.
-  let check = { ok: true, days: 0, coupon: null, note: null };
+  let check = { ok: true, days: 0, coupon: null, ref: null, note: null };
   if (status === 'captured' && email && plan) check = await checkAmount(db, plan, coupon, p);
+  if (check.ref && check.ref.email === email) { check.days = 0; check.ref = null; } // own KDN ID does not count
   const finalStatus = status === 'captured' && !check.ok ? 'review' : status;
 
   const before = await db.prepare('SELECT status FROM payments WHERE ref=?').bind(p.id).first();
@@ -105,6 +115,15 @@ export async function onRequestPost({ request, env }) {
     if (check.coupon) await db.prepare('UPDATE coupons SET used=used+1 WHERE code=?').bind(check.coupon).run();
     const c = await getContent(db);
     await sendMail(env, { to: email, subject: 'Your KDN Fitness plan is active', text: welcomeText(user, c.signature) });
+    // Refer a friend: the referrer also gets 7 days (not for their own ID).
+    if (check.ref && check.ref.email !== email) {
+      const t = now(), stamp = new Date(t).toISOString().slice(0, 10);
+      await db.prepare("UPDATE users SET valid_until=valid_until+?, notes=COALESCE(NULLIF(notes,'') || char(10),'') || ?, updated_at=? WHERE id=?")
+        .bind(REFER_DAYS * 86400000, `${stamp}: +${REFER_DAYS} days, ${email} joined with your KDN ID (payment ${p.id}).`, t, check.ref.id).run();
+      const r2 = await db.prepare('SELECT * FROM users WHERE id=?').bind(check.ref.id).first();
+      const until = new Date(r2.valid_until).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+      await sendMail(env, { to: r2.email, subject: 'A friend joined KDN: 7 days added to your plan', text: `Hello${r2.name ? ' ' + r2.name : ''},\n\nA friend just joined KDN Fitness with your KDN ID. Thank you! We have added ${REFER_DAYS} days to your plan.\n\nYour plan is now valid until ${until}.\n\n${c.signature}` });
+    }
   }
   return json({ ok: true });
 }

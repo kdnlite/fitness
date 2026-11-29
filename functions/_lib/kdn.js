@@ -33,6 +33,15 @@ export function cleanEmail(v) {
   return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(e) ? e : '';
 }
 
+// Refer a friend: a buyer may enter a member's KDN ID in the coupon box. Both get REFER_DAYS extra days.
+export const REFER_DAYS = 7;
+export async function referrer(db, code) {
+  const c = String(code || '').trim().toUpperCase();
+  if (!/^KDN-[A-Z0-9]{6}$/.test(c)) return null;
+  const u = await db.prepare('SELECT * FROM users WHERE kdn_id=?').bind(c).first();
+  return u && u.status === 'active' && u.valid_until && u.valid_until > Date.now() ? u : null;
+}
+
 export function newKdnId() {
   const abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   const b = crypto.getRandomValues(new Uint8Array(6));

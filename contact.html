@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact us · KDN Fitness</title>
+<meta name="description" content="Contact KDN Fitness for help with your plan, payments, refunds or a Gym Manager demo.">
+<link rel="canonical" href="https://kdnfitness.com/contact">
+<meta property="og:title" content="Contact us · KDN Fitness"><meta property="og:description" content="Contact KDN Fitness for help with your plan, payments, refunds or a Gym Manager demo."><meta property="og:url" content="https://kdnfitness.com/contact"><meta property="og:type" content="website"><meta property="og:image" content="https://kdnfitness.com/assets/kdn-hero-4k-1200.webp">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="/assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&family=Instrument+Serif:ital@1&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+
+</head>
+<body>
+<header class="sh"><div class="w"><a class="logo" href="/">KDN <span>Fitness</span></a><nav class="sn" aria-label="Main"><a href="/calculators">Calculators</a><a href="/gym">For gyms</a><a href="/blog/">Blog</a><a href="/refer">Refer</a><a href="/contact" aria-current=page>Contact</a><a class="cta" href="/#lp-p-h">Get started</a><button class="mm" type="button" aria-label="Menu" aria-expanded="false" onclick="var p=document.getElementById('mp');p.classList.toggle('on');this.setAttribute('aria-expanded',p.classList.contains('on'))"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div><nav class="mp" id="mp" aria-label="Menu"><a href="/calculators">Calculators</a><a href="/gym">For gyms</a><a href="/blog/">Blog</a><a href="/refer">Refer</a><a href="/contact">Contact</a><a href="/">Home</a></nav></header>
+<main>
+
+<div class="w nw hero"><div class="eye">Contact</div><h1>Talk to <span class="sf">KDN</span></h1>
+<p class="lead">Questions about your plan, a payment, or a demo for your gym? Write to us and a real person will reply.</p></div>
+<div class="w nw">
+<div class="g2" style="margin-bottom:16px">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><h3>Email</h3><p><a href="mailto:support@kdnfitness.com">support@kdnfitness.com</a></p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Reply time</h3><p>Within 1–2 working days, Monday to Saturday.</p></div>
+</div>
+
+<form class="card" id="cf" novalidate>
+<div class="g2"><div><label for="f-n">Your name</label><input id="f-n" name="name" autocomplete="name" maxlength="80"></div>
+<div><label for="f-e">Email</label><input id="f-e" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com"></div></div>
+<label for="f-t">What is it about?</label><select id="f-t" name="topic"><option value="help">Help with my plan</option><option value="pay">Payment or refund</option><option value="gym">Gym Manager demo</option><option value="delete">Delete my account and data</option><option value="other">Something else</option></select>
+<label for="f-m">Message</label><textarea id="f-m" name="message" maxlength="4000" placeholder="Tell us how we can help"></textarea>
+<div class="hp" aria-hidden="true"><label for="f-x">Leave empty</label><input id="f-x" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="row" style="margin-top:16px"><button class="btn" type="submit" id="f-b">Send message</button></div>
+<div id="f-o" aria-live="polite"></div>
+</form>
+<script>
+(function(){
+  var f=document.getElementById('cf'),o=document.getElementById('f-o'),b=document.getElementById('f-b');
+  var t=new URLSearchParams(location.search).get('topic');if(t){var s=document.getElementById('f-t');if(s.querySelector('option[value="'+t+'"]'))s.value=t}
+  function say(ok,m){o.innerHTML='<div class="msg '+(ok?'ok':'bad')+'">'+m+'</div>'}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var d={name:f.name.value,email:f.email.value,topic:f.topic.value,message:f.message.value,website:f.website.value};
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())){say(false,'Please enter a valid email address.');f.email.focus();return}
+    b.disabled=true;b.textContent='Sending…';
+    fetch('/api/public/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+      if(r.ok){f.reset();say(true,'Thank you. Your message has reached us and we will reply to your email within 1–2 working days.')}else say(false,r.error||'Something went wrong. Please email support@kdnfitness.com.')
+    }).catch(function(){say(false,'Could not send. Please check your internet, or email support@kdnfitness.com.')}).then(function(){b.disabled=false;b.textContent='Send message'})});
+})();
+</script>
+</div>
+
+</main>
+<footer class="sf2"><div class="w"><div class="cols"><div><a class="logo" href="/">KDN <span>Fitness</span></a><p class="muted" style="margin:10px 0 0">Indian diet plans, workouts and a Hindi-speaking AI coach, in one app.</p></div><div><h4>Product</h4><a href="/#lp-p-h">Plans</a><a href="/calculators">Free calculators</a><a href="/gym">For gyms</a><a href="/refer">Refer a friend</a></div><div><h4>Help</h4><a href="/blog/">Blog</a><a href="/contact">Contact us</a><a href="/#lp-q-h">FAQ</a><a href="/delete-account">Delete account</a></div><div><h4>Legal</h4><a href="/terms">Terms of use</a><a href="/refund">Refund policy</a><a href="/privacy.html">Privacy policy</a></div></div><div class="bot"><span>© 2026 KDN Fitness</span><span>Estimates only, not medical advice.</span></div></div></footer>
+</body>
+</html>

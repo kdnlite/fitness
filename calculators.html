@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free BMI, calorie and protein calculator · KDN Fitness</title>
+<meta name="description" content="Free BMI calculator with Indian cut-offs, daily calorie calculator and protein calculator with Indian food examples.">
+<link rel="canonical" href="https://kdnfitness.com/calculators">
+<meta property="og:title" content="Free BMI, calorie and protein calculator · KDN Fitness"><meta property="og:description" content="Free BMI calculator with Indian cut-offs, daily calorie calculator and protein calculator with Indian food examples."><meta property="og:url" content="https://kdnfitness.com/calculators"><meta property="og:type" content="website"><meta property="og:image" content="https://kdnfitness.com/assets/kdn-hero-4k-1200.webp">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="/assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&family=Instrument+Serif:ital@1&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "KDN Fitness calculators", "url": "https://kdnfitness.com/calculators", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+</head>
+<body>
+<header class="sh"><div class="w"><a class="logo" href="/">KDN <span>Fitness</span></a><nav class="sn" aria-label="Main"><a href="/calculators" aria-current=page>Calculators</a><a href="/gym">For gyms</a><a href="/blog/">Blog</a><a href="/refer">Refer</a><a href="/contact">Contact</a><a class="cta" href="/#lp-p-h">Get started</a><button class="mm" type="button" aria-label="Menu" aria-expanded="false" onclick="var p=document.getElementById('mp');p.classList.toggle('on');this.setAttribute('aria-expanded',p.classList.contains('on'))"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div><nav class="mp" id="mp" aria-label="Menu"><a href="/calculators">Calculators</a><a href="/gym">For gyms</a><a href="/blog/">Blog</a><a href="/refer">Refer</a><a href="/contact">Contact</a><a href="/">Home</a></nav></header>
+<main>
+
+<div class="w nw hero"><div class="eye">Free tools</div><h1>Fitness <span class="sf">calculators</span></h1>
+<p class="lead">Work out your BMI, how many calories you need each day and how much protein to eat. Free, quick and private: nothing you type leaves your phone.</p>
+<nav class="tabs" aria-label="Calculators"><a href="#bmi" aria-current="true">BMI</a><a href="#cal">Daily calories</a><a href="#pro">Protein</a></nav></div>
+<div class="w nw">
+<section class="card sec" id="bmi"><h2 style="margin-top:4px">BMI calculator</h2>
+<p class="muted">Body Mass Index compares your weight with your height. For Indian adults, doctors use slightly lower cut-offs than the global ones, and we show those.</p>
+<div class="g2"><div><label for="b-h">Height (cm)</label><input id="b-h" type="number" inputmode="decimal" min="100" max="230" placeholder="e.g. 170"></div>
+<div><label for="b-w">Weight (kg)</label><input id="b-w" type="number" inputmode="decimal" min="25" max="250" placeholder="e.g. 70"></div></div>
+<div id="b-out" aria-live="polite"></div></section>
+
+<section class="card sec" id="cal" style="margin-top:16px"><h2 style="margin-top:4px">Daily calorie calculator</h2>
+<p class="muted">Uses the Mifflin-St Jeor formula, the one most dietitians start with.</p>
+<label>Gender</label><div class="seg" data-k="sex"><button type="button" data-v="m" aria-pressed="true">Male</button><button type="button" data-v="f" aria-pressed="false">Female</button></div>
+<div class="g2"><div><label for="c-a">Age (years)</label><input id="c-a" type="number" inputmode="numeric" min="15" max="90" placeholder="e.g. 28"></div>
+<div><label for="c-h">Height (cm)</label><input id="c-h" type="number" inputmode="decimal" min="100" max="230" placeholder="e.g. 170"></div>
+<div><label for="c-w">Weight (kg)</label><input id="c-w" type="number" inputmode="decimal" min="25" max="250" placeholder="e.g. 70"></div>
+<div><label for="c-act">How active are you?</label><select id="c-act"><option value="1.2">Mostly sitting, little exercise</option><option value="1.375" selected>Light exercise 1–3 days a week</option><option value="1.55">Exercise 3–5 days a week</option><option value="1.725">Hard exercise 6–7 days a week</option><option value="1.9">Physical job and daily training</option></select></div></div>
+<div id="c-out" aria-live="polite"></div></section>
+
+<section class="card sec" id="pro" style="margin-top:16px"><h2 style="margin-top:4px">Protein calculator</h2>
+<p class="muted">How many grams of protein to eat each day, based on your weight and training.</p>
+<div class="g2"><div><label for="p-w">Weight (kg)</label><input id="p-w" type="number" inputmode="decimal" min="25" max="250" placeholder="e.g. 70"></div>
+<div><label for="p-g">Your goal</label><select id="p-g"><option value="0.8,1.0">Stay healthy, no gym</option><option value="1.2,1.6" selected>Lose fat</option><option value="1.6,2.2">Build muscle</option><option value="1.0,1.2">Over 60, stay strong</option></select></div></div>
+<div id="p-out" aria-live="polite"></div></section>
+
+<p class="muted" style="font-size:.88rem;margin-top:16px">These numbers are estimates from standard formulas, not medical advice. If you have a health condition, are pregnant or are under 18, check with a doctor or dietitian first.</p>
+<section class="card gold endcta"><h2>Turn these numbers into meals</h2><p>KDN builds a daily plan from 185 Indian dishes that hits your calories and protein, veg, vegan or non-veg.</p><a class="btn" href="/#lp-p-h">Get my plan</a></section>
+</div>
+<script>
+(function(){
+  function $(i){return document.getElementById(i)}
+  function n(i){var v=parseFloat($(i).value);return isFinite(v)?v:0}
+  function fmt(x){return Math.round(x).toLocaleString('en-IN')}
+  function sync(src,dst){$(src).addEventListener('input',function(){dst.forEach(function(d){if(!$(d).dataset.t){$(d).value=$(src).value}});all()})}
+  ['b-h','c-h'].forEach(function(a){['b-h','c-h'].forEach(function(b){if(a!==b){$(b).addEventListener('input',function(){this.dataset.t=1})}})});
+  sync('b-h',['c-h']);sync('b-w',['c-w','p-w']);sync('c-w',['b-w','p-w']);sync('c-h',['b-h']);sync('p-w',['b-w','c-w']);
+  var sex='m';
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){sex=b.dataset.v;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});all()})});
+  ['b-h','b-w','c-a','c-h','c-w','c-act','p-w','p-g'].forEach(function(i){$(i).addEventListener('input',all);$(i).addEventListener('change',all)});
+  function bmi(){var h=n('b-h')/100,w=n('b-w'),o=$('b-out');if(h<1||w<25){o.innerHTML='';return}
+    var b=w/(h*h),lab=b<18.5?'Underweight':b<23?'Healthy':b<25?'Overweight':'Obese',
+        lo=18.5*h*h,hi=22.9*h*h,pos=Math.max(0,Math.min(100,(b-12)/(38-12)*100));
+    o.innerHTML='<div class="res"><div class="tile hi"><small>Your BMI</small><b>'+b.toFixed(1)+'</b><span>'+lab+'</span></div><div class="tile"><small>Healthy weight</small><b>'+Math.round(lo)+'–'+Math.round(hi)+' kg</b><span>for your height</span></div></div>'+
+      '<div class="bar" style="background:linear-gradient(90deg,#6FB7FF 0 '+((18.5-12)/26*100)+'%,#7BE0A3 0 '+((23-12)/26*100)+'%,#F2C14E 0 '+((25-12)/26*100)+'%,#FF8A80 0)"><i style="left:'+pos+'%"></i></div><div class="bl"><span>Under 18.5</span><span>18.5–22.9</span><span>23–24.9</span><span>25+</span></div>';}
+  function cal(){var a=n('c-a'),h=n('c-h'),w=n('c-w'),f=parseFloat($('c-act').value),o=$('c-out');if(a<15||h<100||w<25){o.innerHTML='';return}
+    var bmr=10*w+6.25*h-5*a+(sex==='m'?5:-161),t=bmr*f,lose=Math.max(t-500,sex==='m'?1500:1200);
+    o.innerHTML='<div class="res"><div class="tile"><small>Lose fat</small><b>'+fmt(lose)+'</b><span>kcal a day, about 0.5 kg a week</span></div><div class="tile hi"><small>Stay the same</small><b>'+fmt(t)+'</b><span>kcal a day</span></div><div class="tile"><small>Build muscle</small><b>'+fmt(t+300)+'</b><span>kcal a day, with training</span></div></div><p class="muted" style="font-size:.88rem;margin:10px 0 0">Your body uses about '+fmt(bmr)+' kcal a day at full rest.</p>';}
+  function pro(){var w=n('p-w'),g=$('p-g').value.split(',').map(Number),o=$('p-out');if(w<25){o.innerHTML='';return}
+    var lo=w*g[0],hi=w*g[1];
+    o.innerHTML='<div class="res"><div class="tile hi"><small>Protein a day</small><b>'+fmt(lo)+'–'+fmt(hi)+' g</b><span>spread over 3–4 meals</span></div><div class="tile"><small>Per meal</small><b>'+fmt(lo/4)+'–'+fmt(hi/3)+' g</b><span>if you eat 3–4 times</span></div></div><p class="muted" style="font-size:.9rem;margin:10px 0 0">Indian sources, roughly: 100 g paneer ≈ 18 g · 50 g dry soya chunks ≈ 26 g · 1 bowl cooked dal ≈ 7–9 g · 1 glass milk ≈ 8 g · 1 bowl curd ≈ 8 g · 2 eggs ≈ 12 g.</p>';}
+  function all(){bmi();cal();pro()}
+  var tabs=document.querySelectorAll('.tabs a');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.toggleAttribute('aria-current',t.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});['bmi','cal','pro'].forEach(function(i){io.observe($(i))})}
+})();
+</script>
+
+</main>
+<footer class="sf2"><div class="w"><div class="cols"><div><a class="logo" href="/">KDN <span>Fitness</span></a><p class="muted" style="margin:10px 0 0">Indian diet plans, workouts and a Hindi-speaking AI coach, in one app.</p></div><div><h4>Product</h4><a href="/#lp-p-h">Plans</a><a href="/calculators">Free calculators</a><a href="/gym">For gyms</a><a href="/refer">Refer a friend</a></div><div><h4>Help</h4><a href="/blog/">Blog</a><a href="/contact">Contact us</a><a href="/#lp-q-h">FAQ</a><a href="/delete-account">Delete account</a></div><div><h4>Legal</h4><a href="/terms">Terms of use</a><a href="/refund">Refund policy</a><a href="/privacy.html">Privacy policy</a></div></div><div class="bot"><span>© 2026 KDN Fitness</span><span>Estimates only, not medical advice.</span></div></div></footer>
+</body>
+</html>
