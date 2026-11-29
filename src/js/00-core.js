@@ -13,6 +13,9 @@
   function show(id){
     if(OPENSCR.indexOf(id)<0 && KPREV.indexOf(id)<0 && typeof licensed==='function' && !licensed()){ id = 's-pay'; payGateNote(); }
     if(typeof licensed==='function' && licensed()){
+      /* Gym plan opens only the Gym Manager. Individual and Family plans never see the Gym Manager. */
+      if(licPlan()==='gym' && PERSONAL.indexOf(id)>=0) id = 's-gym';
+      else if(licPlan()!=='gym' && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-intro'; }
       if(id==='s-family' && licPlan()!=='fam'){ payNoteTxt = 'The family tracker comes with the Family plan. Your plan now is '+PLANNAME[licPlan()]+'.'; id = 's-pay'; }
       else if(id==='s-health' && licPlan()==='gym'){ payNoteTxt = 'My health (medicines, records and period tracker) comes with the Individual and Family plans.'; id = 's-pay'; }
     }

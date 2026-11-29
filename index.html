@@ -2406,6 +2406,18 @@ details.zmore{background:color-mix(in srgb,var(--gold) 3%,transparent)}
 details.zmore .gtwo{align-items:end}
 @media (prefers-reduced-motion:reduce){:is(#gymroot,#trainerroot) .gbtn,.zlk{transition:none}:is(#gymroot,#trainerroot) .gbtn:hover,.zlk:hover{transform:none}}
 
+/* Home: Collect now */
+#gymroot .gcol{margin:0 12px 10px}
+#gymroot .gcol-t{margin:2px 0 8px;color:var(--gsoft);font-size:.9rem}
+#gymroot .gcol-t b{color:var(--gold);font-size:1.05rem}
+#gymroot .gcol-r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--gline)}
+#gymroot .gcol-r .gn{display:flex;flex-direction:column;min-width:0}
+#gymroot .gcol-r .gn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--gtext)}
+#gymroot .gcol-r .gn small{color:var(--gmute);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#gymroot .gcol-a{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+#gymroot .gcol-a .gbtn{flex:1;max-width:160px;text-align:center}
+@media (min-width:700px){#gymroot .gcol-r{grid-template-columns:auto minmax(0,1fr) auto}#gymroot .gcol-a{grid-column:auto}}
+#gymroot .gbrand h1{white-space:normal;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 /* ===== hero: athletes beside the phone ===== */
 .lp-hero{background:radial-gradient(60% 75% at 74% 52%,#0C2A55 0%,rgba(12,42,85,0) 72%),linear-gradient(180deg,#071A3C 0%,#0A2247 55%,#08193A 100%)}
 body.onland,body.onland .hd,body.onland::before{background:#0B1220}
@@ -2424,7 +2436,7 @@ body.onland .lgimg{mix-blend-mode:lighten}
 @media (prefers-reduced-motion:reduce){.lp-art img{animation:none}}
 
 /* ===== preview mode + mobile hero order ===== */
-#mlist .lockhide{display:none!important}
+#mlist .lockhide,#mlist .planhide{display:none!important}
 .mprev{font-style:normal;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;margin-left:8px;padding:2px 7px;border-radius:99px;background:#F3EAD3;color:#7A5C1E;vertical-align:middle}
 .mprev[hidden]{display:none}
 .kprev{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px;padding:18px;border-radius:18px;border:1.5px solid #E9CF9C;background:linear-gradient(160deg,#FFFBF1,#F7EEDA);color:#14202B}
@@ -4526,6 +4538,9 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
   function show(id){
     if(OPENSCR.indexOf(id)<0 && KPREV.indexOf(id)<0 && typeof licensed==='function' && !licensed()){ id = 's-pay'; payGateNote(); }
     if(typeof licensed==='function' && licensed()){
+      /* Gym plan opens only the Gym Manager. Individual and Family plans never see the Gym Manager. */
+      if(licPlan()==='gym' && PERSONAL.indexOf(id)>=0) id = 's-gym';
+      else if(licPlan()!=='gym' && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-intro'; }
       if(id==='s-family' && licPlan()!=='fam'){ payNoteTxt = 'The family tracker comes with the Family plan. Your plan now is '+PLANNAME[licPlan()]+'.'; id = 's-pay'; }
       else if(id==='s-health' && licPlan()==='gym'){ payNoteTxt = 'My health (medicines, records and period tracker) comes with the Individual and Family plans.'; id = 's-pay'; }
     }
@@ -7110,7 +7125,7 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
     renderReview(); show('s-review');
   });
   $('b-back').addEventListener('click',function(){ if(cur===0) show('s-intro'); else goStep(cur-1) });
-  $('b-start1').addEventListener('click',function(){ if(S) go('home'); else if(licensed()) show('s-intro'); else show('s-pay'); });
+  $('b-start1').addEventListener('click',function(){ if(planOn('gym')) show('s-gym'); else if(S) go('home'); else if(licensed()) show('s-intro'); else show('s-pay'); });
   $('b-start2').addEventListener('click',function(){show('s-form'); goStep(0)});
   $('b-start3').addEventListener('click',function(){ $('b-start1').click(); });
   $('b-plans').addEventListener('click',function(){ show('s-pay'); });
@@ -8411,6 +8426,7 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
     var w = $('welcome');
     if(!S){ w.hidden = true; w.innerHTML = ''; return; }
     w.hidden = false;
+    if(typeof planOn==='function' && planOn('gym')){ w.innerHTML = '<div><b>Welcome back</b><span>Your Gym plan is active.</span></div><div class="wb"><button type="button" class="btn sm" data-w="gym">Open Gym Manager</button></div>'; return; }
     w.innerHTML = '<div><b>Welcome back, '+esc(S.name)+'</b><span>'+esc(goalLine(S))+'</span></div><div class="wb"><button type="button" class="btn sm" data-w="open">Open my home</button><button type="button" class="btn sm ghost" data-w="edit">Edit plan</button></div>';
   }
   function syncAuth(){
@@ -8418,11 +8434,12 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
     if(typeof kMenuSync==='function') try{ kMenuSync(); }catch(e){}
     $('m-edit').hidden = !on; $('m-out').hidden = !on; $('mwho').hidden = !on;
     if(on){ $('mwho').innerHTML = '<b>'+esc(S.name)+'</b><small>Logged in on this device</small>'; $('mwho').setAttribute('data-i', String(S.name||'?').trim().charAt(0).toUpperCase()); }
-    $('b-start1').textContent = on ? 'Open my home' : 'Get Started';
+    $('b-start1').textContent = (typeof planOn==='function' && planOn('gym')) ? 'Open Gym Manager' : on ? 'Open my home' : 'Get Started';
     syncNav();
   }
   $('welcome').addEventListener('click',function(ev){
     var b = ev.target.closest('button[data-w]'); if(!b) return;
+    if(b.getAttribute('data-w')==='gym'){ show('s-gym'); return; }
     if(b.getAttribute('data-w')==='open') openHome(); else editSaved();
   });
   $('b-edit').addEventListener('click',editSaved);
@@ -10082,9 +10099,23 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
   }
 
   /* --- home and more --- */
+  /* Home: members whose fee is due today or overdue, with one-tap WhatsApp and "Received" */
+  function gCollectHtml(){
+    var due = G.members.filter(function(m){ return gPayable('members',m) && gOk(m.next) && gDue(m.next).dd<=0; }).sort(function(a,b){ return gD(a.next)-gD(b.next); });
+    if(!due.length) return '';
+    var tot = due.reduce(function(t,m){ return t+(m.fee||0); },0);
+    var h = '<div class="gcard dark gcol"><div class="grh"><h4>Collect now</h4><button type="button" class="glink" data-g="tab" data-t="rem">See all</button></div><p class="gcol-t"><b>'+gMoney(tot)+'</b> from '+due.length+' member'+(due.length===1?'':'s')+' · due today or overdue</p>';
+    h += due.slice(0,4).map(function(m){
+      var d = gDue(m.next), msg = 'Hello '+m.name+', your '+G.gym.name+' membership fee of '+gMoney(m.fee)+' was due on '+gFmt(m.next)+'. Please pay at the earliest. Thank you.';
+      return '<div class="gcol-r">'+gAvatar(m,'sm')+'<span class="gn"><b>'+esc(m.name)+'</b><small>'+gMoney(m.fee)+' · <i class="gchip '+d.cls+'">'+d.txt+'</i></small></span><span class="gcol-a">'+(m.mobile?'<a class="gbtn ghost sm" href="'+gWa(m.mobile,msg)+'" target="_blank" rel="noopener" aria-label="WhatsApp '+esc(m.name)+'">WhatsApp</a>':'')+'<button type="button" class="gbtn gold sm" data-g="paid" data-k="members" data-id="'+m.id+'">Received</button></span></div>';
+    }).join('');
+    if(due.length>4) h += '<button type="button" class="gbtn ghost wide sm" data-g="tab" data-t="rem">'+(due.length-4)+' more due</button>';
+    return h+'</div>';
+  }
   function gHomeHtml(){
     var rem = gReminders(), n = gRemCount(), feeDue = rem.filter(function(x){ return x.k==='members'; }).length, today = gK(gToday()), list = (G.att[today]||[]).slice().reverse(), f = gFin(gMk());
     var h = gHeroHtml()+'<div class="gstats">'+gStat(G.members.length+'<small>/'+GMAX+'</small>','Members')+gStat(list.length,'In today')+gStat(feeDue,'Fees due soon',feeDue?'warn':'')+gStat(G.trainers.length+G.employees.length,'Staff')+'</div>';
+    h += gCollectHtml();
     if(n) h += '<button type="button" class="gbanner2" data-g="tab" data-t="rem"><b>'+n+' reminder'+(n===1?'':'s')+'</b><span>Fees, salaries, service and follow-ups due within '+GREM+' days</span><i>›</i></button>';
     if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) h += '<button type="button" class="gbanner2 bk" data-g="tab" data-t="backup"><b>Back up your data</b><span>'+(G.lastBackup?'Last backup was '+gDiff(gToday(),gD(G.lastBackup))+' days ago.':'You have not saved a backup yet.')+' Phones can be lost.</span><i>›</i></button>';
     h += '<button type="button" class="gmake" data-g="b-new"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><span><b>Make a bill</b><small>Invoice for a member, trainer or employee</small></span><i>›</i></button>';
@@ -10555,7 +10586,7 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
   $('gymroot').addEventListener('click',function(ev){
     var b = ev.target.closest('[data-g]'); if(!b) return;
     var a = b.getAttribute('data-g'); if(a.indexOf('s-')!==0) return;
-    if(a==='s-exit'){ if(G && gS.view==='dash') gFlush(); go('home'); return; }
+    if(a==='s-exit'){ if(G && gS.view==='dash') gFlush(); if(planOn('gym')){ openMenu(false); show('s-landing'); } else go('home'); return; }
     if(gS.view!=='dash') return;
     var v = b.getAttribute('data-v'), s = gSet(), y = window.scrollY;
     if(a==='s-theme') s.theme = v; else if(a==='s-acc') s.accent = v; else if(a==='s-dens') s.dens = v;
@@ -11849,14 +11880,23 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
 
   /* ---------- Preview mode (no active plan): menu, library, dishes and gym manager ---------- */
   var KLOCK = ['plan','ai','steps','sub','sound','about','edit','family','trainer'];
+  var GYMONLY_HIDE = ['home','plan','ai','steps','library','foods','health','family','edit','logout'];
+  /* screens that belong to the personal app (Individual and Family plans) */
+  var PERSONAL = ['s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-ai','s-family','s-health'];
   function kMenuSync(){
     var on = licensed(), lp = licPlan();
     $('m-fam').hidden = !(on && lp==='fam');
     $('m-gym').hidden = on && lp!=='gym';
     $('m-hlt').hidden = !(on && lp!=='gym' && healthOn());
+    var gymPlan = on && lp==='gym';
+    document.body.classList.toggle('gymplan',gymPlan);
+    if(typeof renderWelcome==='function') try{ renderWelcome(); }catch(e){}
+    var bs = $('b-start1'); if(bs) bs.textContent = gymPlan ? 'Open Gym Manager' : S ? 'Open my home' : 'Get Started';
     Array.prototype.forEach.call(document.querySelectorAll('#mlist button[data-go]'),function(b){
       var g = b.getAttribute('data-go');
       if(KLOCK.indexOf(g)>=0) b.classList.toggle('lockhide',!on);
+      /* Gym plan: only the Gym Manager and account items. Individual and Family: no Gym Manager at all. */
+      b.classList.toggle('planhide', gymPlan ? GYMONLY_HIDE.indexOf(g)>=0 : (on && g==='gym'));
       if(g==='library'||g==='foods'||g==='gym'){
         var t = b.querySelector('.mprev'); if(!t){ t = document.createElement('i'); t.className = 'mprev'; t.textContent = 'Preview'; var bb = b.querySelector('b'); if(bb) bb.appendChild(t); }
         t.hidden = on;

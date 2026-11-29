@@ -132,7 +132,7 @@
     renderReview(); show('s-review');
   });
   $('b-back').addEventListener('click',function(){ if(cur===0) show('s-intro'); else goStep(cur-1) });
-  $('b-start1').addEventListener('click',function(){ if(S) go('home'); else if(licensed()) show('s-intro'); else show('s-pay'); });
+  $('b-start1').addEventListener('click',function(){ if(planOn('gym')) show('s-gym'); else if(S) go('home'); else if(licensed()) show('s-intro'); else show('s-pay'); });
   $('b-start2').addEventListener('click',function(){show('s-form'); goStep(0)});
   $('b-start3').addEventListener('click',function(){ $('b-start1').click(); });
   $('b-plans').addEventListener('click',function(){ show('s-pay'); });

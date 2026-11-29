@@ -16,7 +16,7 @@ body.onland .lgimg{mix-blend-mode:lighten}
 @media (prefers-reduced-motion:reduce){.lp-art img{animation:none}}
 
 /* ===== preview mode + mobile hero order ===== */
-#mlist .lockhide{display:none!important}
+#mlist .lockhide,#mlist .planhide{display:none!important}
 .mprev{font-style:normal;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;margin-left:8px;padding:2px 7px;border-radius:99px;background:#F3EAD3;color:#7A5C1E;vertical-align:middle}
 .mprev[hidden]{display:none}
 .kprev{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px;padding:18px;border-radius:18px;border:1.5px solid #E9CF9C;background:linear-gradient(160deg,#FFFBF1,#F7EEDA);color:#14202B}

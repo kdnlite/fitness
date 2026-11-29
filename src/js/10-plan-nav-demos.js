@@ -7,6 +7,7 @@
     var w = $('welcome');
     if(!S){ w.hidden = true; w.innerHTML = ''; return; }
     w.hidden = false;
+    if(typeof planOn==='function' && planOn('gym')){ w.innerHTML = '<div><b>Welcome back</b><span>Your Gym plan is active.</span></div><div class="wb"><button type="button" class="btn sm" data-w="gym">Open Gym Manager</button></div>'; return; }
     w.innerHTML = '<div><b>Welcome back, '+esc(S.name)+'</b><span>'+esc(goalLine(S))+'</span></div><div class="wb"><button type="button" class="btn sm" data-w="open">Open my home</button><button type="button" class="btn sm ghost" data-w="edit">Edit plan</button></div>';
   }
   function syncAuth(){
@@ -14,11 +15,12 @@
     if(typeof kMenuSync==='function') try{ kMenuSync(); }catch(e){}
     $('m-edit').hidden = !on; $('m-out').hidden = !on; $('mwho').hidden = !on;
     if(on){ $('mwho').innerHTML = '<b>'+esc(S.name)+'</b><small>Logged in on this device</small>'; $('mwho').setAttribute('data-i', String(S.name||'?').trim().charAt(0).toUpperCase()); }
-    $('b-start1').textContent = on ? 'Open my home' : 'Get Started';
+    $('b-start1').textContent = (typeof planOn==='function' && planOn('gym')) ? 'Open Gym Manager' : on ? 'Open my home' : 'Get Started';
     syncNav();
   }
   $('welcome').addEventListener('click',function(ev){
     var b = ev.target.closest('button[data-w]'); if(!b) return;
+    if(b.getAttribute('data-w')==='gym'){ show('s-gym'); return; }
     if(b.getAttribute('data-w')==='open') openHome(); else editSaved();
   });
   $('b-edit').addEventListener('click',editSaved);

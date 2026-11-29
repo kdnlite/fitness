@@ -124,7 +124,7 @@
   $('gymroot').addEventListener('click',function(ev){
     var b = ev.target.closest('[data-g]'); if(!b) return;
     var a = b.getAttribute('data-g'); if(a.indexOf('s-')!==0) return;
-    if(a==='s-exit'){ if(G && gS.view==='dash') gFlush(); go('home'); return; }
+    if(a==='s-exit'){ if(G && gS.view==='dash') gFlush(); if(planOn('gym')){ openMenu(false); show('s-landing'); } else go('home'); return; }
     if(gS.view!=='dash') return;
     var v = b.getAttribute('data-v'), s = gSet(), y = window.scrollY;
     if(a==='s-theme') s.theme = v; else if(a==='s-acc') s.accent = v; else if(a==='s-dens') s.dens = v;

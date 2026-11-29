@@ -138,14 +138,23 @@
 
   /* ---------- Preview mode (no active plan): menu, library, dishes and gym manager ---------- */
   var KLOCK = ['plan','ai','steps','sub','sound','about','edit','family','trainer'];
+  var GYMONLY_HIDE = ['home','plan','ai','steps','library','foods','health','family','edit','logout'];
+  /* screens that belong to the personal app (Individual and Family plans) */
+  var PERSONAL = ['s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-ai','s-family','s-health'];
   function kMenuSync(){
     var on = licensed(), lp = licPlan();
     $('m-fam').hidden = !(on && lp==='fam');
     $('m-gym').hidden = on && lp!=='gym';
     $('m-hlt').hidden = !(on && lp!=='gym' && healthOn());
+    var gymPlan = on && lp==='gym';
+    document.body.classList.toggle('gymplan',gymPlan);
+    if(typeof renderWelcome==='function') try{ renderWelcome(); }catch(e){}
+    var bs = $('b-start1'); if(bs) bs.textContent = gymPlan ? 'Open Gym Manager' : S ? 'Open my home' : 'Get Started';
     Array.prototype.forEach.call(document.querySelectorAll('#mlist button[data-go]'),function(b){
       var g = b.getAttribute('data-go');
       if(KLOCK.indexOf(g)>=0) b.classList.toggle('lockhide',!on);
+      /* Gym plan: only the Gym Manager and account items. Individual and Family: no Gym Manager at all. */
+      b.classList.toggle('planhide', gymPlan ? GYMONLY_HIDE.indexOf(g)>=0 : (on && g==='gym'));
       if(g==='library'||g==='foods'||g==='gym'){
         var t = b.querySelector('.mprev'); if(!t){ t = document.createElement('i'); t.className = 'mprev'; t.textContent = 'Preview'; var bb = b.querySelector('b'); if(bb) bb.appendChild(t); }
         t.hidden = on;
