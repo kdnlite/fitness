@@ -5,6 +5,18 @@
     var fig = document.querySelector('.lp-still'); if(!fig) return;
     var v = fig.querySelector('.lp-loop'); if(!v) return;
     var land = document.getElementById('s-landing');
+    /* light theme: same video and still, on a white background */
+    (function(){
+      var img = fig.querySelector('.lp-walk-img'), src = v.querySelector('source'), R = document.documentElement;
+      function hero(){
+        var lt = !R.classList.contains('dk'), k = lt ? '-light' : '';
+        var mp = 'assets/kdn-hero-loop3' + k + '.mp4';
+        if(img){ var a = 'assets/kdn-hero-phone' + k + '-1200.webp'; if(img.getAttribute('src') !== a){ img.src = a; img.srcset = a + ' 1200w, assets/kdn-hero-phone' + k + '-2400.webp 2400w'; } }
+        if(src && src.getAttribute('src') !== mp){ var t = v.currentTime || 0, was = !v.paused; src.setAttribute('src', mp); v.load(); try{ v.currentTime = t; }catch(e){} if(was || v.autoplay){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } }
+      }
+      hero();
+      if('MutationObserver' in window) new MutationObserver(hero).observe(R, { attributes: true, attributeFilter: ['class'] });
+    })();
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); return; }
     var cues = []; try{ cues = JSON.parse(v.dataset.cues || '[]'); }catch(e){}
     /* if the phone blocks autoplay (iPhone Low Power Mode), keep the still picture and try again on the first touch or scroll */

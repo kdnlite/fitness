@@ -4100,7 +4100,7 @@ html:not(.dk) body.onland .lp-final{background:radial-gradient(60% 70% at 50% 12
 html:not(.dk) body.onland .lp-final .lp-wm{mix-blend-mode:multiply}
 html:not(.dk) body.onland .ft{border-top-color:rgba(11,18,32,.08);color:#6B7488}
 /* the hero video was filmed on dark blue: show it as a dark stage card */
-html:not(.dk) body.onland .lp-walk{background:#0B1220;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(11,18,32,.18)}
+html:not(.dk) body.onland .lp-walk{background:#fff}
 /* cards */
 html:not(.dk) body.onland :is(.lp-feat,.lp-vis,.lp-plan,.lp-dish,.lp-steps>li,.lp-fc,.lp-dlc,.lp-gb,.lp-rv){background:#F6F7FA;border:1px solid #E6E0D2;box-shadow:0 10px 30px rgba(11,18,32,.05)}
 html:not(.dk) body.onland :is(.lp-vis-food .fd,.lp-vis-mu span,.lp-vis-ai .a){background:#E9ECF2;color:#1B2436}
@@ -4133,6 +4133,8 @@ html:not(.dk) body.onland :is(.lp-hl,.lp-sh h2 .sf,.lp-final .sf,.lp-gb-tx .sf,h
 html:not(.dk) body.onland #s-landing :is(.lp-fc span,.lp-dlh p,.lp-gb-tx p){color:#454E63}
 html:not(.dk) body.onland #s-landing .lp-fc b{color:#0B1220}
 html:not(.dk) body.onland #s-landing .lp-gymlink span{color:#454E63}
+html:not(.dk) body.onland .lp-walk{background:transparent}
+html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -15006,6 +15008,18 @@ html:not(.dk) body.onland #s-landing .lp-gymlink span{color:#454E63}
     var fig = document.querySelector('.lp-still'); if(!fig) return;
     var v = fig.querySelector('.lp-loop'); if(!v) return;
     var land = document.getElementById('s-landing');
+    /* light theme: same video and still, on a white background */
+    (function(){
+      var img = fig.querySelector('.lp-walk-img'), src = v.querySelector('source'), R = document.documentElement;
+      function hero(){
+        var lt = !R.classList.contains('dk'), k = lt ? '-light' : '';
+        var mp = 'assets/kdn-hero-loop3' + k + '.mp4';
+        if(img){ var a = 'assets/kdn-hero-phone' + k + '-1200.webp'; if(img.getAttribute('src') !== a){ img.src = a; img.srcset = a + ' 1200w, assets/kdn-hero-phone' + k + '-2400.webp 2400w'; } }
+        if(src && src.getAttribute('src') !== mp){ var t = v.currentTime || 0, was = !v.paused; src.setAttribute('src', mp); v.load(); try{ v.currentTime = t; }catch(e){} if(was || v.autoplay){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } }
+      }
+      hero();
+      if('MutationObserver' in window) new MutationObserver(hero).observe(R, { attributes: true, attributeFilter: ['class'] });
+    })();
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); return; }
     var cues = []; try{ cues = JSON.parse(v.dataset.cues || '[]'); }catch(e){}
     /* if the phone blocks autoplay (iPhone Low Power Mode), keep the still picture and try again on the first touch or scroll */
