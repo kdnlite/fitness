@@ -161,3 +161,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 @media (max-width:420px){.dlb{min-width:0;flex:1 1 100%}}
 html{touch-action:manipulation}
 @media (max-width:899px){input,select,textarea{font-size:16px!important}}
+/* blog pictures */
+.art .pics{display:grid;gap:10px;margin:18px 0}
+.art .pics.p2{grid-template-columns:1fr 1fr}
+.art .pics.p3{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:560px){.art .pics.p3{grid-template-columns:1fr 1fr}.art .pics.p3 figure:last-child{grid-column:1/-1}}
+.art .pics figure{margin:0}
+.art .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.art .pics.p3 figure:last-child img{aspect-ratio:auto;max-height:260px}
+.art figcaption{font-size:.86rem;color:var(--soft);margin-top:6px;line-height:1.4}
+.expair{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.expair>div{position:relative}
+.expair img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.expair span{position:absolute;left:8px;top:8px;font:600 .68rem/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;background:rgba(11,18,32,.8);color:var(--gold);padding:5px 8px;border-radius:999px}
+.expair figcaption{grid-column:1/-1;text-align:center}
+.expair figcaption b{color:#fff}
+.post .pcov{width:calc(100% + 40px);margin:-18px -20px 12px;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0;display:block;max-width:none}

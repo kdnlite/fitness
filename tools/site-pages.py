@@ -43,7 +43,7 @@ def page(path, title, desc, body, active='', lang='en', head='', jsonld=None):
 <meta name="theme-color" content="#0B1220">
 <link rel="icon" href="/assets/icon-192.png">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 {head}{ld}
 </head>
 <body>
@@ -402,134 +402,170 @@ REFUND = f'''
 urls.append(page('refund.html', 'Refund and cancellation policy · KDN Fitness', 'Full refund within 7 days of your first payment. KDN plans do not renew on their own.', REFUND))
 
 # ------------------------------------------------------------------ Blog
+import json as _json, re as _re
+_DPH = _json.loads(_re.search(r'var DPH = (\{.*?\});', open(os.path.join(ROOT, 'src/js/02-dish-library.js'), encoding='utf-8').read()).group(1))
 POSTS = []
 
-def post(slug, title, desc, date, mins, body, faq=None):
-    POSTS.append((slug, title, desc, date, mins))
-    art = (f'<div class="w nw hero"><a class="meta" href="/blog/" style="text-decoration:none">← ब्लॉग</a><h1 style="margin-top:14px">{title}</h1>'
-           f'<p class="meta">{date} · {mins} मिनट पढ़ें · KDN Fitness</p></div><article class="w nw art">{body}'
-           f'<p class="muted" style="font-size:.9rem;margin-top:30px">यह लेख सामान्य जानकारी के लिए है, डॉक्टर की सलाह की जगह नहीं। कोई बीमारी हो, दवा चल रही हो या गर्भावस्था हो तो पहले डॉक्टर से पूछें।</p>'
-           + endcta('अपना पूरा प्लान बनवाएँ', 'आपके वज़न, लक्ष्य और खाने की पसंद के हिसाब से रोज़ का डाइट और वर्कआउट।', 'प्लान शुरू करें') + '</article>')
+def dish(*items):
+    """items: (key, caption). Food photos from the KDN dish library."""
+    figs = ''.join(f'<figure><img src="/{_DPH[k]}" width="600" height="600" loading="lazy" alt="{html.escape(c)}"><figcaption>{c}</figcaption></figure>' for k, c in items)
+    return f'<div class="pics p{len(items)}">{figs}</div>'
+
+def ex(id, name, f=False, note=''):
+    """Start and end photos of an exercise from the KDN library."""
+    g = '-f' if f else ''
+    return (f'<figure class="expair"><div><img src="/assets/ex/{id}{g}-start.webp" width="600" height="400" loading="lazy" alt="{html.escape(name)}: start position"><span>Start</span></div>'
+            f'<div><img src="/assets/ex/{id}{g}-end.webp" width="600" height="400" loading="lazy" alt="{html.escape(name)}: end position"><span>End</span></div>'
+            f'<figcaption><b>{name}</b>{(" · " + note) if note else ""}</figcaption></figure>')
+
+def post(slug, title, desc, date, mins, body, cover=None):
+    POSTS.append((slug, title, desc, date, mins, cover))
+    art = (f'<div class="w nw hero"><a class="meta" href="/blog/" style="text-decoration:none">← Blog</a><h1 style="margin-top:14px">{title}</h1>'
+           f'<p class="meta">{date} · {mins} min read · KDN Fitness</p></div><article class="w nw art">{body}'
+           f'<p class="muted" style="font-size:.9rem;margin-top:30px">This article is general information, not medical advice. If you have a health condition, take medicines or are pregnant, check with your doctor first.</p>'
+           + endcta('Get your full plan', 'A daily diet and workout built for your weight, goal and food choices.', 'Start my plan') + '</article>')
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc, "datePublished": TODAY, "dateModified": TODAY,
-          "inLanguage": "hi", "author": {"@type": "Organization", "name": "KDN Fitness"}, "publisher": {"@type": "Organization", "name": "KDN Fitness"},
+          "inLanguage": "en-IN", "author": {"@type": "Organization", "name": "KDN Fitness"}, "publisher": {"@type": "Organization", "name": "KDN Fitness"},
           "mainEntityOfPage": SITE + '/blog/' + slug}
-    urls.append(page(f'blog/{slug}.html', title + ' · KDN Fitness', desc, art, 'blog', lang='hi', jsonld=ld))
+    if cover: ld["image"] = SITE + cover
+    urls.append(page(f'blog/{slug}.html', title + ' · KDN Fitness', desc, art, 'blog', jsonld=ld))
 
-post('ghar-par-pet-kam-kaise-kare', 'घर पर पेट की चर्बी कैसे कम करें', 'बिना जिम, घर पर पेट की चर्बी कम करने का सच्चा और आसान तरीका: खाना, चलना और 20 मिनट की कसरत।', '30 नवंबर 2026', 6, '''
-<p>पेट की चर्बी सबसे ज़िद्दी लगती है, और इंटरनेट पर इसके लिए हज़ारों “जादुई” नुस्खे हैं। सच यह है कि पेट कम करने का तरीका वही है जो पूरे शरीर की चर्बी कम करने का है। अच्छी बात यह है कि इसके लिए जिम ज़रूरी नहीं।</p>
-<h2>1. सिर्फ़ पेट की चर्बी अलग से कम नहीं होती</h2>
-<p>क्रंचेस करने से सिर्फ़ पेट की चर्बी नहीं जलती। शरीर पूरे शरीर से चर्बी कम करता है, और पेट अक्सर सबसे आख़िर में जाता है। इसलिए लक्ष्य रखें: <b>पूरे शरीर का वज़न धीरे-धीरे कम करना</b>, हफ़्ते में लगभग आधा किलो।</p>
-<h2>2. खाने से शुरुआत करें</h2>
-<p>चर्बी कम करने में खाना सबसे बड़ा हिस्सा है। रोज़ जितनी कैलोरी शरीर को चाहिए, उससे लगभग 400–500 कम खाएँ। अपनी ज़रूरत जानने के लिए हमारा <a href="/calculators#cal">कैलोरी कैलकुलेटर</a> देखें।</p>
-<ul><li><b>हर खाने में प्रोटीन:</b> दाल, पनीर, दही, सोया, चना, अंडा। प्रोटीन से भूख कम लगती है और मांसपेशियाँ बची रहती हैं।</li>
-<li><b>आधी थाली सब्ज़ी:</b> सलाद, सब्ज़ी, रायता। पेट भरता है, कैलोरी कम।</li>
-<li><b>रोटी-चावल गिनकर:</b> बंद नहीं करने, बस मात्रा तय करनी है, जैसे 2 रोटी या 1 कटोरी चावल।</li>
-<li><b>मीठे पेय कम:</b> चाय में चीनी, कोल्ड ड्रिंक और पैकेट जूस में बहुत कैलोरी छिपी होती है।</li>
-<li><b>तला हुआ हफ़्ते में 1–2 बार:</b> समोसा, पकौड़े, नमकीन रोज़ न हों।</li></ul>
-<h2>3. रोज़ चलें</h2>
-<p>रोज़ 7,000–10,000 कदम चलना सबसे आसान और असरदार आदत है। खाने के बाद 10–15 मिनट टहलना शुगर को भी काबू में रखता है। फ़ोन पर कदम गिनें और हर हफ़्ते थोड़ा बढ़ाएँ।</p>
-<h2>4. घर पर 20 मिनट की कसरत (हफ़्ते में 3–4 दिन)</h2>
-<div class="tbl"><table><tr><th>कसरत</th><th>कितना</th></tr>
-<tr><td>स्क्वाट (कुर्सी पर बैठने जैसा)</td><td>12–15 बार</td></tr>
-<tr><td>पुश-अप (घुटनों पर भी चलेगा)</td><td>8–12 बार</td></tr>
-<tr><td>लंज (एक-एक पैर आगे)</td><td>हर पैर 10 बार</td></tr>
-<tr><td>प्लैंक</td><td>20–40 सेकंड</td></tr>
-<tr><td>माउंटेन क्लाइंबर</td><td>30 सेकंड</td></tr></table></div>
-<p>पूरा सेट 3–4 बार करें, बीच में 1 मिनट आराम। जब आसान लगने लगे, तो बार बढ़ाएँ। मांसपेशियाँ बनने से आराम के समय भी ज़्यादा कैलोरी जलती है।</p>
-<h2>5. नींद और तनाव</h2>
-<p>7–8 घंटे की नींद लें। कम नींद से भूख बढ़ाने वाले हार्मोन बढ़ते हैं और मीठा खाने का मन ज़्यादा करता है।</p>
-<div class="note"><b>कितना समय लगेगा?</b> ज़्यादातर लोगों को 4–6 हफ़्ते में कपड़ों में फ़र्क दिखने लगता है। वज़न रोज़ ऊपर-नीचे होता है, इसलिए हफ़्ते में एक बार, सुबह खाली पेट नापें।</div>
-''')
+post('lose-belly-fat-at-home', 'How to lose belly fat at home', 'The honest, simple way to lose belly fat without a gym: food, walking and a 20-minute home workout.', '30 November 2026', 6, f'''
+<p>Belly fat feels like the most stubborn fat, and the internet is full of “magic” fixes for it. The truth is that losing belly fat works the same way as losing fat anywhere else on your body. The good news: you do not need a gym.</p>
+<h2>1. You cannot burn belly fat on its own</h2>
+<p>Crunches do not burn fat only from your stomach. Your body loses fat from everywhere, and the belly is often the last place to go. So set the goal to <b>lose weight slowly from your whole body</b>, about half a kilo a week.</p>
+<h2>2. Start with your food</h2>
+<p>Food is the biggest part of fat loss. Eat about 400 to 500 calories less than your body needs each day. To find your number, use our <a href="/calculators#cal">calorie calculator</a>.</p>
+<ul><li><b>Protein in every meal:</b> dal, paneer, curd, soya, chana, eggs. Protein keeps you full and protects your muscles.</li>
+<li><b>Half the plate vegetables:</b> salad, sabzi, raita. Filling and low in calories.</li>
+<li><b>Count your roti and rice:</b> you do not have to stop them, just fix the amount, like 2 rotis or 1 bowl of rice.</li>
+<li><b>Fewer sweet drinks:</b> sugar in tea, cold drinks and packaged juice hide a lot of calories.</li>
+<li><b>Fried food once or twice a week:</b> samosa, pakora and namkeen should not be daily.</li></ul>
+{dish(('sproutschaat', 'Sprouts chaat: high protein, low calorie'), ('mixdalroti', 'Mixed dal with roti and salad'), ('paneertikka', 'Paneer tikka instead of fried snacks'))}
+<h2>3. Walk every day</h2>
+<p>Walking 7,000 to 10,000 steps a day is the easiest habit that works. A 10 to 15 minute walk after meals also helps keep blood sugar in check. Count your steps on your phone and add a little more each week.</p>
+<h2>4. A 20-minute home workout (3 to 4 days a week)</h2>
+<div class="tbl"><table><tr><th>Exercise</th><th>How much</th></tr>
+<tr><td>Squat (like sitting on a chair)</td><td>12 to 15 reps</td></tr>
+<tr><td>Push-up (on your knees is fine)</td><td>8 to 12 reps</td></tr>
+<tr><td>Lunge (one leg forward at a time)</td><td>10 reps each leg</td></tr>
+<tr><td>Plank</td><td>20 to 40 seconds</td></tr>
+<tr><td>Mountain climber</td><td>30 seconds</td></tr></table></div>
+{ex('squat', 'Squat', note='push your hips back, chest up')}
+{ex('kneepushup', 'Knee push-up', f=True, note='an easier start for push-ups')}
+{ex('lunge', 'Lunge')}
+{ex('plank', 'Plank', f=True, note='keep your back straight')}
+<p>Do the full set 3 to 4 times with 1 minute of rest in between. When it feels easy, add more reps. Building muscle means you burn more calories even while resting.</p>
+<h2>5. Sleep and stress</h2>
+<p>Sleep 7 to 8 hours. Poor sleep raises the hormones that make you hungry and makes you crave sweets.</p>
+<div class="note"><b>How long will it take?</b> Most people see a difference in their clothes in 4 to 6 weeks. Your weight goes up and down every day, so weigh yourself once a week, in the morning on an empty stomach.</div>
+''', cover='/assets/ex/plank-f-start.webp')
 
-post('veg-protein-diet', 'शाकाहारी लोगों के लिए प्रोटीन: रोज़ कितना और कहाँ से', 'शाकाहारी भारतीय खाने से रोज़ का प्रोटीन कैसे पूरा करें: पनीर, दाल, सोया, दही और एक दिन का सैंपल मेन्यू।', '30 नवंबर 2026', 5, '''
-<p>“वेज खाने में प्रोटीन नहीं मिलता” यह आम बात है, पर सही नहीं। थोड़ी प्लानिंग से शाकाहारी भारतीय खाने से भी रोज़ का पूरा प्रोटीन मिल जाता है।</p>
-<h2>रोज़ कितना प्रोटीन चाहिए?</h2>
-<ul><li>बिना कसरत, सामान्य सेहत के लिए: शरीर के हर किलो पर लगभग <b>0.8–1 ग्राम</b>।</li>
-<li>वज़न कम करते समय: <b>1.2–1.6 ग्राम</b> प्रति किलो।</li>
-<li>जिम में मसल बनाने के लिए: <b>1.6–2.2 ग्राम</b> प्रति किलो।</li></ul>
-<p>जैसे 60 किलो की महिला जो वज़न कम कर रही है, उसे रोज़ लगभग 72–96 ग्राम प्रोटीन चाहिए। अपना नंबर <a href="/calculators#pro">प्रोटीन कैलकुलेटर</a> से निकालें।</p>
-<h2>भारतीय शाकाहारी प्रोटीन (लगभग मात्रा)</h2>
-<div class="tbl"><table><tr><th>खाना</th><th>मात्रा</th><th>प्रोटीन</th></tr>
-<tr><td>सोया चंक्स (सूखे)</td><td>50 ग्राम</td><td>~26 ग्राम</td></tr>
-<tr><td>पनीर</td><td>100 ग्राम</td><td>~18 ग्राम</td></tr>
-<tr><td>टोफ़ू</td><td>100 ग्राम</td><td>~10–12 ग्राम</td></tr>
-<tr><td>पकी हुई राजमा / छोले</td><td>1 कटोरी</td><td>~8–10 ग्राम</td></tr>
-<tr><td>पकी हुई दाल</td><td>1 कटोरी</td><td>~7–9 ग्राम</td></tr>
-<tr><td>दूध</td><td>1 गिलास (250 मि.ली.)</td><td>~8 ग्राम</td></tr>
-<tr><td>दही</td><td>1 कटोरी (200 ग्राम)</td><td>~7–8 ग्राम</td></tr>
-<tr><td>मूँगफली</td><td>30 ग्राम (मुट्ठी भर)</td><td>~7 ग्राम</td></tr>
-<tr><td>बेसन चीला</td><td>2 चीले</td><td>~10 ग्राम</td></tr>
-<tr><td>अंकुरित मूँग</td><td>1 कटोरी</td><td>~7 ग्राम</td></tr></table></div>
-<h2>एक दिन का सैंपल मेन्यू (~90 ग्राम प्रोटीन)</h2>
-<ul><li><b>नाश्ता:</b> 2 बेसन चीले + 1 कटोरी दही (~18 ग्राम)</li>
-<li><b>दोपहर:</b> 2 रोटी + 1 कटोरी दाल + 100 ग्राम पनीर भुर्जी + सलाद (~30 ग्राम)</li>
-<li><b>शाम:</b> 1 गिलास दूध + मुट्ठी भर भुनी मूँगफली (~15 ग्राम)</li>
-<li><b>रात:</b> सोया चंक्स की सब्ज़ी (50 ग्राम सूखे) + 1 कटोरी चावल + रायता (~30 ग्राम)</li></ul>
-<h2>आसान टिप्स</h2>
-<ul><li>हर खाने में एक प्रोटीन वाली चीज़ ज़रूर रखें, सारा प्रोटीन एक बार में नहीं।</li>
-<li>दाल को अनाज (रोटी, चावल) के साथ खाएँ, इससे प्रोटीन की क्वालिटी बेहतर होती है।</li>
-<li>सोया हफ़्ते में 3–4 बार काफ़ी है, बाकी दिन पनीर, दाल और छोले बदल-बदलकर।</li>
-<li>प्रोटीन पाउडर ज़रूरी नहीं, पर खाने से पूरा न हो तो एक स्कूप मदद कर सकता है।</li></ul>
-<div class="note">किडनी की बीमारी हो तो प्रोटीन बढ़ाने से पहले डॉक्टर से ज़रूर पूछें।</div>
-''')
+post('vegetarian-protein-indian-diet', 'Protein for vegetarians: how much and from where', 'How to get enough protein from vegetarian Indian food: paneer, dal, soya, curd, and a sample one-day menu.', '30 November 2026', 5, f'''
+<p>“You can’t get protein from veg food” is a common belief, but it is not true. With a little planning, vegetarian Indian food gives you all the protein you need.</p>
+<h2>How much protein do you need each day?</h2>
+<ul><li>For general health without exercise: about <b>0.8 to 1 gram</b> for every kilo of body weight.</li>
+<li>While losing weight: <b>1.2 to 1.6 grams</b> per kilo.</li>
+<li>To build muscle in the gym: <b>1.6 to 2.2 grams</b> per kilo.</li></ul>
+<p>For example, a 60 kg woman who is losing weight needs about 72 to 96 grams of protein a day. Find your number with the <a href="/calculators#pro">protein calculator</a>.</p>
+<h2>Indian vegetarian protein (approximate)</h2>
+<div class="tbl"><table><tr><th>Food</th><th>Amount</th><th>Protein</th></tr>
+<tr><td>Soya chunks (dry)</td><td>50 g</td><td>~26 g</td></tr>
+<tr><td>Paneer</td><td>100 g</td><td>~18 g</td></tr>
+<tr><td>Tofu</td><td>100 g</td><td>~10–12 g</td></tr>
+<tr><td>Cooked rajma or chole</td><td>1 bowl</td><td>~8–10 g</td></tr>
+<tr><td>Cooked dal</td><td>1 bowl</td><td>~7–9 g</td></tr>
+<tr><td>Milk</td><td>1 glass (250 ml)</td><td>~8 g</td></tr>
+<tr><td>Curd</td><td>1 bowl (200 g)</td><td>~7–8 g</td></tr>
+<tr><td>Peanuts</td><td>30 g (a handful)</td><td>~7 g</td></tr>
+<tr><td>Besan chilla</td><td>2 chillas</td><td>~10 g</td></tr>
+<tr><td>Sprouted moong</td><td>1 bowl</td><td>~7 g</td></tr></table></div>
+{dish(('soyacurry', 'Soya chunk curry'), ('paneerbhurji', 'Paneer bhurji'), ('rajmachawal', 'Rajma chawal'))}
+<h2>A sample day (~90 g protein)</h2>
+<ul><li><b>Breakfast:</b> 2 besan chillas + 1 bowl curd (~18 g)</li>
+<li><b>Lunch:</b> 2 rotis + 1 bowl dal + 100 g paneer bhurji + salad (~30 g)</li>
+<li><b>Evening:</b> 1 glass milk + a handful of roasted peanuts (~15 g)</li>
+<li><b>Dinner:</b> soya chunk curry (50 g dry) + 1 bowl rice + raita (~30 g)</li></ul>
+{dish(('besanchilla', 'Breakfast: besan chilla'), ('daltadkaroti', 'Lunch: dal tadka with roti'))}
+<h2>Simple tips</h2>
+<ul><li>Have one protein food in every meal instead of all of it at once.</li>
+<li>Eat dal with grains (roti, rice) for better protein quality.</li>
+<li>Soya 3 to 4 times a week is enough; rotate paneer, dal and chole on other days.</li>
+<li>Protein powder is not needed, but one scoop can help if food falls short.</li></ul>
+<div class="note">If you have kidney disease, ask your doctor before eating more protein.</div>
+''', cover='/'+_DPH['paneerbhurji'])
 
-post('gym-beginner-plan', 'जिम का पहला महीना: शुरुआत करने वालों का पूरा प्लान', 'जिम में नए हैं? पहले 4 हफ़्तों का आसान वर्कआउट प्लान, सही वज़न कैसे चुनें और कौन सी गलतियाँ न करें।', '30 नवंबर 2026', 6, '''
-<p>जिम का पहला दिन सबसे मुश्किल लगता है: इतनी मशीनें, इतने लोग, और समझ नहीं आता कहाँ से शुरू करें। यह प्लान पहले 4 हफ़्तों के लिए है, ताकि आप सही तरीका सीखें और चोट से बचें।</p>
-<h2>हफ़्ते का ढाँचा</h2>
-<p>हफ़्ते में <b>3 दिन</b> पूरे शरीर की कसरत करें, बीच में एक दिन आराम। जैसे सोमवार, बुधवार, शुक्रवार। आराम वाले दिन 30 मिनट टहलें।</p>
-<h2>हर दिन का वर्कआउट (45–60 मिनट)</h2>
-<div class="tbl"><table><tr><th>कसरत</th><th>सेट × बार</th><th>किस हिस्से के लिए</th></tr>
-<tr><td>5–10 मिनट वार्म-अप (ट्रेडमिल या साइकिल)</td><td>-</td><td>शरीर गरम करना</td></tr>
-<tr><td>लेग प्रेस या गॉब्लेट स्क्वाट</td><td>3 × 10–12</td><td>पैर</td></tr>
-<tr><td>चेस्ट प्रेस मशीन या डंबल बेंच प्रेस</td><td>3 × 10–12</td><td>छाती</td></tr>
-<tr><td>लैट पुलडाउन</td><td>3 × 10–12</td><td>पीठ</td></tr>
-<tr><td>सीटेड रो</td><td>3 × 10–12</td><td>पीठ</td></tr>
-<tr><td>शोल्डर प्रेस (डंबल)</td><td>2 × 10–12</td><td>कंधे</td></tr>
-<tr><td>रोमानियन डेडलिफ्ट (हल्के डंबल)</td><td>2 × 10–12</td><td>पैर का पिछला हिस्सा, कमर</td></tr>
-<tr><td>प्लैंक</td><td>3 × 20–40 सेकंड</td><td>पेट और कोर</td></tr></table></div>
-<h2>सही वज़न कैसे चुनें</h2>
-<p>ऐसा वज़न लें जिससे 10–12 बार सही तरीके से उठा सकें, और आख़िरी 2 बार थोड़े मुश्किल लगें। अगर 12 से ज़्यादा आसानी से हो रहे हैं, तो अगले हफ़्ते थोड़ा वज़न बढ़ाएँ। यही <b>धीरे-धीरे बढ़ाना</b> मसल और ताक़त बनाता है।</p>
-<h2>4 हफ़्तों में कैसे बढ़ें</h2>
-<ul><li><b>हफ़्ता 1:</b> हल्का वज़न, सिर्फ़ सही तरीका सीखें। 2 सेट काफ़ी हैं।</li>
-<li><b>हफ़्ता 2:</b> 3 सेट करें।</li>
-<li><b>हफ़्ता 3:</b> जिन कसरतों में 12 बार आसान हो गए, वहाँ वज़न थोड़ा बढ़ाएँ।</li>
-<li><b>हफ़्ता 4:</b> यही जारी रखें और हर कसरत का वज़न एक डायरी या ऐप में लिखें।</li></ul>
-<h2>5 गलतियाँ जो नए लोग करते हैं</h2>
-<ol><li>पहले दिन ही बहुत भारी वज़न उठाना।</li><li>वार्म-अप छोड़ देना।</li><li>रोज़ एक ही हिस्सा (जैसे सिर्फ़ बाइसेप्स) करना।</li><li>कम सोना और कम प्रोटीन खाना।</li><li>2 हफ़्ते में नतीजा न दिखे तो छोड़ देना। फ़र्क दिखने में 6–8 हफ़्ते लगते हैं।</li></ol>
-<div class="note">दर्द और थकान में फ़र्क समझें। मांसपेशियों में हल्की जकड़न 1–2 दिन रहना सामान्य है, पर जोड़ों में तेज़ दर्द हो तो वह कसरत रोकें और ट्रेनर या डॉक्टर से पूछें।</div>
-<p>KDN ऐप में हर कसरत की फ़ोटो और स्टेप-बाय-स्टेप तरीका है, और सेट के बीच आराम का टाइमर भी।</p>
-''')
+post('gym-beginner-plan', 'Your first month in the gym: a complete beginner plan', 'New to the gym? An easy 4-week workout plan, how to pick the right weight and the mistakes to avoid.', '30 November 2026', 6, f'''
+<p>The first day in the gym feels the hardest: so many machines, so many people, and no idea where to start. This plan is for your first 4 weeks, so you learn the right way and avoid injury.</p>
+<h2>Your week</h2>
+<p>Train your <b>whole body 3 days a week</b>, with a rest day in between, like Monday, Wednesday and Friday. On rest days, walk for 30 minutes.</p>
+<h2>Each workout (45 to 60 minutes)</h2>
+<div class="tbl"><table><tr><th>Exercise</th><th>Sets × reps</th><th>Works</th></tr>
+<tr><td>5–10 min warm-up (treadmill or cycle)</td><td>-</td><td>Warms the body</td></tr>
+<tr><td>Leg press or goblet squat</td><td>3 × 10–12</td><td>Legs</td></tr>
+<tr><td>Chest press machine or dumbbell bench press</td><td>3 × 10–12</td><td>Chest</td></tr>
+<tr><td>Lat pulldown</td><td>3 × 10–12</td><td>Back</td></tr>
+<tr><td>Seated row</td><td>3 × 10–12</td><td>Back</td></tr>
+<tr><td>Shoulder press</td><td>2 × 10–12</td><td>Shoulders</td></tr>
+<tr><td>Romanian deadlift (light dumbbells)</td><td>2 × 10–12</td><td>Back of legs, lower back</td></tr>
+<tr><td>Plank</td><td>3 × 20–40 seconds</td><td>Core</td></tr></table></div>
+{ex('machinechestpress', 'Chest press machine')}
+{ex('widegriplatpulldown', 'Lat pulldown', f=True)}
+{ex('cablerow', 'Seated cable row')}
+{ex('machineshoulderpress', 'Shoulder press machine', f=True)}
+<h2>How to pick the right weight</h2>
+<p>Choose a weight you can lift 10 to 12 times with good form, where the last 2 reps feel a little hard. If you can easily do more than 12, add a little weight next week. This <b>slow, steady increase</b> is what builds muscle and strength.</p>
+<h2>Growing over 4 weeks</h2>
+<ul><li><b>Week 1:</b> light weights, just learn the right form. 2 sets are enough.</li>
+<li><b>Week 2:</b> do 3 sets.</li>
+<li><b>Week 3:</b> add a little weight to exercises where 12 reps feel easy.</li>
+<li><b>Week 4:</b> keep going and write down every weight in a diary or the app.</li></ul>
+<h2>5 mistakes beginners make</h2>
+<ol><li>Lifting too heavy on day one.</li><li>Skipping the warm-up.</li><li>Training the same muscle (like only biceps) every day.</li><li>Sleeping too little and eating too little protein.</li><li>Quitting after 2 weeks with no results. Changes show in 6 to 8 weeks.</li></ol>
+<div class="note">Know the difference between pain and tiredness. Mild muscle soreness for 1 to 2 days is normal, but sharp pain in a joint means stop that exercise and ask a trainer or doctor.</div>
+<p>The KDN app shows every exercise with photos and step-by-step instructions, plus a rest timer between sets.</p>
+''', cover='/assets/ex/machinechestpress-start.webp')
 
-post('roz-kitni-calories', 'रोज़ कितनी कैलोरी खानी चाहिए? आसान भाषा में', 'कैलोरी क्या होती है, आपको रोज़ कितनी चाहिए, और वज़न घटाने या बढ़ाने के लिए कितना कम या ज़्यादा खाएँ।', '30 नवंबर 2026', 5, '''
-<p>कैलोरी खाने से मिलने वाली ऊर्जा का नाप है। जितनी ऊर्जा आप खाते हैं और जितनी शरीर खर्च करता है, उसी के फ़र्क से वज़न घटता या बढ़ता है।</p>
-<h2>आपको रोज़ कितनी चाहिए?</h2>
-<p>यह आपकी उम्र, लंबाई, वज़न, लिंग और दिन भर की मेहनत पर निर्भर है। मोटे तौर पर:</p>
-<ul><li>कम चलने-फिरने वाली महिलाएँ: लगभग <b>1,600–2,000</b> कैलोरी</li>
-<li>कम चलने-फिरने वाले पुरुष: लगभग <b>2,000–2,400</b> कैलोरी</li>
-<li>रोज़ कसरत या मेहनत वाला काम करने वाले: इससे <b>300–600 ज़्यादा</b></li></ul>
-<p>अपना सही अंदाज़ा पाने के लिए <a href="/calculators#cal">कैलोरी कैलकुलेटर</a> में अपनी जानकारी डालें।</p>
-<h2>वज़न घटाना है?</h2>
-<p>अपनी ज़रूरत से रोज़ लगभग <b>500 कैलोरी कम</b> खाएँ। इससे हफ़्ते में करीब आधा किलो वज़न कम होता है। बहुत कम खाना (जैसे 1,000 से नीचे) ठीक नहीं: थकान, कमज़ोरी, बाल झड़ना और बाद में वज़न वापस आना आम है।</p>
-<h2>वज़न बढ़ाना है?</h2>
-<p>ज़रूरत से <b>250–400 कैलोरी ज़्यादा</b> खाएँ और साथ में वज़न उठाने वाली कसरत करें, ताकि बढ़ा हुआ वज़न चर्बी नहीं, मसल हो।</p>
-<h2>भारतीय खाने में कैलोरी (लगभग)</h2>
-<div class="tbl"><table><tr><th>खाना</th><th>मात्रा</th><th>कैलोरी</th></tr>
-<tr><td>रोटी (बिना घी)</td><td>1 मध्यम</td><td>~80–100</td></tr>
-<tr><td>पके चावल</td><td>1 कटोरी</td><td>~180–200</td></tr>
-<tr><td>दाल</td><td>1 कटोरी</td><td>~120–150</td></tr>
-<tr><td>पनीर</td><td>100 ग्राम</td><td>~265–300</td></tr>
-<tr><td>समोसा</td><td>1</td><td>~250</td></tr>
-<tr><td>चीनी वाली चाय</td><td>1 कप</td><td>~80–100</td></tr>
-<tr><td>घी</td><td>1 चम्मच</td><td>~45</td></tr></table></div>
-<div class="note">कैलोरी गिनना हमेशा ज़रूरी नहीं। शुरुआत में 1–2 हफ़्ते गिनने से अंदाज़ा हो जाता है कि कितना खाना सही है। उसके बाद थाली की मात्रा से ही काम चल जाता है।</div>
-<p>KDN ऐप आपकी कैलोरी के हिसाब से 185 भारतीय व्यंजनों में से रोज़ की थाली बनाता है, ताकि आपको गिनना न पड़े।</p>
-''')
+post('how-many-calories-per-day', 'How many calories should you eat in a day?', 'What a calorie is, how many you need each day, and how much less or more to eat to lose or gain weight.', '30 November 2026', 5, f'''
+<p>A calorie is a measure of the energy in food. The difference between the energy you eat and the energy your body uses decides whether your weight goes down or up.</p>
+<h2>How many do you need?</h2>
+<p>It depends on your age, height, weight, gender and how active you are. Roughly:</p>
+<ul><li>Women who are not very active: about <b>1,600 to 2,000</b> calories</li>
+<li>Men who are not very active: about <b>2,000 to 2,400</b> calories</li>
+<li>People who exercise daily or do physical work: <b>300 to 600 more</b></li></ul>
+<p>For your own estimate, enter your details in the <a href="/calculators#cal">calorie calculator</a>.</p>
+<h2>Want to lose weight?</h2>
+<p>Eat about <b>500 calories less</b> than you need each day. That loses about half a kilo a week. Eating very little (for example under 1,000) is not a good idea: tiredness, weakness, hair fall and the weight coming back are common.</p>
+<h2>Want to gain weight?</h2>
+<p>Eat <b>250 to 400 calories more</b> than you need and lift weights, so the extra weight is muscle, not fat.</p>
+<h2>Calories in Indian food (approximate)</h2>
+<div class="tbl"><table><tr><th>Food</th><th>Amount</th><th>Calories</th></tr>
+<tr><td>Roti (no ghee)</td><td>1 medium</td><td>~80–100</td></tr>
+<tr><td>Cooked rice</td><td>1 bowl</td><td>~180–200</td></tr>
+<tr><td>Dal</td><td>1 bowl</td><td>~120–150</td></tr>
+<tr><td>Paneer</td><td>100 g</td><td>~265–300</td></tr>
+<tr><td>Samosa</td><td>1</td><td>~250</td></tr>
+<tr><td>Tea with sugar</td><td>1 cup</td><td>~80–100</td></tr>
+<tr><td>Ghee</td><td>1 teaspoon</td><td>~45</td></tr></table></div>
+{dish(('dalrice', 'Dal rice: a balanced everyday plate'), ('curdrice', 'Curd rice'), ('cholerotis', 'Chole with roti'))}
+<div class="note">You do not have to count calories forever. Counting for 1 to 2 weeks teaches you what the right amount looks like. After that, the size of your plate is usually enough.</div>
+<p>The KDN app builds your daily plate from 185 Indian dishes to match your calories, so you do not have to count.</p>
+''', cover='/'+_DPH['dalrice'])
 
-BLOG = ('<div class="w nw hero"><div class="eye">Blog · हिंदी</div><h1>फ़िटनेस, <span class="sf">आसान भाषा में</span></h1>'
-        '<p class="lead">भारतीय खाने और रोज़ की ज़िंदगी के हिसाब से डाइट, वज़न और कसरत की सच्ची जानकारी।</p></div><div class="w nw"><div class="posts">'
-        + ''.join(f'<a class="card post" href="/blog/{s}"><span class="meta">{d} · {m} मिनट</span><h3>{t}</h3><p>{ds}</p></a>' for s, t, ds, d, m in POSTS)
-        + '</div>' + endcta('मुफ़्त कैलकुलेटर', 'अपना BMI, रोज़ की कैलोरी और प्रोटीन एक मिनट में जानें।', 'कैलकुलेटर खोलें', '/calculators') + '</div>')
-urls.insert(0, page('blog/index.html', 'KDN Fitness Blog · फ़िटनेस और डाइट हिंदी में', 'भारतीय खाने के हिसाब से डाइट, वज़न घटाने और जिम की आसान जानकारी, हिंदी में।', BLOG, 'blog', lang='hi'))
+BLOG = ('<div class="w nw hero"><div class="eye">Blog</div><h1>Fitness, <span class="sf">made simple</span></h1>'
+        '<p class="lead">Honest advice on diet, weight and training, built around Indian food and everyday life.</p></div><div class="w nw"><div class="posts">'
+        + ''.join(f'<a class="card post" href="/blog/{s}">' + (f'<img class="pcov" src="{cv}" width="600" height="400" loading="lazy" alt="">' if cv else '') + f'<span class="meta">{d} · {m} min read</span><h3>{t}</h3><p>{ds}</p></a>' for s, t, ds, d, m, cv in POSTS)
+        + '</div>' + endcta('Free calculators', 'Find your BMI, daily calories and protein in one minute.', 'Open calculators', '/calculators') + '</div>')
+urls.insert(0, page('blog/index.html', 'KDN Fitness Blog · Diet, weight loss and gym tips', 'Simple, honest advice on diet, weight loss and gym training, built around Indian food.', BLOG, 'blog'))
+
+# old Hindi article addresses go to the new English ones
+open(os.path.join(ROOT, '_redirects'), 'w').write(
+    '/blog/ghar-par-pet-kam-kaise-kare /blog/lose-belly-fat-at-home 301\n'
+    '/blog/veg-protein-diet /blog/vegetarian-protein-indian-diet 301\n'
+    '/blog/roz-kitni-calories /blog/how-many-calories-per-day 301\n')
+for _old in ('ghar-par-pet-kam-kaise-kare', 'veg-protein-diet', 'roz-kitni-calories'):
+    _f = os.path.join(ROOT, 'blog', _old + '.html')
+    if os.path.exists(_f): os.remove(_f)
 
 # ------------------------------------------------------------------ sitemap + robots
 allurls = [SITE + '/', SITE + '/privacy.html'] + urls
