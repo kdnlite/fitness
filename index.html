@@ -4078,6 +4078,10 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
 a.lp-play{text-decoration:none}
 @media (max-width:420px){.dlb{min-width:0;flex:1 1 100%}}
 .lp-gb-cta .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+.lp-fdl{justify-content:center;margin-top:18px}
+/* iPhone Low Power Mode blocks autoplay: never show Safari's big play button; show the still picture until the video can run */
+.lp-loop::-webkit-media-controls,.lp-loop::-webkit-media-controls-panel,.lp-loop::-webkit-media-controls-start-playback-button,.lp-loop::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
+.lp-walk.novid .lp-loop{opacity:0}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4244,16 +4248,6 @@ a.lp-play{text-decoration:none}
       </div>
     </section>
 
-    <section class="lp-sec lp-gyms" aria-labelledby="lp-gy-h">
-      <div class="lp-sh"><small>In the gym</small><h2 id="lp-gy-h">Built for <em class="sf">real gyms</em></h2><p class="lp-sub">Members train with their plan on the phone. Owners run the whole gym from one dashboard.</p></div>
-      <div class="lp-gs">
-        <figure class="lp-g"><div class="lp-g-v"><img src="assets/gym-arrive-1280.webp" srcset="assets/gym-arrive-1280.webp 1280w, assets/gym-arrive-2560.webp 2560w" sizes="(min-width:1000px) 600px, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="A member walks into a busy gym looking at his plan on his phone"></div><figcaption><b>Walk in, plan ready</b><span>Today's workout and meals are on the phone before the first set.</span></figcaption></figure>
-        <figure class="lp-g"><div class="lp-g-v"><img src="assets/gym-train-1280.webp" srcset="assets/gym-train-1280.webp 1280w, assets/gym-train-2560.webp 2560w" sizes="(min-width:1000px) 600px, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="A member checks her workout on the KDN app between sets and starts her next set"></div><figcaption><b>Train with the plan in your pocket</b><span>Sets, reps and a rest timer between every set.</span></figcaption></figure>
-        <figure class="lp-g lp-g-wide"><div class="lp-g-v"><img src="assets/gym-owner-1280.webp" srcset="assets/gym-owner-1280.webp 1280w, assets/gym-owner-2560.webp 2560w" sizes="(min-width:1000px) 600px, 100vw" width="2560" height="1440" loading="lazy" decoding="async" alt="A gym owner manages members, fees and check-ins on the KDN Gym Manager dashboard"></div><figcaption><b>Run the gym from one dashboard</b><span>KDN Gym Manager keeps members, fees, check-ins, trainers and WhatsApp reminders in one place. Included in the Gym plan.</span></figcaption></figure>
-      </div>
-      <p class="lp-more"><a href="https://kdnfitness.com/gym">See everything Gym Manager does →</a></p>
-    </section>
-
     <section class="lp-sec lp-gband" aria-labelledby="lp-gb-h">
       <div class="lp-gb">
         <figure class="lp-gb-img"><img src="assets/gym-promo-1-800.webp" srcset="assets/gym-promo-1-800.webp 800w, assets/gym-promo-1.webp 1258w" sizes="(min-width:900px) 50vw, 100vw" width="800" height="448" loading="lazy" alt="Gym owner at the reception desk checking KDN Gym Manager on his phone"></figure>
@@ -4338,7 +4332,7 @@ a.lp-play{text-decoration:none}
       <h2 id="lp-fin-h">Start your plan <em class="sf">today.</em></h2>
       <p>Two minutes of questions. Three months of steady, measurable progress.</p>
       <button class="btn" type="button" id="b-start3">Get Started</button>
-      <a class="lp-play" href="#lp-dl-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4FC3F7" d="M3 5.3l7.5-1v7.3H3zM11.5 4.2L21 3v8.6h-9.5zM3 12.5h7.5v7.3L3 18.7zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span><small>Windows, Android &amp; iPhone</small><b>Download KDN</b></span></a>
+      <div class="dlbs lp-fdl"><a class="dlb soon" href="#lp-dl-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="#2FD27A"/><path d="M4 3.5l12.5 7L13 12z" fill="#4FC3F7"/><path d="M4 20.5l12.5-7L13 12z" fill="#FF5252"/><path d="M16.5 10.5L20 12.5l-3.5 2L13 12z" fill="#FFD54F"/></svg><span><small>Get it on</small><b>Google Play</b></span><em>Coming soon</em></a><a class="dlb soon" href="#lp-dl-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.84.86-3.6 2.18-1.54 2.67-.39 6.61 1.1 8.77.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.12c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.23z"/></svg><span><small>Download on the</small><b>App Store</b></span><em>Coming soon</em></a><a class="dlb win" href="https://github.com/kdnlite/fitness/releases/download/desktop/KDN-Fitness-Setup.exe" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4FC3F7" d="M3 5.3l7.5-1v7.3H3zM11.5 4.2L21 3v8.6h-9.5zM3 12.5h7.5v7.3L3 18.7zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span><small>Download for</small><b>Windows</b></span><em>Download now</em></a></div>
     </section>
 
     <div hidden><div id="heroscene"></div><span id="herocap"></span><div id="tees"></div><div id="plate"></div></div>
@@ -14963,6 +14957,12 @@ a.lp-play{text-decoration:none}
     var land = document.getElementById('s-landing');
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); return; }
     var cues = []; try{ cues = JSON.parse(v.dataset.cues || '[]'); }catch(e){}
+    /* if the phone blocks autoplay (iPhone Low Power Mode), keep the still picture and try again on the first touch or scroll */
+    v.controls = false; v.setAttribute('playsinline',''); v.muted = true;
+    function tryPlay(){ var p = v.play(); if(p && p.then) p.then(function(){ fig.classList.remove('novid'); }).catch(function(){ fig.classList.add('novid'); }); }
+    v.addEventListener('playing',function(){ fig.classList.remove('novid'); });
+    setTimeout(function(){ if(v.paused) { fig.classList.add('novid'); tryPlay(); } },1200);
+    ['touchstart','pointerdown','scroll','keydown'].forEach(function(ev){ window.addEventListener(ev,function once(){ if(v.paused) tryPlay(); },{passive:true,once:true}); });
     var done = {}, last = 0;
     /* browsers pause muted videos that are off screen; keep a clock so it resumes where it would have been */
     var t0 = null;

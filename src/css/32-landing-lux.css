@@ -191,3 +191,7 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
 a.lp-play{text-decoration:none}
 @media (max-width:420px){.dlb{min-width:0;flex:1 1 100%}}
 .lp-gb-cta .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
+.lp-fdl{justify-content:center;margin-top:18px}
+/* iPhone Low Power Mode blocks autoplay: never show Safari's big play button; show the still picture until the video can run */
+.lp-loop::-webkit-media-controls,.lp-loop::-webkit-media-controls-panel,.lp-loop::-webkit-media-controls-start-playback-button,.lp-loop::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
+.lp-walk.novid .lp-loop{opacity:0}

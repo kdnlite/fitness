@@ -7,6 +7,12 @@
     var land = document.getElementById('s-landing');
     if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); return; }
     var cues = []; try{ cues = JSON.parse(v.dataset.cues || '[]'); }catch(e){}
+    /* if the phone blocks autoplay (iPhone Low Power Mode), keep the still picture and try again on the first touch or scroll */
+    v.controls = false; v.setAttribute('playsinline',''); v.muted = true;
+    function tryPlay(){ var p = v.play(); if(p && p.then) p.then(function(){ fig.classList.remove('novid'); }).catch(function(){ fig.classList.add('novid'); }); }
+    v.addEventListener('playing',function(){ fig.classList.remove('novid'); });
+    setTimeout(function(){ if(v.paused) { fig.classList.add('novid'); tryPlay(); } },1200);
+    ['touchstart','pointerdown','scroll','keydown'].forEach(function(ev){ window.addEventListener(ev,function once(){ if(v.paused) tryPlay(); },{passive:true,once:true}); });
     var done = {}, last = 0;
     /* browsers pause muted videos that are off screen; keep a clock so it resumes where it would have been */
     var t0 = null;
