@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Join your gym · KDN Fitness</title>
+<meta name="description" content="Enter your gym code to join your gym on KDN as a member or trainer.">
+<link rel="canonical" href="https://kdnfitness.com/join">
+<meta property="og:title" content="Join your gym · KDN Fitness"><meta property="og:description" content="Enter your gym code to join your gym on KDN as a member or trainer."><meta property="og:url" content="https://kdnfitness.com/join"><meta property="og:type" content="website"><meta property="og:image" content="https://kdnfitness.com/assets/kdn-hero-4k-1200.webp">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="/assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&family=Instrument+Serif:ital@1&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=5">
+
+</head>
+<body>
+<header class="sh"><div class="w"><a class="logo" href="/" aria-label="KDN Fitness Tracker, home"><img src="/assets/img/ff436bebdcd8.jpg" alt="KDN" width="91" height="40"><span>Fitness<br>Tracker</span></a><nav class="sn" aria-label="Main"><a href="/calculators">Calculators</a><a href="/gym">For gyms</a><a href="/join" aria-current=page>Join a gym</a><a href="/blog/">Blog</a><a href="/refer">Refer</a><a href="/contact">Contact</a><a class="cta" href="/#lp-p-h">Get started</a><button class="mm" type="button" aria-label="Menu" aria-expanded="false" onclick="var p=document.getElementById('mp');p.classList.toggle('on');this.setAttribute('aria-expanded',p.classList.contains('on'))"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div><nav class="mp" id="mp" aria-label="Menu"><a href="/calculators">Calculators</a><a href="/gym">For gyms</a><a href="/join">Join a gym</a><a href="/blog/">Blog</a><a href="/refer">Refer</a><a href="/contact">Contact</a><a href="/">Home</a></nav></header>
+<main>
+
+<div class="w nw hero"><div class="eye">Join your gym</div><h1>Join your gym on <span class="sf">KDN</span></h1>
+<p class="lead">Enter the code your gym gave you. Your gym gets your request and adds you, then you get your KDN plan on your phone.</p></div>
+<div class="w nw">
+<form class="card" id="jf" novalidate>
+<label for="j-c">Gym code</label><div class="jrow"><input id="j-c" name="code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. IRONHOUSE27" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700"><button class="btn ghost" type="button" id="j-find">Find gym</button></div>
+<div id="j-gym" aria-live="polite"></div>
+<div id="j-more" hidden>
+<label>I am joining as</label><div class="seg" id="j-kind"><button type="button" data-v="member" aria-pressed="true">Member</button><button type="button" data-v="trainer" aria-pressed="false">Trainer</button></div>
+<div class="g2"><div><label for="j-n">Your name</label><input id="j-n" maxlength="60" autocomplete="name"></div>
+<div><label for="j-m">Mobile number</label><input id="j-m" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit number"></div></div>
+<label for="j-note">Anything for the gym? (optional)</label><input id="j-note" maxlength="300" placeholder="e.g. Morning batch, weight loss">
+<div class="hp" aria-hidden="true"><input id="j-x" tabindex="-1" autocomplete="off"></div>
+<div class="row" style="margin-top:16px"><button class="btn" type="submit" id="j-b">Send request</button></div>
+<p class="muted" style="font-size:.86rem;margin-top:10px">Your name and mobile go only to this gym, so they can add you.</p>
+</div>
+<div id="j-o" aria-live="polite"></div>
+</form>
+<div class="g3" style="margin-top:16px">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-4M14 18v3"/></svg></div><h3>1. Enter the code</h3><p>Ask the front desk for the gym code, or scan the QR at the gym.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8.5 14.5l2.2 2.2 4.8-4.8"/></svg></div><h3>2. The gym adds you</h3><p>Your request reaches the gym owner, who adds you in one tap.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>3. Get your plan</h3><p>Members get their KDN plan by QR. Trainers get access to their members.</p></div>
+</div>
+<section class="card gold endcta"><h2>Own a gym?</h2><p>Get your own gym code with KDN Gym Manager.</p><a class="btn" href="/gym">See Gym Manager</a></section>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},kind='member',found=null;
+  var q=new URLSearchParams(location.search).get('c');if(q)$('j-c').value=q.toUpperCase();
+  function say(el,ok,m){$(el).innerHTML=m?'<div class="msg '+(ok?'ok':'bad')+'">'+m+'</div>':''}
+  function clean(){return $('j-c').value.toUpperCase().replace(/[^A-Z0-9]/g,'')}
+  function find(){var c=clean();if(c.length<4){say('j-gym',false,'Enter the gym code (4 to 14 letters or numbers).');return}
+    $('j-find').disabled=true;fetch('/api/public/gym?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(r){
+      if(r.ok){found=r.code;$('j-gym').innerHTML='<div class="msg ok">'+r.name.replace(/[<>&]/g,'')+(r.city?' · '+r.city.replace(/[<>&]/g,''):'')+'</div>';$('j-more').hidden=false;$('j-n').focus()}
+      else{found=null;$('j-more').hidden=true;say('j-gym',false,r.error||'No gym has this code.')}
+    }).catch(function(){say('j-gym',false,'Could not check. Please check your internet.')}).then(function(){$('j-find').disabled=false})}
+  $('j-find').addEventListener('click',find);
+  $('j-c').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();find()}});
+  if(q)find();
+  document.querySelectorAll('#j-kind button').forEach(function(b){b.addEventListener('click',function(){kind=b.dataset.v;document.querySelectorAll('#j-kind button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+  $('jf').addEventListener('submit',function(e){e.preventDefault();if(!found){find();return}
+    var d={a:'join',code:found,kind:kind,name:$('j-n').value,mobile:$('j-m').value,note:$('j-note').value,website:$('j-x').value};
+    if(d.name.trim().length<2){say('j-o',false,'Please write your name.');return}
+    if(d.mobile.replace(/\D/g,'').length<10){say('j-o',false,'Please write your 10-digit mobile number.');return}
+    $('j-b').disabled=true;$('j-b').textContent='Sending…';
+    fetch('/api/public/gym',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+      if(r.ok){$('j-more').hidden=true;say('j-o',true,'Request sent to '+String(r.gym||'your gym').replace(/[<>&]/g,'')+'. The gym will add you and share your '+(kind==='trainer'?'trainer access':'KDN plan')+'.')}
+      else say('j-o',false,r.error||'Something went wrong.')
+    }).catch(function(){say('j-o',false,'Could not send. Please check your internet.')}).then(function(){$('j-b').disabled=false;$('j-b').textContent='Send request'})});
+})();
+</script>
+
+</main>
+<footer class="sf2"><div class="w"><div class="cols"><div><a class="logo" href="/" aria-label="KDN Fitness Tracker, home"><img src="/assets/img/ff436bebdcd8.jpg" alt="KDN" width="91" height="40"><span>Fitness<br>Tracker</span></a><p class="muted" style="margin:10px 0 0">Indian diet plans, workouts and a Hindi-speaking AI coach, in one app.</p></div><div><h4>Product</h4><a href="/#lp-p-h">Plans</a><a href="/calculators">Free calculators</a><a href="/gym">For gyms</a><a href="/refer">Refer a friend</a></div><div><h4>Help</h4><a href="/blog/">Blog</a><a href="/contact">Contact us</a><a href="/#lp-q-h">FAQ</a><a href="/delete-account">Delete account</a></div><div><h4>Legal</h4><a href="/terms">Terms of use</a><a href="/refund">Refund policy</a><a href="/privacy.html">Privacy policy</a></div></div><div class="bot"><span>© 2026 KDN Fitness</span><span>Estimates only, not medical advice.</span></div></div></footer>
+</body>
+</html>

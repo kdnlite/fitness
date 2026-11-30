@@ -11,7 +11,7 @@ UPDATED = '30 November 2026'
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@500&family=Instrument+Serif:ital@1&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">')
 
-NAV = [('/calculators', 'Calculators', 'calc'), ('/gym', 'For gyms', 'gym'), ('/blog/', 'Blog', 'blog'), ('/refer', 'Refer', 'refer'), ('/contact', 'Contact', 'contact')]
+NAV = [('/calculators', 'Calculators', 'calc'), ('/gym', 'For gyms', 'gym'), ('/join', 'Join a gym', 'join'), ('/blog/', 'Blog', 'blog'), ('/refer', 'Refer', 'refer'), ('/contact', 'Contact', 'contact')]
 
 def header(active):
     links = ''.join(f'<a href="{u}"{" aria-current=page" if k == active else ""}>{t}</a>' for u, t, k in NAV)
@@ -43,7 +43,7 @@ def page(path, title, desc, body, active='', lang='en', head='', jsonld=None):
 <meta name="theme-color" content="#0B1220">
 <link rel="icon" href="/assets/icon-192.png">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 {head}{ld}
 </head>
 <body>
@@ -153,7 +153,7 @@ GYM = f'''
 <section class="ghero"><picture><source media="(max-width:719px)" srcset="/assets/gym-promo-6-800.webp"><img src="/assets/gym-promo-6.webp" width="1258" height="704" alt="Gym owner in a KDN tank top leaning on the reception desk of a premium gym, phone in hand" fetchpriority="high"></picture>
 <div class="w ghero-in"><div class="eye">KDN Gym Manager</div><h1>Run your gym from <span class="sf">one app</span></h1>
 <p class="lead">Members, fees, attendance, trainers, salaries, bills and WhatsApp reminders in one premium dashboard. Made for Indian gyms.</p>
-<div class="row" style="margin-top:18px"><a class="btn" href="/#lp-p-h">Start with the Gym plan</a><a class="btn ghost" href="/contact?topic=gym">Ask for a demo</a></div></div></section>
+<div class="row" style="margin-top:18px"><a class="btn" href="/?plan=gym">Choose the Gym plan</a><a class="btn ghost" href="/contact?topic=gym">Ask for a demo</a></div></div></section>
 <div class="w">
 <section class="sec"><div class="eye" style="margin-top:28px">Every screen</div><h2 style="margin-top:8px">Phone, tablet or <span class="sf">computer</span></h2>
 <p class="lead">Use Gym Manager in the KDN Android app on your phone, on a tablet at the front desk, or on a big computer screen in your office. The layout fits each screen.</p>
@@ -191,9 +191,17 @@ GYM = f'''
 {card('lock', 'Private and backed up', 'Your gym data stays on your device, locked with your PIN. Save a backup file any time.')}
 </div>
 
+<section class="sec"><div class="g2 gcode">
+<div><div class="eye" style="margin-top:30px">Gym code</div><h2 style="margin-top:8px">One code for your <span class="sf">whole gym</span></h2>
+<p class="lead">Every gym gets its own code made from its name, like <b class="codepill">IRONHOUSE27</b>. Print the QR at your front desk.</p>
+<ol class="steps"><li><b>Members and trainers</b> open kdnfitness.com/join, enter your code, their name and mobile.</li><li><b>You get a join request</b> in Gym Manager and add them with one tap.</li><li><b>Members get their KDN plan</b> by QR code. <b>Trainers get their own access</b> on their phone.</li></ol></div>
+<div class="card gold trn"><div class="ic">{ICON['staff']}</div><h3>Trainers work from their own phone</h3><p>Give a trainer access by QR. They see only their assigned members, make each member’s diet and workout plan, and send it to the member’s phone by QR or WhatsApp.</p>
+<ul><li>Only their own members, nothing else</li><li>Plans in Hindi and English</li><li>Works in the KDN app or any browser</li></ul></div>
+</div></section>
+
 <h2>One price for the whole gym</h2>
 <div class="g2">
-<div class="card gold"><div class="eye">Gym plan · 3 months</div><div class="price" id="gp"><s>₹7,999</s><b>₹6,399</b></div><p>Up to 600 members. All Gym Manager features. Works on phone, tablet and computer.</p><div class="row" style="margin-top:14px"><a class="btn" href="/#lp-p-h">Choose Gym</a></div></div>
+<div class="card gold"><div class="eye">Gym plan · 3 months</div><div class="price" id="gp"><s>₹7,999</s><b>₹6,399</b></div><p>Up to 600 members. All Gym Manager features. Works on phone, tablet and computer.</p><div class="row" style="margin-top:14px"><a class="btn" href="/?plan=gym">Choose the Gym plan</a></div></div>
 <div class="card"><h3 style="margin-top:0">How to start</h3><ol style="margin:6px 0 0"><li>Choose the Gym plan and pay once.</li><li>Open Gym Manager, add your gym name and a 4-digit PIN.</li><li>Add your members and start collecting fees.</li></ol><p style="margin-top:10px">Want to see it first? <a href="/contact?topic=gym">Ask for a free demo</a> and we will walk you through it.</p></div>
 </div>
 
@@ -209,6 +217,61 @@ GYM = f'''
 urls.append(page('gym.html', 'KDN Gym Manager · Gym management app for Indian gyms',
                  'Manage gym members, fees, attendance, trainers, salaries, bills and WhatsApp reminders from one phone. One price for up to 600 members.',
                  GYM, 'gym', jsonld={"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "KDN Gym Manager", "applicationCategory": "BusinessApplication", "operatingSystem": "Android, Web", "url": SITE + "/gym", "offers": {"@type": "Offer", "price": "6399", "priceCurrency": "INR"}}))
+
+# ------------------------------------------------------------------ Join a gym
+JOIN = f'''
+<div class="w nw hero"><div class="eye">Join your gym</div><h1>Join your gym on <span class="sf">KDN</span></h1>
+<p class="lead">Enter the code your gym gave you. Your gym gets your request and adds you, then you get your KDN plan on your phone.</p></div>
+<div class="w nw">
+<form class="card" id="jf" novalidate>
+<label for="j-c">Gym code</label><div class="jrow"><input id="j-c" name="code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. IRONHOUSE27" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700"><button class="btn ghost" type="button" id="j-find">Find gym</button></div>
+<div id="j-gym" aria-live="polite"></div>
+<div id="j-more" hidden>
+<label>I am joining as</label><div class="seg" id="j-kind"><button type="button" data-v="member" aria-pressed="true">Member</button><button type="button" data-v="trainer" aria-pressed="false">Trainer</button></div>
+<div class="g2"><div><label for="j-n">Your name</label><input id="j-n" maxlength="60" autocomplete="name"></div>
+<div><label for="j-m">Mobile number</label><input id="j-m" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit number"></div></div>
+<label for="j-note">Anything for the gym? (optional)</label><input id="j-note" maxlength="300" placeholder="e.g. Morning batch, weight loss">
+<div class="hp" aria-hidden="true"><input id="j-x" tabindex="-1" autocomplete="off"></div>
+<div class="row" style="margin-top:16px"><button class="btn" type="submit" id="j-b">Send request</button></div>
+<p class="muted" style="font-size:.86rem;margin-top:10px">Your name and mobile go only to this gym, so they can add you.</p>
+</div>
+<div id="j-o" aria-live="polite"></div>
+</form>
+<div class="g3" style="margin-top:16px">
+{card('qr', '1. Enter the code', 'Ask the front desk for the gym code, or scan the QR at the gym.')}
+{card('check', '2. The gym adds you', 'Your request reaches the gym owner, who adds you in one tap.')}
+{card('phone', '3. Get your plan', 'Members get their KDN plan by QR. Trainers get access to their members.')}
+</div>
+{endcta('Own a gym?', 'Get your own gym code with KDN Gym Manager.', 'See Gym Manager', '/gym')}
+</div>
+''' + r'''<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},kind='member',found=null;
+  var q=new URLSearchParams(location.search).get('c');if(q)$('j-c').value=q.toUpperCase();
+  function say(el,ok,m){$(el).innerHTML=m?'<div class="msg '+(ok?'ok':'bad')+'">'+m+'</div>':''}
+  function clean(){return $('j-c').value.toUpperCase().replace(/[^A-Z0-9]/g,'')}
+  function find(){var c=clean();if(c.length<4){say('j-gym',false,'Enter the gym code (4 to 14 letters or numbers).');return}
+    $('j-find').disabled=true;fetch('/api/public/gym?code='+encodeURIComponent(c)).then(function(r){return r.json()}).then(function(r){
+      if(r.ok){found=r.code;$('j-gym').innerHTML='<div class="msg ok">'+r.name.replace(/[<>&]/g,'')+(r.city?' · '+r.city.replace(/[<>&]/g,''):'')+'</div>';$('j-more').hidden=false;$('j-n').focus()}
+      else{found=null;$('j-more').hidden=true;say('j-gym',false,r.error||'No gym has this code.')}
+    }).catch(function(){say('j-gym',false,'Could not check. Please check your internet.')}).then(function(){$('j-find').disabled=false})}
+  $('j-find').addEventListener('click',find);
+  $('j-c').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();find()}});
+  if(q)find();
+  document.querySelectorAll('#j-kind button').forEach(function(b){b.addEventListener('click',function(){kind=b.dataset.v;document.querySelectorAll('#j-kind button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
+  $('jf').addEventListener('submit',function(e){e.preventDefault();if(!found){find();return}
+    var d={a:'join',code:found,kind:kind,name:$('j-n').value,mobile:$('j-m').value,note:$('j-note').value,website:$('j-x').value};
+    if(d.name.trim().length<2){say('j-o',false,'Please write your name.');return}
+    if(d.mobile.replace(/\D/g,'').length<10){say('j-o',false,'Please write your 10-digit mobile number.');return}
+    $('j-b').disabled=true;$('j-b').textContent='Sending…';
+    fetch('/api/public/gym',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+      if(r.ok){$('j-more').hidden=true;say('j-o',true,'Request sent to '+String(r.gym||'your gym').replace(/[<>&]/g,'')+'. The gym will add you and share your '+(kind==='trainer'?'trainer access':'KDN plan')+'.')}
+      else say('j-o',false,r.error||'Something went wrong.')
+    }).catch(function(){say('j-o',false,'Could not send. Please check your internet.')}).then(function(){$('j-b').disabled=false;$('j-b').textContent='Send request'})});
+})();
+</script>
+'''
+urls.append(page('join.html', 'Join your gym · KDN Fitness', 'Enter your gym code to join your gym on KDN as a member or trainer.', JOIN, 'join'))
 
 # ------------------------------------------------------------------ Refer
 REFER = f'''

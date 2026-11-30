@@ -235,7 +235,10 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS coupons ( code TEXT PRIMARY KEY, kind TEXT NOT NULL, value INTEGER NOT NULL, plan TEXT, max_uses INTEGER, used INTEGER NOT NULL DEFAULT 0, expires_at INTEGER, active INTEGER NOT NULL DEFAULT 1, note TEXT, created_at INTEGER NOT NULL )",
   "CREATE TABLE IF NOT EXISTS settings ( key TEXT PRIMARY KEY, value TEXT NOT NULL )",
   "CREATE TABLE IF NOT EXISTS ai_use ( day TEXT NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, who) )",
-  "CREATE TABLE IF NOT EXISTS visits ( day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind) )"
+  "CREATE TABLE IF NOT EXISTS visits ( day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind) )",
+  "CREATE TABLE IF NOT EXISTS gym_codes ( code TEXT PRIMARY KEY, name TEXT NOT NULL, city TEXT, key_hash TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL )",
+  "CREATE TABLE IF NOT EXISTS gym_requests ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL, mobile TEXT NOT NULL, note TEXT, created_at INTEGER NOT NULL )",
+  "CREATE INDEX IF NOT EXISTS idx_gym_requests_code ON gym_requests(code, created_at)"
 ];
 let schemaReady = null;
 export function ensureSchema(db) {

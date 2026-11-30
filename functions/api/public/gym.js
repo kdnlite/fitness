@@ -1,0 +1,89 @@
+import { json, ensureSchema, now, CORS, preflight } from '../../_lib/kdn.js';
+
+// Gym codes: a short code named after the gym (e.g. IRONHOUSE27). Members and trainers enter it at
+// kdnfitness.com/join to send a join request; the owner sees the requests in Gym Manager and adds them.
+// The owner's device keeps a secret key; only its hash is stored here.
+//   GET  ?code=X                         -> {ok, name, city}            (public lookup)
+//   POST {a:'claim', code, key, name, city, old}  -> {ok}               (owner registers / renames)
+//   POST {a:'join', code, kind, name, mobile, note, website} -> {ok}    (public request)
+//   POST {a:'list', code, key}           -> {ok, items:[...]}           (owner)
+//   POST {a:'done', code, key, ids:[..]} -> {ok}                        (owner removes handled requests)
+const CODE = /^[A-Z0-9]{4,14}$/;
+const clean = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 14);
+async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kdn-gym:' + t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+async function owner(db, code, key) {
+  const g = await db.prepare('SELECT * FROM gym_codes WHERE code=?').bind(code).first();
+  return g && key && g.key_hash === (await sha(key)) ? g : null;
+}
+async function limit(db, request, tag, max) {
+  const ip = request.headers.get('cf-connecting-ip') || 'x', day = new Date().toISOString().slice(0, 10), who = tag + ':' + ip;
+  const r = await db.prepare('SELECT n FROM ai_use WHERE day=? AND who=?').bind(day, who).first();
+  if (r && r.n >= max) return false;
+  await db.prepare('INSERT INTO ai_use (day,who,n) VALUES (?,?,1) ON CONFLICT(day,who) DO UPDATE SET n=n+1').bind(day, who).run();
+  return true;
+}
+
+export async function onRequestGet({ request, env }) {
+  if (!env.DB) return json({ ok: false, error: 'Unavailable' }, 503, CORS);
+  await ensureSchema(env.DB);
+  const code = clean(new URL(request.url).searchParams.get('code'));
+  if (!CODE.test(code)) return json({ ok: false, error: 'Check the gym code.' }, 200, CORS);
+  const g = await env.DB.prepare('SELECT name, city FROM gym_codes WHERE code=?').bind(code).first();
+  return g ? json({ ok: true, code, name: g.name, city: g.city || '' }, 200, CORS) : json({ ok: false, error: 'No gym has this code. Check it with your gym.' }, 200, CORS);
+}
+
+export async function onRequestPost({ request, env }) {
+  if (!env.DB) return json({ ok: false, error: 'Unavailable' }, 503, CORS);
+  await ensureSchema(env.DB);
+  let b = {};
+  try { b = await request.json(); } catch {}
+  const db = env.DB, code = clean(b.code), t = now();
+  if (!CODE.test(code)) return json({ ok: false, error: 'A gym code has 4 to 14 letters or numbers.' }, 200, CORS);
+
+  if (b.a === 'claim') {
+    const key = String(b.key || ''); if (key.length < 16) return json({ ok: false, error: 'bad key' }, 200, CORS);
+    const name = String(b.name || '').trim().slice(0, 80), city = String(b.city || '').trim().slice(0, 80);
+    if (!name) return json({ ok: false, error: 'Add your gym name first.' }, 200, CORS);
+    if (!(await limit(db, request, 'gymclaim', 30))) return json({ ok: false, error: 'Too many changes today. Try tomorrow.' }, 200, CORS);
+    const h = await sha(key), g = await db.prepare('SELECT * FROM gym_codes WHERE code=?').bind(code).first();
+    if (g && g.key_hash !== h) return json({ ok: false, taken: true, error: 'This code is taken by another gym. Try another.' }, 200, CORS);
+    if (g) await db.prepare('UPDATE gym_codes SET name=?, city=?, updated_at=? WHERE code=?').bind(name, city, t, code).run();
+    else await db.prepare('INSERT INTO gym_codes (code,name,city,key_hash,created_at,updated_at) VALUES (?,?,?,?,?,?)').bind(code, name, city, h, t, t).run();
+    const old = clean(b.old);
+    if (old && old !== code && await owner(db, old, key)) {
+      await db.prepare('UPDATE gym_requests SET code=? WHERE code=?').bind(code, old).run();
+      await db.prepare('DELETE FROM gym_codes WHERE code=?').bind(old).run();
+    }
+    return json({ ok: true, code }, 200, CORS);
+  }
+
+  if (b.a === 'join') {
+    if (b.website) return json({ ok: true }, 200, CORS);
+    const g = await db.prepare('SELECT name FROM gym_codes WHERE code=?').bind(code).first();
+    if (!g) return json({ ok: false, error: 'No gym has this code. Check it with your gym.' }, 200, CORS);
+    const name = String(b.name || '').trim().slice(0, 60), mobile = String(b.mobile || '').replace(/[^\d+]/g, '').slice(0, 15);
+    const kind = b.kind === 'trainer' ? 'trainer' : 'member', note = String(b.note || '').trim().slice(0, 300);
+    if (name.length < 2) return json({ ok: false, error: 'Please write your name.' }, 200, CORS);
+    if (mobile.replace(/\D/g, '').length < 10) return json({ ok: false, error: 'Please write your 10-digit mobile number.' }, 200, CORS);
+    if (!(await limit(db, request, 'gymjoin', 10))) return json({ ok: false, error: 'Too many requests today. Please ask at the gym front desk.' }, 200, CORS);
+    const n = await db.prepare('SELECT COUNT(*) AS n FROM gym_requests WHERE code=?').bind(code).first();
+    if (n && n.n >= 300) return json({ ok: false, error: 'This gym has many pending requests. Please ask at the front desk.' }, 200, CORS);
+    await db.prepare('INSERT INTO gym_requests (code,kind,name,mobile,note,created_at) VALUES (?,?,?,?,?,?)').bind(code, kind, name, mobile, note || null, t).run();
+    return json({ ok: true, gym: g.name }, 200, CORS);
+  }
+
+  if (b.a === 'list' || b.a === 'done') {
+    const g = await owner(db, code, String(b.key || ''));
+    if (!g) return json({ ok: false, error: 'not owner' }, 200, CORS);
+    if (b.a === 'done') {
+      const ids = (Array.isArray(b.ids) ? b.ids : []).map(Number).filter((x) => x > 0).slice(0, 100);
+      for (const id of ids) await db.prepare('DELETE FROM gym_requests WHERE id=? AND code=?').bind(id, code).run();
+      return json({ ok: true }, 200, CORS);
+    }
+    const r = await db.prepare('SELECT id, kind, name, mobile, note, created_at FROM gym_requests WHERE code=? ORDER BY created_at DESC LIMIT 200').bind(code).all();
+    return json({ ok: true, items: r.results || [] }, 200, CORS);
+  }
+  return json({ ok: false, error: 'Unknown action' }, 200, CORS);
+}
+
+export const onRequestOptions = () => preflight();

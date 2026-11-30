@@ -137,3 +137,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 @media (min-width:720px){.pgal{grid-template-columns:1fr 1fr}}
 .pgal figure{margin:0}
 .pgal img{border-radius:18px;border:1px solid var(--line);width:100%}
+.codepill{font-family:"DM Mono",monospace;color:var(--gold);background:rgba(233,192,90,.12);border:1px solid var(--line2);border-radius:8px;padding:1px 8px;letter-spacing:.06em}
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px;color:var(--soft)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1A1405;font-weight:800}
+.steps b{color:#fff}
+.gcode{align-items:center}
+.trn ul{margin:12px 0 0;padding-left:1.1em;color:var(--soft)}
+.jrow{display:flex;gap:8px}.jrow input{flex:1}.jrow .btn{flex:none}
+@media (max-width:719px){.sn a:not(.cta){display:none}}

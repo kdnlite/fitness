@@ -15,7 +15,7 @@
     if(typeof kMenuSync==='function') try{ kMenuSync(); }catch(e){}
     $('m-edit').hidden = !on; $('m-out').hidden = !on; $('mwho').hidden = !on;
     if(on){ $('mwho').innerHTML = '<b>'+esc(S.name)+'</b><small>Logged in on this device</small>'; $('mwho').setAttribute('data-i', String(S.name||'?').trim().charAt(0).toUpperCase()); }
-    $('b-start1').textContent = (typeof planOn==='function' && planOn('gym')) ? 'Open Gym Manager' : on ? 'Open my home' : 'Get Started';
+    $('b-start1').textContent = (on && !(typeof planOn==='function' && planOn('gym'))) ? 'Open my home' : 'Get Started';
     syncNav();
   }
   $('welcome').addEventListener('click',function(ev){

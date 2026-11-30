@@ -143,3 +143,14 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
 .lp-play span{display:flex;flex-direction:column;line-height:1.15}
 .lp-play small{font-size:.68rem;color:#C5CCDB;text-transform:uppercase;letter-spacing:.08em}
 .lp-play b{font-size:.98rem;font-weight:600}
+/* hero link to the gym page */
+.lp-gymlink{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:8px 14px 8px 8px;border-radius:999px;border:1px solid rgba(233,207,156,.28);background:rgba(233,192,90,.06);color:#C5CCDB;text-decoration:none;font-size:.9rem;line-height:1.2;transition:border-color .2s,background .2s;max-width:100%}
+.lp-gymlink:hover{border-color:rgba(233,207,156,.6);background:rgba(233,192,90,.12)}
+.lp-gymlink b{color:#F6E3B4;font-weight:700}
+.lp-gymlink i{font-style:normal;color:#E9C05A;font-weight:700}
+.lp-gl-ic{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#F6E3B4,#E9C05A);color:#1A1405}
+.lp-gl-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+@media (max-width:699px){.lp-gymlink{margin-top:10px;font-size:.84rem}}
+.lp-pick-gym{text-decoration:none}
+@media (max-width:699px){.lp-gymlink{order:4;align-self:flex-start}body.onland .lp-hero .lp-cta{margin-bottom:0}}
+@media (min-width:700px){.lp-gymlink{grid-column:1;justify-self:start;width:max-content}}

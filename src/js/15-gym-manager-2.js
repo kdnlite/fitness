@@ -222,7 +222,7 @@
   function gHomeHtml(){
     var rem = gReminders(), n = gRemCount(), feeDue = rem.filter(function(x){ return x.k==='members'; }).length, today = gK(gToday()), list = (G.att[today]||[]).slice().reverse(), f = gFin(gMk());
     var h = gHeroHtml()+'<div class="gstats">'+gStat(G.members.length+'<small>/'+GMAX+'</small>','Members')+gStat(list.length,'In today')+gStat(feeDue,'Fees due soon',feeDue?'warn':'')+gStat(G.trainers.length+G.employees.length,'Staff')+'</div>';
-    h += '<div class="ghome2"><div class="gh-a">'+gCollectHtml();
+    h += '<div class="ghome2"><div class="gh-a">'+gCollectHtml()+jHomeBanner();
     if(n) h += '<button type="button" class="gbanner2" data-g="tab" data-t="rem"><b>'+n+' reminder'+(n===1?'':'s')+'</b><span>Fees, salaries, service and follow-ups due within '+GREM+' days</span><i>›</i></button>';
     if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) h += '<button type="button" class="gbanner2 bk" data-g="tab" data-t="backup"><b>Back up your data</b><span>'+(G.lastBackup?'Last backup was '+gDiff(gToday(),gD(G.lastBackup))+' days ago.':'You have not saved a backup yet.')+' Phones can be lost.</span><i>›</i></button>';
     h += '<button type="button" class="gmake" data-g="b-new"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><span><b>Make a bill</b><small>Invoice for a member, trainer or employee</small></span><i>›</i></button>';

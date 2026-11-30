@@ -371,3 +371,20 @@ details.zmore .gtwo{align-items:end}
   #gymroot .ghome2>div{min-width:0}
   #gymroot .gh-a .gcol{margin-left:0;margin-right:0}
 }
+/* Gym code */
+#gymroot .jcard{text-align:center}
+#gymroot .jlbl{display:block;font:500 .72rem/1 "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gmute);margin-bottom:10px}
+#gymroot .jbig{font:800 clamp(1.9rem,8vw,2.6rem)/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.08em;color:var(--gold);word-break:break-all;margin-bottom:14px}
+#gymroot .jin{text-align:center;font:700 1.4rem/1.2 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+#gymroot .jqr{max-width:220px;margin:4px auto 6px;background:#fff;border-radius:16px;padding:10px}
+#gymroot .jqr svg{display:block;width:100%;height:auto}
+#gymroot .jedit{margin-top:14px;text-align:left}
+#gymroot .jedit summary{cursor:pointer;color:var(--gsoft);font-weight:600;padding:6px 0}
+#gymroot .jreq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--gline)}
+#gymroot .jreq .gn{display:flex;flex-direction:column;min-width:0}
+#gymroot .jreq .gn b{color:var(--gtext)}
+#gymroot .jreq .gn small{color:var(--gmute)}
+#gymroot .jreq .jnote{color:var(--gsoft);font-style:italic}
+#gymroot .jact{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#gymroot .jsteps{margin:6px 0 0;padding-left:1.2em;color:var(--gsoft);line-height:1.6}
+#gymroot .gbanner2.jcode b{color:var(--gold)}

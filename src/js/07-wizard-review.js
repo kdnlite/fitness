@@ -137,6 +137,10 @@
   $('b-start3').addEventListener('click',function(){ $('b-start1').click(); });
   $('b-plans').addEventListener('click',function(){ show('s-pay'); });
   Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ show('s-pay'); setPlan(b.getAttribute('data-pick')); }); });
+  /* links from other pages: kdnfitness.com/?plan=gym opens the plan screen with that plan picked */
+  (function(){ try{ var q = new URLSearchParams(location.search), pl = q.get('plan');
+    if(pl && /^(ind|fam|gym)$/.test(pl)){ setTimeout(function(){ show('s-pay'); setPlan(pl); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
+  }catch(e){} })();
 
   /* ---------- Review and edit ---------- */
   var D = null, editing = null, rvErr = {};

@@ -51,6 +51,7 @@
   /* --- More menu and Home additions --- */
   function zMoreItems(){
     return [
+      ['join','Gym code and join requests',(G.gym.code?G.gym.code+(G.joinN?' · '+G.joinN+' waiting':''):'Let members and trainers join with a code'),'M4 7h16v10H4zM8 11h2M12 11h4M8 14h8'],
       ['rep','Reports','Income, retention, busy hours, trainers','M4 20V10M10 20V4M16 20v-7M22 20H2'],
       ['cls','Class schedule','Batches, bookings, waitlist','M4 5h16v15H4zM4 9h16M8 3v4M16 3v4'],
       ['pt','Personal training','PT packages and sessions','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12'],
@@ -63,7 +64,7 @@
       ['kiosk','Self check-in kiosk','Members check in on a tablet','M7 3h10v18H7zM11 18h2']
     ];
   }
-  var ZGRP = [['Front desk',['att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
+  var ZGRP = [['Front desk',['att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
   function zMoreHtml(items){
     var by = {}, used = {}; items.forEach(function(x){ by[x[0]] = x; });
     var btn = function(x){ used[x[0]] = 1; return '<button type="button" class="gmk2" data-g="tab" data-t="'+x[0]+'"><span class="gmk"><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><i>›</i></button>'; };
@@ -464,7 +465,7 @@
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {join:zJoinHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zKioskEntry(){ gS.x.zk = {v:'',msg:'',ok:null,exit:false,pin:''}; gS.tab = 'att'; setTimeout(function(){ gS.ov = {type:'x',page:'z-kiosk',id:''}; gRender(); },0); return gAttHtml(); }
 
   /* --- overlays, save and delete --- */
@@ -533,6 +534,7 @@
 
   /* --- actions (all start with "x-z") --- */
   function zAct(a,b,id,v){
+    if(jAct(a,b,id)) return true;
     if(a.indexOf('x-z')!==0) return false;
     var today = gK(gToday()), k, c, p;
     if(a==='x-zday'){ gS.x.zd = v; gRender(); return true; }

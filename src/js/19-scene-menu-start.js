@@ -149,7 +149,7 @@
     var gymPlan = on && lp==='gym';
     document.body.classList.toggle('gymplan',gymPlan);
     if(typeof renderWelcome==='function') try{ renderWelcome(); }catch(e){}
-    var bs = $('b-start1'); if(bs) bs.textContent = gymPlan ? 'Open Gym Manager' : S ? 'Open my home' : 'Get Started';
+    var bs = $('b-start1'); if(bs) bs.textContent = (!gymPlan && S) ? 'Open my home' : 'Get Started';
     Array.prototype.forEach.call(document.querySelectorAll('#mlist button[data-go]'),function(b){
       var g = b.getAttribute('data-go');
       if(KLOCK.indexOf(g)>=0) b.classList.toggle('lockhide',!on);
