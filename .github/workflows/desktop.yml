@@ -1,0 +1,66 @@
+name: Windows apps
+
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desktop
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+
+      - name: Install Tauri CLI
+        run: npm install --no-audit --no-fund
+
+      - name: Build KDN Fitness for Windows
+        run: |
+          node set-app.mjs fit
+          npx tauri icon icon-fit.png
+          npx tauri build
+          mkdir -p out
+          cp src-tauri/target/release/bundle/nsis/*.exe "out/KDN-Fitness-Setup.exe"
+          rm -rf src-tauri/target/release/bundle
+
+      - name: Build KDN Gym Manager for Windows
+        run: |
+          node set-app.mjs gym
+          npx tauri icon icon-gym.png
+          npx tauri build
+          cp src-tauri/target/release/bundle/nsis/*.exe "out/KDN-Gym-Manager-Setup.exe"
+          ls -la out
+
+      # Fixed tag so the website links never change:
+      # https://github.com/kdnlite/fitness/releases/download/desktop/KDN-Fitness-Setup.exe
+      - name: Publish (GitHub Release "desktop")
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop
+          name: KDN for Windows
+          make_latest: false
+          body: |
+            **KDN Fitness** and **KDN Gym Manager** for Windows 10 and 11.
+            Download the Setup file and open it. If Windows shows "Windows protected your PC", click **More info** then **Run anyway**.
+            Build ${{ github.run_number }} from ${{ github.sha }}.
+          files: desktop/out/*.exe

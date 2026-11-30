@@ -2505,6 +2505,7 @@ html.app-fit #m-gym,html.app-fit .lp-gymlink,html.app-fit .lp-ngym,html.app-fit 
 html.app-gym .plansel [data-plan=ind],html.app-gym .plansel [data-plan=fam]{display:none!important}
 html.app-gym #mlist button[data-go]:not([data-go=gym]):not([data-go=sub]):not([data-go=sound]):not([data-go=about]){display:none!important}
 html.app-fit .lp-plans{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+html.app-fit .lp-gband,html.app-fit .lp-dlc-g{display:none!important}
 /* ===== KDN HEALTH CSS START ===== */
 #health{display:flex;flex-direction:column;gap:14px}
 .hic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -4040,6 +4041,43 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
 .lp-pick-gym{text-decoration:none}
 @media (max-width:699px){.lp-gymlink{order:4;align-self:flex-start}body.onland .lp-hero .lp-cta{margin-bottom:0}}
 @media (min-width:700px){.lp-gymlink{grid-column:1;justify-self:start;width:max-content}}
+/* Gym Manager band on the home page */
+.lp-gb{display:grid;gap:22px;align-items:center;background:linear-gradient(160deg,rgba(233,192,90,.10),rgba(233,192,90,.02) 55%),#111A2E;border:1px solid rgba(233,207,156,.28);border-radius:26px;padding:14px;overflow:hidden}
+@media (min-width:860px){.lp-gb{grid-template-columns:1.05fr 1fr;padding:18px 34px 18px 18px}}
+.lp-gb-img{margin:0}
+.lp-gb-img img{width:100%;height:auto;border-radius:18px;display:block}
+.lp-gb-tx{padding:4px 8px 10px}
+.lp-eye{font:500 .72rem/1 "DM Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#E9C05A}
+.lp-gb-tx h2{color:#fff;margin:10px 0 10px;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15}
+.lp-gb-tx p{color:#C5CCDB;margin:0 0 14px}
+.lp-gb-tx .lp-pts{margin:0 0 18px}
+.lp-gb-cta{display:flex;gap:10px;flex-wrap:wrap}
+.lp-gb-cta .btn{text-decoration:none}
+/* Download section */
+.lp-dls{display:grid;gap:16px}
+@media (min-width:860px){.lp-dls{grid-template-columns:1fr 1fr}}
+.lp-dlc{background:#111A2E;border:1px solid rgba(233,207,156,.16);border-radius:24px;padding:20px}
+.lp-dlc-g{background:linear-gradient(160deg,rgba(233,192,90,.10),rgba(233,192,90,.02) 60%),#111A2E;border-color:rgba(233,207,156,.32)}
+.lp-dlh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.lp-dlh img{border-radius:14px;flex:none}
+.lp-dlh h3{margin:0;color:#fff;font-size:1.2rem}
+.lp-dlh p{margin:2px 0 0;color:#97A2B8;font-size:.92rem}
+.dlbs{display:flex;flex-wrap:wrap;gap:10px}
+.dlb{position:relative;display:inline-flex;align-items:center;gap:10px;min-width:176px;padding:9px 14px 9px 12px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;line-height:1.15}
+.dlb svg{width:26px;height:26px;flex:none}
+.dlb span{display:flex;flex-direction:column}
+.dlb small{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:#C5CCDB}
+.dlb b{font-size:1.02rem;font-weight:600}
+.dlb em{position:absolute;top:-9px;right:8px;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:#1C2740;color:#C5CCDB;border:1px solid rgba(255,255,255,.18)}
+.dlb.soon{opacity:.78;cursor:default}
+.dlb.win{background:linear-gradient(180deg,#16223A,#0E1729);border-color:#E9C05A}
+.dlb.win em{background:linear-gradient(180deg,#F6E3B4,#E9C05A);color:#1A1405;border-color:#E9C05A}
+.dlb.win:hover{box-shadow:0 8px 24px rgba(233,192,90,.25)}
+.lp-dln{color:#97A2B8;font-size:.86rem;margin:14px 0 0}
+.lp-dln.c{text-align:center;margin-top:16px}
+a.lp-play{text-decoration:none}
+@media (max-width:420px){.dlb{min-width:0;flex:1 1 100%}}
+.lp-gb-cta .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4054,7 +4092,7 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
     <button class="logo" type="button" id="logo" aria-label="KDN Fitness Tracker, go to home">
       <img class="lgimg" src="assets/img/ff436bebdcd8.jpg" alt="" width="91" height="40"><span class="lgsub">Fitness<br>Tracker</span>
     </button>
-    <nav class="lp-nav" aria-label="Page sections"><a href="#lp-f-h">Features</a><a href="#lp-body-h">Exercises</a><a href="#lp-food-h">Food</a><a href="#lp-p-h">Plans</a><a class="lp-ngym" href="https://kdnfitness.com/gym">For gyms</a><a href="#lp-q-h">FAQ</a><button class="btn" type="button" id="b-start4">Get Started</button></nav>
+    <nav class="lp-nav" aria-label="Page sections"><a href="#lp-f-h">Features</a><a href="#lp-body-h">Exercises</a><a href="#lp-food-h">Food</a><a href="#lp-p-h">Plans</a><a class="lp-ngym" href="https://kdnfitness.com/gym">For gyms</a><a href="#lp-dl-h">Download</a><a href="#lp-q-h">FAQ</a><button class="btn" type="button" id="b-start4">Get Started</button></nav>
     <div class="menu" id="menu">
       <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mlist" aria-label="Open menu"><i></i><i></i><i></i></button>
       <nav class="mlist" id="mlist" hidden aria-label="Main menu">
@@ -4216,6 +4254,17 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
       <p class="lp-more"><a href="https://kdnfitness.com/gym">See everything Gym Manager does →</a></p>
     </section>
 
+    <section class="lp-sec lp-gband" aria-labelledby="lp-gb-h">
+      <div class="lp-gb">
+        <figure class="lp-gb-img"><img src="assets/gym-promo-1-800.webp" srcset="assets/gym-promo-1-800.webp 800w, assets/gym-promo-1.webp 1258w" sizes="(min-width:900px) 50vw, 100vw" width="800" height="448" loading="lazy" alt="Gym owner at the reception desk checking KDN Gym Manager on his phone"></figure>
+        <div class="lp-gb-tx"><small class="lp-eye">For gym owners</small><h2 id="lp-gb-h">Run your gym with <em class="sf">KDN Gym Manager</em></h2>
+          <p>Members, fees, attendance, trainers and WhatsApp reminders in one premium dashboard. Your own gym code lets members and trainers join in one tap.</p>
+          <ul class="lp-pts"><li><i></i>Collect fees and send reminders <b>in one tap</b></li><li><i></i>Trainers send plans <b>from their own phone</b></li><li><i></i>Works on <b>phone, tablet and Windows</b></li></ul>
+          <div class="lp-cta lp-gb-cta"><a class="btn" href="https://kdnfitness.com/gym">See Gym Manager</a><a class="btn ghost" href="#lp-dl-h">Download</a></div>
+        </div>
+      </div>
+    </section>
+
     <section class="lp-sec" aria-labelledby="lp-p-h">
       <div class="lp-sh"><small>Plans</small><h2 id="lp-p-h">Choose the plan that <em class="sf">fits you</em></h2><p class="lp-sub">Every plan lasts 3 months and is 20% off for a limited time.</p></div>
       <div class="lp-plans">
@@ -4243,6 +4292,18 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
         </article>
       </div>
       <p class="lp-note2">Have a coupon or a trainer code? You can apply it on the next screen.</p>
+    </section>
+
+    <section class="lp-sec lp-dl" aria-labelledby="lp-dl-h">
+      <div class="lp-sh"><small>Download</small><h2 id="lp-dl-h">KDN on <em class="sf">every device</em></h2><p class="lp-sub">Use KDN in your browser today, or download it for your phone and computer.</p></div>
+      <div class="lp-dls">
+        <article class="lp-dlc"><div class="lp-dlh"><img src="assets/icon-192.png" width="56" height="56" alt=""><div><h3>KDN Fitness</h3><p>Diet, workouts, steps and the AI coach</p></div></div>
+          <div class="dlbs"><span class="dlb soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="#2FD27A"/><path d="M4 3.5l12.5 7L13 12z" fill="#4FC3F7"/><path d="M4 20.5l12.5-7L13 12z" fill="#FF5252"/><path d="M16.5 10.5L20 12.5l-3.5 2L13 12z" fill="#FFD54F"/></svg><span><small>Get it on</small><b>Google Play</b></span><em>Coming soon</em></span><span class="dlb soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.84.86-3.6 2.18-1.54 2.67-.39 6.61 1.1 8.77.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.12c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.55 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.57-1.23z"/></svg><span><small>Download on the</small><b>App Store</b></span><em>Coming soon</em></span><a class="dlb win" href="https://github.com/kdnlite/fitness/releases/download/desktop/KDN-Fitness-Setup.exe" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4FC3F7" d="M3 5.3l7.5-1v7.3H3zM11.5 4.2L21 3v8.6h-9.5zM3 12.5h7.5v7.3L3 18.7zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span><small>Download for</small><b>Windows</b></span><em>Download now</em></a></div></article>
+        <article class="lp-dlc lp-dlc-g"><div class="lp-dlh"><img src="assets/icon-gym-192.png" width="56" height="56" alt=""><div><h3>KDN Gym Manager</h3><p>For gym owners, front desk and trainers</p></div></div>
+          <div class="dlbs"><span class="dlb soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="#2FD27A"/><path d="M4 3.5l12.5 7L13 12z" fill="#4FC3F7"/><path d="M4 20.5l12.5-7L13 12z" fill="#FF5252"/><path d="M16.5 10.5L20 12.5l-3.5 2L13 12z" fill="#FFD54F"/></svg><span><small>Get it on</small><b>Google Play</b></span><em>Coming soon</em></span><a class="dlb win" href="https://github.com/kdnlite/fitness/releases/download/desktop/KDN-Gym-Manager-Setup.exe" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4FC3F7" d="M3 5.3l7.5-1v7.3H3zM11.5 4.2L21 3v8.6h-9.5zM3 12.5h7.5v7.3L3 18.7zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span><small>Download for</small><b>Windows</b></span><em>Download now</em></a></div>
+          <p class="lp-dln">You can download Gym Manager on your computer too: the big screen shows the whole dashboard at once.</p></article>
+      </div>
+      <p class="lp-dln c">Windows 10 and 11. If Windows says “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>.</p>
     </section>
 
     <section class="lp-sec lp-rev" aria-labelledby="lp-rev-h" hidden>
@@ -4277,7 +4338,7 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
       <h2 id="lp-fin-h">Start your plan <em class="sf">today.</em></h2>
       <p>Two minutes of questions. Three months of steady, measurable progress.</p>
       <button class="btn" type="button" id="b-start3">Get Started</button>
-      <div class="lp-play" aria-label="Android app coming soon on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="#2FD27A"/><path d="M4 3.5l12.5 7L13 12z" fill="#4FC3F7"/><path d="M4 20.5l12.5-7L13 12z" fill="#FF5252"/><path d="M16.5 10.5L20 12.5l-3.5 2L13 12z" fill="#FFD54F"/></svg><span><small>Android app</small><b>Coming soon on Google Play</b></span></div>
+      <a class="lp-play" href="#lp-dl-h"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4FC3F7" d="M3 5.3l7.5-1v7.3H3zM11.5 4.2L21 3v8.6h-9.5zM3 12.5h7.5v7.3L3 18.7zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span><small>Windows, Android &amp; iPhone</small><b>Download KDN</b></span></a>
     </section>
 
     <div hidden><div id="heroscene"></div><span id="herocap"></span><div id="tees"></div><div id="plate"></div></div>
@@ -4581,7 +4642,7 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
     </div>
     <button class="btn" type="button" id="b-about-go">Get my plan</button>
   </section>
-  <footer class="ft"><div class="ft-top"><div class="ft-brand"><b>KDN</b><span>Fitness Tracker</span><p>Indian diet plans, workouts and a Hindi-speaking AI coach, in one app.</p></div><nav class="ft-cols" aria-label="Footer"><div><h4>Product</h4><a href="#lp-f-h">Features</a><a href="#lp-body-h">Exercises</a><a href="#lp-food-h">Food</a><a href="#lp-p-h">Plans</a></div><div><h4>Free</h4><a href="https://kdnfitness.com/calculators">BMI &amp; calorie calculator</a><a href="https://kdnfitness.com/blog/">Blog (Hindi)</a><a href="https://kdnfitness.com/gym">For gym owners</a><a href="https://kdnfitness.com/refer">Refer a friend</a></div><div><h4>Help</h4><a href="#lp-q-h">FAQ</a><a href="https://kdnfitness.com/contact">Contact us</a><a href="mailto:support@kdnfitness.com">support@kdnfitness.com</a><a href="https://kdnfitness.com/delete-account">Delete account</a></div><div><h4>Legal</h4><a href="https://kdnfitness.com/terms">Terms of use</a><a href="https://kdnfitness.com/refund">Refund policy</a><a href="https://kdnfitness.com/privacy.html">Privacy policy</a></div></nav></div><div class="ft-bot"><span>© 2026 KDN Fitness</span><span>Estimates only, not medical advice.</span></div></footer>
+  <footer class="ft"><div class="ft-top"><div class="ft-brand"><b>KDN</b><span>Fitness Tracker</span><p>Indian diet plans, workouts and a Hindi-speaking AI coach, in one app.</p></div><nav class="ft-cols" aria-label="Footer"><div><h4>Product</h4><a href="#lp-f-h">Features</a><a href="#lp-body-h">Exercises</a><a href="#lp-food-h">Food</a><a href="#lp-p-h">Plans</a></div><div><h4>Free</h4><a href="https://kdnfitness.com/calculators">BMI &amp; calorie calculator</a><a href="https://kdnfitness.com/blog/">Blog (Hindi)</a><a href="https://kdnfitness.com/gym">For gym owners</a><a href="https://kdnfitness.com/refer">Refer a friend</a><a href="#lp-dl-h">Download apps</a></div><div><h4>Help</h4><a href="#lp-q-h">FAQ</a><a href="https://kdnfitness.com/contact">Contact us</a><a href="mailto:support@kdnfitness.com">support@kdnfitness.com</a><a href="https://kdnfitness.com/delete-account">Delete account</a></div><div><h4>Legal</h4><a href="https://kdnfitness.com/terms">Terms of use</a><a href="https://kdnfitness.com/refund">Refund policy</a><a href="https://kdnfitness.com/privacy.html">Privacy policy</a></div></nav></div><div class="ft-bot"><span>© 2026 KDN Fitness</span><span>Estimates only, not medical advice.</span></div></footer>
 </div>
 <div class="modal mpm" id="mpm" hidden role="dialog" aria-modal="true" aria-labelledby="mpt"><div class="mbox mpbox"><span class="mpic2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c1.7 0 2.6 1.9 2.6 4.3S9.7 12 8 12 5.4 9.6 5.4 7.3 6.3 3 8 3zM6 13.5h4.2l-.4 3.2A2.1 2.1 0 0 1 7.7 18.6a1.9 1.9 0 0 1-1.9-2.1zM16 7c1.7 0 2.6 1.9 2.6 4.3S17.7 16 16 16s-2.6-2.4-2.6-4.7S14.3 7 16 7zm-2 10.5h4.2l-.3 2.6a2 2 0 0 1-2 1.9 2 2 0 0 1-1.9-2.2z"/></svg></span><h3 id="mpt">Allow step counting</h3><p>KDN uses your phone’s motion sensor to count your steps and work out your distance, calories and active time. Your steps stay on your phone.</p><ul class="mplist"><li>Counts steps automatically while KDN is open</li><li>Fills your daily ring, streak and monthly history</li><li>You can turn it off any time in your phone settings</li></ul><div class="nav"><button class="btn ghost" type="button" id="mp-later">Not now</button><button class="btn" type="button" id="mp-allow">Allow</button></div></div></div>
 <div class="modal" id="lgm" hidden role="dialog" aria-modal="true" aria-labelledby="lgt"><div class="mbox"><h3 id="lgt">Log out?</h3><p>This removes your saved details, plan and health records (medicines, reports and period data) from this device. Download a health backup first if you want to keep them. You will answer the questions again to get a new plan.</p><div class="nav"><button class="btn ghost" type="button" id="lg-no">Stay logged in</button><button class="btn danger" type="button" id="lg-yes">Log out</button></div></div></div>
@@ -4615,7 +4676,16 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share'];
   var KPREV = ['s-library','s-foods','s-gym'];
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
-  var APPK = window.KDN_APP || '';
+  var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
+  if(APPK==='desk') APPK = '';   /* KDN Fitness for Windows shows the full website */
+  /* Windows app (Tauri): links that leave KDN (WhatsApp, maps, other sites) open in the normal browser */
+  (function(){
+    var T = window.__TAURI__; if(!T) return;
+    var open = function(u){ try{ T.opener.openUrl(u); return true; }catch(e){ return false; } };
+    var away = function(u){ try{ var x = new URL(u, location.href); return x.protocol!=='blob:' && x.protocol!=='data:' && x.host!==location.host; }catch(e){ return false; } };
+    var wo = window.open; window.open = function(u){ if(u && away(u) && open(new URL(u,location.href).href)) return null; return wo.apply(window,arguments); };
+    document.addEventListener('click',function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a || a.hasAttribute('download')) return; if(away(a.href) || a.target==='_blank' && away(a.href)){ if(open(a.href)) e.preventDefault(); } },true);
+  })();
   if(APPK) document.documentElement.classList.add('app-'+APPK);
   function show(id){
     if(APPK==='gym' && (id==='s-landing' || (typeof PERSONAL!=='undefined' && PERSONAL && PERSONAL.indexOf(id)>=0))) id = 's-gym';

@@ -1,0 +1,8 @@
+{
+  "name": "kdn-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "KDN for Windows (Tauri). Built by .github/workflows/desktop.yml",
+  "scripts": { "tauri": "tauri" },
+  "devDependencies": { "@tauri-apps/cli": "^2.9.0" }
+}

@@ -61,3 +61,4 @@ html.app-fit #m-gym,html.app-fit .lp-gymlink,html.app-fit .lp-ngym,html.app-fit 
 html.app-gym .plansel [data-plan=ind],html.app-gym .plansel [data-plan=fam]{display:none!important}
 html.app-gym #mlist button[data-go]:not([data-go=gym]):not([data-go=sub]):not([data-go=sound]):not([data-go=about]){display:none!important}
 html.app-fit .lp-plans{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+html.app-fit .lp-gband,html.app-fit .lp-dlc-g{display:none!important}

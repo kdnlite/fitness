@@ -154,3 +154,40 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
 .lp-pick-gym{text-decoration:none}
 @media (max-width:699px){.lp-gymlink{order:4;align-self:flex-start}body.onland .lp-hero .lp-cta{margin-bottom:0}}
 @media (min-width:700px){.lp-gymlink{grid-column:1;justify-self:start;width:max-content}}
+/* Gym Manager band on the home page */
+.lp-gb{display:grid;gap:22px;align-items:center;background:linear-gradient(160deg,rgba(233,192,90,.10),rgba(233,192,90,.02) 55%),#111A2E;border:1px solid rgba(233,207,156,.28);border-radius:26px;padding:14px;overflow:hidden}
+@media (min-width:860px){.lp-gb{grid-template-columns:1.05fr 1fr;padding:18px 34px 18px 18px}}
+.lp-gb-img{margin:0}
+.lp-gb-img img{width:100%;height:auto;border-radius:18px;display:block}
+.lp-gb-tx{padding:4px 8px 10px}
+.lp-eye{font:500 .72rem/1 "DM Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#E9C05A}
+.lp-gb-tx h2{color:#fff;margin:10px 0 10px;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15}
+.lp-gb-tx p{color:#C5CCDB;margin:0 0 14px}
+.lp-gb-tx .lp-pts{margin:0 0 18px}
+.lp-gb-cta{display:flex;gap:10px;flex-wrap:wrap}
+.lp-gb-cta .btn{text-decoration:none}
+/* Download section */
+.lp-dls{display:grid;gap:16px}
+@media (min-width:860px){.lp-dls{grid-template-columns:1fr 1fr}}
+.lp-dlc{background:#111A2E;border:1px solid rgba(233,207,156,.16);border-radius:24px;padding:20px}
+.lp-dlc-g{background:linear-gradient(160deg,rgba(233,192,90,.10),rgba(233,192,90,.02) 60%),#111A2E;border-color:rgba(233,207,156,.32)}
+.lp-dlh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.lp-dlh img{border-radius:14px;flex:none}
+.lp-dlh h3{margin:0;color:#fff;font-size:1.2rem}
+.lp-dlh p{margin:2px 0 0;color:#97A2B8;font-size:.92rem}
+.dlbs{display:flex;flex-wrap:wrap;gap:10px}
+.dlb{position:relative;display:inline-flex;align-items:center;gap:10px;min-width:176px;padding:9px 14px 9px 12px;border-radius:12px;background:#000;border:1px solid rgba(255,255,255,.22);color:#fff;text-decoration:none;line-height:1.15}
+.dlb svg{width:26px;height:26px;flex:none}
+.dlb span{display:flex;flex-direction:column}
+.dlb small{font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;color:#C5CCDB}
+.dlb b{font-size:1.02rem;font-weight:600}
+.dlb em{position:absolute;top:-9px;right:8px;font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:#1C2740;color:#C5CCDB;border:1px solid rgba(255,255,255,.18)}
+.dlb.soon{opacity:.78;cursor:default}
+.dlb.win{background:linear-gradient(180deg,#16223A,#0E1729);border-color:#E9C05A}
+.dlb.win em{background:linear-gradient(180deg,#F6E3B4,#E9C05A);color:#1A1405;border-color:#E9C05A}
+.dlb.win:hover{box-shadow:0 8px 24px rgba(233,192,90,.25)}
+.lp-dln{color:#97A2B8;font-size:.86rem;margin:14px 0 0}
+.lp-dln.c{text-align:center;margin-top:16px}
+a.lp-play{text-decoration:none}
+@media (max-width:420px){.dlb{min-width:0;flex:1 1 100%}}
+.lp-gb-cta .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap}

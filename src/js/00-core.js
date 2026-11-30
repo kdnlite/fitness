@@ -11,7 +11,16 @@
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share'];
   var KPREV = ['s-library','s-foods','s-gym'];
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
-  var APPK = window.KDN_APP || '';
+  var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
+  if(APPK==='desk') APPK = '';   /* KDN Fitness for Windows shows the full website */
+  /* Windows app (Tauri): links that leave KDN (WhatsApp, maps, other sites) open in the normal browser */
+  (function(){
+    var T = window.__TAURI__; if(!T) return;
+    var open = function(u){ try{ T.opener.openUrl(u); return true; }catch(e){ return false; } };
+    var away = function(u){ try{ var x = new URL(u, location.href); return x.protocol!=='blob:' && x.protocol!=='data:' && x.host!==location.host; }catch(e){ return false; } };
+    var wo = window.open; window.open = function(u){ if(u && away(u) && open(new URL(u,location.href).href)) return null; return wo.apply(window,arguments); };
+    document.addEventListener('click',function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a || a.hasAttribute('download')) return; if(away(a.href) || a.target==='_blank' && away(a.href)){ if(open(a.href)) e.preventDefault(); } },true);
+  })();
   if(APPK) document.documentElement.classList.add('app-'+APPK);
   function show(id){
     if(APPK==='gym' && (id==='s-landing' || (typeof PERSONAL!=='undefined' && PERSONAL && PERSONAL.indexOf(id)>=0))) id = 's-gym';
