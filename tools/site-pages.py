@@ -35,7 +35,7 @@ def page(path, title, desc, body, active='', lang='en', head='', jsonld=None):
 <html lang="{lang}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
@@ -43,7 +43,7 @@ def page(path, title, desc, body, active='', lang='en', head='', jsonld=None):
 <meta name="theme-color" content="#0B1220">
 <link rel="icon" href="/assets/icon-192.png">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css?v=6">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 {head}{ld}
 </head>
 <body>

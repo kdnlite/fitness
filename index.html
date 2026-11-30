@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>/* theme before first paint: auto (phone setting), dark or light */(function(){try{var t=localStorage.getItem('kdn.theme')||'auto',d=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.classList.add('dk');if(localStorage.getItem('kdn.lang')==='hi')document.documentElement.lang='hi';}catch(e){}})();</script>
 <meta name="theme-color" content="#1D4ED8">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4082,6 +4081,9 @@ a.lp-play{text-decoration:none}
 /* iPhone Low Power Mode blocks autoplay: never show Safari's big play button; show the still picture until the video can run */
 .lp-loop::-webkit-media-controls,.lp-loop::-webkit-media-controls-panel,.lp-loop::-webkit-media-controls-start-playback-button,.lp-loop::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 .lp-walk.novid .lp-loop{opacity:0}
+/* phones: no double-tap zoom, and no zoom when a text box is tapped (iPhone zooms on text under 16px) */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:899px){input,select,textarea{font-size:16px!important}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">

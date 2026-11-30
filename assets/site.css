@@ -159,3 +159,5 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .dlb.win{background:linear-gradient(180deg,#16223A,#0E1729);border-color:var(--gold)}
 .dlb.win em{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1A1405;border-color:var(--gold)}
 @media (max-width:420px){.dlb{min-width:0;flex:1 1 100%}}
+html{touch-action:manipulation}
+@media (max-width:899px){input,select,textarea{font-size:16px!important}}
