@@ -365,3 +365,9 @@ details.zmore .gtwo{align-items:end}
 #gymroot .gcol-a .gbtn{flex:1;max-width:160px;text-align:center}
 @media (min-width:700px){#gymroot .gcol-r{grid-template-columns:auto minmax(0,1fr) auto}#gymroot .gcol-a{grid-column:auto}}
 #gymroot .gbrand h1{white-space:normal;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* Desktop: home in two columns (to-do on the left, numbers on the right) */
+@media (min-width:1100px){
+  #gymroot .ghome2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 18px;align-items:start}
+  #gymroot .ghome2>div{min-width:0}
+  #gymroot .gh-a .gcol{margin-left:0;margin-right:0}
+}
