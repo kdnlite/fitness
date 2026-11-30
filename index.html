@@ -4084,6 +4084,55 @@ a.lp-play{text-decoration:none}
 /* phones: no double-tap zoom, and no zoom when a text box is tapped (iPhone zooms on text under 16px) */
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:899px){input,select,textarea{font-size:16px!important}}
+/* ===== Light theme for the home page =====
+   Dark (html.dk) keeps the dark blue design. Light (no .dk) turns the whole page white:
+   cards light grey, text dark, gold stays as the accent. Picture and video sections stay dark cards. */
+html:not(.dk) body.onland{background:#fff;color:#1B2436}
+html:not(.dk) body.onland .hd,html:not(.dk) body.onland::before,html:not(.dk) body.onland .lp-hero,html:not(.dk) body.onland .lp-final,html:not(.dk) body.onland .ft{background:#fff}
+html:not(.dk) body.onland .hd{border-bottom-color:rgba(11,18,32,.08)}
+html:not(.dk) body.onland .hd.sc{background:rgba(255,255,255,.86);box-shadow:0 10px 30px rgba(11,18,32,.08)}
+html:not(.dk) body.onland .hd.sc::before{background:rgba(255,255,255,.86)}
+html:not(.dk) body.onland .burger{border-color:rgba(11,18,32,.18)}
+html:not(.dk) body.onland .hd .burger i{background:#9A7230}
+html:not(.dk) body.onland .lgsub,html:not(.dk) body.onland .logo span{color:#6B7488}
+html:not(.dk) body.onland .lp-hero{background:radial-gradient(50% 60% at 78% 45%,rgba(233,192,90,.12),transparent 70%),#fff}
+html:not(.dk) body.onland .lp-final{background:radial-gradient(60% 70% at 50% 120%,rgba(233,192,90,.18),rgba(233,192,90,0) 70%),#fff}
+html:not(.dk) body.onland .lp-final .lp-wm{mix-blend-mode:multiply}
+html:not(.dk) body.onland .ft{border-top-color:rgba(11,18,32,.08);color:#6B7488}
+/* the hero video was filmed on dark blue: show it as a dark stage card */
+html:not(.dk) body.onland .lp-walk{background:#0B1220;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(11,18,32,.18)}
+/* cards */
+html:not(.dk) body.onland :is(.lp-feat,.lp-vis,.lp-plan,.lp-dish,.lp-steps>li,.lp-fc,.lp-dlc,.lp-gb,.lp-rv){background:#F6F7FA;border:1px solid #E6E0D2;box-shadow:0 10px 30px rgba(11,18,32,.05)}
+html:not(.dk) body.onland :is(.lp-vis-food .fd,.lp-vis-mu span,.lp-vis-ai .a){background:#E9ECF2;color:#1B2436}
+html:not(.dk) body.onland .lp-plan-hi,html:not(.dk) body.onland .lp-dlc-g,html:not(.dk) body.onland .lp-gb{background:linear-gradient(160deg,#FFF6DF,#FFFCF4 60%);border-color:#E3C886}
+html:not(.dk) body.onland .lp-pick.ghost,html:not(.dk) body.onland .lp-cta .btn.ghost{color:#0B1220;border-color:rgba(11,18,32,.25);background:transparent}
+html:not(.dk) body.onland .lp-pick.ghost:hover{background:#0B1220;color:#fff}
+html:not(.dk) body.onland .lp-mq{background:#F6F7FA;border-color:#EADFC6}
+html:not(.dk) body.onland .lp-gymlink{background:#FFF8E8;border-color:#E3C886}
+html:not(.dk) body.onland .lp-gymlink b{color:#8A6420}
+html:not(.dk) body.onland .lp-qs,html:not(.dk) body.onland .lp-qs details{border-color:rgba(11,18,32,.1)}
+html:not(.dk) body.onland .lp-qs details[open] summary{color:#9A7230}
+html:not(.dk) body.onland .lp-sbar{background:rgba(255,255,255,.92);box-shadow:0 18px 40px rgba(11,18,32,.15),0 0 0 1px rgba(184,137,62,.3)}
+html:not(.dk) body.onland .lp-sbar b{color:#0B1220}
+html:not(.dk) body.onland .lp-sbar span{color:#6B7488}
+/* text: dark on light, except inside the dark picture/video sections, badges and buttons */
+html:not(.dk) body.onland #s-landing :is(h1,h2,h3,h4,summary,dt,strong):not(:is(.lp-db,.lp-gym,.lp-body-wrap,.lp-walk,.dlb,.btn,.lp-gb-img) *){color:#0B1220}
+html:not(.dk) body.onland #s-landing :is(p,li,dd,label,.lp-sub,.lp-per,.lp-lead):not(:is(.lp-db,.lp-gym,.lp-body-wrap,.lp-walk,.dlb,.btn) *){color:#454E63}
+html:not(.dk) body.onland #s-landing :is(b):not(:is(.lp-db,.lp-gym,.lp-body-wrap,.lp-walk,.dlb,.btn,.lp-amt2) *){color:#0B1220}
+html:not(.dk) body.onland #s-landing :is(small,.lp-dln,.lp-note2):not(:is(.lp-db,.lp-gym,.lp-body-wrap,.lp-walk,.dlb,.btn,.lp-sh,.lp-tag) *){color:#6B7488}
+html:not(.dk) body.onland #s-landing .lp-sh small,html:not(.dk) body.onland #s-landing .lp-eye{color:#9A7230}
+html:not(.dk) body.onland #s-landing .lp-fc i,html:not(.dk) body.onland #s-landing .lp-more a{color:#9A7230}
+html:not(.dk) body.onland .lp-trust{border-top-color:rgba(11,18,32,.1)}
+html:not(.dk) body.onland .lp-trust b,html:not(.dk) body.onland .lp-trust strong{color:#0B1220}
+html:not(.dk) body.onland .lp-nav a{color:#2A3247}
+html:not(.dk) body.onland .lp-nav a:hover{color:#0B1220}
+html:not(.dk) body.onland .ft a{color:#454E63}
+html:not(.dk) body.onland .ft h4,html:not(.dk) body.onland .ft-brand b{color:#0B1220}
+html:not(.dk) body.onland .lgimg,html:not(.dk) .lgimg{mix-blend-mode:normal;border-radius:9px;box-shadow:0 4px 14px rgba(11,18,32,.18)}
+html:not(.dk) body.onland :is(.lp-hl,.lp-sh h2 .sf,.lp-final .sf,.lp-gb-tx .sf,h1 .sf,h2 .sf){background:linear-gradient(100deg,#8A6420 0%,#B8893E 50%,#8A6420 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html:not(.dk) body.onland #s-landing :is(.lp-fc span,.lp-dlh p,.lp-gb-tx p){color:#454E63}
+html:not(.dk) body.onland #s-landing .lp-fc b{color:#0B1220}
+html:not(.dk) body.onland #s-landing .lp-gymlink span{color:#454E63}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">

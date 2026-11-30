@@ -177,3 +177,35 @@ html{touch-action:manipulation}
 .expair figcaption{grid-column:1/-1;text-align:center}
 .expair figcaption b{color:#fff}
 .post .pcov{width:calc(100% + 40px);margin:-18px -20px 12px;aspect-ratio:16/9;object-fit:cover;border-radius:20px 20px 0 0;display:block;max-width:none}
+/* ===== light theme (follows the KDN theme setting; auto = phone setting) ===== */
+html.lt{--bg:#fff;--bg2:#F6F7FA;--card:#F6F7FA;--card2:#EEF0F5;--fg:#1B2436;--soft:#454E63;--muted:#6B7488;--line:rgba(11,18,32,.1);--line2:#E3C886;color-scheme:light}
+html.lt body{background:#fff;color:#1B2436}
+html.lt :is(h1,h2,h3,.card h3,.post h3,.steps b,.expair figcaption b,.price b,.dev figcaption b){color:#0B1220}
+html.lt .sf{color:#9A7230}
+html.lt .eye,html.lt .sf2 h4,html.lt a{color:#9A7230}
+html.lt .sh{background:rgba(255,255,255,.9)}
+html.lt .logo img{box-shadow:0 4px 14px rgba(11,18,32,.18);border-radius:8px}
+html.lt .sn a{color:#2A3247}
+html.lt .sn a:hover,html.lt .sn a[aria-current]{color:#0B1220;background:rgba(11,18,32,.05)}
+html.lt .sn .cta,html.lt .btn{color:#1A1405}
+html.lt .btn.ghost{color:#0B1220;border-color:rgba(11,18,32,.25)}
+html.lt .mm{color:#0B1220;border-color:rgba(11,18,32,.2)}
+html.lt .mp a{color:#1B2436}
+html.lt .card.gold{background:linear-gradient(160deg,#FFF6DF,#FFFCF4 60%);border-color:#E3C886}
+html.lt .card{box-shadow:0 10px 30px rgba(11,18,32,.05)}
+html.lt .tile{background:#fff}
+html.lt .tile b{color:#0B1220}
+html.lt .tile.hi b{color:#8A6420}
+html.lt .tabs a{color:#454E63}
+html.lt .tabs a[aria-current]{color:#1A1405}
+html.lt .seg button[aria-pressed=true]{color:#0B1220}
+html.lt .sf2 a{color:#454E63}
+html.lt .sf2 a:hover{color:#0B1220}
+html.lt .codepill{color:#8A6420}
+html.lt .msg.ok{color:#1E7A46}
+html.lt .msg.bad{color:#B3261E}
+/* the photo hero on the gym page stays dark */
+html.lt .ghero,html.lt .ghero :is(h1,p,.lead){color:#fff}
+html.lt .ghero .eye{color:#E9C05A}
+html.lt .ghero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+html.lt .ghero{--bg:#0B1220;background:#0B1220}
