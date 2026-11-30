@@ -56,3 +56,8 @@ body.onland .lgimg{mix-blend-mode:lighten}
 .lp-gym-cap h2{margin:0 0 4px;font-size:clamp(1.15rem,2.6vw,1.8rem);color:#fff}
 .lp-gym-cap p{margin:0;max-width:560px;font-size:.9rem;opacity:.9}
 @media (max-width:699px){.lp-gym-frame{aspect-ratio:auto;border-radius:18px}.lp-gym-v{position:relative;aspect-ratio:16/9;height:auto}.lp-gym-cap{position:static;padding:14px 16px 16px;background:#0b0b0d}.lp-gym-cap p{font-size:.82rem}}
+/* Android apps: KDN Fitness Tracker hides the gym side, KDN Gym Manager shows only the gym side */
+html.app-fit #m-gym,html.app-fit .lp-gymlink,html.app-fit .lp-ngym,html.app-fit .lp-plan:has(.lp-pick-gym),html.app-fit .plansel [data-plan=gym]{display:none!important}
+html.app-gym .plansel [data-plan=ind],html.app-gym .plansel [data-plan=fam]{display:none!important}
+html.app-gym #mlist button[data-go]:not([data-go=gym]):not([data-go=sub]):not([data-go=sound]):not([data-go=about]){display:none!important}
+html.app-fit .lp-plans{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}

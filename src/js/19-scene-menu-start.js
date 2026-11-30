@@ -197,7 +197,8 @@
     renderLibrary();
     renderFoods();
     heroKick();
-    if(S) openHome();
+    if(APPK==='gym'){ var lsb = document.querySelector('.lgsub'); if(lsb) lsb.innerHTML = 'Gym<br>Manager'; document.title = 'KDN Gym Manager'; try{ setPlan('gym'); }catch(e){} show('s-gym'); }
+    else { if(APPK==='fit'){ try{ if(payPlan==='gym') setPlan('ind'); }catch(e){} } if(S) openHome(); }
     document.body.classList.toggle('onland', !$('s-landing').hidden);
   })();
 

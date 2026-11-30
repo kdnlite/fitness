@@ -6,12 +6,29 @@ set -euo pipefail
 cd "$(dirname "$0")"
 VC="${VERSION_CODE:-1}"
 VN="1.0.${VC}"
-echo "== KDN Fitness app build: version $VN (code $VC)"
+# APP=fit builds KDN Fitness (com.kdnfitness.app); APP=gym builds KDN Gym Manager (com.kdnfitness.gym).
+# Both use the same website code; window.KDN_APP tells the page which app it is.
+APP="${APP:-fit}"
+if [ "$APP" = gym ]; then OUTNAME="KDN-Gym-Manager"; else OUTNAME="KDN-Fitness"; fi
+echo "== $OUTNAME app build: version $VN (code $VC)"
+if [ "$APP" = gym ]; then
+  echo "== Gym Manager: own app id, name, icons; no step tracker plugin or home widget"
+  python3 - <<'PY'
+import json
+c=json.load(open('capacitor.config.json')); c['appId']='com.kdnfitness.gym'; c['appName']='KDN Gym Manager'
+json.dump(c,open('capacitor.config.json','w'),indent=2)
+p=json.load(open('package.json')); p['dependencies'].pop('@capgo/capacitor-health',None); p['name']='kdn-gym-manager-app'
+json.dump(p,open('package.json','w'),indent=2)
+PY
+  cp assets-gym/icon-*.png assets-gym/splash*.png assets/
+fi
 
 echo "== 1. Copy the website into www (photos stay inside the app)"
 rm -rf www out && mkdir -p www out
 cp ../index.html ../kdn-live.js www/
 cp -r ../assets www/assets && rm -rf www/assets/vid www/assets/dvid   # demo and dish videos stream from kdnfitness.com
+sed -i "0,/<meta charset=\"utf-8\">/s//<meta charset=\"utf-8\"><script>window.KDN_APP='${APP}'<\/script>/" www/index.html
+grep -o "window.KDN_APP='[a-z]*'" www/index.html
 
 echo "== 2. Install Capacitor"
 # speech-recognition 7.x lists Capacitor 7 as its peer; it builds fine with Capacitor 8
@@ -40,8 +57,12 @@ M=android/app/src/main/AndroidManifest.xml
 for P in android.permission.POST_NOTIFICATIONS android.permission.VIBRATE; do
   grep -q "$P" "$M" || sed -i "s#</manifest>#    <uses-permission android:name=\"$P\" />\n</manifest>#" "$M"
 done
-echo "== 6b. KDN widget and Health Connect (steps only)"
-python3 patch-android.py
+if [ "$APP" = gym ]; then
+  sed -i -E 's/minSdkVersion = [0-9]+/minSdkVersion = 26/' "$V"
+else
+  echo "== 6b. KDN widget and Health Connect (steps only)"
+  python3 patch-android.py
+fi
 echo "--- variables.gradle"; cat "$V"
 echo "--- manifest"; cat "$M"
 grep -E "versionCode|versionName" "$G"
@@ -50,13 +71,13 @@ echo "== 7. Build"
 cd android
 chmod +x gradlew
 ./gradlew --no-daemon assembleDebug
-cp app/build/outputs/apk/debug/app-debug.apk "../out/KDN-Fitness-${VN}-test.apk"
+cp app/build/outputs/apk/debug/app-debug.apk "../out/${OUTNAME}-${VN}-test.apk"
 if [ -n "${KEYSTORE_PASSWORD:-}" ]; then
   echo "== Signing password found: building the Play Store bundle"
   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ../upload-key.jks.enc -out "$RUNNER_TEMP/kdn-upload.jks" -pass env:KEYSTORE_PASSWORD
   SIGN="-Pandroid.injected.signing.store.file=$RUNNER_TEMP/kdn-upload.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=kdn-upload -Pandroid.injected.signing.key.password=$KEYSTORE_PASSWORD"
   ./gradlew --no-daemon bundleRelease $SIGN
-  cp app/build/outputs/bundle/release/app-release.aab "../out/KDN-Fitness-${VN}.aab"
+  cp app/build/outputs/bundle/release/app-release.aab "../out/${OUTNAME}-${VN}.aab"
   rm -f "$RUNNER_TEMP/kdn-upload.jks"
 else
   echo "== No signing password yet (GitHub secret KDN_KEYSTORE_PASSWORD): only the test APK was built"

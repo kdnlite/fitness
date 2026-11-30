@@ -2500,6 +2500,11 @@ body.onland .lgimg{mix-blend-mode:lighten}
 .lp-gym-cap h2{margin:0 0 4px;font-size:clamp(1.15rem,2.6vw,1.8rem);color:#fff}
 .lp-gym-cap p{margin:0;max-width:560px;font-size:.9rem;opacity:.9}
 @media (max-width:699px){.lp-gym-frame{aspect-ratio:auto;border-radius:18px}.lp-gym-v{position:relative;aspect-ratio:16/9;height:auto}.lp-gym-cap{position:static;padding:14px 16px 16px;background:#0b0b0d}.lp-gym-cap p{font-size:.82rem}}
+/* Android apps: KDN Fitness Tracker hides the gym side, KDN Gym Manager shows only the gym side */
+html.app-fit #m-gym,html.app-fit .lp-gymlink,html.app-fit .lp-ngym,html.app-fit .lp-plan:has(.lp-pick-gym),html.app-fit .plansel [data-plan=gym]{display:none!important}
+html.app-gym .plansel [data-plan=ind],html.app-gym .plansel [data-plan=fam]{display:none!important}
+html.app-gym #mlist button[data-go]:not([data-go=gym]):not([data-go=sub]):not([data-go=sound]):not([data-go=about]){display:none!important}
+html.app-fit .lp-plans{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 /* ===== KDN HEALTH CSS START ===== */
 #health{display:flex;flex-direction:column;gap:14px}
 .hic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -4609,12 +4614,17 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
   var planDone = false;
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share'];
   var KPREV = ['s-library','s-foods','s-gym'];
+  /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
+  var APPK = window.KDN_APP || '';
+  if(APPK) document.documentElement.classList.add('app-'+APPK);
   function show(id){
+    if(APPK==='gym' && (id==='s-landing' || (typeof PERSONAL!=='undefined' && PERSONAL && PERSONAL.indexOf(id)>=0))) id = 's-gym';
+    if(APPK==='fit' && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-landing'; }
     if(OPENSCR.indexOf(id)<0 && KPREV.indexOf(id)<0 && typeof licensed==='function' && !licensed()){ id = 's-pay'; payGateNote(); }
     if(typeof licensed==='function' && licensed()){
       /* Gym plan opens only the Gym Manager. Individual and Family plans never see the Gym Manager. */
       if(licPlan()==='gym' && PERSONAL.indexOf(id)>=0) id = 's-gym';
-      else if(licPlan()!=='gym' && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-intro'; }
+      else if(licPlan()!=='gym' && id==='s-gym' && APPK!=='gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-intro'; }
       if(id==='s-family' && licPlan()!=='fam'){ payNoteTxt = 'The family tracker comes with the Family plan. Your plan now is '+PLANNAME[licPlan()]+'.'; id = 's-pay'; }
       else if(id==='s-health' && licPlan()==='gym'){ payNoteTxt = 'My health (medicines, records and period tracker) comes with the Individual and Family plans.'; id = 's-pay'; }
     }
@@ -12114,7 +12124,8 @@ body.onland .lp-pts i::after{content:"";position:absolute;left:5px;top:2.5px;wid
     renderLibrary();
     renderFoods();
     heroKick();
-    if(S) openHome();
+    if(APPK==='gym'){ var lsb = document.querySelector('.lgsub'); if(lsb) lsb.innerHTML = 'Gym<br>Manager'; document.title = 'KDN Gym Manager'; try{ setPlan('gym'); }catch(e){} show('s-gym'); }
+    else { if(APPK==='fit'){ try{ if(payPlan==='gym') setPlan('ind'); }catch(e){} } if(S) openHome(); }
     document.body.classList.toggle('onland', !$('s-landing').hidden);
   })();
 

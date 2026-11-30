@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -44,6 +44,11 @@ jobs:
         run: |
           set -o pipefail
           bash app/build.sh 2>&1 | tee build.log
+          # second app: KDN Gym Manager, built from a clean copy of the app folder
+          rm -rf app-gym && mkdir app-gym
+          (cd app && tar cf - --exclude=android --exclude=node_modules --exclude=www --exclude=out .) | (cd app-gym && tar xf -)
+          APP=gym bash app-gym/build.sh 2>&1 | tee -a build.log
+          cp app-gym/out/* app/out/
 
       # The build log goes to the ci-logs branch so it can be read without opening Actions.
       - name: Save build log
@@ -63,9 +68,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: android-v1.0.${{ github.run_number }}
-          name: KDN Fitness app 1.0.${{ github.run_number }}
+          name: KDN apps 1.0.${{ github.run_number }}
           make_latest: true
           body: |
-            **Phone test:** download the `-test.apk` file on your Android phone and open it.
-            **Google Play:** upload the `.aab` file (appears once the signing key is added).
+            Two apps from the same code:
+            - **KDN Fitness** (`KDN-Fitness-…`): diet, workouts, steps. Play app id `com.kdnfitness.app`.
+            - **KDN Gym Manager** (`KDN-Gym-Manager-…`): gym dashboard only. Play app id `com.kdnfitness.gym`.
+            **Phone test:** download a `-test.apk` file on your Android phone and open it.
+            **Google Play:** upload the matching `.aab` file to each app.
           files: app/out/*
