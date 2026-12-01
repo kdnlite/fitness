@@ -1,7 +1,7 @@
   /* ---------- Subscription screen: 3-month price, coupon, 30-day access with a running timer ----------
      This is a front-end demo. No payment is ever taken: the Pay button only shows a loading state and then an error.
      The coupon and its expiry are checked in this browser only. */
-  var LICKEY = 'kdn.lic.v1', COUPON = 'maingaribhu', LIC_DAYS = 30;
+  var LICKEY = 'kdn.lic.v1', COUPON = 'maingaribhu', COUPONS = ['maingaribhu','5001'], LIC_DAYS = 30;  /* 5001 = tester coupon */
   function licGet(){ try{ var t = localStorage.getItem(LICKEY); var o = t ? JSON.parse(t) : null; return (o && o.end>0 && o.start>0) ? o : null; }catch(e){ return null; } }
   function licSet(o){ try{ localStorage.setItem(LICKEY,JSON.stringify(o)); }catch(e){} }
   var licMem = null; /* fallback when storage is blocked */

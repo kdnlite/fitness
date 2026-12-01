@@ -21,12 +21,12 @@
     var v = $('cp-in').value.trim().toLowerCase(), m = $('cp-msg');
     m.hidden = false; m.className = 'cpmsg';
     if(!v){ m.textContent = 'Enter a coupon code first.'; m.classList.add('bad'); return; }
-    if(v!==COUPON){ m.textContent = 'That coupon is not valid. Check the spelling and try again.'; m.classList.add('bad'); return; }
+    if(COUPONS.indexOf(v)<0){ m.textContent = 'That coupon is not valid. Check the spelling and try again.'; m.classList.add('bad'); return; }
     if(licensed()){
       if(licPlan()!==curPlan){ licSwitch(curPlan); m.textContent = 'Your coupon now unlocks the '+PLANNAME[curPlan]+' plan.'; m.classList.add('ok'); return; }
       m.textContent = 'Your coupon is already active. Time left is shown in the menu.'; m.classList.add('ok'); return;
     }
-    var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:COUPON,plan:curPlan};
+    var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:v,plan:curPlan};
     licSet(l); licMem = l;
     m.hidden = true; $('cp-in').value = '';
     $('done-until').textContent = 'Valid until '+untilTxt(l)+'. You can see the time left in the menu.';
