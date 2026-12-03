@@ -10,7 +10,7 @@
       var img = fig.querySelector('.lp-walk-img'), src = v.querySelector('source'), R = document.documentElement;
       function hero(){
         var lt = !R.classList.contains('dk'), k = lt ? '-light' : '';
-        var mp = 'assets/kdn-hero-loop3' + k + '.mp4';
+        var mp = 'assets/kdn-hero-loop4' + k + '.mp4';
         if(img){ var a = 'assets/kdn-hero-phone' + k + '-1200.webp'; if(img.getAttribute('src') !== a){ img.src = a; img.srcset = a + ' 1200w, assets/kdn-hero-phone' + k + '-2400.webp 2400w'; } }
         if(src && src.getAttribute('src') !== mp){ var t = v.currentTime || 0, was = !v.paused; src.setAttribute('src', mp); v.load(); try{ v.currentTime = t; }catch(e){} if(was || v.autoplay){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } }
       }

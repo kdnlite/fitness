@@ -4193,7 +4193,7 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
         </ul>
       </div>
 
-      <figure class="lp-stage lp-walk lp-still" aria-label="The KDN athletes walk in, flex, high-five and chat in front of the KDN app on a phone"><img class="lp-walk-img" src="assets/kdn-hero-phone-1200.webp" srcset="assets/kdn-hero-phone-1200.webp 1200w, assets/kdn-hero-phone-2400.webp 2400w" sizes="(min-width:1100px) 700px, 100vw" width="2400" height="1797" fetchpriority="high" alt=""><video class="lp-loop" muted playsinline loop autoplay preload="auto" width="1200" height="900" data-cues='[{"t":12.2,"x":0.559,"y":0.208,"k":"ball"}]'><source src="assets/kdn-hero-loop3.mp4" type="video/mp4"></video></figure>
+      <figure class="lp-stage lp-walk lp-still" aria-label="The KDN athletes warm up, train and high-five in front of the KDN app on a phone"><img class="lp-walk-img" src="assets/kdn-hero-phone-1200.webp" srcset="assets/kdn-hero-phone-1200.webp 1200w, assets/kdn-hero-phone-2400.webp 2400w" sizes="(min-width:1100px) 700px, 100vw" width="2400" height="1797" fetchpriority="high" alt=""><video class="lp-loop" muted playsinline loop autoplay preload="auto" width="1200" height="900" data-cues='[]'><source src="assets/kdn-hero-loop4.mp4" type="video/mp4"></video></figure>
     </div>
 
     <div class="lp-mq" aria-label="What KDN includes"><div class="lp-mq-t"><span>1,130 exercises by muscle</span><span>185 Indian dishes with recipes</span><span>AI coach in Hindi &amp; English</span><span>Veg · Vegan · Non-veg</span><span>Home or gym workouts</span><span>Weekly check-ins</span><span>Step tracker</span><span>Family plans</span><span aria-hidden="true">1,130 exercises by muscle</span><span aria-hidden="true">185 Indian dishes with recipes</span><span aria-hidden="true">AI coach in Hindi &amp; English</span><span aria-hidden="true">Veg · Vegan · Non-veg</span><span aria-hidden="true">Home or gym workouts</span><span aria-hidden="true">Weekly check-ins</span><span aria-hidden="true">Step tracker</span><span aria-hidden="true">Family plans</span></div></div>
@@ -15013,7 +15013,7 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
       var img = fig.querySelector('.lp-walk-img'), src = v.querySelector('source'), R = document.documentElement;
       function hero(){
         var lt = !R.classList.contains('dk'), k = lt ? '-light' : '';
-        var mp = 'assets/kdn-hero-loop3' + k + '.mp4';
+        var mp = 'assets/kdn-hero-loop4' + k + '.mp4';
         if(img){ var a = 'assets/kdn-hero-phone' + k + '-1200.webp'; if(img.getAttribute('src') !== a){ img.src = a; img.srcset = a + ' 1200w, assets/kdn-hero-phone' + k + '-2400.webp 2400w'; } }
         if(src && src.getAttribute('src') !== mp){ var t = v.currentTime || 0, was = !v.paused; src.setAttribute('src', mp); v.load(); try{ v.currentTime = t; }catch(e){} if(was || v.autoplay){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } }
       }
