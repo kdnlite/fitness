@@ -32,7 +32,7 @@ echo "== 1. Copy the website into www"
 rm -rf www out && mkdir -p www out
 cp ../index.html ../kdn-live.js www/
 cp -r ../assets www/assets && rm -rf www/assets/vid www/assets/dvid
-sed -i '' "1,/<meta charset=\"utf-8\">/s//<meta charset=\"utf-8\"><script>window.KDN_APP='${APP}';window.KDN_IOS=1<\/script>/" www/index.html
+perl -0pi -e "s#<meta charset=\"utf-8\">#<meta charset=\"utf-8\"><script>window.KDN_APP='${APP}';window.KDN_IOS=1</script>#" www/index.html
 grep -o "window.KDN_APP='[a-z]*'" www/index.html
 
 echo "== 2. Install Capacitor"
