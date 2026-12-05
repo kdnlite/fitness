@@ -163,10 +163,28 @@
   }
   function kPrevCard(t1,t2){ return '<div class="kprev"><span class="kprev-l"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Preview</span><b>'+t1+'</b><p>'+t2+'</p><button type="button" class="btn" data-unlock>See plans</button></div>'; }
   function kGymPreview(){
-    $('gymroot').innerHTML = '<div class="kgp"><span class="kprev-l"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Preview</span><h2>KDN Gym Manager</h2><p class="lead">Run your whole gym from one app: members and fees, attendance, trainers and salaries, bills, classes, personal training, a store, lockers and reports.</p>'+
-      '<div class="kgp-shots">'+[['home','Home'],['members','Members and fees'],['reports','Reports']].map(function(x){ return '<figure><img src="assets/gym-preview-'+x[0]+'.webp" width="400" height="860" alt="Gym Manager '+x[1]+' screen with sample data" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>'; }).join('')+'</div>'+
-      '<ul class="kgp-list"><li>Members, fee reminders and part payments</li><li>Check-in and a self check-in kiosk</li><li>Trainers, staff attendance and salaries</li><li>Bills as PDF and WhatsApp messages</li><li>Class schedule, PT packages, store and lockers</li><li>Reports: income, renewals and busy hours</li></ul>'+
-      '<button type="button" class="btn" data-unlock>'+(licensed() ? 'Switch to the Gym plan' : 'See plans')+'</button><p class="foot">Sample data shown. '+(licensed() ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'The Gym plan unlocks the manager for your own gym.')+'</p></div>';
+    var lic = licensed();
+    var P = function(n){ return 'assets/gym-promo-'+n+'-800.webp'; }, PS = function(n){ return 'assets/gym-promo-'+n+'-800.webp 800w, assets/gym-promo-'+n+'.webp 1258w'; };
+    var slides = [[1,'Front desk','Members check in, fees get collected, all from one screen.'],[4,'Self check-in','Members scan the QR at the door. No register, no queue.'],[5,'Reports','Income, renewals and busy hours, every day.'],[2,'Bills on WhatsApp','PDF bills and fee reminders go out in one tap.'],[3,'Trainers and PT','Trainer attendance, salaries and personal training packages.']];
+    var ic = function(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'; };
+    var feats = [
+      [ic('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.6M17.5 13.5a5 5 0 0 1 3 4.5"/>'),'Members and fees','Plans, renewals, part payments and fee reminders'],
+      [ic('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>'),'Check-in kiosk','QR self check-in and daily attendance'],
+      [ic('<path d="M6 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-3-2-3 2-3-2z"/><path d="M9 9h6M9 13h4"/>'),'Bills','PDF bills and WhatsApp messages'],
+      [ic('<path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="10" rx="2"/>'),'Staff and salaries','Trainer and staff attendance, salary slips'],
+      [ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M9 3v4M15 3v4"/>'),'Classes and PT','Class schedule and personal training packages'],
+      [ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),'Reports','Income, renewals and busy hours']
+    ];
+    $('gymroot').innerHTML = '<div class="kg2">'+
+      '<header class="kg2-hero"><img src="'+P(6)+'" srcset="'+PS(6)+'" sizes="100vw" alt="KDN trainer in a luxury gym checking the Gym Manager on his phone">'+
+        '<div class="kg2-hc"><span class="kg2-tag">KDN Gym Manager</span><h2>Run your whole gym<br>from one phone.</h2><p>Members, fees, attendance, staff, bills and reports. Simple, fast and made for Indian gyms.</p>'+
+        '<div class="kg2-cta"><button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button><span>Up to 600 members</span></div></div></header>'+
+      '<section class="kg2-sec"><h3>See it at work</h3><div class="kg2-rail" role="list">'+slides.map(function(x){ return '<figure role="listitem"><img src="'+P(x[0])+'" srcset="'+PS(x[0])+'" sizes="(min-width:700px) 420px, 82vw" alt="'+x[1]+' with KDN Gym Manager" loading="lazy"><figcaption><b>'+x[1]+'</b><span>'+x[2]+'</span></figcaption></figure>'; }).join('')+'</div></section>'+
+      '<section class="kg2-sec"><h3>Everything your gym needs</h3><div class="kg2-feats">'+feats.map(function(f){ return '<div class="kg2-f"><i>'+f[0]+'</i><b>'+f[1]+'</b><span>'+f[2]+'</span></div>'; }).join('')+'</div></section>'+
+      '<section class="kg2-sec"><h3>Inside the app</h3><div class="kg2-shots">'+[['home','Home'],['members','Members and fees'],['reports','Reports']].map(function(x){ return '<figure><img src="assets/gym-preview-'+x[0]+'.webp" width="400" height="860" alt="Gym Manager '+x[1]+' screen with sample data"><figcaption>'+x[1]+'</figcaption></figure>'; }).join('')+'</div></section>'+
+      '<section class="kg2-end"><img src="'+P(4)+'" srcset="'+PS(4)+'" sizes="100vw" alt="" loading="lazy"><div><h3>Ready to run your gym the smart way?</h3><button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button>'+
+      '<p>'+(lic ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'Screens show sample data. The Gym plan unlocks the manager for your own gym.')+'</p></div></section>'+
+    '</div>';
   }
   document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym') setPlan('gym'); show('s-pay'); } });
   /* ---------- Landing: KDN gym reel plays only while it is on screen ---------- */

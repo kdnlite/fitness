@@ -2505,6 +2505,44 @@ html.app-gym .plansel [data-plan=ind],html.app-gym .plansel [data-plan=fam]{disp
 html.app-gym #mlist button[data-go]:not([data-go=gym]):not([data-go=sub]):not([data-go=sound]):not([data-go=about]){display:none!important}
 html.app-fit .lp-plans{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 html.app-fit .lp-gband,html.app-fit .lp-dlc-g{display:none!important}
+/* Gym Manager first screen (before the Gym plan): photos of the KDN models in the gym */
+.kg2{max-width:900px;margin:0 auto;padding:0 0 48px;color:#F6EBCB}
+.kg2 h2,.kg2 h3{font-family:var(--font-display);color:#fff;margin:0}
+.kg2-hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden;border-radius:0 0 28px 28px}
+.kg2-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:86% 22%}
+.kg2-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,8,.15) 0%,rgba(6,6,8,.35) 40%,rgba(6,6,8,.92) 78%,#060608 100%)}
+.kg2-hc{position:relative;z-index:1;padding:24px 20px 28px;display:flex;flex-direction:column;gap:12px}
+.kg2-tag{align-self:flex-start;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#1A1405;background:linear-gradient(180deg,#F3D77F,#E9C05A);padding:5px 10px;border-radius:99px}
+.kg2-hero h2{font-size:clamp(2rem,8vw,3.2rem);line-height:1.05;letter-spacing:-.01em}
+.kg2-hero p{color:#E8DDBF;max-width:32em;font-size:1.02rem}
+.kg2-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.kg2-cta span{font-family:var(--font-mono);font-size:12px;color:#CDBB8A}
+.kg2 .kg2-btn{background:linear-gradient(180deg,#F3D77F,#E9C05A 45%,#B98A1E);border-color:#B98A1E;color:#1A1405;font-weight:700;padding:14px 26px;border-radius:14px;box-shadow:0 10px 30px rgba(233,192,90,.25)}
+.kg2-sec{padding:28px 16px 0;display:flex;flex-direction:column;gap:14px}
+.kg2-sec h3{font-size:1.35rem}
+.kg2-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.kg2-rail::-webkit-scrollbar{display:none}
+.kg2-rail figure{margin:0;flex:0 0 82%;max-width:420px;scroll-snap-align:start;border-radius:20px;overflow:hidden;background:#111114;border:1px solid rgba(233,192,90,.28)}
+.kg2-rail img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.kg2-rail figcaption{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
+.kg2-rail figcaption b{color:#fff}
+.kg2-rail figcaption span{color:#BFAF85;font-size:.92rem}
+.kg2-feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kg2-f{padding:14px;border-radius:16px;background:linear-gradient(160deg,#16161b,#0d0d10);border:1px solid rgba(233,192,90,.22);display:flex;flex-direction:column;gap:6px;min-width:0}
+.kg2-f i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(233,192,90,.12)}
+.kg2-f svg{width:20px;height:20px;fill:none;stroke:#E9C05A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kg2-f b{color:#fff;font-size:.98rem}
+.kg2-f span{color:#B5A67F;font-size:.85rem;line-height:1.35}
+.kg2-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kg2-shots figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kg2-shots img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(233,192,90,.35);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.kg2-shots figcaption{font-family:var(--font-mono);font-size:11px;color:#A89868;text-align:center}
+.kg2-end{position:relative;margin:32px 16px 0;border-radius:24px;overflow:hidden;min-height:280px;display:flex;align-items:flex-end}
+.kg2-end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 18%}
+.kg2-end::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,6,8,.2),rgba(6,6,8,.9) 70%)}
+.kg2-end>div{position:relative;z-index:1;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.kg2-end p{color:#CDBB8A;font-size:.85rem}
+@media (min-width:760px){.kg2-feats{grid-template-columns:repeat(3,minmax(0,1fr))}.kg2-hero{border-radius:0 0 32px 32px}.kg2-hc{padding:40px}}
 /* ===== KDN HEALTH CSS START ===== */
 #health{display:flex;flex-direction:column;gap:14px}
 .hic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -12207,10 +12245,28 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
   }
   function kPrevCard(t1,t2){ return '<div class="kprev"><span class="kprev-l"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Preview</span><b>'+t1+'</b><p>'+t2+'</p><button type="button" class="btn" data-unlock>See plans</button></div>'; }
   function kGymPreview(){
-    $('gymroot').innerHTML = '<div class="kgp"><span class="kprev-l"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Preview</span><h2>KDN Gym Manager</h2><p class="lead">Run your whole gym from one app: members and fees, attendance, trainers and salaries, bills, classes, personal training, a store, lockers and reports.</p>'+
-      '<div class="kgp-shots">'+[['home','Home'],['members','Members and fees'],['reports','Reports']].map(function(x){ return '<figure><img src="assets/gym-preview-'+x[0]+'.webp" width="400" height="860" alt="Gym Manager '+x[1]+' screen with sample data" loading="lazy"><figcaption>'+x[1]+'</figcaption></figure>'; }).join('')+'</div>'+
-      '<ul class="kgp-list"><li>Members, fee reminders and part payments</li><li>Check-in and a self check-in kiosk</li><li>Trainers, staff attendance and salaries</li><li>Bills as PDF and WhatsApp messages</li><li>Class schedule, PT packages, store and lockers</li><li>Reports: income, renewals and busy hours</li></ul>'+
-      '<button type="button" class="btn" data-unlock>'+(licensed() ? 'Switch to the Gym plan' : 'See plans')+'</button><p class="foot">Sample data shown. '+(licensed() ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'The Gym plan unlocks the manager for your own gym.')+'</p></div>';
+    var lic = licensed();
+    var P = function(n){ return 'assets/gym-promo-'+n+'-800.webp'; }, PS = function(n){ return 'assets/gym-promo-'+n+'-800.webp 800w, assets/gym-promo-'+n+'.webp 1258w'; };
+    var slides = [[1,'Front desk','Members check in, fees get collected, all from one screen.'],[4,'Self check-in','Members scan the QR at the door. No register, no queue.'],[5,'Reports','Income, renewals and busy hours, every day.'],[2,'Bills on WhatsApp','PDF bills and fee reminders go out in one tap.'],[3,'Trainers and PT','Trainer attendance, salaries and personal training packages.']];
+    var ic = function(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>'; };
+    var feats = [
+      [ic('<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.6M17.5 13.5a5 5 0 0 1 3 4.5"/>'),'Members and fees','Plans, renewals, part payments and fee reminders'],
+      [ic('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>'),'Check-in kiosk','QR self check-in and daily attendance'],
+      [ic('<path d="M6 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-3-2-3 2-3-2z"/><path d="M9 9h6M9 13h4"/>'),'Bills','PDF bills and WhatsApp messages'],
+      [ic('<path d="M7 11V7a5 5 0 0 1 10 0v4"/><rect x="4" y="11" width="16" height="10" rx="2"/>'),'Staff and salaries','Trainer and staff attendance, salary slips'],
+      [ic('<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9h16M9 3v4M15 3v4"/>'),'Classes and PT','Class schedule and personal training packages'],
+      [ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),'Reports','Income, renewals and busy hours']
+    ];
+    $('gymroot').innerHTML = '<div class="kg2">'+
+      '<header class="kg2-hero"><img src="'+P(6)+'" srcset="'+PS(6)+'" sizes="100vw" alt="KDN trainer in a luxury gym checking the Gym Manager on his phone">'+
+        '<div class="kg2-hc"><span class="kg2-tag">KDN Gym Manager</span><h2>Run your whole gym<br>from one phone.</h2><p>Members, fees, attendance, staff, bills and reports. Simple, fast and made for Indian gyms.</p>'+
+        '<div class="kg2-cta"><button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button><span>Up to 600 members</span></div></div></header>'+
+      '<section class="kg2-sec"><h3>See it at work</h3><div class="kg2-rail" role="list">'+slides.map(function(x){ return '<figure role="listitem"><img src="'+P(x[0])+'" srcset="'+PS(x[0])+'" sizes="(min-width:700px) 420px, 82vw" alt="'+x[1]+' with KDN Gym Manager" loading="lazy"><figcaption><b>'+x[1]+'</b><span>'+x[2]+'</span></figcaption></figure>'; }).join('')+'</div></section>'+
+      '<section class="kg2-sec"><h3>Everything your gym needs</h3><div class="kg2-feats">'+feats.map(function(f){ return '<div class="kg2-f"><i>'+f[0]+'</i><b>'+f[1]+'</b><span>'+f[2]+'</span></div>'; }).join('')+'</div></section>'+
+      '<section class="kg2-sec"><h3>Inside the app</h3><div class="kg2-shots">'+[['home','Home'],['members','Members and fees'],['reports','Reports']].map(function(x){ return '<figure><img src="assets/gym-preview-'+x[0]+'.webp" width="400" height="860" alt="Gym Manager '+x[1]+' screen with sample data"><figcaption>'+x[1]+'</figcaption></figure>'; }).join('')+'</div></section>'+
+      '<section class="kg2-end"><img src="'+P(4)+'" srcset="'+PS(4)+'" sizes="100vw" alt="" loading="lazy"><div><h3>Ready to run your gym the smart way?</h3><button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button>'+
+      '<p>'+(lic ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'Screens show sample data. The Gym plan unlocks the manager for your own gym.')+'</p></div></section>'+
+    '</div>';
   }
   document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym') setPlan('gym'); show('s-pay'); } });
   /* ---------- Landing: KDN gym reel plays only while it is on screen ---------- */
