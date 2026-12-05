@@ -176,14 +176,12 @@
       [ic('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),'Reports','Income, renewals and busy hours']
     ];
     $('gymroot').innerHTML = '<div class="kg2">'+
-      '<header class="kg2-hero"><img src="'+P(6)+'" srcset="'+PS(6)+'" sizes="100vw" alt="KDN trainer in a luxury gym checking the Gym Manager on his phone">'+
-        '<div class="kg2-hc"><span class="kg2-tag">KDN Gym Manager</span><h2>Run your whole gym<br>from one phone.</h2><p>Members, fees, attendance, staff, bills and reports. Simple, fast and made for Indian gyms.</p>'+
-        '<div class="kg2-cta"><button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button><span>Up to 600 members</span></div></div></header>'+
-      '<section class="kg2-sec"><h3>See it at work</h3><div class="kg2-rail" role="list">'+slides.map(function(x){ return '<figure role="listitem"><img src="'+P(x[0])+'" srcset="'+PS(x[0])+'" sizes="(min-width:700px) 420px, 82vw" alt="'+x[1]+' with KDN Gym Manager" loading="lazy"><figcaption><b>'+x[1]+'</b><span>'+x[2]+'</span></figcaption></figure>'; }).join('')+'</div></section>'+
-      '<section class="kg2-sec"><h3>Everything your gym needs</h3><div class="kg2-feats">'+feats.map(function(f){ return '<div class="kg2-f"><i>'+f[0]+'</i><b>'+f[1]+'</b><span>'+f[2]+'</span></div>'; }).join('')+'</div></section>'+
-      '<section class="kg2-sec"><h3>Inside the app</h3><div class="kg2-shots">'+[['home','Home'],['members','Members and fees'],['reports','Reports']].map(function(x){ return '<figure><img src="assets/gym-preview-'+x[0]+'.webp" width="400" height="860" alt="Gym Manager '+x[1]+' screen with sample data"><figcaption>'+x[1]+'</figcaption></figure>'; }).join('')+'</div></section>'+
-      '<section class="kg2-end"><img src="'+P(4)+'" srcset="'+PS(4)+'" sizes="100vw" alt="" loading="lazy"><div><h3>Ready to run your gym the smart way?</h3><button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button>'+
-      '<p>'+(lic ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'Screens show sample data. The Gym plan unlocks the manager for your own gym.')+'</p></div></section>'+
+      '<header class="kg2-hero"><img src="'+P(1)+'" srcset="'+PS(1)+'" sizes="100vw" alt="KDN trainer at the gym front desk with the Gym Manager on his phone">'+
+        '<div class="kg2-hc"><span class="kg2-tag">KDN Gym Manager</span><h2>Your gym,<br>in your pocket.</h2><p>Members, fees, attendance and reports in one simple app.</p>'+
+        '<button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button></div></header>'+
+      '<ul class="kg2-pts">'+feats.slice(0,4).map(function(f){ return '<li><i>'+f[0]+'</i><span><b>'+f[1]+'</b>'+f[2]+'</span></li>'; }).join('')+'</ul>'+
+      '<section class="kg2-sec"><h3>See it at work</h3><div class="kg2-rail" role="list">'+slides.slice(1,5).map(function(x){ return '<figure role="listitem"><img src="'+P(x[0])+'" srcset="'+PS(x[0])+'" sizes="(min-width:700px) 420px, 82vw" alt="'+x[1]+' with KDN Gym Manager" loading="lazy"><figcaption><b>'+x[1]+'</b><span>'+x[2]+'</span></figcaption></figure>'; }).join('')+'</div></section>'+
+      '<p class="kg2-foot">'+(lic ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'Up to 600 members. The Gym plan unlocks the manager for your own gym.')+'</p>'+
     '</div>';
   }
   document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym') setPlan('gym'); show('s-pay'); } });
