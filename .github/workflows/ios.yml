@@ -1,0 +1,51 @@
+name: iOS app
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/build-ios.sh', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build both iPhone apps (simulator check)
+        id: build
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          rm -rf app-fit app-gym && mkdir app-fit app-gym
+          (cd app && tar cf - --exclude=node_modules --exclude=www --exclude=out .) | (cd app-fit && tar xf -)
+          (cd app && tar cf - --exclude=node_modules --exclude=www --exclude=out .) | (cd app-gym && tar xf -)
+          APP=fit bash app-fit/build-ios.sh 2>&1 | tee build.log
+          APP=gym bash app-gym/build-ios.sh 2>&1 | tee -a build.log
+          mkdir -p app/out && cp app-fit/out/* app-gym/out/* app/out/
+
+      # The build log goes to the ci-logs-ios branch so it can be read without opening Actions.
+      - name: Save build log
+        if: always()
+        run: |
+          mkdir -p /tmp/logs && cp build.log /tmp/logs/ios-build.log 2>/dev/null || echo "no log" > /tmp/logs/ios-build.log
+          echo "run ${{ github.run_number }} | build=${{ steps.build.outcome }} | ${{ github.sha }} | $(date -u +%FT%TZ)" > /tmp/logs/STATUS.txt
+          cd /tmp/logs
+          git init -q && git checkout -q -b ci-logs-ios
+          git config user.name "kdn-ci" && git config user.email "ci@kdnfitness.com"
+          git add -A && git commit -q -m "iOS build ${{ github.run_number }}: ${{ steps.build.outcome }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-logs-ios
