@@ -1,0 +1,324 @@
+== KDN-Fitness iOS build: version 1.0.2 (build 2)
+== 1. Copy the website into www
+window.KDN_APP='fit'
+== 2. Install Capacitor
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@9.3.5: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 231 packages in 10s
+8.6.3
+== 3. iOS project
+✔ Adding native Xcode project in ios in 16.02ms
+✔ add in 16.41ms
+✔ Copying web assets from www to ios/App/App/public in 955.56ms
+✔ Creating capacitor.config.json in ios/App/App in 480.00μs
+✔ copy ios in 975.15ms
+✔ Updating iOS plugins in 603.71μs
+[warn] @capacitor-community/speech-recognition does not have a Package.swift
+[warn] Some installed Capacitor plugins are not compatible with SPM
+[info] Writing Package.swift
+[info] Found 10 Capacitor plugins for ios:
+       @capacitor-community/speech-recognition@7.0.1
+       @capacitor-community/text-to-speech@8.0.2
+       @capacitor/app@8.1.2
+       @capacitor/app-launcher@8.0.1
+       @capacitor/filesystem@8.1.6
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/share@8.0.3
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+✔ update ios in 60.80ms
+[success] ios platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
+== 4. Icons and splash
+Generating assets for ios
+CREATE ios icon /Users/runner/work/fitness/fitness/app-fit/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png (332.77 KB)
+CREATE ios splash /Users/runner/work/fitness/fitness/app-fit/ios/App/App/Assets.xcassets/Splash.imageset/Default@1x~universal~anyany.png (741.31 KB)
+CREATE ios splash /Users/runner/work/fitness/fitness/app-fit/ios/App/App/Assets.xcassets/Splash.imageset/Default@2x~universal~anyany.png (741.31 KB)
+CREATE ios splash /Users/runner/work/fitness/fitness/app-fit/ios/App/App/Assets.xcassets/Splash.imageset/Default@3x~universal~anyany.png (741.31 KB)
+CREATE ios splash-dark /Users/runner/work/fitness/fitness/app-fit/ios/App/App/Assets.xcassets/Splash.imageset/Default@1x~universal~anyany-dark.png (741.31 KB)
+CREATE ios splash-dark /Users/runner/work/fitness/fitness/app-fit/ios/App/App/Assets.xcassets/Splash.imageset/Default@2x~universal~anyany-dark.png (741.31 KB)
+CREATE ios splash-dark /Users/runner/work/fitness/fitness/app-fit/ios/App/App/Assets.xcassets/Splash.imageset/Default@3x~universal~anyany-dark.png (741.31 KB)
+
+
+Totals:
+ios: 7 generated, 4.67 MB total
+== 5. Sync
+✔ Copying web assets from www to ios/App/App/public in 1.01s
+✔ Creating capacitor.config.json in ios/App/App in 814.04μs
+✔ copy ios in 1.02s
+✔ Updating iOS plugins in 775.96μs
+[warn] @capacitor-community/speech-recognition does not have a Package.swift
+[warn] Some installed Capacitor plugins are not compatible with SPM
+[info] Writing Package.swift
+[info] Found 10 Capacitor plugins for ios:
+       @capacitor-community/speech-recognition@7.0.1
+       @capacitor-community/text-to-speech@8.0.2
+       @capacitor/app@8.1.2
+       @capacitor/app-launcher@8.0.1
+       @capacitor/filesystem@8.1.6
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/share@8.0.3
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+✔ update ios in 19.06ms
+[info] Sync finished in 1.058s
+== 6. Info.plist: version, permission texts, no encryption
+Dict {
+    CFBundleName = $(PRODUCT_NAME)
+    UILaunchStoryboardName = LaunchScreen
+    ITSAppUsesNonExemptEncryption = false
+    CFBundleDevelopmentRegion = en
+    CFBundleVersion = 2
+    CFBundlePackageType = APPL
+    NSMicrophoneUsageDescription = KDN uses the microphone only when you tap the mic to log food or talk to KDN AI by voice.
+    UIMainStoryboardFile = Main
+    CFBundleShortVersionString = 1.0.2
+    CAPACITOR_DEBUG = $(CAPACITOR_DEBUG)
+    CFBundleInfoDictionaryVersion = 6.0
+    CFBundleExecutable = $(EXECUTABLE_NAME)
+    UIRequiredDeviceCapabilities = Array {
+        armv7
+    }
+    UISupportedInterfaceOrientations~ipad = Array {
+        UIInterfaceOrientationPortrait
+        UIInterfaceOrientationPortraitUpsideDown
+        UIInterfaceOrientationLandscapeLeft
+        UIInterfaceOrientationLandscapeRight
+    }
+    NSPhotoLibraryAddUsageDescription = KDN saves your progress report or gym report to your photos when you ask it to.
+    CFBundleIdentifier = $(PRODUCT_BUNDLE_IDENTIFIER)
+    UIViewControllerBasedStatusBarAppearance = true
+    UIApplicationSceneManifest = Dict {
+        UIApplicationSupportsMultipleScenes = false
+        UISceneConfigurations = Dict {
+            UIWindowSceneSessionRoleApplication = Array {
+                Dict {
+                    UISceneDelegateClassName = $(PRODUCT_MODULE_NAME).SceneDelegate
+                    UISceneStoryboardFile = Main
+                    UISceneConfigurationName = Default Configuration
+                }
+            }
+        }
+    }
+    LSRequiresIPhoneOS = true
+    CFBundleDisplayName = KDN Fitness
+    UISupportedInterfaceOrientations = Array {
+        UIInterfaceOrientationPortrait
+        UIInterfaceOrientationLandscapeLeft
+        UIInterfaceOrientationLandscapeRight
+    }
+    NSSpeechRecognitionUsageDescription = KDN turns what you say into text so you can log food and ask KDN AI by voice.
+}
+== 7. Build (simulator, unsigned)
+    cd /Users/runner/work/fitness/fitness/app-fit/ios/App
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/App --scan-folder /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/Frameworks --scan-folder /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/PlugIns --scan-folder /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/SystemExtensions --scan-folder /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd-fit/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+GenerateDSYMFile /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app.dSYM /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/App (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-fit/ios/App
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/App -o /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app.dSYM
+
+AppIntentsSSUTraining (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-fit/ios/App
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/Info.plist --temp-dir-path /Users/runner/work/_temp/dd-fit/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/ssu --bundle-id com.kdnfitness.app --product-path /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app --extracted-metadata-path /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/dd-fit/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/App.DependencyMetadataFileList --archive-ssu-assets
+2026-12-05 11:23:26.447 appintentsnltrainingprocessor[6130:22487] Parsing options for appintentsnltrainingprocessor
+2026-12-05 11:23:26.448 appintentsnltrainingprocessor[6130:22487] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-fit/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app
+
+Validate /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-fit/ios/App
+    builtin-validationUtility /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app -validate-for-store -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-fit/ios/App
+    /usr/bin/touch -c /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'IONFilesystemLib' from project 'IONFilesystemLib')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'TextToSpeechPlugin' from project 'CapacitorCommunityTextToSpeech')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'StatusBarPlugin' from project 'CapacitorStatusBar')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'SplashScreenPlugin' from project 'CapacitorSplashScreen')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'SharePlugin' from project 'CapacitorShare')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'LocalNotificationsPlugin' from project 'CapacitorLocalNotifications')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'HapticsPlugin' from project 'CapacitorHaptics')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'FilesystemPlugin' from project 'CapacitorFilesystem')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'CapApp-SPM' from project 'CapApp-SPM')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'AppPlugin' from project 'CapacitorApp')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'AppLauncherPlugin' from project 'CapacitorAppLauncher')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'App' from project 'App')
+** BUILD SUCCEEDED **
+
+built: /Users/runner/work/_temp/dd-fit/Build/Products/Release-iphonesimulator/App.app
+total 459712
+drwxr-xr-x   3 runner  staff         96 Dec  5 11:23 .
+drwxr-xr-x  21 runner  staff        672 Dec  5 11:22 ..
+-rw-r--r--   1 runner  staff  219526810 Dec  5 11:23 KDN-Fitness-1.0.2-simulator.zip
+== KDN-Gym-Manager iOS build: version 1.0.2 (build 2)
+== 1. Copy the website into www
+window.KDN_APP='gym'
+== 2. Install Capacitor
+npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@9.3.5: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 231 packages in 5s
+8.6.3
+== 3. iOS project
+✔ Adding native Xcode project in ios in 16.55ms
+✔ add in 17.41ms
+✔ Copying web assets from www to ios/App/App/public in 1.55s
+✔ Creating capacitor.config.json in ios/App/App in 891.83μs
+✔ copy ios in 1.59s
+✔ Updating iOS plugins in 780.42μs
+[warn] @capacitor-community/speech-recognition does not have a Package.swift
+[warn] Some installed Capacitor plugins are not compatible with SPM
+[info] Writing Package.swift
+[info] Found 10 Capacitor plugins for ios:
+       @capacitor-community/speech-recognition@7.0.1
+       @capacitor-community/text-to-speech@8.0.2
+       @capacitor/app@8.1.2
+       @capacitor/app-launcher@8.0.1
+       @capacitor/filesystem@8.1.6
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/share@8.0.3
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+✔ update ios in 18.63ms
+[success] ios platform added!
+Follow the Developer Workflow guide to get building:
+https://capacitorjs.com/docs/basics/workflow
+== 4. Icons and splash
+Generating assets for ios
+CREATE ios icon /Users/runner/work/fitness/fitness/app-gym/ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png (236.79 KB)
+CREATE ios splash /Users/runner/work/fitness/fitness/app-gym/ios/App/App/Assets.xcassets/Splash.imageset/Default@1x~universal~anyany.png (518.37 KB)
+CREATE ios splash /Users/runner/work/fitness/fitness/app-gym/ios/App/App/Assets.xcassets/Splash.imageset/Default@2x~universal~anyany.png (518.37 KB)
+CREATE ios splash /Users/runner/work/fitness/fitness/app-gym/ios/App/App/Assets.xcassets/Splash.imageset/Default@3x~universal~anyany.png (518.37 KB)
+CREATE ios splash-dark /Users/runner/work/fitness/fitness/app-gym/ios/App/App/Assets.xcassets/Splash.imageset/Default@1x~universal~anyany-dark.png (518.37 KB)
+CREATE ios splash-dark /Users/runner/work/fitness/fitness/app-gym/ios/App/App/Assets.xcassets/Splash.imageset/Default@2x~universal~anyany-dark.png (518.37 KB)
+CREATE ios splash-dark /Users/runner/work/fitness/fitness/app-gym/ios/App/App/Assets.xcassets/Splash.imageset/Default@3x~universal~anyany-dark.png (518.37 KB)
+
+
+Totals:
+ios: 7 generated, 3.27 MB total
+== 5. Sync
+✔ Copying web assets from www to ios/App/App/public in 1.35s
+✔ Creating capacitor.config.json in ios/App/App in 2.50ms
+✔ copy ios in 1.38s
+✔ Updating iOS plugins in 3.60ms
+[warn] @capacitor-community/speech-recognition does not have a Package.swift
+[warn] Some installed Capacitor plugins are not compatible with SPM
+[info] Writing Package.swift
+[info] Found 10 Capacitor plugins for ios:
+       @capacitor-community/speech-recognition@7.0.1
+       @capacitor-community/text-to-speech@8.0.2
+       @capacitor/app@8.1.2
+       @capacitor/app-launcher@8.0.1
+       @capacitor/filesystem@8.1.6
+       @capacitor/haptics@8.0.2
+       @capacitor/local-notifications@8.3.1
+       @capacitor/share@8.0.3
+       @capacitor/splash-screen@8.0.2
+       @capacitor/status-bar@8.0.4
+✔ update ios in 60.87ms
+[info] Sync finished in 1.48s
+== 6. Info.plist: version, permission texts, no encryption
+Dict {
+    CFBundleName = $(PRODUCT_NAME)
+    UILaunchStoryboardName = LaunchScreen
+    ITSAppUsesNonExemptEncryption = false
+    CFBundleDevelopmentRegion = en
+    CFBundleVersion = 2
+    CFBundlePackageType = APPL
+    NSMicrophoneUsageDescription = KDN uses the microphone only when you tap the mic to log food or talk to KDN AI by voice.
+    UIMainStoryboardFile = Main
+    CFBundleShortVersionString = 1.0.2
+    CAPACITOR_DEBUG = $(CAPACITOR_DEBUG)
+    CFBundleInfoDictionaryVersion = 6.0
+    CFBundleExecutable = $(EXECUTABLE_NAME)
+    UIRequiredDeviceCapabilities = Array {
+        armv7
+    }
+    UISupportedInterfaceOrientations~ipad = Array {
+        UIInterfaceOrientationPortrait
+        UIInterfaceOrientationPortraitUpsideDown
+        UIInterfaceOrientationLandscapeLeft
+        UIInterfaceOrientationLandscapeRight
+    }
+    NSPhotoLibraryAddUsageDescription = KDN saves your progress report or gym report to your photos when you ask it to.
+    CFBundleIdentifier = $(PRODUCT_BUNDLE_IDENTIFIER)
+    UIViewControllerBasedStatusBarAppearance = true
+    UIApplicationSceneManifest = Dict {
+        UIApplicationSupportsMultipleScenes = false
+        UISceneConfigurations = Dict {
+            UIWindowSceneSessionRoleApplication = Array {
+                Dict {
+                    UISceneDelegateClassName = $(PRODUCT_MODULE_NAME).SceneDelegate
+                    UISceneStoryboardFile = Main
+                    UISceneConfigurationName = Default Configuration
+                }
+            }
+        }
+    }
+    LSRequiresIPhoneOS = true
+    CFBundleDisplayName = KDN Gym Manager
+    UISupportedInterfaceOrientations = Array {
+        UIInterfaceOrientationPortrait
+        UIInterfaceOrientationLandscapeLeft
+        UIInterfaceOrientationLandscapeRight
+    }
+    NSSpeechRecognitionUsageDescription = KDN turns what you say into text so you can log food and ask KDN AI by voice.
+}
+== 7. Build (simulator, unsigned)
+    cd /Users/runner/work/fitness/fitness/app-gym/ios/App
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/App --scan-folder /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/Frameworks --scan-folder /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/PlugIns --scan-folder /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/SystemExtensions --scan-folder /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/_temp/dd-gym/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+GenerateDSYMFile /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app.dSYM /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/App (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-gym/ios/App
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/App -o /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app.dSYM
+
+AppIntentsSSUTraining (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-gym/ios/App
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/Info.plist --temp-dir-path /Users/runner/work/_temp/dd-gym/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/ssu --bundle-id com.kdnfitness.gym --product-path /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app --extracted-metadata-path /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app/Metadata.appintents --metadata-file-list /Users/runner/work/_temp/dd-gym/Build/Intermediates.noindex/App.build/Release-iphonesimulator/App.build/App.DependencyMetadataFileList --archive-ssu-assets
+2026-12-05 11:24:47.219 appintentsnltrainingprocessor[9636:32153] Parsing options for appintentsnltrainingprocessor
+2026-12-05 11:24:47.220 appintentsnltrainingprocessor[9636:32153] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-gym/ios/App
+    builtin-RegisterExecutionPolicyException /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app
+
+Validate /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-gym/ios/App
+    builtin-validationUtility /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app -validate-for-store -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app (in target 'App' from project 'App')
+    cd /Users/runner/work/fitness/fitness/app-gym/ios/App
+    /usr/bin/touch -c /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app
+
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'IONFilesystemLib' from project 'IONFilesystemLib')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'TextToSpeechPlugin' from project 'CapacitorCommunityTextToSpeech')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'StatusBarPlugin' from project 'CapacitorStatusBar')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'SplashScreenPlugin' from project 'CapacitorSplashScreen')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'SharePlugin' from project 'CapacitorShare')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'LocalNotificationsPlugin' from project 'CapacitorLocalNotifications')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'HapticsPlugin' from project 'CapacitorHaptics')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'FilesystemPlugin' from project 'CapacitorFilesystem')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'CapApp-SPM' from project 'CapApp-SPM')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'AppPlugin' from project 'CapacitorApp')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-Owholemodule, expected -Onone (in target 'AppLauncherPlugin' from project 'CapacitorAppLauncher')
+note: Disabling previews because SWIFT_VERSION is set and SWIFT_OPTIMIZATION_LEVEL=-O, expected -Onone (in target 'App' from project 'App')
+** BUILD SUCCEEDED **
+
+built: /Users/runner/work/_temp/dd-gym/Build/Products/Release-iphonesimulator/App.app
+total 427896
+drwxr-xr-x   3 runner  staff         96 Dec  5 11:24 .
+drwxr-xr-x  21 runner  staff        672 Dec  5 11:23 ..
+-rw-r--r--   1 runner  staff  218815879 Dec  5 11:24 KDN-Gym-Manager-1.0.2-simulator.zip
