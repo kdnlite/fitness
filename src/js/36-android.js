@@ -59,4 +59,34 @@
   }
   /* refresh steps a few seconds after the app opens */
   if(hcP()) setTimeout(function(){ hcSync(false); },2500);
+  /* ---- the phone's step sensor (Android TYPE_STEP_COUNTER): counts only real walking steps,
+         and steps taken while KDN is closed are added the next time it opens ---- */
+  function ksP(){ return NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KdnSteps; }
+  function khwRe(){ if(curScreen==='s-result' && curTab==='steps') renderSteps(); }
+  function khwSteps(r){
+    if(!S || !r) return;
+    var t = Math.round(r.total||0), boot = r.boot||0, st = S.ks || (S.ks = {}), d = 0;
+    var rebooted = st.boot && Math.abs(boot - st.boot) > 120000;   /* the sensor restarts from 0 after a reboot */
+    if(st.last!=null) d = rebooted ? t : t - st.last;
+    if(!(d>0) || d>30000) d = 0;
+    st.last = t; st.boot = boot; st.at = Date.now();
+    if(d>0) addSteps(d); else lsSet(S);
+  }
+  window.khwStart = function(ask){
+    var P = ksP(); if(!P || KHW.busy) return; KHW.busy = 1;
+    P.info().then(function(i){
+      if(!i || !i.available){ KHW.avail = false; KHW.busy = 0; khwRe(); if(typeof motionAuto==='function') motionAuto(); return; }
+      return (i.granted || !ask ? Promise.resolve(i) : P.requestAccess()).then(function(j){
+        KHW.granted = !!(j && j.granted);
+        if(!KHW.granted){ KHW.busy = 0; if(ask) toast('“Physical activity” was not allowed. Allow it for KDN in the phone settings to count steps.'); khwRe(); return; }
+        if(!KHW.lis) KHW.lis = P.addListener('steps', khwSteps);
+        return P.start().then(function(){ KHW.on = true; KHW.busy = 0; if(S){ S.motion = 'granted'; lsSet(S); } if(ask) toast('Step counting is on.'); khwRe(); });
+      });
+    }).catch(function(){ KHW.busy = 0; });
+  };
+  window.khwCard = function(){
+    if(KHW.on) return '';
+    return '<div class="mpcard"><div class="mph"><span class="mpdot"></span><b>Step counting is off</b></div><span>Allow “Physical activity” so KDN can use your phone’s own step sensor. It counts only real walking steps, not shaking or moving the phone, and keeps counting while KDN is closed.</span><button type="button" class="btn" data-st="motion">Allow step counting</button></div>';
+  };
+  if(ksP()) setTimeout(function(){ khwStart(false); },1500);
   /* ==== KDN ANDROID EXTRAS END ==== */

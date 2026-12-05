@@ -32,3 +32,5 @@
     return true;
   }
   function kTTSStop(){ var T = NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech; if(T) try{ T.stop(); }catch(e){} }
+  /* Android app: the phone's own step sensor (KdnSteps plugin) replaces the motion pedometer */
+  window.KHW = {avail: !!(typeof NATIVE!=='undefined' && NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KdnSteps), on:false};

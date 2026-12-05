@@ -4847,6 +4847,8 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     return true;
   }
   function kTTSStop(){ var T = NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech; if(T) try{ T.stop(); }catch(e){} }
+  /* Android app: the phone's own step sensor (KdnSteps plugin) replaces the motion pedometer */
+  window.KHW = {avail: !!(typeof NATIVE!=='undefined' && NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KdnSteps), on:false};
   /* ---------- Food illustrations ---------- */
   function svg(inner){return '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'+inner+'</svg>'}
   function bowl(color,rim){
@@ -7884,10 +7886,11 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     });
   }
   function motionSet(v){ if(!S) return; S.motion = v; lsSet(S); }
-  function motionAuto(){ if(S && S.motion==='granted' && !sens.on) sensorBegin(true); }
+  function motionAuto(){ if(window.KHW && KHW.avail){ if(typeof khwStart==='function') khwStart(false); return; } if(S && S.motion==='granted' && !sens.on) sensorBegin(true); }
   function motionAsk(){ if(!S || S.motion) return; $('mpm').hidden = false; $('mp-allow').focus(); }
   function motionClose(){ $('mpm').hidden = true; }
   function motionTry(fromPage){
+    if(window.KHW && KHW.avail && typeof khwStart==='function'){ motionClose(); khwStart(true); return; }
     requestMotion().then(function(ok){
       motionSet(ok ? 'granted' : 'denied'); sens.nodata = false;
       motionClose();
@@ -7900,6 +7903,7 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
   $('mp-later').addEventListener('click',function(){ motionSet('later'); motionClose(); if(!$('p-steps').hidden) renderSteps(); });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) motionAuto(); });
   function motionCard(){
+    if(window.KHW && KHW.avail) return (typeof khwCard==='function') ? khwCard() : '';
     if(!('DeviceMotionEvent' in window)) return '<div class="mpcard"><b>Step counting needs a phone</b><span>This device has no motion sensor. Open KDN on your phone to count steps automatically.</span></div>';
     if(S.motion==='granted' && sens.on && !sens.nodata) return '';
     var paused = (S.motion==='granted');
@@ -7912,34 +7916,41 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
       '<li>Keep KDN open on screen while you walk. Battery saver can stop the sensor, so turn it off while counting.</li></ol></details></div>';
     return h;
   }
-  /* Pedometer: smoothed acceleration, peak detection with an adaptive threshold,
-     a 0.25 to 2 second step rhythm, and 4 steps in a row before counting starts. */
-  var PED = {f:9.81, base:9.81, up:false, peak:0, avg:1.4, lastStep:0, pending:0, walking:false, wake:null};
+  /* Pedometer (web and iPhone): smoothed acceleration, peak detection with an adaptive threshold,
+     a steady walking rhythm (0.3 to 1.4 s a step, each step close to the last one), and 6 steps
+     in a row before counting starts, so shaking or moving the phone in the hand is not counted.
+     The Android app uses the phone's own step sensor instead (see 36-android.js). */
+  var PED = {f:9.81, base:9.81, up:false, peak:0, avg:1.6, lastStep:0, lastGap:0, pending:0, walking:false, wake:null};
+  function pedReset(){ PED.pending = 0; PED.walking = false; PED.lastGap = 0; }
   function onMotion(ev){
     var a = ev.accelerationIncludingGravity; if(!a || a.x==null) return;
     sens.got = true;
     var m = Math.sqrt(a.x*a.x + a.y*a.y + a.z*a.z), now = Date.now();
     PED.f = PED.f*0.7 + m*0.3;                       /* low-pass: removes hand shake */
     PED.base = PED.base*0.985 + PED.f*0.015;         /* slow baseline: gravity and posture */
-    var v = PED.f - PED.base, thr = Math.max(0.75, PED.avg*0.5);
+    var v = PED.f - PED.base, thr = Math.max(1.2, PED.avg*0.55);
     if(!PED.up && v > thr){ PED.up = true; PED.peak = v; }
     else if(PED.up){
       if(v > PED.peak) PED.peak = v;
       if(v < thr*0.25){
         PED.up = false;
         var gap = now - PED.lastStep;
-        if(gap < 250) return;                          /* too fast to be a step */
+        if(gap < 300) return;                          /* too fast to be a step */
+        if(PED.peak > 9){ PED.lastStep = now; pedReset(); return; }   /* a jolt or a shake, not a step */
         PED.avg = PED.avg*0.8 + Math.min(PED.peak,6)*0.2;
-        if(gap > 2000){ PED.pending = 0; PED.walking = false; }   /* rhythm broken */
         PED.lastStep = now;
+        if(gap > 1400){ pedReset(); return; }           /* rhythm broken */
+        if(PED.lastGap && (gap < PED.lastGap*0.6 || gap > PED.lastGap*1.7)){ pedReset(); PED.lastGap = gap; return; }   /* not a steady walk */
+        PED.lastGap = gap;
         if(PED.walking) addSteps(1);
-        else if(++PED.pending >= 4){ PED.walking = true; addSteps(PED.pending); PED.pending = 0; }
+        else if(++PED.pending >= 6){ PED.walking = true; addSteps(PED.pending); PED.pending = 0; }
       }
     }
   }
   function sensorBegin(quiet){
+    if(window.KHW && KHW.on) return;   /* the phone's step sensor is counting */
     sens.nodata = false;
-    PED.pending = 0; PED.walking = false; PED.lastStep = 0; PED.up = false;
+    pedReset(); PED.lastStep = 0; PED.up = false;
     window.addEventListener('devicemotion',onMotion);
     sens.on = true; sens.got = false; if(S && !$('p-steps').hidden) renderSteps();
     try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ PED.wake = l; }).catch(function(){}); }catch(e){}
@@ -14746,6 +14757,36 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
   }
   /* refresh steps a few seconds after the app opens */
   if(hcP()) setTimeout(function(){ hcSync(false); },2500);
+  /* ---- the phone's step sensor (Android TYPE_STEP_COUNTER): counts only real walking steps,
+         and steps taken while KDN is closed are added the next time it opens ---- */
+  function ksP(){ return NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KdnSteps; }
+  function khwRe(){ if(curScreen==='s-result' && curTab==='steps') renderSteps(); }
+  function khwSteps(r){
+    if(!S || !r) return;
+    var t = Math.round(r.total||0), boot = r.boot||0, st = S.ks || (S.ks = {}), d = 0;
+    var rebooted = st.boot && Math.abs(boot - st.boot) > 120000;   /* the sensor restarts from 0 after a reboot */
+    if(st.last!=null) d = rebooted ? t : t - st.last;
+    if(!(d>0) || d>30000) d = 0;
+    st.last = t; st.boot = boot; st.at = Date.now();
+    if(d>0) addSteps(d); else lsSet(S);
+  }
+  window.khwStart = function(ask){
+    var P = ksP(); if(!P || KHW.busy) return; KHW.busy = 1;
+    P.info().then(function(i){
+      if(!i || !i.available){ KHW.avail = false; KHW.busy = 0; khwRe(); if(typeof motionAuto==='function') motionAuto(); return; }
+      return (i.granted || !ask ? Promise.resolve(i) : P.requestAccess()).then(function(j){
+        KHW.granted = !!(j && j.granted);
+        if(!KHW.granted){ KHW.busy = 0; if(ask) toast('“Physical activity” was not allowed. Allow it for KDN in the phone settings to count steps.'); khwRe(); return; }
+        if(!KHW.lis) KHW.lis = P.addListener('steps', khwSteps);
+        return P.start().then(function(){ KHW.on = true; KHW.busy = 0; if(S){ S.motion = 'granted'; lsSet(S); } if(ask) toast('Step counting is on.'); khwRe(); });
+      });
+    }).catch(function(){ KHW.busy = 0; });
+  };
+  window.khwCard = function(){
+    if(KHW.on) return '';
+    return '<div class="mpcard"><div class="mph"><span class="mpdot"></span><b>Step counting is off</b></div><span>Allow “Physical activity” so KDN can use your phone’s own step sensor. It counts only real walking steps, not shaking or moving the phone, and keeps counting while KDN is closed.</span><button type="button" class="btn" data-st="motion">Allow step counting</button></div>';
+  };
+  if(ksP()) setTimeout(function(){ khwStart(false); },1500);
   /* ==== KDN ANDROID EXTRAS END ==== */
   /* ==== KDN STATS START ==== anonymous counts for the admin dashboard (website only, no personal data) */
   function kHit(k){

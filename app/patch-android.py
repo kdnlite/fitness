@@ -37,6 +37,9 @@ keep = {'android.permission.health.READ_STEPS'}
 rm = sorted(perms - keep)
 lines = ''.join('    <uses-permission android:name="%s" tools:node="remove" />\n' % p for p in rm if p not in m)
 if 'android.permission.health.READ_STEPS' not in m: lines += '    <uses-permission android:name="android.permission.health.READ_STEPS" />\n'
+# the phone's step sensor (KdnStepsPlugin)
+if 'ACTIVITY_RECOGNITION' not in m: lines += '    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />\n'
+if 'sensor.stepcounter' not in m: lines += '    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />\n'
 m = m.replace('</manifest>', lines + '</manifest>', 1)
 open(mp, 'w').write(m)
 # min SDK 26

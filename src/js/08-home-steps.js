@@ -367,10 +367,11 @@
     });
   }
   function motionSet(v){ if(!S) return; S.motion = v; lsSet(S); }
-  function motionAuto(){ if(S && S.motion==='granted' && !sens.on) sensorBegin(true); }
+  function motionAuto(){ if(window.KHW && KHW.avail){ if(typeof khwStart==='function') khwStart(false); return; } if(S && S.motion==='granted' && !sens.on) sensorBegin(true); }
   function motionAsk(){ if(!S || S.motion) return; $('mpm').hidden = false; $('mp-allow').focus(); }
   function motionClose(){ $('mpm').hidden = true; }
   function motionTry(fromPage){
+    if(window.KHW && KHW.avail && typeof khwStart==='function'){ motionClose(); khwStart(true); return; }
     requestMotion().then(function(ok){
       motionSet(ok ? 'granted' : 'denied'); sens.nodata = false;
       motionClose();
@@ -383,6 +384,7 @@
   $('mp-later').addEventListener('click',function(){ motionSet('later'); motionClose(); if(!$('p-steps').hidden) renderSteps(); });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) motionAuto(); });
   function motionCard(){
+    if(window.KHW && KHW.avail) return (typeof khwCard==='function') ? khwCard() : '';
     if(!('DeviceMotionEvent' in window)) return '<div class="mpcard"><b>Step counting needs a phone</b><span>This device has no motion sensor. Open KDN on your phone to count steps automatically.</span></div>';
     if(S.motion==='granted' && sens.on && !sens.nodata) return '';
     var paused = (S.motion==='granted');
@@ -395,34 +397,41 @@
       '<li>Keep KDN open on screen while you walk. Battery saver can stop the sensor, so turn it off while counting.</li></ol></details></div>';
     return h;
   }
-  /* Pedometer: smoothed acceleration, peak detection with an adaptive threshold,
-     a 0.25 to 2 second step rhythm, and 4 steps in a row before counting starts. */
-  var PED = {f:9.81, base:9.81, up:false, peak:0, avg:1.4, lastStep:0, pending:0, walking:false, wake:null};
+  /* Pedometer (web and iPhone): smoothed acceleration, peak detection with an adaptive threshold,
+     a steady walking rhythm (0.3 to 1.4 s a step, each step close to the last one), and 6 steps
+     in a row before counting starts, so shaking or moving the phone in the hand is not counted.
+     The Android app uses the phone's own step sensor instead (see 36-android.js). */
+  var PED = {f:9.81, base:9.81, up:false, peak:0, avg:1.6, lastStep:0, lastGap:0, pending:0, walking:false, wake:null};
+  function pedReset(){ PED.pending = 0; PED.walking = false; PED.lastGap = 0; }
   function onMotion(ev){
     var a = ev.accelerationIncludingGravity; if(!a || a.x==null) return;
     sens.got = true;
     var m = Math.sqrt(a.x*a.x + a.y*a.y + a.z*a.z), now = Date.now();
     PED.f = PED.f*0.7 + m*0.3;                       /* low-pass: removes hand shake */
     PED.base = PED.base*0.985 + PED.f*0.015;         /* slow baseline: gravity and posture */
-    var v = PED.f - PED.base, thr = Math.max(0.75, PED.avg*0.5);
+    var v = PED.f - PED.base, thr = Math.max(1.2, PED.avg*0.55);
     if(!PED.up && v > thr){ PED.up = true; PED.peak = v; }
     else if(PED.up){
       if(v > PED.peak) PED.peak = v;
       if(v < thr*0.25){
         PED.up = false;
         var gap = now - PED.lastStep;
-        if(gap < 250) return;                          /* too fast to be a step */
+        if(gap < 300) return;                          /* too fast to be a step */
+        if(PED.peak > 9){ PED.lastStep = now; pedReset(); return; }   /* a jolt or a shake, not a step */
         PED.avg = PED.avg*0.8 + Math.min(PED.peak,6)*0.2;
-        if(gap > 2000){ PED.pending = 0; PED.walking = false; }   /* rhythm broken */
         PED.lastStep = now;
+        if(gap > 1400){ pedReset(); return; }           /* rhythm broken */
+        if(PED.lastGap && (gap < PED.lastGap*0.6 || gap > PED.lastGap*1.7)){ pedReset(); PED.lastGap = gap; return; }   /* not a steady walk */
+        PED.lastGap = gap;
         if(PED.walking) addSteps(1);
-        else if(++PED.pending >= 4){ PED.walking = true; addSteps(PED.pending); PED.pending = 0; }
+        else if(++PED.pending >= 6){ PED.walking = true; addSteps(PED.pending); PED.pending = 0; }
       }
     }
   }
   function sensorBegin(quiet){
+    if(window.KHW && KHW.on) return;   /* the phone's step sensor is counting */
     sens.nodata = false;
-    PED.pending = 0; PED.walking = false; PED.lastStep = 0; PED.up = false;
+    pedReset(); PED.lastStep = 0; PED.up = false;
     window.addEventListener('devicemotion',onMotion);
     sens.on = true; sens.got = false; if(S && !$('p-steps').hidden) renderSteps();
     try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ PED.wake = l; }).catch(function(){}); }catch(e){}
