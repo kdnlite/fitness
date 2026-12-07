@@ -389,3 +389,7 @@ body.gcam-maxed{overflow:hidden}
 .glk-kdn{display:block;width:clamp(110px,34vw,170px);height:auto;margin:0 auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.55)) drop-shadow(0 0 14px color-mix(in srgb,var(--gold) 18%,transparent));animation:gkdnIn .7s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes gkdnIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
 @media (max-height:700px){.glk-kdn{width:100px}}
+/* KDN logo sits near the top; everything else stays centred in the space below it */
+.glogin.lock.v5 .glk.glk-side.v5{justify-content:flex-start;min-height:100vh;min-height:100dvh;padding-top:max(14px,env(safe-area-inset-top))}
+.glogin.lock.v5 .glk-kdn{margin:0 auto auto;flex:none}
+.glogin.lock.v5 .glk-links{margin-bottom:auto}
