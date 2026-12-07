@@ -114,3 +114,11 @@ html.app-gym .kg2-ind{display:none!important}
 #gymroot .sbig{display:block;margin:6px 0 4px;font:700 clamp(1.2rem,5.4vw,1.6rem)/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--gtext);text-decoration:none;word-break:break-all}
 #gymroot .sbig b{color:var(--gold)}
 #gymroot .scard .gtwo{margin-top:10px}
+/* Plan screen: one plan only (Gym Manager) hides the picker; landing gym note */
+.plansel.one{display:none}
+.plansel button[hidden]{display:none}
+.lp-plans{max-width:820px;margin-left:auto;margin-right:auto}
+.lp-gymnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;max-width:820px;margin:16px auto 0;padding:14px 18px;border-radius:16px;border:1px dashed var(--line2,rgba(120,130,150,.4));text-decoration:none;color:inherit;font-size:.95rem;transition:background .2s}
+.lp-gymnote:hover{background:rgba(201,162,75,.08)}
+.lp-gymnote i{font-style:normal;font-weight:700;color:var(--gold,#B8902F)}
+.plansel:not(.one){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}

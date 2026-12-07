@@ -13,7 +13,14 @@
     if(!payBusy) $('pay-lbl').textContent = 'Pay '+p.now;
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ var on = b.getAttribute('data-plan')===k; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ payWant = ''; setPlan(b.getAttribute('data-plan')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
+  /* Which plans the plan screen offers: Gym Manager pages offer only the Gym plan, fitness pages only Individual and Family */
+  function payScope(sc){
+    var only = sc==='gym' ? ['gym'] : ['ind','fam'];
+    Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.hidden = only.indexOf(b.getAttribute('data-plan'))<0; });
+    var ps = document.querySelector('.plansel'); if(ps) ps.classList.toggle('one',only.length===1);
+    if(only.indexOf(curPlan)<0) setPlan(only[0]);
+  }
   setPlan('ind');
   /* Coupon: letters can be any case. */
   $('coupon-form').addEventListener('submit',function(ev){
@@ -22,10 +29,7 @@
     m.hidden = false; m.className = 'cpmsg';
     if(!v){ m.textContent = 'Enter a coupon code first.'; m.classList.add('bad'); return; }
     if(COUPONS.indexOf(v)<0){ m.textContent = 'That coupon is not valid. Check the spelling and try again.'; m.classList.add('bad'); return; }
-    if(licensed()){
-      if(licPlan()!==curPlan){ licSwitch(curPlan); m.textContent = 'Your coupon now unlocks the '+PLANNAME[curPlan]+' plan.'; m.classList.add('ok'); return; }
-      m.textContent = 'Your coupon is already active. Time left is shown in the menu.'; m.classList.add('ok'); return;
-    }
+    if(licensed() && licPlan()===curPlan){ m.textContent = 'Your '+PLANNAME[curPlan]+' plan is already active. Time left is shown in the menu.'; m.classList.add('ok'); return; }
     var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:v,plan:curPlan};
     licSet(l); licMem = l;
     m.hidden = true; $('cp-in').value = '';
@@ -44,13 +48,9 @@
     else if(S) openHome(); else { show('s-form'); goStep(0); }
   }
   $('done-go').addEventListener('click',afterPay);
-  $('act-sw').addEventListener('click',function(ev){
-    var b = ev.target.closest('button[data-sw]'); if(!b || !licensed()) return;
-    var p = b.getAttribute('data-sw'); if(p===licPlan()) return;
-    payWant = ''; licSwitch(p); setPlan(p); payShow(); toast('Switched to the '+PLANNAME[p]+' plan.');
-  });
   $('act-go').addEventListener('click',function(){
-    if(payWant && licensed() && licPlan()!==payWant && PLANS[payWant]){ var w = payWant; payWant = ''; licSwitch(w); setPlan(w); payPlan = w; toast('Switched to the '+PLANNAME[w]+' plan.'); }
+    /* came for a different plan: each plan is bought on its own, so show that plan to buy */
+    if(payWant && licensed() && licPlan()!==payWant && PLANS[payWant]){ paySetMode('buy'); payScope(payWant==='gym'?'gym':'fit'); setPlan(payWant); var n = $('pay-note'); n.textContent = 'Your '+PLANNAME[licPlan()]+' plan on this phone will be replaced by the '+PLANNAME[payWant]+' plan.'; n.hidden = false; window.scrollTo(0,0); return; }
     payWant = '';
     if(payPlan==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
 

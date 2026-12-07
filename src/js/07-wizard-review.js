@@ -133,11 +133,11 @@
     renderReview(); show('s-review');
   });
   $('b-back').addEventListener('click',function(){ if(cur===0) show('s-intro'); else goStep(cur-1) });
-  $('b-start1').addEventListener('click',function(){ if(planOn('gym')) show('s-gym'); else if(S) go('home'); else if(licensed()) show('s-intro'); else show('s-pay'); });
+  $('b-start1').addEventListener('click',function(){ if(planOn('gym')) show('s-gym'); else if(S) go('home'); else if(licensed()) show('s-intro'); else { payWant = 'ind'; show('s-pay'); } });
   $('b-start2').addEventListener('click',function(){show('s-form'); goStep(0)});
   $('b-start3').addEventListener('click',function(){ $('b-start1').click(); });
   $('b-plans').addEventListener('click',function(){ show('s-pay'); });
-  Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ show('s-pay'); setPlan(b.getAttribute('data-pick')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ payWant = b.getAttribute('data-pick'); setPlan(payWant); show('s-pay'); }); });
   /* links from other pages: kdnfitness.com/?plan=gym opens the plan screen with that plan picked */
   (function(){ try{ var q = new URLSearchParams(location.search), pl = q.get('plan');
     if(pl && /^(ind|fam|gym)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }

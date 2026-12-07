@@ -34,6 +34,7 @@
       else if(id==='s-health' && licPlan()==='gym'){ payNoteTxt = 'My health (medicines, records and period tracker) comes with the Individual and Family plans.'; id = 's-pay'; }
     }
     var prevScreen = curScreen;
+    if(id!=='s-pay' && typeof payWant!=='undefined' && prevScreen==='s-pay') payWant = '';
     curScreen = id;
     document.body.classList.toggle('onland', id==='s-landing');
     var gymOn = id==='s-gym' && typeof licensed==='function' && licensed() && licPlan()==='gym';

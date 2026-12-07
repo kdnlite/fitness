@@ -47,6 +47,7 @@
   }
   function payShow(){
     var l = lic(), on = licensed();
+    payScope(payWant ? (payWant==='gym'?'gym':'fit') : l ? (l.plan==='gym'?'gym':'fit') : (APPK==='gym'?'gym':'fit'));
     var note = $('pay-note');
     if(payNoteTxt){ note.textContent = payNoteTxt; note.hidden = false; payNoteTxt = ''; } else note.hidden = true;
     if(on){
@@ -54,13 +55,12 @@
       payPlan = licPlan(); payHero(payWant||payPlan);
       $('act-title').textContent = 'Coupon active · '+PLANNAME[payPlan]+' plan';
       $('act-sub').textContent = 'Full access to the '+PLANNAME[payPlan]+' plan until '+untilTxt(l)+'.';
-      Array.prototype.forEach.call(document.querySelectorAll('#act-sw button'),function(b){ var on = b.getAttribute('data-sw')===payPlan; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
       $('act-go').textContent = payPlan==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
       if(payWant && payWant!==payPlan && PLANNAME[payWant]){
-        /* came here for another plan (e.g. from Gym Manager): offer to move the coupon to that plan */
+        /* came here for another plan (e.g. from Gym Manager): each plan gives access only to itself */
         $('act-title').textContent = PLANNAME[payWant]+' plan needed';
-        $('act-sub').textContent = 'Your coupon is on the '+PLANNAME[payPlan]+' plan. Move it to the '+PLANNAME[payWant]+' plan to open '+(payWant==='gym'?'Gym Manager':'it')+'. Time left stays the same.';
-        $('act-go').textContent = payWant==='gym' ? 'Use the Gym plan and open Gym Manager' : 'Use the '+PLANNAME[payWant]+' plan';
+        $('act-sub').textContent = 'This phone has the '+PLANNAME[payPlan]+' plan. '+(payWant==='gym'?'Gym Manager':'The '+PLANNAME[payWant]+' plan')+' needs its own '+PLANNAME[payWant]+' plan.';
+        $('act-go').textContent = 'Get the '+PLANNAME[payWant]+' plan';
       }
     } else { paySetMode('buy'); payHero(curPlan); }
     $('payart').innerHTML = '<div class="pa m">'+frame(PL.ohpress[1],'m')+'</div><div class="pa f">'+frame(PL.ohpress[1],'f')+'</div>';

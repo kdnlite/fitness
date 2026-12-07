@@ -4297,6 +4297,14 @@ html.app-gym .kg2-ind{display:none!important}
 #gymroot .sbig{display:block;margin:6px 0 4px;font:700 clamp(1.2rem,5.4vw,1.6rem)/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--gtext);text-decoration:none;word-break:break-all}
 #gymroot .sbig b{color:var(--gold)}
 #gymroot .scard .gtwo{margin-top:10px}
+/* Plan screen: one plan only (Gym Manager) hides the picker; landing gym note */
+.plansel.one{display:none}
+.plansel button[hidden]{display:none}
+.lp-plans{max-width:820px;margin-left:auto;margin-right:auto}
+.lp-gymnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;max-width:820px;margin:16px auto 0;padding:14px 18px;border-radius:16px;border:1px dashed var(--line2,rgba(120,130,150,.4));text-decoration:none;color:inherit;font-size:.95rem;transition:background .2s}
+.lp-gymnote:hover{background:rgba(201,162,75,.08)}
+.lp-gymnote i{font-style:normal;font-weight:700;color:var(--gold,#B8902F)}
+.plansel:not(.one){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4492,14 +4500,8 @@ html.app-gym .kg2-ind{display:none!important}
           <ul class="lp-pl"><li>A separate plan for each family member</li><li>Veg, vegan and non-veg diets in one home</li><li>Medicines, reports and period tracker for each person</li><li>Everything in Individual, for every member</li></ul>
           <button class="btn lp-pick" type="button" data-pick="fam">Choose Family</button>
         </article>
-        <article class="lp-plan">
-          <div class="lp-ph"><h3>Gym</h3><span>For gyms and trainers, up to 600 members</span></div>
-          <div class="lp-amt2"><s>₹7,999</s><b>₹6,399</b></div>
-          <p class="lp-per">One price for the whole gym</p>
-          <ul class="lp-pl"><li>KDN Gym Manager: members, fees and attendance</li><li>Trainers, staff and salaries in one place</li><li>A KDN plan for each member by QR code</li><li>Bills, reports and WhatsApp reminders</li></ul>
-          <a class="btn ghost lp-pick-gym" href="https://kdnfitness.com/gym">See Gym plan</a>
-        </article>
       </div>
+      <a class="lp-gymnote" href="https://kdnfitness.com/gym"><span>Own a gym? <b>KDN Gym Manager</b> has its own plan.</span><i aria-hidden="true">See Gym plans →</i></a>
       <p class="lp-note2">Have a coupon or a trainer code? You can apply it on the next screen.</p>
     </section>
 
@@ -4563,7 +4565,7 @@ html.app-gym .kg2-ind{display:none!important}
     <p class="note" id="pay-note" hidden></p>
     <p class="note" id="pay-gym" hidden></p>
     <div id="pay-active" hidden>
-      <div class="actcard"><div class="acth"><span class="dot"></span><b id="act-title">Coupon active</b></div><p id="act-sub"></p><div class="cd" id="act-cd" aria-live="off"></div><div class="actsw" id="act-sw"><span>Your plan</span><div class="actsw-b" role="radiogroup" aria-label="Plan for this coupon"><button type="button" role="radio" data-sw="ind">Individual</button><button type="button" role="radio" data-sw="fam">Family</button><button type="button" role="radio" data-sw="gym">Gym</button></div></div><button class="btn wide" type="button" id="act-go">Open my plan</button></div>
+      <div class="actcard"><div class="acth"><span class="dot"></span><b id="act-title">Coupon active</b></div><p id="act-sub"></p><div class="cd" id="act-cd" aria-live="off"></div><div class="actsw" id="act-sw" hidden></div><button class="btn wide" type="button" id="act-go">Open my plan</button></div>
     </div>
     <div id="pay-buy">
       <div class="plansel" role="radiogroup" aria-label="Choose a plan">
@@ -4911,6 +4913,7 @@ html.app-gym .kg2-ind{display:none!important}
       else if(id==='s-health' && licPlan()==='gym'){ payNoteTxt = 'My health (medicines, records and period tracker) comes with the Individual and Family plans.'; id = 's-pay'; }
     }
     var prevScreen = curScreen;
+    if(id!=='s-pay' && typeof payWant!=='undefined' && prevScreen==='s-pay') payWant = '';
     curScreen = id;
     document.body.classList.toggle('onland', id==='s-landing');
     var gymOn = id==='s-gym' && typeof licensed==='function' && licensed() && licPlan()==='gym';
@@ -7513,11 +7516,11 @@ html.app-gym .kg2-ind{display:none!important}
     renderReview(); show('s-review');
   });
   $('b-back').addEventListener('click',function(){ if(cur===0) show('s-intro'); else goStep(cur-1) });
-  $('b-start1').addEventListener('click',function(){ if(planOn('gym')) show('s-gym'); else if(S) go('home'); else if(licensed()) show('s-intro'); else show('s-pay'); });
+  $('b-start1').addEventListener('click',function(){ if(planOn('gym')) show('s-gym'); else if(S) go('home'); else if(licensed()) show('s-intro'); else { payWant = 'ind'; show('s-pay'); } });
   $('b-start2').addEventListener('click',function(){show('s-form'); goStep(0)});
   $('b-start3').addEventListener('click',function(){ $('b-start1').click(); });
   $('b-plans').addEventListener('click',function(){ show('s-pay'); });
-  Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ show('s-pay'); setPlan(b.getAttribute('data-pick')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ payWant = b.getAttribute('data-pick'); setPlan(payWant); show('s-pay'); }); });
   /* links from other pages: kdnfitness.com/?plan=gym opens the plan screen with that plan picked */
   (function(){ try{ var q = new URLSearchParams(location.search), pl = q.get('plan');
     if(pl && /^(ind|fam|gym)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
@@ -9056,6 +9059,7 @@ html.app-gym .kg2-ind{display:none!important}
   }
   function payShow(){
     var l = lic(), on = licensed();
+    payScope(payWant ? (payWant==='gym'?'gym':'fit') : l ? (l.plan==='gym'?'gym':'fit') : (APPK==='gym'?'gym':'fit'));
     var note = $('pay-note');
     if(payNoteTxt){ note.textContent = payNoteTxt; note.hidden = false; payNoteTxt = ''; } else note.hidden = true;
     if(on){
@@ -9063,13 +9067,12 @@ html.app-gym .kg2-ind{display:none!important}
       payPlan = licPlan(); payHero(payWant||payPlan);
       $('act-title').textContent = 'Coupon active · '+PLANNAME[payPlan]+' plan';
       $('act-sub').textContent = 'Full access to the '+PLANNAME[payPlan]+' plan until '+untilTxt(l)+'.';
-      Array.prototype.forEach.call(document.querySelectorAll('#act-sw button'),function(b){ var on = b.getAttribute('data-sw')===payPlan; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
       $('act-go').textContent = payPlan==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
       if(payWant && payWant!==payPlan && PLANNAME[payWant]){
-        /* came here for another plan (e.g. from Gym Manager): offer to move the coupon to that plan */
+        /* came here for another plan (e.g. from Gym Manager): each plan gives access only to itself */
         $('act-title').textContent = PLANNAME[payWant]+' plan needed';
-        $('act-sub').textContent = 'Your coupon is on the '+PLANNAME[payPlan]+' plan. Move it to the '+PLANNAME[payWant]+' plan to open '+(payWant==='gym'?'Gym Manager':'it')+'. Time left stays the same.';
-        $('act-go').textContent = payWant==='gym' ? 'Use the Gym plan and open Gym Manager' : 'Use the '+PLANNAME[payWant]+' plan';
+        $('act-sub').textContent = 'This phone has the '+PLANNAME[payPlan]+' plan. '+(payWant==='gym'?'Gym Manager':'The '+PLANNAME[payWant]+' plan')+' needs its own '+PLANNAME[payWant]+' plan.';
+        $('act-go').textContent = 'Get the '+PLANNAME[payWant]+' plan';
       }
     } else { paySetMode('buy'); payHero(curPlan); }
     $('payart').innerHTML = '<div class="pa m">'+frame(PL.ohpress[1],'m')+'</div><div class="pa f">'+frame(PL.ohpress[1],'f')+'</div>';
@@ -9390,7 +9393,14 @@ html.app-gym .kg2-ind{display:none!important}
     if(!payBusy) $('pay-lbl').textContent = 'Pay '+p.now;
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ var on = b.getAttribute('data-plan')===k; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ payWant = ''; setPlan(b.getAttribute('data-plan')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
+  /* Which plans the plan screen offers: Gym Manager pages offer only the Gym plan, fitness pages only Individual and Family */
+  function payScope(sc){
+    var only = sc==='gym' ? ['gym'] : ['ind','fam'];
+    Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.hidden = only.indexOf(b.getAttribute('data-plan'))<0; });
+    var ps = document.querySelector('.plansel'); if(ps) ps.classList.toggle('one',only.length===1);
+    if(only.indexOf(curPlan)<0) setPlan(only[0]);
+  }
   setPlan('ind');
   /* Coupon: letters can be any case. */
   $('coupon-form').addEventListener('submit',function(ev){
@@ -9399,10 +9409,7 @@ html.app-gym .kg2-ind{display:none!important}
     m.hidden = false; m.className = 'cpmsg';
     if(!v){ m.textContent = 'Enter a coupon code first.'; m.classList.add('bad'); return; }
     if(COUPONS.indexOf(v)<0){ m.textContent = 'That coupon is not valid. Check the spelling and try again.'; m.classList.add('bad'); return; }
-    if(licensed()){
-      if(licPlan()!==curPlan){ licSwitch(curPlan); m.textContent = 'Your coupon now unlocks the '+PLANNAME[curPlan]+' plan.'; m.classList.add('ok'); return; }
-      m.textContent = 'Your coupon is already active. Time left is shown in the menu.'; m.classList.add('ok'); return;
-    }
+    if(licensed() && licPlan()===curPlan){ m.textContent = 'Your '+PLANNAME[curPlan]+' plan is already active. Time left is shown in the menu.'; m.classList.add('ok'); return; }
     var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:v,plan:curPlan};
     licSet(l); licMem = l;
     m.hidden = true; $('cp-in').value = '';
@@ -9421,13 +9428,9 @@ html.app-gym .kg2-ind{display:none!important}
     else if(S) openHome(); else { show('s-form'); goStep(0); }
   }
   $('done-go').addEventListener('click',afterPay);
-  $('act-sw').addEventListener('click',function(ev){
-    var b = ev.target.closest('button[data-sw]'); if(!b || !licensed()) return;
-    var p = b.getAttribute('data-sw'); if(p===licPlan()) return;
-    payWant = ''; licSwitch(p); setPlan(p); payShow(); toast('Switched to the '+PLANNAME[p]+' plan.');
-  });
   $('act-go').addEventListener('click',function(){
-    if(payWant && licensed() && licPlan()!==payWant && PLANS[payWant]){ var w = payWant; payWant = ''; licSwitch(w); setPlan(w); payPlan = w; toast('Switched to the '+PLANNAME[w]+' plan.'); }
+    /* came for a different plan: each plan is bought on its own, so show that plan to buy */
+    if(payWant && licensed() && licPlan()!==payWant && PLANS[payWant]){ paySetMode('buy'); payScope(payWant==='gym'?'gym':'fit'); setPlan(payWant); var n = $('pay-note'); n.textContent = 'Your '+PLANNAME[licPlan()]+' plan on this phone will be replaced by the '+PLANNAME[payWant]+' plan.'; n.hidden = false; window.scrollTo(0,0); return; }
     payWant = '';
     if(payPlan==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
 
