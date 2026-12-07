@@ -26,3 +26,4 @@ if (process.argv.includes('--check')) {
   writeFileSync(target, out);
   console.log('built index.html', out.length, 'bytes');
 }
+await import('./build-gymadmin.mjs');

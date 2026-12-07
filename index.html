@@ -4288,6 +4288,15 @@ html{scroll-behavior:auto}
 .kg2-ind b{color:#E9C05A;font-weight:700}
 .kg2-ind i{font-style:normal;color:#E9C05A}
 html.app-gym .kg2-ind{display:none!important}
+/* Gym website section */
+#gymroot .surl{display:flex;align-items:center;border:1px solid var(--gline2);border-radius:12px;overflow:hidden;background:var(--gbg0);margin:6px 0 4px}
+#gymroot .surl span{padding:0 4px 0 12px;color:var(--gmute);font-size:.95rem;white-space:nowrap}
+#gymroot .surl input{border:0;border-radius:0;background:transparent;padding-left:0;flex:1;min-width:0;font-weight:700}
+#gymroot .gl2{display:block;margin:12px 0 0}
+#gymroot .gl2>span{display:block;font-size:.85rem;font-weight:600;color:var(--gsoft);margin-bottom:6px}
+#gymroot .sbig{display:block;margin:6px 0 4px;font:700 clamp(1.2rem,5.4vw,1.6rem)/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--gtext);text-decoration:none;word-break:break-all}
+#gymroot .sbig b{color:var(--gold)}
+#gymroot .scard .gtwo{margin-top:10px}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -9751,7 +9760,7 @@ html.app-gym .kg2-ind{display:none!important}
     h += '<div class="gdw-h">'+(g.logo?'<img class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name)+'</b><small>Gym manager</small></div><button type="button" class="giconb sm" data-g="drawer" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
     h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+'</div>';
     h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
-    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('join')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
+    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('site')+mi('join')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
     h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i" data-g="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>';
     return h+'</aside></div>';
   }
@@ -10545,6 +10554,7 @@ html.app-gym .kg2-ind{display:none!important}
     if(risk) rows.push(row('rep','M4 20V10M10 20V4M16 20v-7',risk+' may stop coming','No visit in 10 or more days'));
     if(G.gym.code && G.joinN) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4',G.joinN+' join request'+(G.joinN===1?'':'s'),'People who used your gym code'));
     else if(!G.gym.code) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4','Get your gym code','Members join your gym with one code'));
+    if(G.gym.code && !G.gym.site) rows.push(row('site','M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18','Get your gym website','kdnfitness.com/yourgym with plans and photos'));
     if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) rows.push(row('backup','M12 4v11M7 11l5 5 5-5M5 20h14','Back up your data',G.lastBackup?'Last backup '+gDiff(gToday(),gD(G.lastBackup))+' days ago':'No backup saved yet'));
     if(typeof jLoad==='function' && G.gym.code) jLoad(false);
     var st = function(nm,l,t,cls){ return '<button type="button" class="gst '+(cls||'')+'" data-g="tab" data-t="'+t+'"><b>'+nm+'</b><span>'+l+'</span></button>'; };
@@ -11630,6 +11640,7 @@ html.app-gym .kg2-ind{display:none!important}
   /* --- More menu and Home additions --- */
   function zMoreItems(){
     return [
+      ['site','Gym website',(G.gym.site?'kdnfitness.com/'+G.gym.site:'Your own page with plans, photos and a trial form'),'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
       ['join','Gym code and join requests',(G.gym.code?G.gym.code+(G.joinN?' · '+G.joinN+' waiting':''):'Let members and trainers join with a code'),'M4 7h16v10H4zM8 11h2M12 11h4M8 14h8'],
       ['rep','Reports','Income, retention, busy hours, trainers','M4 20V10M10 20V4M16 20v-7M22 20H2'],
       ['cls','Class schedule','Batches, bookings, waitlist','M4 5h16v15H4zM4 9h16M8 3v4M16 3v4'],
@@ -11643,7 +11654,7 @@ html.app-gym .kg2-ind{display:none!important}
       ['kiosk','Self check-in kiosk','Members check in on a tablet','M7 3h10v18H7zM11 18h2']
     ];
   }
-  var ZGRP = [['Front desk',['att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
+  var ZGRP = [['Front desk',['att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['site','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
   function zMoreHtml(items){
     var by = {}, used = {}; items.forEach(function(x){ by[x[0]] = x; });
     var btn = function(x){ used[x[0]] = 1; return '<button type="button" class="gmk2" data-g="tab" data-t="'+x[0]+'"><span class="gmk"><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><i>›</i></button>'; };
@@ -12044,7 +12055,7 @@ html.app-gym .kg2-ind{display:none!important}
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {join:zJoinHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {join:zJoinHtml,site:zSiteHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zKioskEntry(){ gS.x.zk = {v:'',msg:'',ok:null,exit:false,pin:''}; gS.tab = 'att'; setTimeout(function(){ gS.ov = {type:'x',page:'z-kiosk',id:''}; gRender(); },0); return gAttHtml(); }
 
   /* --- overlays, save and delete --- */
@@ -12114,6 +12125,7 @@ html.app-gym .kg2-ind{display:none!important}
   /* --- actions (all start with "x-z") --- */
   function zAct(a,b,id,v){
     if(jAct(a,b,id)) return true;
+    if(sAct(a,b)) return true;
     if(a.indexOf('x-z')!==0) return false;
     var today = gK(gToday()), k, c, p;
     if(a==='x-zday'){ gS.x.zd = v; gRender(); return true; }
@@ -12289,6 +12301,81 @@ html.app-gym .kg2-ind{display:none!important}
       var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0;
       return true;
     }
+    return true;
+  }
+  /* ==== Gym website ====
+     Each gym can have its own page at kdnfitness.com/<name> (plans, photos, timings, trainers, a free-trial form)
+     and edit it at kdnfitness.com/<name>admin with a password set here. Ownership is proved with the gym code's
+     secret key that stays on this device. ==== */
+  var SAPI = (window.Capacitor || !/^https?:$/.test(location.protocol) ? 'https://kdnfitness.com' : '') + '/api/public/gympage';
+  var SST = {slug:undefined, busy:false, err:'', at:0};
+  function sPost(body){ return fetch(SAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+  function sUrl(adm){ return 'https://kdnfitness.com/'+SST.slug+(adm?'admin':''); }
+  function sSuggest(){ return String((G.gym && G.gym.name) || 'mygym').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,30) || 'mygym'; }
+  function sLoad(force){
+    if(!G.gym.code || SST.busy) return;
+    if(!force && SST.slug!==undefined && Date.now()-SST.at < 60000) return;
+    SST.busy = true;
+    sPost({a:'info',code:G.gym.code,key:jKey()}).then(function(r){
+      SST.busy = false; SST.at = Date.now();
+      if(r.ok){ SST.slug = r.slug||null; SST.err = ''; if(r.slug && G.gym.site!==r.slug){ G.gym.site = r.slug; gSave(); } }
+      else SST.err = r.error||'Could not load your website.';
+      if(gS.tab==='site') gKeep(gRender);
+    }).catch(function(){ SST.busy = false; SST.err = 'No internet. Connect to manage your website.'; if(gS.tab==='site') gKeep(gRender); });
+  }
+  function sPassFields(){
+    return '<label class="gl2"><span>Editor password</span><input class="gin" id="s-pw" type="password" autocomplete="new-password" maxlength="64" placeholder="At least 6 characters"></label>'+
+      '<label class="gl2"><span>Type it again</span><input class="gin" id="s-pw2" type="password" autocomplete="new-password" maxlength="64"></label>';
+  }
+  function zSiteHtml(){
+    var h = '<div class="ghead2"><h3>Gym website</h3><p>Your own page on the internet with your plans, photos, timings and trainers. People can WhatsApp you, call you or book a free trial from it.</p></div>';
+    if(!G.gym.code){
+      return h+'<div class="gcard dark"><h4>First, get your gym code</h4><p class="ghint">Your website is linked to your gym code. It takes one tap.</p><button type="button" class="gbtn gold wide" data-g="tab" data-t="join">Get my gym code</button></div>';
+    }
+    sLoad(false);
+    if(SST.err) h += '<div class="gwarn">'+esc(SST.err)+'</div>';
+    if(SST.slug===undefined) return h+'<div class="gcard dark"><p class="ghint">Loading…</p></div>';
+    if(!SST.slug){
+      var sg = gS.x.ssug || (gS.x.ssug = sSuggest());
+      h += '<div class="gcard dark scard"><small class="jlbl">Your website address</small><div class="surl"><span>kdnfitness.com/</span><input class="gin" id="s-slug" maxlength="30" value="'+esc(sg)+'" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Website name"></div>'+
+        '<p class="ghint">Small letters and numbers, for example rockongym. You can change it later.</p>'+sPassFields()+
+        '<p class="ghint">You will use this password to edit your website at kdnfitness.com/<b>yourname</b>admin.</p>'+
+        '<button type="button" class="gbtn gold wide" data-g="x-screate">Create my website</button></div>';
+      h += '<div class="gcard dark"><h4>What you get</h4><ol class="jsteps"><li>A fast, good-looking page at kdnfitness.com/yourgym.</li><li>Your plans and prices, photos, trainers, timings and map.</li><li>WhatsApp, Call and Free trial buttons. Trial requests come here, under Gym code and join requests.</li><li>Edit it any time from your phone or computer.</li></ol></div>';
+      return h;
+    }
+    var link = sUrl(false), msg = 'See '+G.gym.name+' online: '+link;
+    h += '<div class="gcard dark scard"><small class="jlbl">Your website is live</small><a class="sbig" href="'+link+'" target="_blank" rel="noopener">kdnfitness.com/<b>'+esc(SST.slug)+'</b></a>';
+    h += '<div class="jqr">'+(typeof qrMake==='function' && qrMake(link,'M')?qrSvg(link,{label:'QR code for '+G.gym.name+' website'}):'')+'</div>';
+    h += '<div class="gtwo"><a class="gbtn gold" href="'+sUrl(true)+'" target="_blank" rel="noopener">Edit website</a><a class="gbtn ghost" href="'+link+'" target="_blank" rel="noopener">Open website</a></div>';
+    h += '<div class="gtwo"><a class="gbtn ghost" href="'+gWa('',msg)+'" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="gbtn ghost" data-g="x-scopy">Copy link</button></div>';
+    h += '<p class="ghint">To edit, open kdnfitness.com/'+esc(SST.slug)+'admin on any phone or computer and log in with your editor password.</p></div>';
+    h += '<div class="gcard dark"><details class="jedit"><summary>Set a new editor password</summary>'+sPassFields()+'<button type="button" class="gbtn ghost wide" data-g="x-spass">Save new password</button><p class="ghint">Anyone logged in to the editor is signed out.</p></details>';
+    h += '<details class="jedit"><summary>Change website address</summary><div class="surl"><span>kdnfitness.com/</span><input class="gin" id="s-slug" maxlength="30" value="'+esc(SST.slug)+'" autocapitalize="none" spellcheck="false" aria-label="Website name"></div><button type="button" class="gbtn ghost wide" data-g="x-sren">Save new address</button><p class="ghint">The old address stops working. Update links you have shared.</p></details></div>';
+    return h;
+  }
+  function sPw(){
+    var a = $('s-pw'), b = $('s-pw2'), p = a ? a.value : '';
+    if(p.length < 6){ toast('Use a password of at least 6 characters.'); if(a) a.focus(); return null; }
+    if(!b || b.value !== p){ toast('The two passwords do not match.'); if(b) b.focus(); return null; }
+    return p;
+  }
+  function sAct(a,b){
+    if(a.indexOf('x-s')!==0 || ['x-screate','x-spass','x-sren','x-scopy'].indexOf(a)<0) return false;
+    if(a==='x-scopy'){ kCopy(sUrl(false)); return true; }
+    var slug = $('s-slug') ? String($('s-slug').value).toLowerCase().trim().replace(/[^a-z0-9-]/g,'') : SST.slug, pw = null;
+    if(a==='x-screate' || a==='x-spass'){ pw = sPw(); if(!pw) return true; }
+    if((a==='x-screate' || a==='x-sren') && (slug.length < 3)){ toast('Use at least 3 letters or numbers.'); return true; }
+    var body = a==='x-spass' ? {a:'setpass',code:G.gym.code,key:jKey(),password:pw} :
+      {a:'create',code:G.gym.code,key:jKey(),slug:slug,password:pw||'',name:G.gym.name||'',city:String(G.gym.address||'').split(',').pop().trim().slice(0,60),phone:G.gym.phone||'',address:G.gym.address||''};
+    b.disabled = true;
+    sPost(body).then(function(r){
+      b.disabled = false;
+      if(!r.ok){ toast(r.error||'Could not save.'); return; }
+      if(a==='x-spass') toast('New password saved.');
+      else { SST.slug = r.slug; G.gym.site = r.slug; gSave(); toast(a==='x-screate' ? 'Your website is live at kdnfitness.com/'+r.slug : 'New address saved.'); }
+      gRender();
+    }).catch(function(){ b.disabled = false; toast('No internet. Connect and try again.'); });
     return true;
   }
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */

@@ -73,3 +73,8 @@ CREATE TABLE IF NOT EXISTS settings (
 CREATE TABLE IF NOT EXISTS ai_use ( day TEXT NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, who) );
 -- Anonymous visit counts per day (no IP or personal data stored)
 CREATE TABLE IF NOT EXISTS visits ( day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind) );
+
+-- Gym website pages: kdnfitness.com/<slug> (public) and /<slug>admin (owner editor)
+CREATE TABLE IF NOT EXISTS gym_pages ( slug TEXT PRIMARY KEY, code TEXT NOT NULL, data TEXT NOT NULL, pass_hash TEXT, pass_salt TEXT, tok_secret TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_gym_pages_code ON gym_pages(code);
+CREATE TABLE IF NOT EXISTS gym_photos ( slug TEXT NOT NULL, k TEXT NOT NULL, type TEXT NOT NULL, data BLOB NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (slug, k) );

@@ -1,5 +1,7 @@
 {
   "version": 1,
-  "include": ["/api/*", "/admin/api/*"],
-  "exclude": []
+  "include": ["/*"],
+  "exclude": ["/", "/index.html", "/assets/*", "/blog/*", "/app/*", "/desktop/*", "/db/*", "/src/*", "/tools/*", "/email-worker/*",
+    "/gym", "/join", "/calculators", "/contact", "/refer", "/refund", "/terms", "/privacy", "/delete-account",
+    "/*.html", "/*.js", "/*.css", "/*.png", "/*.jpg", "/*.webp", "/*.svg", "/*.ico", "/*.xml", "/*.txt", "/*.json", "/*.md", "/*.webmanifest"]
 }

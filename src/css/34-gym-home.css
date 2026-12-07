@@ -105,3 +105,12 @@ html{scroll-behavior:auto}
 .kg2-ind b{color:#E9C05A;font-weight:700}
 .kg2-ind i{font-style:normal;color:#E9C05A}
 html.app-gym .kg2-ind{display:none!important}
+/* Gym website section */
+#gymroot .surl{display:flex;align-items:center;border:1px solid var(--gline2);border-radius:12px;overflow:hidden;background:var(--gbg0);margin:6px 0 4px}
+#gymroot .surl span{padding:0 4px 0 12px;color:var(--gmute);font-size:.95rem;white-space:nowrap}
+#gymroot .surl input{border:0;border-radius:0;background:transparent;padding-left:0;flex:1;min-width:0;font-weight:700}
+#gymroot .gl2{display:block;margin:12px 0 0}
+#gymroot .gl2>span{display:block;font-size:.85rem;font-weight:600;color:var(--gsoft);margin-bottom:6px}
+#gymroot .sbig{display:block;margin:6px 0 4px;font:700 clamp(1.2rem,5.4vw,1.6rem)/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--gtext);text-decoration:none;word-break:break-all}
+#gymroot .sbig b{color:var(--gold)}
+#gymroot .scard .gtwo{margin-top:10px}

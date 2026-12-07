@@ -238,7 +238,10 @@ const SCHEMA = [
   "CREATE TABLE IF NOT EXISTS visits ( day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind) )",
   "CREATE TABLE IF NOT EXISTS gym_codes ( code TEXT PRIMARY KEY, name TEXT NOT NULL, city TEXT, key_hash TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL )",
   "CREATE TABLE IF NOT EXISTS gym_requests ( id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL, mobile TEXT NOT NULL, note TEXT, created_at INTEGER NOT NULL )",
-  "CREATE INDEX IF NOT EXISTS idx_gym_requests_code ON gym_requests(code, created_at)"
+  "CREATE INDEX IF NOT EXISTS idx_gym_requests_code ON gym_requests(code, created_at)",
+  "CREATE TABLE IF NOT EXISTS gym_pages ( slug TEXT PRIMARY KEY, code TEXT NOT NULL, data TEXT NOT NULL, pass_hash TEXT, pass_salt TEXT, tok_secret TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL )",
+  "CREATE UNIQUE INDEX IF NOT EXISTS idx_gym_pages_code ON gym_pages(code)",
+  "CREATE TABLE IF NOT EXISTS gym_photos ( slug TEXT NOT NULL, k TEXT NOT NULL, type TEXT NOT NULL, data BLOB NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (slug, k) )"
 ];
 let schemaReady = null;
 export function ensureSchema(db) {
