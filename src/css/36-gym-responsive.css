@@ -1,0 +1,106 @@
+/* ===== Gym Manager: fits every screen. PIN page with the whole cover photo, info beside it; dashboard grid ===== */
+
+/* ---------- PIN page with a cover photo ---------- */
+.glogin.lock.v2{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;background:#08080a;overflow:hidden;isolation:isolate}
+.glogin.lock.v2::before{content:"";position:fixed;inset:-60px;z-index:-1;background:var(--bg) center/cover no-repeat;filter:blur(34px) brightness(.38) saturate(1.15);transform:translateZ(0)}
+.glk-photo{position:relative;flex:none;display:flex;align-items:center;justify-content:center;padding:14px 14px 0}
+.glk-photo img{display:block;width:100%;height:auto;max-height:44vh;max-height:44dvh;object-fit:contain;border-radius:20px;box-shadow:0 18px 50px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);animation:glkIn .6s cubic-bezier(.2,.8,.2,1) backwards}
+.glk.glk-side{min-height:0;flex:1;justify-content:flex-start;gap:16px;padding:18px 20px max(18px,env(safe-area-inset-bottom));max-width:560px}
+.glk-side .glk-clock{flex-direction:row;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.glk-side .glk-clock b{font-size:clamp(1.9rem,8vw,2.6rem)}
+.glk-side .glk-brand{gap:6px}
+.glk-side .gl-logo.xl{width:clamp(72px,20vw,96px);height:clamp(72px,20vw,96px);font-size:2.4rem}
+.glk-side .glk-brand h1{font-size:clamp(1.6rem,7vw,2.4rem)}
+.glk-side .glk-brand p{font-size:clamp(.92rem,3.6vw,1.05rem)}
+.glk-side .glk-pin{margin-top:auto}
+.glk-side .glk-links{padding-bottom:4px}
+@keyframes glkIn{from{opacity:0;transform:scale(.97) translateY(8px)}to{opacity:1;transform:none}}
+
+/* wide screens and phones turned sideways: details on the left, the whole photo on the right */
+@media (min-width:900px),(orientation:landscape) and (min-width:640px){
+  .glogin.lock.v2{flex-direction:row}
+  .glk.glk-side{order:-1;flex:none;width:clamp(320px,34vw,460px);max-width:none;margin:0;min-height:100vh;min-height:100dvh;justify-content:space-between;gap:18px;padding:clamp(22px,5vh,48px) clamp(22px,3vw,40px);background:linear-gradient(180deg,rgba(12,12,14,.72),rgba(8,8,10,.86));-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-right:1px solid rgba(255,255,255,.08);box-shadow:20px 0 60px -30px rgba(0,0,0,.8)}
+  .glk-side .glk-clock{flex-direction:column;gap:2px}
+  .glk-side .glk-clock b{font-size:clamp(2.4rem,4.4vw,3.6rem)}
+  .glk-side .gl-logo.xl{width:clamp(84px,8vw,116px);height:clamp(84px,8vw,116px)}
+  .glk-side .glk-brand h1{font-size:clamp(1.8rem,2.8vw,2.6rem)}
+  .glk-side .glk-brand p{font-size:clamp(.95rem,1.2vw,1.1rem)}
+  .glk-side .glk-pin{margin-top:0}
+  .glk-side .glk-f{width:min(340px,100%)}
+  .glk-photo{flex:1;min-width:0;height:100vh;height:100dvh;padding:clamp(18px,3vw,48px)}
+  .glk-photo img{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:26px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .glk.glk-side{gap:10px;padding:14px 18px;overflow-y:auto}
+  .glk-side .glk-clock b{font-size:2rem}
+  .glk-side .gl-logo.xl{width:64px;height:64px;font-size:1.8rem}
+  .glk-side .glk-brand h1{font-size:1.5rem}
+  .glk-side .glk-f input{height:50px}
+  .glk-side .glk-go{width:40px;height:40px}
+}
+@media (max-width:899px) and (orientation:portrait) and (max-height:700px){
+  .glk-photo img{max-height:34vh;max-height:34dvh}
+  .glk.glk-side{gap:10px;padding-top:12px}
+  .glk-side .gl-logo.xl{width:64px;height:64px}
+}
+
+/* ---------- Dashboard header: whole cover photo, gym details under it (beside it on desktop) ---------- */
+.gtop.hasbg.v2{background-image:none!important;display:block;aspect-ratio:auto;max-height:none;min-height:0;height:auto;background:var(--gbg0,#0b0b0d);overflow:hidden}
+.gtop.hasbg.v2::before{display:none}
+.gtop.v2 .gcov{position:relative;overflow:hidden;background:#050506;isolation:isolate}
+.gtop.v2 .gcov::before{content:"";position:absolute;inset:-30px;z-index:-1;background:var(--bg) center/cover no-repeat;filter:blur(26px) brightness(.5)}
+.gtop.v2 .gcov img{display:block;width:100%;height:auto;max-height:min(40vh,360px);object-fit:contain;margin:0 auto}
+.gtop.hasbg.v2 .gtin{position:relative;left:auto;right:auto;bottom:auto;padding:12px 14px 14px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 8%,var(--gbg0,#0b0b0d)),var(--gbg0,#0b0b0d))}
+.gtop.v2 .gbrand h1{color:var(--gtext,#fff);white-space:normal;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gtop.v2 .gbrand p{color:var(--gsoft)}
+.gtop .gbrand p.gph{display:none}
+.gtop.v2 .gl-logo.sm{width:54px;height:54px;flex:none}
+
+/* ---------- Home: one column on phones, two on big screens ---------- */
+.ghome{display:flex;flex-direction:column;gap:14px}
+.ghome>.gstats{padding:0}
+.ghome>.gsec{margin:0}
+@media (max-width:380px){
+  .ghero{padding:16px}
+  .ghero h2{font-size:1.25rem}
+  .gstats .gst span{font-size:.58rem;letter-spacing:.04em}
+  .gqa small{font-size:.72rem}
+}
+@media (min-width:700px) and (max-width:1023px){
+  .gtop.v2 .gcov img{max-height:min(38vh,380px)}
+  .gtop.hasbg.v2 .gtin{padding:14px 20px 16px}
+  .gtop.v2 .gbrand h1{font-size:1.45rem}
+  .gtop .gbrand p.gph{display:block}
+  .ghome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ghome>.ghero,.ghome>.gstats,.ghome>.gall{grid-column:1/-1}
+}
+@media (min-width:1024px){
+  .gtop.hasbg.v2{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.5fr);align-items:stretch;width:auto;box-sizing:border-box;margin:18px 16px 0;border-radius:28px;border:1px solid var(--gline);box-shadow:0 24px 60px -30px rgba(0,0,0,.7)}
+  .gtop.hasbg.v2::after{display:none}
+  .gtop.v2 .gcov{order:2;display:flex;align-items:center;justify-content:center;min-height:260px;padding:16px}
+  .gtop.v2 .gcov img{width:auto;max-width:100%;max-height:340px;border-radius:18px;box-shadow:0 14px 40px -12px rgba(0,0,0,.8)}
+  .gtop.hasbg.v2 .gtin{order:1;align-self:stretch;height:auto;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;align-items:start;gap:16px;padding:22px 24px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 12%,var(--gbg0,#0b0b0d)),var(--gbg0,#0b0b0d) 70%)}
+  .gtop.hasbg.v2 .gtin .gmenu{grid-column:1;grid-row:1}
+  .gtop.hasbg.v2 .gtin .gtb{grid-column:2;grid-row:1;justify-self:end}
+  .gtop.hasbg.v2 .gtin .gbrand{grid-column:1/-1;grid-row:2;flex-direction:column;align-items:flex-start;align-self:center;gap:14px}
+  .gtop.v2 .gl-logo.sm{width:84px;height:84px;border-width:3px}
+  .gtop.v2 .gbrand h1{font-size:clamp(1.7rem,2.3vw,2.4rem);-webkit-line-clamp:3}
+  .gtop.v2 .gbrand p{white-space:normal;font-size:.98rem;margin-top:4px}
+  .gtop .gbrand p.gph{display:block;color:var(--gold);font-weight:700;letter-spacing:.03em}
+  .ghome{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:start}
+  .ghome>.ghero{grid-column:1;grid-row:1;min-height:100%;box-sizing:border-box}
+  .ghome>.gstats{grid-column:2;grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-self:stretch}
+  .ghome>.gstats .gst{min-height:84px;justify-content:center}
+  .ghome>.gsec-td{grid-column:1;grid-row:2}
+  .ghome>.gsec-qa{grid-column:2;grid-row:2}
+  .ghome>.gsec-qa .gqa{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ghome>.gsec-qa .gqa button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px;border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);border-radius:16px;background:color-mix(in srgb,var(--gold) 4%,transparent);transition:transform .25s,border-color .25s,background .25s}
+  .ghome>.gsec-qa .gqa button:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--gold) 50%,transparent);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+  .ghome>.gall{grid-column:2;grid-row:3;margin:0}
+  .gbody{padding:16px 16px 32px}
+}
+@media (min-width:1600px){
+  .gdash{max-width:1440px}
+  .gtop.v2 .gcov img{max-height:400px}
+}
+@media (prefers-reduced-motion:reduce){.glk-photo img{animation:none}}
