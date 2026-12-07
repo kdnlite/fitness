@@ -4629,6 +4629,41 @@ body.gcam-maxed{overflow:hidden}
 .gcams.m-grid:not(.zoom):not(.n1){gap:1px;background:linear-gradient(135deg,#F3D98B 0%,#C9A24B 30%,#8F6A22 55%,#E9C05A 80%,#B8862E 100%)}
 @media (-webkit-min-device-pixel-ratio:2),(min-resolution:2dppx){.gcams.m-grid:not(.zoom):not(.n1){gap:1.5px}}
 .gcams.max .gcam-hit{cursor:zoom-out}
+
+/* ---------- PIN page: time centred, CCTV switch on its left, date under the profile photo ---------- */
+.glk-top{position:relative;width:100%;display:flex;align-items:center;justify-content:center;min-height:48px}
+.glk-clock.solo{display:flex;justify-content:center;margin:0}
+.glk-clock.solo b{font-size:clamp(2rem,8.5vw,2.7rem)}
+.glk-date{display:block;margin-top:6px;font-size:clamp(.88rem,3.6vw,1rem);font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.78)}
+.glk-cctv{position:absolute;left:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 8px 0 10px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:rgba(255,255,255,.78);font:800 .68rem/1 var(--font-body,system-ui);letter-spacing:.12em;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.glk-cctv svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.glk-cctv i{position:relative;width:30px;height:18px;border-radius:99px;background:rgba(255,255,255,.18);transition:background .25s}
+.glk-cctv i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.glk-cctv.on{border-color:color-mix(in srgb,var(--gold) 60%,transparent);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
+.glk-cctv.on i{background:var(--gold)}
+.glk-cctv.on i::after{transform:translateX(12px)}
+.glk-cctv.on svg{animation:gcctvBlink 2s infinite}
+@keyframes gcctvBlink{0%,100%{opacity:1}50%{opacity:.55}}
+@media (max-width:380px){.glk-cctv span{display:none}.glk-cctv{padding:0 6px 0 8px}}
+/* cameras switched off and no cover photo: the gym's logo and name fill the frame */
+.glk-nocov{width:100%;height:100%;min-height:200px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(80% 70% at 50% 40%,color-mix(in srgb,var(--gold) 16%,#101012),#060607 80%);border:1px solid rgba(255,255,255,.08)}
+.glk-nocov img,.glk-nocov span{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.glk-nocov span{display:grid;place-items:center;background:#111;color:var(--gold);font:800 2.4rem var(--font-display,system-ui)}
+.glk-nocov b{font:800 1.4rem var(--font-display,system-ui);color:#fff}
+@media (min-width:900px),(orientation:landscape) and (min-width:640px){.glk-nocov{width:min(100%,900px);height:auto;aspect-ratio:16/9;border-radius:26px}}
+@media (max-width:899px) and (orientation:portrait) and (max-height:700px){.glk-clock.solo b{font-size:1.6rem}.glk-top{min-height:40px}.glk-cctv{height:32px}}
+/* the photo/camera frame gives up height when the screen is short, so time, logo, details and PIN always fit */
+@media (max-width:899px) and (orientation:portrait){
+  .glogin.lock.v2 .glk-photo{height:clamp(170px,calc(100vh - 470px),46vh);height:clamp(170px,calc(100dvh - 470px),46dvh)}
+  .glogin.lock.v2 .glk.glk-side{justify-content:center}
+}
+@media (max-width:899px) and (orientation:portrait) and (max-height:700px){
+  .glogin.lock.v2 .glk-photo{height:clamp(150px,calc(100vh - 400px),40vh);height:clamp(150px,calc(100dvh - 400px),40dvh)}
+}
+.glogin.lock.v2.nocov::before{background:radial-gradient(80% 60% at 50% 30%,color-mix(in srgb,var(--gold) 18%,#08080a),#08080a 70%);filter:none}
+.glogin.lock.v2 .glk-photo .glk-nocov img{width:clamp(64px,22%,110px);height:auto;aspect-ratio:1;max-height:none;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 16%,transparent);background:#111}
+.glogin.lock.v2 .glk-photo .glk-nocov{box-sizing:border-box;padding:16px;overflow:hidden}
+.glk-nocov b{text-align:center;line-height:1.15}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -10189,7 +10224,9 @@ body.gcam-maxed{overflow:hidden}
   /* --- live cameras as the cover (up to 6): grid, one camera, or rotating every 30 seconds --- */
   var GCAMMAX = 6, GROT = 30000;
   function gCams(g){ var l = Array.isArray(g && g.cams) ? g.cams.filter(function(c){ return c && c.u; }) : []; if(!l.length && g && g.cam) l = [{u:g.cam,n:''}]; return l.slice(0,GCAMMAX); }
-  function gCamOn(g){ return !!(g && g.cover==='cam' && gCams(g).length); }
+  function gCamPref(g){ var v = null; try{ v = localStorage.getItem('kdn.gym.camon'); }catch(e){} return v==null ? g.cover==='cam' : v==='1'; }
+  function gCamOn(g){ return !!(g && gCams(g).length && gCamPref(g)); }
+  function gCamSwitch(on){ try{ localStorage.setItem('kdn.gym.camon',on?'1':'0'); }catch(e){} gRender(); }
   function gCamKind(u){
     if(/(^|\.)youtu(\.be|be\.com)\//i.test(u.replace(/^https?:\/\/(www\.|m\.)?/i,''))) return 'yt';
     if(/\.m3u8(\?|#|$)/i.test(u)) return 'hls';
@@ -10371,9 +10408,12 @@ body.gcam-maxed{overflow:hidden}
        clock, gym details and PIN sit beside it on wide screens, below it on phones. */
     var h = gCamOn(g) ? '<div class="glogin lock v2 cam"'+gBg(g.bg)+'><div class="glk-photo">'+gCamHtml(g)+'</div><div class="glk glk-side">'
           : g.bg ? '<div class="glogin lock v2"'+gBg(g.bg)+'><div class="glk-photo"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div><div class="glk glk-side">'
+          : gCams(g).length ? '<div class="glogin lock v2 nocov"><div class="glk-photo"><div class="glk-nocov">'+(g.logo?'<img src="'+g.logo+'" alt="">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<b>'+esc(g.name)+'</b></div></div><div class="glk glk-side">'
                  : '<div class="glogin lock"><div class="gshade lk"></div><div class="glk">';
-    h += '<div class="glk-clock"><b id="glk-time">'+gClockTxt(d)+'</b><span id="glk-date">'+d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+'</span></div>';
-    h += '<div class="glk-brand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<h1>'+esc(g.name)+'</h1>';
+    var dTxt = d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}), camSw = gCams(g).length ? gCamOn(g) : null;
+    if(camSw!==null) h += '<div class="glk-top"><button type="button" class="glk-cctv'+(camSw?' on':'')+'" data-g="cctv" role="switch" aria-checked="'+camSw+'" aria-label="CCTV '+(camSw?'on':'off')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1"/></svg><span>CCTV</span><i></i></button><div class="glk-clock solo"><b id="glk-time">'+gClockTxt(d)+'</b></div></div>';
+    else h += '<div class="glk-clock solo"><b id="glk-time">'+gClockTxt(d)+'</b></div>';
+    h += '<div class="glk-brand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<span class="glk-date" id="glk-date">'+dTxt+'</span><h1>'+esc(g.name)+'</h1>';
     if(g.phone) h += '<p class="glk-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'+esc(g.phone)+'</p>';
     if(g.address) h += '<p class="glk-ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(g.address)+'</p>';
     h += '</div>';
@@ -10627,12 +10667,13 @@ body.gcam-maxed{overflow:hidden}
     var camV = camsV.length ? camsV[0].u : '';
     if(err){ var el = $('gs-err'); el.textContent = err; el.hidden = false; return; }
     if(edit){
-      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV;
+      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV; try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
       if(p1){ gHash(p1,G.gym.salt,false,function(h){ G.gym.hash = h; gSave(); gS.view = 'dash'; gRender(); toast('Saved. Your PIN was changed.'); }); return; }
       gSave(); gS.view = 'dash'; gRender(); toast('Saved.'); return;
     }
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash(p1,salt,false,function(h){
+      try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
       G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
       gMig(); gSave(); gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.tmp = {}; gRender(); window.scrollTo(0,0); toast('Gym saved. Enter your PIN to log in.');
     });
@@ -10649,6 +10690,7 @@ body.gcam-maxed{overflow:hidden}
       if($('gr-in').value.trim().toUpperCase()!=='DELETE'){ toast('Type DELETE to confirm.'); return; }
       gWipe(); gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; gS.reset = false; gRender(); toast('Gym data erased.'); return;
     }
+    if(a==='cctv'){ gCamSwitch(!b.classList.contains('on')); return; }
     if(a.indexOf('cam-')===0 && gCamClick(a,b)) return;
     if(a==='cov'){ var cv = b.getAttribute('data-v'); gS.tmp.cover = cv; Array.prototype.forEach.call(b.parentNode.children,function(x){ var on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); }); var cf = document.querySelector('.gcamf'); if(cf){ cf.hidden = cv!=='cam'; if(cv==='cam'){ var ci = $('gs-cam0'); if(ci) ci.focus(); } } return; }
     if(gS.view!=='dash') return;

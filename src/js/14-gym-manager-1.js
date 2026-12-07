@@ -142,7 +142,9 @@
   /* --- live cameras as the cover (up to 6): grid, one camera, or rotating every 30 seconds --- */
   var GCAMMAX = 6, GROT = 30000;
   function gCams(g){ var l = Array.isArray(g && g.cams) ? g.cams.filter(function(c){ return c && c.u; }) : []; if(!l.length && g && g.cam) l = [{u:g.cam,n:''}]; return l.slice(0,GCAMMAX); }
-  function gCamOn(g){ return !!(g && g.cover==='cam' && gCams(g).length); }
+  function gCamPref(g){ var v = null; try{ v = localStorage.getItem('kdn.gym.camon'); }catch(e){} return v==null ? g.cover==='cam' : v==='1'; }
+  function gCamOn(g){ return !!(g && gCams(g).length && gCamPref(g)); }
+  function gCamSwitch(on){ try{ localStorage.setItem('kdn.gym.camon',on?'1':'0'); }catch(e){} gRender(); }
   function gCamKind(u){
     if(/(^|\.)youtu(\.be|be\.com)\//i.test(u.replace(/^https?:\/\/(www\.|m\.)?/i,''))) return 'yt';
     if(/\.m3u8(\?|#|$)/i.test(u)) return 'hls';
@@ -324,9 +326,12 @@
        clock, gym details and PIN sit beside it on wide screens, below it on phones. */
     var h = gCamOn(g) ? '<div class="glogin lock v2 cam"'+gBg(g.bg)+'><div class="glk-photo">'+gCamHtml(g)+'</div><div class="glk glk-side">'
           : g.bg ? '<div class="glogin lock v2"'+gBg(g.bg)+'><div class="glk-photo"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div><div class="glk glk-side">'
+          : gCams(g).length ? '<div class="glogin lock v2 nocov"><div class="glk-photo"><div class="glk-nocov">'+(g.logo?'<img src="'+g.logo+'" alt="">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<b>'+esc(g.name)+'</b></div></div><div class="glk glk-side">'
                  : '<div class="glogin lock"><div class="gshade lk"></div><div class="glk">';
-    h += '<div class="glk-clock"><b id="glk-time">'+gClockTxt(d)+'</b><span id="glk-date">'+d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+'</span></div>';
-    h += '<div class="glk-brand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<h1>'+esc(g.name)+'</h1>';
+    var dTxt = d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}), camSw = gCams(g).length ? gCamOn(g) : null;
+    if(camSw!==null) h += '<div class="glk-top"><button type="button" class="glk-cctv'+(camSw?' on':'')+'" data-g="cctv" role="switch" aria-checked="'+camSw+'" aria-label="CCTV '+(camSw?'on':'off')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1"/></svg><span>CCTV</span><i></i></button><div class="glk-clock solo"><b id="glk-time">'+gClockTxt(d)+'</b></div></div>';
+    else h += '<div class="glk-clock solo"><b id="glk-time">'+gClockTxt(d)+'</b></div>';
+    h += '<div class="glk-brand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<span class="glk-date" id="glk-date">'+dTxt+'</span><h1>'+esc(g.name)+'</h1>';
     if(g.phone) h += '<p class="glk-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'+esc(g.phone)+'</p>';
     if(g.address) h += '<p class="glk-ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(g.address)+'</p>';
     h += '</div>';
@@ -580,12 +585,13 @@
     var camV = camsV.length ? camsV[0].u : '';
     if(err){ var el = $('gs-err'); el.textContent = err; el.hidden = false; return; }
     if(edit){
-      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV;
+      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV; try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
       if(p1){ gHash(p1,G.gym.salt,false,function(h){ G.gym.hash = h; gSave(); gS.view = 'dash'; gRender(); toast('Saved. Your PIN was changed.'); }); return; }
       gSave(); gS.view = 'dash'; gRender(); toast('Saved.'); return;
     }
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash(p1,salt,false,function(h){
+      try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
       G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
       gMig(); gSave(); gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.tmp = {}; gRender(); window.scrollTo(0,0); toast('Gym saved. Enter your PIN to log in.');
     });
@@ -602,6 +608,7 @@
       if($('gr-in').value.trim().toUpperCase()!=='DELETE'){ toast('Type DELETE to confirm.'); return; }
       gWipe(); gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; gS.reset = false; gRender(); toast('Gym data erased.'); return;
     }
+    if(a==='cctv'){ gCamSwitch(!b.classList.contains('on')); return; }
     if(a.indexOf('cam-')===0 && gCamClick(a,b)) return;
     if(a==='cov'){ var cv = b.getAttribute('data-v'); gS.tmp.cover = cv; Array.prototype.forEach.call(b.parentNode.children,function(x){ var on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); }); var cf = document.querySelector('.gcamf'); if(cf){ cf.hidden = cv!=='cam'; if(cv==='cam'){ var ci = $('gs-cam0'); if(ci) ci.focus(); } } return; }
     if(gS.view!=='dash') return;
