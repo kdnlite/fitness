@@ -292,3 +292,37 @@ body.gcam-maxed{overflow:hidden}
 .glogin.lock.v2 .glk-photo .glk-nocov img{width:clamp(64px,22%,110px);height:auto;aspect-ratio:1;max-height:none;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 16%,transparent);background:#111}
 .glogin.lock.v2 .glk-photo .glk-nocov{box-sizing:border-box;padding:16px;overflow:hidden}
 .glk-nocov b{text-align:center;line-height:1.15}
+
+/* ---------- PIN page v3: [CCTV]  ……  time/date on the right; big profile photo; phone · GYM NAME · address ---------- */
+.glk-top{justify-content:flex-end;min-height:56px}
+.glk-top .glk-cctv{left:0}
+.glk-top .glk-clock.solo{flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.glk-top .glk-clock.solo b{line-height:1}
+.glk-top .glk-date{margin:0;font-size:clamp(.78rem,3.2vw,.92rem);font-weight:600;color:rgba(255,255,255,.72)}
+.glk-top:not(:has(.glk-cctv)) {justify-content:center}
+.glk-top:not(:has(.glk-cctv)) .glk-clock.solo{align-items:center;text-align:center}
+.glk-brand.v3{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.glk-brand.v3 .gl-logo.xl{width:clamp(96px,30vw,132px)!important;height:clamp(96px,30vw,132px)!important;border-width:3px;box-shadow:0 0 0 7px color-mix(in srgb,var(--gold) 16%,transparent),0 16px 40px -10px rgba(0,0,0,.7)}
+.glk-info{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"ph nm ad";align-items:center;gap:10px}
+.glk-info h1{grid-area:nm;margin:0!important;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.15rem,5.4vw,1.7rem)!important;line-height:1.1;text-align:center;max-width:52vw;overflow-wrap:anywhere}
+.glk-info .glk-ph{grid-area:ph;justify-self:start;text-align:left}
+.glk-info .glk-ad{grid-area:ad;justify-self:end;text-align:right}
+.glk-info p{margin:0;display:flex;align-items:center;gap:5px;font-size:clamp(.74rem,3.1vw,.88rem)!important;line-height:1.25;color:rgba(255,255,255,.82);min-width:0}
+.glk-info p svg{flex:none;width:15px;height:15px}
+.glk-info .glk-ad{flex-direction:row-reverse}
+.glk-info .glk-ph.none{visibility:hidden}
+@media (max-width:899px) and (orientation:portrait) and (max-height:700px){
+  .glk-brand.v3 .gl-logo.xl{width:76px!important;height:76px!important}
+  .glk-brand.v3{gap:8px}
+}
+@media (min-width:900px),(orientation:landscape) and (min-width:640px){
+  .glk-info h1{max-width:none}
+}
+.glk-info{grid-template-columns:auto minmax(0,1fr) minmax(0,30%);gap:8px}
+.glk-info h1{max-width:none;font-size:clamp(1.05rem,5vw,1.6rem)!important}
+.glk-info .glk-ph{white-space:nowrap}
+.glk-info .glk-ad span,.glk-info .glk-ad{overflow:hidden}
+.glk-info .glk-ad{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.glk-info .glk-ad svg{display:none}
+.glk-info .glk-ad::before{content:"";display:inline-block;width:12px;height:12px;margin-right:4px;vertical-align:-1px;background:var(--gold);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:380px){.glk-info p{font-size:.7rem!important}.glk-info h1{font-size:1rem!important}.glk-info p svg{width:13px;height:13px}}

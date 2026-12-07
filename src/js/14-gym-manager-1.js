@@ -329,12 +329,15 @@
           : gCams(g).length ? '<div class="glogin lock v2 nocov"><div class="glk-photo"><div class="glk-nocov">'+(g.logo?'<img src="'+g.logo+'" alt="">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<b>'+esc(g.name)+'</b></div></div><div class="glk glk-side">'
                  : '<div class="glogin lock"><div class="gshade lk"></div><div class="glk">';
     var dTxt = d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}), camSw = gCams(g).length ? gCamOn(g) : null;
-    if(camSw!==null) h += '<div class="glk-top"><button type="button" class="glk-cctv'+(camSw?' on':'')+'" data-g="cctv" role="switch" aria-checked="'+camSw+'" aria-label="CCTV '+(camSw?'on':'off')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1"/></svg><span>CCTV</span><i></i></button><div class="glk-clock solo"><b id="glk-time">'+gClockTxt(d)+'</b></div></div>';
-    else h += '<div class="glk-clock solo"><b id="glk-time">'+gClockTxt(d)+'</b></div>';
-    h += '<div class="glk-brand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<span class="glk-date" id="glk-date">'+dTxt+'</span><h1>'+esc(g.name)+'</h1>';
+    var clk = '<div class="glk-clock solo"><b id="glk-time">'+gClockTxt(d)+'</b><span class="glk-date" id="glk-date">'+dTxt+'</span></div>';
+    if(camSw!==null) h += '<div class="glk-top"><button type="button" class="glk-cctv'+(camSw?' on':'')+'" data-g="cctv" role="switch" aria-checked="'+camSw+'" aria-label="CCTV '+(camSw?'on':'off')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1"/></svg><span>CCTV</span><i></i></button>'+clk+'</div>';
+    else h += '<div class="glk-top">'+clk+'</div>';
+    /* big profile photo, then one line: phone · GYM NAME · address */
+    h += '<div class="glk-brand v3">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div class="glk-info"><h1>'+esc(g.name)+'</h1>';
     if(g.phone) h += '<p class="glk-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'+esc(g.phone)+'</p>';
+    if(!g.phone) h += '<p class="glk-ph none"></p>';
     if(g.address) h += '<p class="glk-ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(g.address)+'</p>';
-    h += '</div>';
+    h += '</div></div>';
     if(gS.reset){
       h += '<div class="gcard dark glk-card"><h3>Forgot your PIN?</h3><p>A forgotten PIN cannot be recovered. You can erase this gym’s saved data on this device and set up again. This cannot be undone.</p><label class="gl" for="gr-in">Type DELETE to confirm</label><input class="gin" id="gr-in" autocomplete="off" autocapitalize="characters"><div class="grow"><button type="button" class="gbtn danger" data-g="reset-yes">Erase everything</button><button type="button" class="gbtn ghost" data-g="reset-no">Back</button></div></div>';
     } else {
