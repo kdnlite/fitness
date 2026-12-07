@@ -128,3 +128,11 @@ html.app-gym .kg2-ind{display:none!important}
 #gymroot .gplanc>div{flex:1;min-width:0}#gymroot .gplanc b{display:block;color:var(--gold)}#gymroot .gplanc small{color:var(--gmute);font-size:.82rem}
 #gymroot .glogout b,#gymroot .gdw-i.glogout{color:#E86A5C}
 #gymroot .glogout .gmk{color:#E86A5C}
+/* Plan length: 1, 3, 6 or 12 months */
+.durpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 12px}
+.durpick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:inherit;font:inherit;cursor:pointer;transition:border-color .12s,background .12s,transform .15s}
+.durpick button:active{transform:scale(.97)}
+.durpick b{font-size:.9rem;white-space:nowrap}
+.durpick em{font-style:normal;font-size:.72rem;font-weight:700;color:#2E9E6A;min-height:1em}
+.durpick button.on{border-color:var(--gold,#C9A24B);background:rgba(201,162,75,.12)}
+.lp-durs{margin:-4px 0 12px;font-size:.82rem;opacity:.75}

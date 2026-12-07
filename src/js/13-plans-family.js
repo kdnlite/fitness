@@ -7,17 +7,29 @@
     gymp:{was:'₹12,499',now:'₹10,000',save:'₹2,499',sub:'Gym Pro · 3 months<br>up to 1,500 members',ticks:['Everything in Gym Basic','Up to 1,500 members','Your own gym website: kdnfitness.com/yourgym','Free trial requests from the website come straight to Gym Manager']},
     gyme:{was:'₹18,749',now:'₹15,000',save:'₹3,749',sub:'Gym Elite · 3 months<br>unlimited members',ticks:['Everything in Gym Pro','Unlimited members','Priority help on WhatsApp','We help you move your old member list into KDN']}
   };
+  /* Every plan comes for 1, 3, 6 or 12 months. Longer plans cost less per month. */
+  var DUR = {ind:{1:349,3:799,6:1449,12:2599},fam:{1:799,3:1999,6:3599,12:6399},pro:{1:1999,3:4999,6:8999,12:15999},gym:{1:2599,3:6399,6:11499,12:20499},gymp:{1:3999,3:10000,6:17999,12:31999},gyme:{1:5999,3:15000,6:26999,12:47999}};
+  var curMonths = 3;
+  function rs(n){ return '₹'+Number(n).toLocaleString('en-IN'); }
+  function durPrice(k,m){ return (DUR[k]||{})[m]||0; }
+  function durWas(k,m){ var one = durPrice(k,1); return m===1 ? Math.round(one*1.25/10)*10-1 : one*m; }
   var curPlan = 'ind';
   function setPlan(k){
     if(!PLANS[k]) k = 'ind'; curPlan = k; payPlan = k; var p = PLANS[k]; payHero(k);
-    $('pc-was').textContent = p.was; $('pc-now').textContent = p.now; $('pc-sub').innerHTML = p.sub;
-    $('pc-save').textContent = 'You save '+p.save+' · '+(p.off||'20%')+' off';
-    var ob = document.querySelector('#s-pay .offbadge'); if(ob) ob.textContent = (p.off||'20%')+' OFF';
+    var m = curMonths, now = durPrice(k,m), was = durWas(k,m), off = Math.round((1-now/was)*100);
+    p.now = rs(now);
+    $('pc-was').textContent = rs(was); $('pc-now').textContent = rs(now);
+    $('pc-sub').innerHTML = p.sub.replace(/3-month plan/,m+'-month plan').replace(/3 months/,m===1?'1 month':m+' months');
+    $('pc-save').textContent = 'You save '+rs(was-now)+' · '+off+'% off'+(m>1?' · '+rs(Math.round(now/m))+' a month':'');
+    var ob = document.querySelector('#s-pay .offbadge'); if(ob) ob.textContent = off+'% OFF';
+    Array.prototype.forEach.call(document.querySelectorAll('#durpick button'),function(b){ var bm = +b.getAttribute('data-m'), on = bm===m, bn = durPrice(k,bm), bw = durWas(k,bm);
+      b.classList.toggle('on',on); b.setAttribute('aria-checked',on); var t = b.querySelector('em'); if(t) t.textContent = bm===1 ? rs(bn) : 'Save '+Math.round((1-bn/bw)*100)+'%'; });
     $('pc-ticks').innerHTML = p.ticks.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
     if(!payBusy) $('pay-lbl').textContent = 'Pay '+p.now;
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ var on = b.getAttribute('data-plan')===k; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('#durpick button'),function(b){ b.addEventListener('click',function(){ curMonths = +b.getAttribute('data-m'); setPlan(curPlan); }); });
   /* Which plans the plan screen offers: Gym Manager pages offer only the Gym plan, fitness pages only Individual and Family */
   function payScope(sc){
     var only = sc==='gym' ? ['gym','gymp','gyme'] : ['ind','fam','pro'];
@@ -35,7 +47,7 @@
     if(COUPONS.indexOf(v)<0){ m.textContent = 'That coupon is not valid. Check the spelling and try again.'; m.classList.add('bad'); return; }
     var tierOf = function(k){ return k==='gyme'?'elite':k==='gymp'?'pro':k==='gym'?'basic':''; };
     if(licensed() && licPlan()===planKey(curPlan) && (planKey(curPlan)!=='gym' || gymTier()===tierOf(curPlan))){ m.textContent = 'Your '+(planKey(curPlan)==='gym'?gymTierName(tierOf(curPlan)):PLANNAME[curPlan]+' plan')+' is already active. Time left is shown in the menu.'; m.classList.add('ok'); return; }
-    var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:v,plan:planKey(curPlan)}; if(tierOf(curPlan)) l.tier = tierOf(curPlan);
+    var now = Date.now(), l = {start:now,end:now+curMonths*LIC_DAYS*86400000,code:v,plan:planKey(curPlan),months:curMonths}; if(tierOf(curPlan)) l.tier = tierOf(curPlan);
     licSet(l); licMem = l;
     m.hidden = true; $('cp-in').value = '';
     $('done-until').textContent = 'Valid until '+untilTxt(l)+'. You can see the time left in the menu.';

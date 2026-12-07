@@ -2,7 +2,7 @@ import { json, bad, now, cleanEmail, PLANS, getContent, sendMail, activate, welc
 
 // Razorpay -> Settings -> Webhooks: URL https://kdnfitness.com/api/razorpay/webhook,
 // events payment.captured, payment.failed, refund.processed; same secret as RAZORPAY_WEBHOOK_SECRET.
-// At checkout, pass notes: { email, plan: 'ind'|'fam'|'pro'|'gym'|'gymp'|'gyme', name?, coupon? }.
+// At checkout, pass notes: { email, plan: 'ind'|'fam'|'pro'|'gym'|'gymp'|'gyme', months: 1|3|6|12, name?, coupon? }.
 
 async function hmacHex(secret, data) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -18,9 +18,9 @@ function safeEqual(a, b) {
 }
 
 // Price the plan the way the website does (admin prices, minus a valid coupon) and compare with what was paid.
-async function checkAmount(db, plan, code, p) {
+async function checkAmount(db, plan, code, p, months = 3) {
   const c = await getContent(db);
-  const price = Math.round(Number(c.plans[plan]?.price || 0) * 100); // paise
+  const price = Math.round(Number(c.plans[plan]?.dur?.[months] || (months === 3 ? c.plans[plan]?.price : 0) || 0) * 100); // paise
   let expected = price, days = 0, used = null, ref = null;
   if (code) {
     const cp = await db.prepare('SELECT * FROM coupons WHERE code=?').bind(code).first();
@@ -91,13 +91,14 @@ export async function onRequestPost({ request, env }) {
   const notes = p.notes || {};
   const email = cleanEmail(notes.email || p.email);
   const plan = PLANS[notes.plan] ? notes.plan : null;
+  const months = [1, 3, 6, 12].includes(Number(notes.months)) ? Number(notes.months) : 3;
   const coupon = notes.coupon ? String(notes.coupon).toLowerCase() : null;
   const status = ev.event === 'payment.captured' ? 'captured' : 'failed';
 
   // The plan, coupon and email come from checkout notes, which a buyer could change.
   // So the amount actually paid is checked against the plan price before anything is activated.
   let check = { ok: true, days: 0, coupon: null, ref: null, note: null };
-  if (status === 'captured' && email && plan) check = await checkAmount(db, plan, coupon, p);
+  if (status === 'captured' && email && plan) check = await checkAmount(db, plan, coupon, p, months);
   if (check.ref && check.ref.email === email) { check.days = 0; check.ref = null; } // own KDN ID does not count
   const finalStatus = status === 'captured' && !check.ok ? 'review' : status;
 
@@ -111,7 +112,7 @@ export async function onRequestPost({ request, env }) {
   // Only activate once per payment (Razorpay may retry webhooks).
   const firstTime = !before || !['captured', 'review'].includes(before.status);
   if (finalStatus === 'captured' && email && plan && firstTime) {
-    const user = await activate(env, { email, name: notes.name || null, plan, months: 3, days: check.days });
+    const user = await activate(env, { email, name: notes.name || null, plan, months, days: check.days });
     if (check.coupon) await db.prepare('UPDATE coupons SET used=used+1 WHERE code=?').bind(check.coupon).run();
     const c = await getContent(db);
     await sendMail(env, { to: email, subject: 'Your KDN Fitness plan is active', text: welcomeText(user, c.signature) });

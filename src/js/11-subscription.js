@@ -13,7 +13,7 @@
   function payHero(k){
     var a = $('pay-k'), h = $('pay-h'), p = $('pay-p'); if(!a||!h||!p) return;
     if(!PAYHERO) PAYHERO = [a.textContent,h.textContent,p.textContent];
-    if(planKey(k)==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders, with a plan for every size of gym.'; }
+    if(planKey(k)==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks Gym Manager for 1, 3, 6 or 12 months: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders, with a plan for every size of gym.'; }
     else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
   }
   var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym'};

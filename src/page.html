@@ -191,12 +191,13 @@
     </section>
 
     <section class="lp-sec" aria-labelledby="lp-p-h">
-      <div class="lp-sh"><small>Plans</small><h2 id="lp-p-h">Choose the plan that <em class="sf">fits you</em></h2><p class="lp-sub">Every plan lasts 3 months and is 20% off for a limited time.</p></div>
+      <div class="lp-sh"><small>Plans</small><h2 id="lp-p-h">Choose the plan that <em class="sf">fits you</em></h2><p class="lp-sub">Take any plan for 1, 3, 6 or 12 months. Longer plans cost less each month.</p></div>
       <div class="lp-plans">
         <article class="lp-plan">
           <div class="lp-ph"><h3>Individual</h3><span>For 1 person</span></div>
           <div class="lp-amt2"><s>₹999</s><b>₹799</b></div>
           <p class="lp-per">About ₹9 a day</p>
+          <p class="lp-durs">3 months shown. Also: 1 month ₹349 · 6 months ₹1,449 · 12 months ₹2,599</p>
           <ul class="lp-pl"><li>Personal diet from 185 Indian dishes</li><li>1,100+ exercises with step-by-step demos</li><li>Weekly check-ins that adjust your calories</li><li>Medicine reminders and all your medical reports in one place</li><li>Period tracker for women</li><li>KDN AI voice assistant</li></ul>
           <button class="btn ghost lp-pick" type="button" data-pick="ind">Choose Individual</button>
         </article>
@@ -205,6 +206,7 @@
           <div class="lp-ph"><h3>Family</h3><span>For up to 4 people</span></div>
           <div class="lp-amt2"><s>₹2,499</s><b>₹1,999</b></div>
           <p class="lp-per">About ₹500 per person</p>
+          <p class="lp-durs">3 months shown. Also: 1 month ₹799 · 6 months ₹3,599 · 12 months ₹6,399</p>
           <ul class="lp-pl"><li>A separate plan for each family member</li><li>Veg, vegan and non-veg diets in one home</li><li>Medicines, reports and period tracker for each person</li><li>Everything in Individual, for every member</li></ul>
           <button class="btn lp-pick" type="button" data-pick="fam">Choose Family</button>
         </article>
@@ -212,6 +214,7 @@
           <div class="lp-ph"><h3>Professional</h3><span>For 1 person, premium</span></div>
           <div class="lp-amt2"><s>₹6,499</s><b>₹4,999</b></div>
           <p class="lp-per">About ₹55 a day</p>
+          <p class="lp-durs">3 months shown. Also: 1 month ₹1,999 · 6 months ₹8,999 · 12 months ₹15,999</p>
           <ul class="lp-pl"><li>Everything in Individual</li><li>3 times more food photo scans every day</li><li>Priority help on WhatsApp and email</li><li>First access to new KDN features</li></ul>
           <button class="btn ghost lp-pick" type="button" data-pick="pro">Choose Professional</button>
         </article>
@@ -276,7 +279,7 @@
 
   <!-- 1c. Subscription -->
   <section class="screen" id="s-pay" hidden>
-    <div class="payhero"><div class="payart" id="payart" aria-hidden="true"></div><div class="payt"><small id="pay-k">KDN Fitness Tracker</small><h2 id="pay-h">Unlock your plan</h2><p id="pay-p">One payment unlocks 3 months of the plan builder, 1,100+ exercises, 185 Indian dishes with recipes, the step tracker and weekly check-ins.</p></div></div>
+    <div class="payhero"><div class="payart" id="payart" aria-hidden="true"></div><div class="payt"><small id="pay-k">KDN Fitness Tracker</small><h2 id="pay-h">Unlock your plan</h2><p id="pay-p">One payment unlocks the plan builder, 1,100+ exercises, 185 Indian dishes with recipes, the step tracker and weekly check-ins, for 1, 3, 6 or 12 months.</p></div></div>
     <p class="note" id="pay-note" hidden></p>
     <p class="note" id="pay-gym" hidden></p>
     <div id="pay-active" hidden>
@@ -290,6 +293,12 @@
         <button type="button" role="radio" data-plan="gym" aria-checked="false"><b>Basic</b><span>600 members</span></button>
         <button type="button" role="radio" data-plan="gymp" aria-checked="false"><b>Pro</b><span>1,500 + website</span></button>
         <button type="button" role="radio" data-plan="gyme" aria-checked="false"><b>Elite</b><span>Unlimited</span></button>
+      </div>
+      <div class="durpick" id="durpick" role="radiogroup" aria-label="How long">
+        <button type="button" role="radio" data-m="1" aria-checked="false"><b>1 month</b><em></em></button>
+        <button type="button" role="radio" data-m="3" aria-checked="true" class="on"><b>3 months</b><em></em></button>
+        <button type="button" role="radio" data-m="6" aria-checked="false"><b>6 months</b><em></em></button>
+        <button type="button" role="radio" data-m="12" aria-checked="false"><b>12 months</b><em></em></button>
       </div>
       <div class="pricecard">
         <span class="offbadge" aria-hidden="true">20% OFF</span>
