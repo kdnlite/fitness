@@ -8,7 +8,14 @@
   function lic(){ return licGet() || licMem; }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */
-  var payPlan = 'ind';
+  var payPlan = 'ind', payWant = '', PAYHERO = null;
+  /* The plan screen header follows the plan picked: Gym Manager wording for the Gym plan */
+  function payHero(k){
+    var a = $('pay-k'), h = $('pay-h'), p = $('pay-p'); if(!a||!h||!p) return;
+    if(!PAYHERO) PAYHERO = [a.textContent,h.textContent,p.textContent];
+    if(k==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders for up to 600 members.'; }
+    else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
+  }
   var PLANNAME = {ind:'Individual',fam:'Family',gym:'Gym'};
   function licPlan(){ var l = lic(); return l && PLANNAME[l.plan] ? l.plan : 'ind'; }
   function planOn(p){ return licensed() && licPlan()===p; }
@@ -44,12 +51,18 @@
     if(payNoteTxt){ note.textContent = payNoteTxt; note.hidden = false; payNoteTxt = ''; } else note.hidden = true;
     if(on){
       paySetMode('active');
-      payPlan = licPlan();
+      payPlan = licPlan(); payHero(payWant||payPlan);
       $('act-title').textContent = 'Coupon active · '+PLANNAME[payPlan]+' plan';
       $('act-sub').textContent = 'Full access to the '+PLANNAME[payPlan]+' plan until '+untilTxt(l)+'.';
       Array.prototype.forEach.call(document.querySelectorAll('#act-sw button'),function(b){ var on = b.getAttribute('data-sw')===payPlan; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
       $('act-go').textContent = payPlan==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
-    } else paySetMode('buy');
+      if(payWant && payWant!==payPlan && PLANNAME[payWant]){
+        /* came here for another plan (e.g. from Gym Manager): offer to move the coupon to that plan */
+        $('act-title').textContent = PLANNAME[payWant]+' plan needed';
+        $('act-sub').textContent = 'Your coupon is on the '+PLANNAME[payPlan]+' plan. Move it to the '+PLANNAME[payWant]+' plan to open '+(payWant==='gym'?'Gym Manager':'it')+'. Time left stays the same.';
+        $('act-go').textContent = payWant==='gym' ? 'Use the Gym plan and open Gym Manager' : 'Use the '+PLANNAME[payWant]+' plan';
+      }
+    } else { paySetMode('buy'); payHero(curPlan); }
     $('payart').innerHTML = '<div class="pa m">'+frame(PL.ohpress[1],'m')+'</div><div class="pa f">'+frame(PL.ohpress[1],'f')+'</div>';
     tickLic();
   }

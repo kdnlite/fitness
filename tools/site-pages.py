@@ -17,7 +17,7 @@ def header(active):
     links = ''.join(f'<a href="{u}"{" aria-current=page" if k == active else ""}>{t}</a>' for u, t, k in NAV)
     mob = ''.join(f'<a href="{u}">{t}</a>' for u, t, k in NAV)
     return (f'<header class="sh"><div class="w"><a class="logo" href="/" aria-label="KDN Fitness Tracker, home"><img src="/assets/img/ff436bebdcd8.jpg" alt="KDN" width="91" height="40"><span>Fitness<br>Tracker</span></a>'
-            f'<nav class="sn" aria-label="Main">{links}<a class="cta" href="/#lp-p-h">Get started</a>'
+            f'<nav class="sn" aria-label="Main">{links}<a class="cta" href="{"/?plan=gym" if active == "gym" else "/#lp-p-h"}">Get started</a>'
             f'<button class="mm" type="button" aria-label="Menu" aria-expanded="false" onclick="var p=document.getElementById(\'mp\');p.classList.toggle(\'on\');this.setAttribute(\'aria-expanded\',p.classList.contains(\'on\'))"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div>'
             f'<nav class="mp" id="mp" aria-label="Menu">{mob}<a href="/">Home</a></nav></header>')
 

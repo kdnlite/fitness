@@ -4559,7 +4559,7 @@ html.app-gym .kg2-ind{display:none!important}
 
   <!-- 1c. Subscription -->
   <section class="screen" id="s-pay" hidden>
-    <div class="payhero"><div class="payart" id="payart" aria-hidden="true"></div><div class="payt"><small>KDN Fitness Tracker</small><h2>Unlock your plan</h2><p>One payment unlocks 3 months of the plan builder, 1,100+ exercises, 185 Indian dishes with recipes, the step tracker and weekly check-ins.</p></div></div>
+    <div class="payhero"><div class="payart" id="payart" aria-hidden="true"></div><div class="payt"><small id="pay-k">KDN Fitness Tracker</small><h2 id="pay-h">Unlock your plan</h2><p id="pay-p">One payment unlocks 3 months of the plan builder, 1,100+ exercises, 185 Indian dishes with recipes, the step tracker and weekly check-ins.</p></div></div>
     <p class="note" id="pay-note" hidden></p>
     <p class="note" id="pay-gym" hidden></p>
     <div id="pay-active" hidden>
@@ -7520,7 +7520,7 @@ html.app-gym .kg2-ind{display:none!important}
   Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ show('s-pay'); setPlan(b.getAttribute('data-pick')); }); });
   /* links from other pages: kdnfitness.com/?plan=gym opens the plan screen with that plan picked */
   (function(){ try{ var q = new URLSearchParams(location.search), pl = q.get('plan');
-    if(pl && /^(ind|fam|gym)$/.test(pl)){ setTimeout(function(){ show('s-pay'); setPlan(pl); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
+    if(pl && /^(ind|fam|gym)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
   }catch(e){} })();
 
   /* ---------- Review and edit ---------- */
@@ -9017,7 +9017,14 @@ html.app-gym .kg2-ind{display:none!important}
   function lic(){ return licGet() || licMem; }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */
-  var payPlan = 'ind';
+  var payPlan = 'ind', payWant = '', PAYHERO = null;
+  /* The plan screen header follows the plan picked: Gym Manager wording for the Gym plan */
+  function payHero(k){
+    var a = $('pay-k'), h = $('pay-h'), p = $('pay-p'); if(!a||!h||!p) return;
+    if(!PAYHERO) PAYHERO = [a.textContent,h.textContent,p.textContent];
+    if(k==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders for up to 600 members.'; }
+    else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
+  }
   var PLANNAME = {ind:'Individual',fam:'Family',gym:'Gym'};
   function licPlan(){ var l = lic(); return l && PLANNAME[l.plan] ? l.plan : 'ind'; }
   function planOn(p){ return licensed() && licPlan()===p; }
@@ -9053,12 +9060,18 @@ html.app-gym .kg2-ind{display:none!important}
     if(payNoteTxt){ note.textContent = payNoteTxt; note.hidden = false; payNoteTxt = ''; } else note.hidden = true;
     if(on){
       paySetMode('active');
-      payPlan = licPlan();
+      payPlan = licPlan(); payHero(payWant||payPlan);
       $('act-title').textContent = 'Coupon active · '+PLANNAME[payPlan]+' plan';
       $('act-sub').textContent = 'Full access to the '+PLANNAME[payPlan]+' plan until '+untilTxt(l)+'.';
       Array.prototype.forEach.call(document.querySelectorAll('#act-sw button'),function(b){ var on = b.getAttribute('data-sw')===payPlan; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
       $('act-go').textContent = payPlan==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
-    } else paySetMode('buy');
+      if(payWant && payWant!==payPlan && PLANNAME[payWant]){
+        /* came here for another plan (e.g. from Gym Manager): offer to move the coupon to that plan */
+        $('act-title').textContent = PLANNAME[payWant]+' plan needed';
+        $('act-sub').textContent = 'Your coupon is on the '+PLANNAME[payPlan]+' plan. Move it to the '+PLANNAME[payWant]+' plan to open '+(payWant==='gym'?'Gym Manager':'it')+'. Time left stays the same.';
+        $('act-go').textContent = payWant==='gym' ? 'Use the Gym plan and open Gym Manager' : 'Use the '+PLANNAME[payWant]+' plan';
+      }
+    } else { paySetMode('buy'); payHero(curPlan); }
     $('payart').innerHTML = '<div class="pa m">'+frame(PL.ohpress[1],'m')+'</div><div class="pa f">'+frame(PL.ohpress[1],'f')+'</div>';
     tickLic();
   }
@@ -9370,14 +9383,14 @@ html.app-gym .kg2-ind{display:none!important}
   };
   var curPlan = 'ind';
   function setPlan(k){
-    if(!PLANS[k]) k = 'ind'; curPlan = k; payPlan = k; var p = PLANS[k];
+    if(!PLANS[k]) k = 'ind'; curPlan = k; payPlan = k; var p = PLANS[k]; payHero(k);
     $('pc-was').textContent = p.was; $('pc-now').textContent = p.now; $('pc-sub').innerHTML = p.sub;
     $('pc-save').textContent = 'You save '+p.save+' · 20% off';
     $('pc-ticks').innerHTML = p.ticks.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
     if(!payBusy) $('pay-lbl').textContent = 'Pay '+p.now;
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ var on = b.getAttribute('data-plan')===k; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ payWant = ''; setPlan(b.getAttribute('data-plan')); }); });
   setPlan('ind');
   /* Coupon: letters can be any case. */
   $('coupon-form').addEventListener('submit',function(ev){
@@ -9411,9 +9424,12 @@ html.app-gym .kg2-ind{display:none!important}
   $('act-sw').addEventListener('click',function(ev){
     var b = ev.target.closest('button[data-sw]'); if(!b || !licensed()) return;
     var p = b.getAttribute('data-sw'); if(p===licPlan()) return;
-    licSwitch(p); setPlan(p); payShow(); toast('Switched to the '+PLANNAME[p]+' plan.');
+    payWant = ''; licSwitch(p); setPlan(p); payShow(); toast('Switched to the '+PLANNAME[p]+' plan.');
   });
-  $('act-go').addEventListener('click',function(){ if(payPlan==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
+  $('act-go').addEventListener('click',function(){
+    if(payWant && licensed() && licPlan()!==payWant && PLANS[payWant]){ var w = payWant; payWant = ''; licSwitch(w); setPlan(w); payPlan = w; toast('Switched to the '+PLANNAME[w]+' plan.'); }
+    payWant = '';
+    if(payPlan==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
 
   /* ---------- Family pack: you and 2 family members ---------- */
   var FKEY = 'kdn.family.v1', FAM = null, famForm = null, famDel = null;
@@ -12565,7 +12581,7 @@ html.app-gym .kg2-ind{display:none!important}
       '<p class="kg2-foot">'+(lic ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'Up to 600 members. The Gym plan unlocks the manager for your own gym.')+'</p>'+
     '</div>';
   }
-  document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym') setPlan('gym'); show('s-pay'); } });
+  document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym'){ payWant = 'gym'; setPlan('gym'); } show('s-pay'); } });
   /* ---------- Landing: KDN gym reel plays only while it is on screen ---------- */
   (function(){
     var v = $('lpgym'); if(!v || !('IntersectionObserver' in window)) return;

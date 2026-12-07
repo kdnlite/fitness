@@ -6,14 +6,14 @@
   };
   var curPlan = 'ind';
   function setPlan(k){
-    if(!PLANS[k]) k = 'ind'; curPlan = k; payPlan = k; var p = PLANS[k];
+    if(!PLANS[k]) k = 'ind'; curPlan = k; payPlan = k; var p = PLANS[k]; payHero(k);
     $('pc-was').textContent = p.was; $('pc-now').textContent = p.now; $('pc-sub').innerHTML = p.sub;
     $('pc-save').textContent = 'You save '+p.save+' · 20% off';
     $('pc-ticks').innerHTML = p.ticks.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
     if(!payBusy) $('pay-lbl').textContent = 'Pay '+p.now;
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ var on = b.getAttribute('data-plan')===k; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ payWant = ''; setPlan(b.getAttribute('data-plan')); }); });
   setPlan('ind');
   /* Coupon: letters can be any case. */
   $('coupon-form').addEventListener('submit',function(ev){
@@ -47,9 +47,12 @@
   $('act-sw').addEventListener('click',function(ev){
     var b = ev.target.closest('button[data-sw]'); if(!b || !licensed()) return;
     var p = b.getAttribute('data-sw'); if(p===licPlan()) return;
-    licSwitch(p); setPlan(p); payShow(); toast('Switched to the '+PLANNAME[p]+' plan.');
+    payWant = ''; licSwitch(p); setPlan(p); payShow(); toast('Switched to the '+PLANNAME[p]+' plan.');
   });
-  $('act-go').addEventListener('click',function(){ if(payPlan==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
+  $('act-go').addEventListener('click',function(){
+    if(payWant && licensed() && licPlan()!==payWant && PLANS[payWant]){ var w = payWant; payWant = ''; licSwitch(w); setPlan(w); payPlan = w; toast('Switched to the '+PLANNAME[w]+' plan.'); }
+    payWant = '';
+    if(payPlan==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
 
   /* ---------- Family pack: you and 2 family members ---------- */
   var FKEY = 'kdn.family.v1', FAM = null, famForm = null, famDel = null;
