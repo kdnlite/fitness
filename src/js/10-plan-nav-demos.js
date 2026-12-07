@@ -68,7 +68,7 @@
   /* Real exercise videos are streamed from our server; photos stay inside the app.
      VBASE = folder on the server, VIDS = which exercises already have a video. */
   var VBASE = 'https://kdnfitness.com/assets/vid/';   /* VIDS comes from 03b-ex-videos.js (made by tools/add-exercise-videos.py) */
-  function vidOf(id){ var g = fg(), o = g==='f' ? 'm' : 'f'; return VIDS[g][id] ? g : (VIDS[o][id] ? o : null); }
+  function vidOf(id){ var g = fg(); return VIDS[g] && VIDS[g][id] ? g : null; }   /* only the chosen athlete's video */
   function realPlayerHtml(id,vg){
     var P = ephOf(id), src = VBASE+vg+'/'+id+'.mp4?v='+VIDS[vg][id];
     return '<div class="rplayer"><div class="vframe"><span class="vtag">Video · '+(vg==='f'?'female':'male')+'</span>'+

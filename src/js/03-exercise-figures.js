@@ -261,7 +261,8 @@
   /* Exercise photos: one model, two photos per exercise (start and end). The list made by
      tools/add-exercise-photos.py lives in 03a-ex-photos.js. Each photo has a light copy for lists
      and a full-quality copy that opens when the photo is tapped. Exercises without photos show drawings. */
-  function ephOf(id){ var f = gOf()==='f' && typeof EXPHF!=='undefined' && EXPHF[id]; if(f) return ['assets/ex/'+id+'-f-start.webp?v='+f,'assets/ex/'+id+'-f-end.webp?v='+f]; var v = (typeof EXPH!=='undefined') && EXPH[id]; if(!v) return null; return ['assets/ex/'+id+'-start.webp?v='+v,'assets/ex/'+id+'-end.webp?v='+v]; }
+  /* Only the chosen athlete is shown: female photos for female, male photos for male. Without a photo of that athlete the drawing of the same athlete is shown. */
+  function ephOf(id){ var g = (typeof fg==='function') ? fg() : gOf(); if(g==='f'){ var f = typeof EXPHF!=='undefined' && EXPHF[id]; return f ? ['assets/ex/'+id+'-f-start.webp?v='+f,'assets/ex/'+id+'-f-end.webp?v='+f] : null; } var v = (typeof EXPH!=='undefined') && EXPH[id]; if(!v) return null; return ['assets/ex/'+id+'-start.webp?v='+v,'assets/ex/'+id+'-end.webp?v='+v]; }
   function ephHd(u){ return String(u).replace(/\.webp(\?|$)/,'-hd.webp$1'); }
   function exPics(id){ var P = ephOf(id); return P ? P.map(function(u,i){return '<img class="eph" src="'+u+'" data-hd="'+ephHd(u)+'" alt="'+(i?'End position':'Start position')+'" loading="lazy" decoding="async">'}) : figs(id,fg()); }
 
