@@ -209,3 +209,11 @@ html.lt .ghero,html.lt .ghero :is(h1,p,.lead){color:#fff}
 html.lt .ghero .eye{color:#E9C05A}
 html.lt .ghero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
 html.lt .ghero{--bg:#0B1220;background:#0B1220}
+
+/* gym page: way to the personal fitness app */
+.gind{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid rgba(233,207,156,.35);background:rgba(10,12,18,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#DDE2EC;text-decoration:none;font-size:.92rem;line-height:1.2;transition:background .2s,transform .15s}
+.gind:hover{background:rgba(10,12,18,.8)}.gind:active{transform:scale(.97)}
+.gind-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(233,192,90,.18);color:#E9C05A}
+.gind svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gind b{color:#E9C05A}.gind i{font-style:normal;color:#E9C05A}
+html.lt .gind{color:#fff}

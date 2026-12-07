@@ -96,3 +96,12 @@ html{scroll-behavior:auto}
 @media (prefers-reduced-motion:reduce){#gbody.gfx-r,#gbody.gfx-l,#gbody.gfx-f,#gymroot .gov,#gymroot .gov.out{animation:none}.gnav-ind{transition:none}}
 /* keep the bottom bar pinned: the screen's entry animation must not leave a transform behind */
 #s-gym.screen{animation-fill-mode:backwards}
+/* Gym page: way back to the personal fitness app */
+.kg2-ind{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:7px 14px 7px 7px;border-radius:999px;border:1px solid rgba(233,207,156,.35);background:rgba(10,12,18,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#DDE2EC;text-decoration:none;font-size:.88rem;line-height:1.2;transition:background .2s,transform .15s}
+.kg2-ind:hover{background:rgba(10,12,18,.75)}
+.kg2-ind:active{transform:scale(.97)}
+.kg2-ind>span:first-child{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(233,192,90,.18);color:#E9C05A}
+.kg2-ind svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kg2-ind b{color:#E9C05A;font-weight:700}
+.kg2-ind i{font-style:normal;color:#E9C05A}
+html.app-gym .kg2-ind{display:none!important}

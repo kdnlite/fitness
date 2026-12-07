@@ -178,7 +178,8 @@
     $('gymroot').innerHTML = '<div class="kg2">'+
       '<header class="kg2-hero"><img src="'+P(1)+'" srcset="'+PS(1)+'" sizes="100vw" alt="KDN trainer at the gym front desk with the Gym Manager on his phone">'+
         '<div class="kg2-hc"><span class="kg2-tag">KDN Gym Manager</span><h2>Your gym,<br>in your pocket.</h2><p>Members, fees, attendance and reports in one simple app.</p>'+
-        '<button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button></div></header>'+
+        '<button type="button" class="btn kg2-btn" data-unlock>'+(lic ? 'Switch to the Gym plan' : 'Get started')+'</button>'+
+        '<a class="kg2-ind" href="/"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg></span><span>Just for yourself? <b>See KDN Fitness</b></span><i aria-hidden="true">→</i></a></div></header>'+
       '<ul class="kg2-pts">'+feats.slice(0,4).map(function(f){ return '<li><i>'+f[0]+'</i><span><b>'+f[1]+'</b>'+f[2]+'</span></li>'; }).join('')+'</ul>'+
       '<section class="kg2-sec"><h3>See it at work</h3><div class="kg2-rail" role="list">'+slides.slice(1,5).map(function(x){ return '<figure role="listitem"><img src="'+P(x[0])+'" srcset="'+PS(x[0])+'" sizes="(min-width:700px) 420px, 82vw" alt="'+x[1]+' with KDN Gym Manager" loading="lazy"><figcaption><b>'+x[1]+'</b><span>'+x[2]+'</span></figcaption></figure>'; }).join('')+'</div></section>'+
       '<p class="kg2-foot">'+(lic ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'Up to 600 members. The Gym plan unlocks the manager for your own gym.')+'</p>'+
