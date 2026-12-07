@@ -24,6 +24,28 @@ How to answer:
 - You can not change their plan yourself. If they want to change something (diet type, goal, weight), tell them where: "Profile" in the menu, or say "my weight is 70 kg" to log weight.
 - Never make up facts about them that are not in the data. If something important is missing, ask one short question.`;
 
+// Work out the language and script of the question, so the answer can match it exactly.
+const HINGLISH = /(^|[^a-z])(mera|meri|mere|mujhe|muje|mujhko|hai|hain|ho|hu|hoon|kya|kyu|kyun|kaise|kese|kitna|kitni|kitne|karu|karun|karna|krna|karo|kro|chahiye|chaiye|chahie|batao|bataiye|aur|nahi|nahin|accha|acha|achha|theek|thik|khana|khau|khaun|roz|rozana|aaj|kal|wala|wali|ke|ki|ko|se|mein|me|pe|par|bhi|yaar|bhai|kab|kaun|konsa|sakta|sakti|lagta|hota|hoti|dono|zyada|jyada|kam)(?=[^a-z]|$)/g;
+const SCRIPTS = [
+  [/[\u0900-\u097f]/, 'Hindi', 'Devanagari', /[\u0900-\u097f]/],
+  [/[\u0a00-\u0a7f]/, 'Punjabi', 'Gurmukhi', /[\u0a00-\u0a7f]/],
+  [/[\u0980-\u09ff]/, 'Bengali', 'Bengali', /[\u0980-\u09ff]/],
+  [/[\u0a80-\u0aff]/, 'Gujarati', 'Gujarati', /[\u0a80-\u0aff]/],
+  [/[\u0b80-\u0bff]/, 'Tamil', 'Tamil', /[\u0b80-\u0bff]/],
+  [/[\u0c00-\u0c7f]/, 'Telugu', 'Telugu', /[\u0c00-\u0c7f]/],
+  [/[\u0c80-\u0cff]/, 'Kannada', 'Kannada', /[\u0c80-\u0cff]/],
+  [/[\u0d00-\u0d7f]/, 'Malayalam', 'Malayalam', /[\u0d00-\u0d7f]/],
+  [/[\u0b00-\u0b7f]/, 'Odia', 'Odia', /[\u0b00-\u0b7f]/],
+  [/[\u0600-\u06ff]/, 'Urdu', 'Urdu (Arabic letters)', /[\u0600-\u06ff]/],
+];
+function langOf(q) {
+  for (const [re, name, script, check] of SCRIPTS) if (re.test(q)) return { name, script, check, rule: `The question is in ${name} written in ${script} script. Write your whole answer in ${name}, in ${script} script only. Do not switch to English or to English letters (food and exercise names may stay as people say them, written in ${script}).` };
+  const low = q.toLowerCase(), hits = (low.match(HINGLISH) || []).length, words = (low.match(/[a-z]+/g) || []).length;
+  if (hits >= 2 || (hits >= 1 && words <= 4)) return { name: 'Hinglish', check: (a) => !/[\u0900-\u097f]/.test(a) && (a.toLowerCase().match(HINGLISH) || []).length >= 2, rule: 'The question is in Hinglish (Hindi words written in English letters). Answer in the same Hinglish, written only in English letters, like "Aapko roz 140 g protein chahiye". Do not use Devanagari and do not answer in pure English.' };
+  return { name: 'English', check: (a) => !/[\u0900-\u097f]/.test(a) && (a.toLowerCase().match(HINGLISH) || []).length < 3, rule: 'The question is in English. Answer in simple, clear English only.' };
+}
+const okLang = (L, a) => (typeof L.check === 'function' ? L.check(a) : L.check.test(a));
+
 async function who(request) {
   const ip = request.headers.get('cf-connecting-ip') || 'x';
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kdn-chat|' + ip));
@@ -70,18 +92,30 @@ export async function onRequestPost({ request, env }) {
     const u = str(h && h.u, 500), a = str(h && h.a, 800);
     if (u && a) { messages.push({ role: 'user', content: u }); messages.push({ role: 'assistant', content: a }); }
   });
-  messages.push({ role: 'user', content: q });
+  const L = langOf(q);
+  messages[0].content += '\n\nLANGUAGE RULE FOR THIS ANSWER: ' + L.rule;
+  messages.push({ role: 'user', content: q + '\n\n(' + L.rule + ')' });
 
-  let lastErr = '';
+  const tidy = (a) => String(a || '').trim().replace(/\*\*/g, '').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').trim();
+  let lastErr = '', fallback = '';
   for (const m of MODELS) {
     try {
-      const r = await env.AI.run(m, { messages, max_tokens: 420, temperature: 0.4 });
-      let a = String((r && r.response) || '').trim();
-      a = a.replace(/\*\*/g, '').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').trim();
-      if (a) return json({ a: a.slice(0, 1600) }, 200, CORS);
-      lastErr = 'empty answer';
+      let a = tidy((await env.AI.run(m, { messages, max_tokens: 420, temperature: 0.3 }))?.response);
+      if (a && !okLang(L, a)) {
+        // wrong language: ask once more to rewrite it in the right one
+        fallback = fallback || a;
+        const fix = await env.AI.run(m, { messages: [
+          { role: 'system', content: 'You rewrite text. ' + L.rule + ' Keep every number, food and fact the same. Output only the rewritten answer.' },
+          { role: 'user', content: a },
+        ], max_tokens: 500, temperature: 0.2 });
+        const b = tidy(fix && fix.response);
+        if (b && okLang(L, b)) a = b; else a = '';
+      }
+      if (a) return json({ a: a.slice(0, 1600), lang: L.name }, 200, CORS);
+      lastErr = 'empty or wrong-language answer';
     } catch (e) { lastErr = String((e && e.message) || e).slice(0, 200); }
   }
+  if (fallback) return json({ a: fallback.slice(0, 1600), lang: L.name }, 200, CORS);
   return json({ error: 'AI is busy, try again.', detail: lastErr }, 502, CORS);
 }
 
