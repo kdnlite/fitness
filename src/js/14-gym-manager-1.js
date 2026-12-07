@@ -157,7 +157,7 @@
   function gCamMode(){ var m = ''; try{ m = localStorage.getItem('kdn.gym.cammode')||''; }catch(e){} var p = m.split(':'); return {m:/^(grid|one|rot)$/.test(p[0])?p[0]:'grid',i:parseInt(p[1],10)||0,snd:p[2]==='1'}; }
   function gCamModeSet(o){ try{ localStorage.setItem('kdn.gym.cammode',o.m+':'+o.i+':'+(o.snd?1:0)); }catch(e){} }
   function gCamTile(c,i,many){
-    var u = c.u, k = gCamKind(u), m = '', nm = c.n || (many ? 'Camera '+(i+1) : '');
+    var u = c.u, k = gCamKind(u), m = '', nm = (c.n && !/^\s*(https?:|www\.)/i.test(c.n)) ? c.n : (many ? 'Camera '+(i+1) : '');
     if(k==='yt'){ var id = gYtId(u); m = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+id+'&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+esc(nm||'Camera')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : ''; }
     else if(k==='hls' || k==='vid') m = '<video class="gcam-v" data-k="'+k+'" data-src="'+esc(u)+'" autoplay muted playsinline loop disablepictureinpicture></video>';
     else if(k==='img') m = '<img class="gcam-i" data-src="'+esc(u)+'" alt="'+esc(nm||'Camera')+'">';
