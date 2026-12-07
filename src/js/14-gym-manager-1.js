@@ -140,7 +140,8 @@
   function gLockNow(){ gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.ov = null; document.body.classList.remove('noscroll'); gRender(); window.scrollTo(0,0); }
 
   /* --- live camera as the cover: a CCTV/IP camera link plays where the cover photo would be --- */
-  function gCamOn(g){ return !!(g && g.cover==='cam' && g.cam); }
+  function gCams(g){ var l = Array.isArray(g && g.cams) ? g.cams.filter(function(c){ return c && c.u; }) : []; if(!l.length && g && g.cam) l = [{u:g.cam,n:''}]; return l.slice(0,4); }
+  function gCamOn(g){ return !!(g && g.cover==='cam' && gCams(g).length); }
   function gCamKind(u){
     if(/(^|\.)youtu(\.be|be\.com)\//i.test(u.replace(/^https?:\/\/(www\.|m\.)?/i,''))) return 'yt';
     if(/\.m3u8(\?|#|$)/i.test(u)) return 'hls';
@@ -149,14 +150,37 @@
     return 'web';
   }
   function gYtId(u){ var m = u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
-  function gCamHtml(g){
-    var u = String(g.cam||''), k = gCamKind(u), m = '';
-    if(k==='yt'){ var id = gYtId(u); m = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1" title="Live camera" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : ''; }
+  function gCamTile(u,name,i,many){
+    var k = gCamKind(u), m = '';
+    if(k==='yt'){ var id = gYtId(u); m = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1" title="Live camera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : ''; }
     else if(k==='hls' || k==='vid') m = '<video class="gcam-v" data-k="'+k+'" data-src="'+esc(u)+'" autoplay muted playsinline loop disablepictureinpicture></video>';
     else if(k==='img') m = '<img class="gcam-i" data-src="'+esc(u)+'" alt="Live camera">';
     else m = '<iframe src="'+esc(u)+'" title="Live camera" allow="autoplay; fullscreen" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
-    return '<div class="gcam" data-cam="'+esc(u)+'" data-k="'+k+'"><span class="gcam-live"><i></i>LIVE</span>'+m+'<div class="gcam-off" hidden><b>Camera is offline</b><span>Check the camera link in Gym profile.</span></div></div>';
+    var nm = name || (many ? 'Camera '+(i+1) : '');
+    return '<div class="gcam" data-k="'+k+'" data-i="'+i+'"><span class="gcam-live"><i></i>LIVE'+(nm?' · '+esc(nm):'')+'</span>'+m+
+      '<button type="button" class="gcam-hit" data-g="cam-max" aria-label="Open '+esc(nm||'camera')+' full screen"><span class="gcam-ex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></button>'+
+      '<button type="button" class="gcam-close" data-g="cam-min" aria-label="Close full screen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
+      '<div class="gcam-off" hidden><b>Camera is offline</b><span>Check the camera link in Gym profile.</span></div></div>';
   }
+  function gCamHtml(g){
+    var l = gCams(g), key = l.map(function(c){ return c.u; }).join('|');
+    return '<div class="gcams n'+l.length+'" data-cams="'+esc(key)+'">'+l.map(function(c,i){ return gCamTile(c.u,c.n,i,l.length>1); }).join('')+'</div>';
+  }
+  /* one camera full screen: the browser's own full screen where it works, otherwise it fills the window */
+  function gCamMax(tile){
+    if(!tile) return;
+    var fs = tile.requestFullscreen || tile.webkitRequestFullscreen;
+    tile.classList.add('max'); document.body.classList.add('gcam-maxed');
+    if(fs){ try{ var r = fs.call(tile); if(r && r.catch) r.catch(function(){}); }catch(e){} }
+  }
+  function gCamMin(){
+    var t = document.querySelector('.gcam.max'); if(t) t.classList.remove('max'); document.body.classList.remove('gcam-maxed');
+    var fe = document.fullscreenElement || document.webkitFullscreenElement;
+    if(fe){ try{ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }catch(e){} }
+  }
+  document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement){ var t = document.querySelector('.gcam.max'); if(t){ t.classList.remove('max'); document.body.classList.remove('gcam-maxed'); } } });
+  document.addEventListener('webkitfullscreenchange',function(){ if(!document.webkitFullscreenElement){ var t = document.querySelector('.gcam.max'); if(t){ t.classList.remove('max'); document.body.classList.remove('gcam-maxed'); } } });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && document.querySelector('.gcam.max')) gCamMin(); });
   var gCamT = 0, gHlsP = null;
   function gCamOff(box){ var o = box.querySelector('.gcam-off'); if(o) o.hidden = false; box.classList.add('off'); }
   function gCamStart(){
@@ -182,8 +206,8 @@
     if(stills.length) gCamT = setInterval(function(){ if(document.hidden) return; stills.forEach(function(b){ if(document.body.contains(b)) b._still(); }); },2000);
   }
   /* the camera keeps playing when the page is drawn again (switching tabs, typing the PIN) */
-  function gCamKeep(){ var b = document.querySelector('#gymroot .gcam'); return b && b._on ? b : null; }
-  function gCamPut(old){ if(!old) return; var nb = document.querySelector('#gymroot .gcam'); if(nb && nb.getAttribute('data-cam')===old.getAttribute('data-cam')) nb.parentNode.replaceChild(old,nb); }
+  function gCamKeep(){ var b = document.querySelector('#gymroot .gcams'); return b && b.querySelector('.gcam') && b.querySelector('.gcam')._on ? b : null; }
+  function gCamPut(old){ if(!old) return; var nb = document.querySelector('#gymroot .gcams'); if(nb && nb.getAttribute('data-cams')===old.getAttribute('data-cams')) nb.parentNode.replaceChild(old,nb); }
 
   /* --- rendering --- */
   function gRender(){
@@ -207,9 +231,10 @@
     var edit = gS.tmp.mode==='edit', g = edit ? G.gym : {};
     var h = '<div class="gsetup"><div class="gbanner"'+gBg(gS.tmp.bg)+' id="gp-bgbox"><div class="gshade"></div><div class="gbn"><small>KDN Gym manager</small><h2>'+(edit?'Gym profile':'Set up your gym')+'</h2><p>'+(edit?'Update your gym’s details.':'Add your gym’s details once. Your members, trainers and employees will be saved under this gym.')+'</p></div></div>';
     h += '<div class="gcard"><div class="gphrow">'+gPhotoPick('logo','Profile photo',gS.tmp.logo,true)+gPhotoPick('bg','Background photo',gS.tmp.bg,false)+'</div>';
-    var cov = gS.tmp.cover || g.cover || 'photo', cam = gS.tmp.cam!=null ? gS.tmp.cam : (g.cam||'');
+    var cov = gS.tmp.cover || g.cover || 'photo', cams = gCams(g);
     h += '<div class="gcovpick"><span class="gl">Cover on the PIN page and dashboard</span><div class="gseg" role="radiogroup"><button type="button" role="radio" aria-checked="'+(cov==='photo')+'" class="'+(cov==='photo'?'on':'')+'" data-g="cov" data-v="photo">Background photo</button><button type="button" role="radio" aria-checked="'+(cov==='cam')+'" class="'+(cov==='cam'?'on':'')+'" data-g="cov" data-v="cam"><i class="gcam-dot"></i>Live CCTV camera</button></div>';
-    h += '<div class="gcamf"'+(cov==='cam'?'':' hidden')+'><label class="gl" for="gs-cam">Camera live link</label><input class="gin" id="gs-cam" type="url" inputmode="url" placeholder="https://… (live link from your camera app or DVR)" value="'+esc(cam)+'" autocomplete="off" spellcheck="false">';
+    h += '<div class="gcamf"'+(cov==='cam'?'':' hidden')+'><span class="gl">Camera live links <small>(up to 4, shown together; tap one to see it full screen)</small></span>';
+    for(var ci=0;ci<4;ci++){ var cc = cams[ci]||{u:'',n:''}; h += '<div class="gcamrow"><span class="gcamno">'+(ci+1)+'</span><input class="gin gcam-n" id="gs-camn'+ci+'" maxlength="24" placeholder="'+['Entrance','Weights area','Cardio area','Reception'][ci]+'" value="'+esc(cc.n||'')+'" autocomplete="off" aria-label="Camera '+(ci+1)+' name"><input class="gin gcam-u" id="gs-cam'+ci+'" type="url" inputmode="url" placeholder="'+(ci?'https://… (optional)':'https://… live link')+'" value="'+esc(cc.u||'')+'" autocomplete="off" spellcheck="false" aria-label="Camera '+(ci+1)+' link"></div>'; }
     h += '<p class="ghelp">Works with a link that starts with <b>https://</b>: a live stream ending in .m3u8, an MJPEG or snapshot link from your camera or DVR, a YouTube Live link, or the share link of your camera’s cloud viewer. A plain DVR address like <b>rtsp://</b> or <b>http://192.168…</b> cannot play in a browser. The link is saved only on this device. The camera is visible to anyone who can see this screen.</p><p class="gerr" id="gs-camerr" hidden></p></div></div>';
     h += '<label class="gl" for="gs-name">Gym name</label><input class="gin" id="gs-name" maxlength="50" placeholder="For example, Iron House Fitness" value="'+esc(g.name||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-addr">Address</label><textarea class="gin" id="gs-addr" rows="3" maxlength="200" placeholder="Street, area, city">'+esc(g.address||'')+'</textarea>';
@@ -468,23 +493,28 @@
     else if((!edit || p1 || p2) && !/^\d{4}$/.test(p1)) err = 'The PIN must be exactly 4 digits.';
     else if((!edit || p1 || p2) && p1!==p2) err = 'The two PINs do not match.';
     else if((!edit || p1) && !$('gs-ok').checked) err = 'Please tick the box to confirm that you have noted your PIN.';
-    var covV = gS.tmp.cover || (edit ? G.gym.cover : '') || 'photo', camI = $('gs-cam'), camV = camI ? camI.value.trim() : '';
+    var covV = gS.tmp.cover || (edit ? G.gym.cover : '') || 'photo', camsV = [];
+    for(var cj=0;cj<4;cj++){ var cu = $('gs-cam'+cj), cn = $('gs-camn'+cj); if(cu && cu.value.trim()) camsV.push({u:cu.value.trim(),n:cn?cn.value.trim():''}); }
     if(!err && covV==='cam'){
-      if(!camV) err = 'Paste your camera’s live link, or choose Background photo.';
-      else if(/^(rtsp|rtmp|rtp):/i.test(camV)) err = 'An rtsp:// link cannot play in a browser. Use the https:// live or share link from your camera app or DVR.';
-      else if(/^http:\/\//i.test(camV)) err = 'The link must start with https://. Browsers block http:// cameras on a secure site.';
-      else if(!/^https:\/\/[^\s]+$/i.test(camV)) err = 'Enter a full link that starts with https://';
+      if(!camsV.length) err = 'Paste at least one camera live link, or choose Background photo.';
+      camsV.some(function(c,ix){
+        var w = 'Camera '+(ix+1)+': ';
+        if(/^(rtsp|rtmp|rtp):/i.test(c.u)) err = w+'an rtsp:// link cannot play in a browser. Use the https:// live or share link from your camera app or DVR.';
+        else if(/^http:\/\//i.test(c.u)) err = w+'the link must start with https://. Browsers block http:// cameras on a secure site.';
+        else if(!/^https:\/\/[^\s]+$/i.test(c.u)) err = w+'enter a full link that starts with https://';
+        return !!err;
+      });
     }
-    if(covV!=='cam') camV = camV || '';
+    var camV = camsV.length ? camsV[0].u : '';
     if(err){ var el = $('gs-err'); el.textContent = err; el.hidden = false; return; }
     if(edit){
-      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV;
+      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV;
       if(p1){ gHash(p1,G.gym.salt,false,function(h){ G.gym.hash = h; gSave(); gS.view = 'dash'; gRender(); toast('Saved. Your PIN was changed.'); }); return; }
       gSave(); gS.view = 'dash'; gRender(); toast('Saved.'); return;
     }
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash(p1,salt,false,function(h){
-      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
+      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
       gMig(); gSave(); gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.tmp = {}; gRender(); window.scrollTo(0,0); toast('Gym saved. Enter your PIN to log in.');
     });
   }
@@ -500,7 +530,9 @@
       if($('gr-in').value.trim().toUpperCase()!=='DELETE'){ toast('Type DELETE to confirm.'); return; }
       gWipe(); gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; gS.reset = false; gRender(); toast('Gym data erased.'); return;
     }
-    if(a==='cov'){ var cv = b.getAttribute('data-v'); gS.tmp.cover = cv; Array.prototype.forEach.call(b.parentNode.children,function(x){ var on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); }); var cf = document.querySelector('.gcamf'); if(cf){ cf.hidden = cv!=='cam'; if(cv==='cam'){ var ci = $('gs-cam'); if(ci) ci.focus(); } } return; }
+    if(a==='cam-max'){ gCamMax(b.closest('.gcam')); return; }
+    if(a==='cam-min'){ gCamMin(); return; }
+    if(a==='cov'){ var cv = b.getAttribute('data-v'); gS.tmp.cover = cv; Array.prototype.forEach.call(b.parentNode.children,function(x){ var on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); }); var cf = document.querySelector('.gcamf'); if(cf){ cf.hidden = cv!=='cam'; if(cv==='cam'){ var ci = $('gs-cam0'); if(ci) ci.focus(); } } return; }
     if(gS.view!=='dash') return;
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;
     if(a==='drawer'){ gDrawer(); return; }
