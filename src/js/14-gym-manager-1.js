@@ -339,6 +339,7 @@
        clock, gym details and PIN sit beside it on wide screens, below it on phones. */
     /* one clean page: time, photo, name, phone, address, PIN. The cover photo is the soft background; CCTV opens in a pop-up. */
     var h = '<div class="glogin lock v5'+(g.bg?'':' nobg')+'"'+gBg(g.bg)+'><div class="glk glk-side v5">';
+    h += '<img class="glk-kdn" src="assets/kdn-logo-900.webp" srcset="assets/kdn-logo-900.webp 900w, assets/kdn-logo-hd.webp 1781w" sizes="180px" alt="KDN" width="900" height="316" decoding="async">';
     var dTxt = d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}), camSw = gCams(g).length ? true : null;
     var clk = '<div class="glk-clock solo"><b id="glk-time">'+gClockTxt(d)+'</b><span class="glk-date" id="glk-date">'+dTxt+'</span></div>';
     if(camSw!==null) h += '<div class="glk-top"><button type="button" class="glk-cctv" data-g="cctv" aria-haspopup="dialog" aria-label="Open CCTV cameras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1"/></svg><span>CCTV</span><i class="glk-cctv-dot"></i></button>'+clk+'</div>';
