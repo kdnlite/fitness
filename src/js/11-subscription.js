@@ -8,7 +8,7 @@
   function lic(){ return licGet() || licMem; }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */
-  var payPlan = 'ind', payWant = '', PAYHERO = null;
+  var payPlan = 'ind', payWant = '', payFrom = '', PAYHERO = null;
   /* The plan screen header follows the plan picked: Gym Manager wording for the Gym plan */
   function payHero(k){
     var a = $('pay-k'), h = $('pay-h'), p = $('pay-p'); if(!a||!h||!p) return;
@@ -47,10 +47,18 @@
   }
   function payShow(){
     var l = lic(), on = licensed();
-    payScope(payWant ? (payWant==='gym'?'gym':'fit') : l ? (l.plan==='gym'?'gym':'fit') : (APPK==='gym'?'gym':'fit'));
+    /* The page decides which plans show: Gym Manager pages show the Gym plan, fitness pages show the fitness plans */
+    var sc = payWant ? (payWant==='gym'?'gym':'fit') : (APPK==='gym' || payFrom==='s-gym' || payFrom==='s-trainer') ? 'gym' : 'fit';
+    payScope(sc);
     var note = $('pay-note');
     if(payNoteTxt){ note.textContent = payNoteTxt; note.hidden = false; payNoteTxt = ''; } else note.hidden = true;
-    if(on){
+    var inScope = on && ((sc==='gym') === (licPlan()==='gym'));
+    if(on && !inScope){
+      /* e.g. a gym owner on the fitness page: show the fitness plans to buy, not the gym coupon */
+      paySetMode('buy'); payHero(curPlan); payPlan = curPlan;
+      note.textContent = sc==='gym' ? 'This phone has the '+PLANNAME[licPlan()]+' plan. Gym Manager needs its own Gym plan.' : 'This phone has the Gym plan, which opens only Gym Manager. Fitness plans are separate.';
+      note.hidden = false;
+    } else if(on){
       paySetMode('active');
       payPlan = licPlan(); payHero(payWant||payPlan);
       $('act-title').textContent = 'Coupon active · '+PLANNAME[payPlan]+' plan';

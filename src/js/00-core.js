@@ -35,6 +35,7 @@
     }
     var prevScreen = curScreen;
     if(id!=='s-pay' && typeof payWant!=='undefined' && prevScreen==='s-pay') payWant = '';
+    if(id==='s-pay' && prevScreen!=='s-pay' && typeof payFrom!=='undefined') payFrom = prevScreen;
     curScreen = id;
     document.body.classList.toggle('onland', id==='s-landing');
     var gymOn = id==='s-gym' && typeof licensed==='function' && licensed() && licPlan()==='gym';
