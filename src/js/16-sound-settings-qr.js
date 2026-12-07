@@ -150,13 +150,40 @@
     return '<div class="gcard dark gweek"><div class="grh"><h4>Visits this week</h4><button type="button" class="glink" data-g="tab" data-t="att">Open</button></div><div class="gwbars" role="img" aria-label="Visits in the last 7 days, '+tot+' in total">'+days.map(function(x){ return '<div class="gwbar'+(x.t?' now':'')+'"><b>'+x.n+'</b><i style="--h:'+(x.n?Math.max(10,Math.round(x.n*100/mx)):4)+'"></i><span>'+x.l+'</span></div>'; }).join('')+'</div><p class="ghint">'+tot+' visit'+(tot===1?'':'s')+' in the last 7 days.</p></div>';
   }
 
+  /* bottom bar: one highlight that slides from the old tab to the new one */
+  function gNavSlide(){
+    var nav = document.querySelector('#gymroot .gnav'), ind = nav && nav.querySelector('.gnav-ind'); if(!ind) return;
+    var bs = nav.querySelectorAll('button'), i = -1;
+    for(var k=0;k<bs.length;k++) if(bs[k].classList.contains('on')) i = k;
+    if(i<0){ ind.style.opacity = '0'; gS.navI = -1; return; }
+    var from = (gS.navI===undefined || gS.navI<0) ? i : gS.navI;
+    ind.style.transition = 'none'; ind.style.setProperty('--gi',from); ind.style.opacity = '1';
+    void ind.offsetWidth;
+    ind.style.transition = ''; ind.style.setProperty('--gi',i);
+    gS.navI = i;
+  }
+  /* side menu: drag it left to close */
+  (function(){
+    var sx = 0, dx = 0, p = null;
+    document.addEventListener('touchstart',function(e){ var t = e.target.closest && e.target.closest('.gdw.open .gdw-p'); if(!t) return; p = t; sx = e.touches[0].clientX; dx = 0; p.style.transition = 'none'; },{passive:true});
+    document.addEventListener('touchmove',function(e){ if(!p) return; dx = Math.min(0,e.touches[0].clientX-sx); p.style.transform = 'translateX('+dx+'px)'; },{passive:true});
+    document.addEventListener('touchend',function(){ if(!p) return; var q = p; p = null; q.style.transition = ''; q.style.transform = ''; if(dx<-70 && typeof gDrawer==='function') gDrawer(false); });
+  })();
+
   /* after every render: entrance animation and number count-up, once per tab */
   function gAfterRender(){
     if(gS.view!=='dash'){ gS.fxKey = null; return; }
     gIdleReset();
+    gNavSlide();
     if(gS.fxKey===gS.tab) return;
+    var order = ['home','members','trainers','money','more'], was = gS.fxKey;
     gS.fxKey = gS.tab;
-    var gb = $('gbody'); if(gb) gb.classList.add('gfx');
+    var gb = $('gbody');
+    if(gb){
+      /* first open: gentle staggered rise; switching tabs: the whole page glides in from the side you tapped */
+      if(!was) gb.classList.add('gfx');
+      else { var a = order.indexOf(gS.tab), b = order.indexOf(was); gb.classList.add(a<0||b<0 ? 'gfx-f' : a>b ? 'gfx-r' : 'gfx-l'); }
+    }
     if(typeof REDUCED!=='undefined' && REDUCED) return;
     Array.prototype.forEach.call(document.querySelectorAll('#gymroot .gst b,#gymroot .gthree b'),function(el){
       var tn = el.firstChild; if(!tn || tn.nodeType!==3) return;

@@ -197,7 +197,7 @@
     var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gpic"></div>':'')+'<div class="gshade"></div><div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.address?'<p>'+esc(g.address)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
-    h += '<nav class="gnav" aria-label="Gym sections">'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
+    h += '<nav class="gnav" aria-label="Gym sections"><i class="gnav-ind" aria-hidden="true"></i>'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
     h += gDrawerHtml();
     if(gS.ov) h += gOvHtml();
     return h;
@@ -444,7 +444,8 @@
       gS.tmp = {photo:''}; gS.ov = {type:'form',k:k,id:''}; gRender(); var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0; return;
     }
     if(a==='open'){ gS.ov = {type:'detail',k:k,id:id}; gS.del = false; gRender(); return; }
-    if(a==='close'){ gS.wa = null; gS.leadId = ''; gS.prefill = null; gS.ov = null; gS.tmp = {}; gS.del = false; gRender(); return; }
+    if(a==='close'){ var ovEl = document.querySelector('#gymroot .gov'), shut = function(){ gS.wa = null; gS.leadId = ''; gS.prefill = null; gS.ov = null; gS.tmp = {}; gS.del = false; gRender(); };
+      if(ovEl && !(typeof REDUCED!=='undefined' && REDUCED) && !ovEl.classList.contains('out')){ ovEl.classList.add('out'); setTimeout(shut,170); } else shut(); return; }
     if(a==='edit'){ var e = gFind(k,id); gS.tmp = {photo:e.photo||''}; gS.ov = {type:'form',k:k,id:id}; gRender(); return; }
     if(a==='save'){ gSaveForm(k,id); return; }
     if(a==='paid'){ gMarkPaid(k,id); return; }
