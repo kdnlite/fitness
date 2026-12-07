@@ -4424,7 +4424,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
         <ul class="lp-trust">
           <li><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg></span><b data-n="1130">1,130</b><span>exercises by muscle</span></li>
           <li><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5"/></svg></span><b data-n="185">185</b><span>Indian dishes with recipes</span></li>
-          <li><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></svg></span><b data-n="3">3</b><span>diets: veg, vegan, non-veg</span></li>
+          <li><span class="lp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></svg></span><b data-n="4">4</b><span>diets: veg, vegan, non-veg, mix</span></li>
         </ul>
       </div>
 
@@ -4610,7 +4610,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
       <div class="lp-sh"><small>Questions</small><h2 id="lp-q-h">Asked <em class="sf">often</em></h2></div>
       <div class="lp-qs">
         <details><summary>What do I get with KDN?</summary><p>A daily diet built from Indian dishes with recipes, a weekly workout for home or the gym, a step goal, weekly check-ins that adjust your calories, and the KDN AI assistant that understands Hindi and English.</p></details>
-        <details><summary>I am vegetarian or vegan. Will it work for me?</summary><p>Yes. You pick veg, vegan or non-veg at the start, and every meal in your plan follows that choice. You can swap any dish you don't like.</p></details>
+        <details><summary>I am vegetarian or vegan. Will it work for me?</summary><p>Yes. You pick veg, vegan, non-veg or mix (veg + non-veg) at the start, and every meal in your plan follows that choice. You can swap any dish you don't like.</p></details>
         <details><summary>Do I need a gym?</summary><p>No. Tell us where you train: at home with no equipment, at home with dumbbells, or in a full gym. Your workout uses only what you have.</p></details>
         <details><summary>How long does a plan last?</summary><p>Every plan lasts 3 months. The Family plan covers up to 4 people, each with their own plan.</p></details>
         <details><summary>I have a coupon or a trainer code. Where do I use it?</summary><p>Tap Get Started and enter it on the payment screen.</p></details>
@@ -4723,7 +4723,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
       <p class="ailive" id="ai-live" hidden></p>
     </div>
     <div class="aiex"><span class="tag">Try saying</span><div class="aichips" id="ai-chips">
-      <button type="button">My weight is 56 kg</button><button type="button">मेरा वजन 56 है</button><button type="button">My height is 5 feet 7 inches</button><button type="button">मेरे लिए डाइट बना दो</button><button type="button">I want to improve my chest</button><button type="button">मुझे पेट कम करना है, exercise बताओ</button><button type="button">आज मेरा वजन साढ़े छप्पन किलो है</button>
+      <button type="button">My weight is 56 kg</button><button type="button">How much protein do I need?</button><button type="button">आज डिनर में क्या खाऊँ?</button><button type="button">Mix diet kar do</button><button type="button">मेरा वजन 56 है</button><button type="button">My height is 5 feet 7 inches</button><button type="button">मेरे लिए डाइट बना दो</button><button type="button">I want to improve my chest</button><button type="button">मुझे पेट कम करना है, exercise बताओ</button><button type="button">आज मेरा वजन साढ़े छप्पन किलो है</button>
     </div></div>
     <div class="ailog" id="ai-log" aria-live="polite"></div>
     <form class="aitype" id="ai-form" novalidate>
@@ -4737,7 +4737,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
     <h2>Thirteen questions, about three minutes.</h2>
     <ol class="steps">
       <li><small>1 to 5</small><div><strong>About you</strong><span>Name, weight, height in feet and inches, age and gender, one question at a time.</span></div></li>
-      <li><small>6</small><div><strong>How you eat</strong><span>Vegan, vegetarian or non-vegetarian.</span></div></li>
+      <li><small>6</small><div><strong>How you eat</strong><span>Vegan, vegetarian, non-vegetarian or mix.</span></div></li>
       <li><small>7 to 8</small><div><strong>Your goal</strong><span>Lose, gain or hold weight, and by how much.</span></div></li>
       <li><small>9 to 11</small><div><strong>How you train</strong><span>Home, home with dumbbells or gym, your level, and days a week. Your workouts are built from this.</span></div></li>
       <li><small>12</small><div><strong>How fast</strong><span>The recommended pace, or your own time. Up to 1 kg a week is allowed, with a warning when it is aggressive.</span></div></li>
@@ -4788,6 +4788,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
           <label class="opt"><input type="radio" name="diet" value="vegan"><span>Vegan<em>No dairy, no eggs</em></span></label>
           <label class="opt"><input type="radio" name="diet" value="veg"><span>Vegetarian<em>Dairy is fine</em></span></label>
           <label class="opt"><input type="radio" name="diet" value="nonveg"><span>Non-vegetarian<em>Eggs, chicken, fish</em></span></label>
+          <label class="opt"><input type="radio" name="diet" value="mix"><span>Mix (veg + non-veg)<em>One non-veg meal a day, the rest veg</em></span></label>
         </div>
       </fieldset>
       <fieldset class="step" data-step="6" hidden>
@@ -5641,6 +5642,9 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
   function avoidFor(diet){return diet==='vegan' ? ['gluten','nuts','soy'] : diet==='veg' ? ['dairy','gluten','nuts','soy'] : ['dairy','gluten','nuts','soy','egg','fish']}
   var CATN = {b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snacks'};
   var DIETN = {v:'Vegan',g:'Vegetarian',n:'Non-vegetarian'};
+  /* Mix diet (veg + non-veg): every day has one non-veg meal (lunch on some days, dinner on others) and the rest is vegetarian. */
+  function mixNvCat(dow){ return dow%2 ? 'd' : 'l'; }
+  function dietKey(d){ return d==='mix' ? 'nonveg' : d; }
   var SLOTSETS = {
     5:[['Breakfast','breakfast',0.25,'b'],['Mid-morning snack','am',0.10,'s'],['Lunch','lunch',0.30,'l'],['Evening snack','pm',0.10,'s'],['Dinner','dinner',0.25,'d']],
     4:[['Breakfast','breakfast',0.25,'b'],['Lunch','lunch',0.35,'l'],['Evening snack','pm',0.10,'s'],['Dinner','dinner',0.30,'d']],
@@ -5658,7 +5662,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
     return list.some(function(w){ var c = algCat(w); if(c && (x.a||[]).indexOf(c)>=0) return true; var b = w.replace(/e?s$/,''); return t.indexOf(' '+w)>=0 || (b.length>=3 && t.indexOf(' '+b)>=0); });
   }
   function algTopOk(tp,list){ return !algHit({n:tp.n,ing:tp.ing,a:[].concat.apply([],tp.ing.map(function(i){ return ING[i[0]]?ING[i[0]][7]:[]; }))},list); }
-  function dietOk(x,diet){return diet==='vegan' ? x.d==='v' : diet==='veg' ? x.d!=='n' : true}
+  function dietOk(x,diet){return diet==='vegan' ? x.d==='v' : diet==='veg' ? x.d!=='n' : diet==='nv' ? x.d==='n' : true}
   function eligible(x,o){
     var pr = o.prefs;
     if(!dietOk(x,o.diet)) return false;
@@ -5680,6 +5684,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
   var TOPL = {
     vegan:[{n:'Roasted soya chunks',s:'30 g dry',ing:[['soya',30]],note:'Soak in hot water, squeeze, then pan roast with pepper and salt.',max:6},{n:'Tofu scramble',s:'150 g',ing:[['tofu',150]],note:'Crumble and cook with turmeric, pepper and salt.',max:3}],
     veg:[{n:'Whey protein shake',s:'1 scoop (30 g) in water',ing:[['whey',30]],note:'Mix with water or milk.',max:2},{n:'Greek yogurt',s:'200 g',ing:[['greek',200]],note:'Plain, unsweetened. Add fruit if you like.',max:2}],
+    mix:[{n:'Boiled eggs',s:'2 eggs (100 g)',ing:[['egg',100]],note:'Boil for 9 to 10 minutes. Add pepper and salt.',max:2},{n:'Whey protein shake',s:'1 scoop (30 g) in water',ing:[['whey',30]],note:'Mix with water or milk.',max:2}],
     nonveg:[{n:'Grilled chicken breast',s:'100 g raw weight',ing:[['chicken',100]],note:'Grill or pan cook with pepper and salt until no pink remains.',max:3},{n:'Whey protein shake',s:'1 scoop (30 g) in water',ing:[['whey',30]],note:'Mix with water or milk.',max:2}]
   };
   Object.keys(TOPL).forEach(function(k){TOPL[k].forEach(function(t){var n=nutOf(t.ing,1); t.k=n.k; t.p=n.p; t.c=n.c; t.f=n.f; t.fi=n.fi; t.cost=n.cost})});
@@ -5725,6 +5730,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
   function candidates(o,r,sl,dow,si){
     var forced = o.dsel && o.dsel[dow] && o.dsel[dow][sl[1]];
     if(forced && DISHMAP[forced] && dietOk(DISHMAP[forced],o.diet) && DISHMAP[forced].cat===sl[3] && !algHit(DISHMAP[forced],o.prefs.allergy)) return [DISHMAP[forced]];
+    if(o.diet==='mix'){ var sd = sl[3]===mixNvCat(dow) ? 'nv' : 'veg'; if(sd==='nv' && !DISHES.some(function(x){ return !x.src && x.cat===sl[3] && x.d==='n' && eligible(x,Object.assign({},o,{diet:'nv'})); })) sd = 'nonveg'; o = Object.assign({},o,{diet:sd}); }
     var tk = slotTarget(r,sl);
     var all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && eligible(x,o)});
     if(!all.length) all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && dietOk(x,o.diet) && !algHit(x,o.prefs.allergy) && !o.prefs.avoid.some(function(a){return x.a.indexOf(a)>=0})});
@@ -7208,9 +7214,9 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
   }
   function renderNutrients(d,r){
     if(viewDow===null) viewDow = todayDow();
-    var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian'}[d.diet];
+    var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian',mix:'mixed veg and non-veg'}[d.diet];
     var mp = mealPlan(d,r,viewDow);
-    var watchCount = MICROS.filter(function(m){return m.watch[d.diet]}).length;
+    var watchCount = MICROS.filter(function(m){return m.watch[dietKey(d.diet)]}).length;
     var h = '<h3>'+DAYN[viewDow]+'’s nutrients</h3><p class="hint">Added up from every dish and ingredient in the day’s menu (change the day on the Today tab).</p>';
     h += '<div class="nsum"><span class="chip">Calories, protein, carbs, fat, fibre</span><span class="chip">10 vitamins and minerals</span>'+(watchCount ? '<span class="chip warn">'+watchCount+' need attention on a '+dietWord+' diet</span>' : '<span class="chip ok">All covered on your diet</span>')+'</div>';
     var tu = TOPL[d.diet].filter(function(tp){ return algTopOk(tp,d.prefs.allergy) && !d.prefs.avoid.some(function(a){ return tp.ing.some(function(i){ return ING[i[0]] && ING[i[0]][7].indexOf(a)>=0; }); }); })[0];
@@ -7221,7 +7227,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
     if(rich.length) h += '<p class="hint"><b>Rich in today:</b> '+esc(rich.join('; '))+'.</p>';
     h += '<h3>Vitamins and minerals</h3><p class="hint">Typical adult daily need for your gender, with the best sources on a '+dietWord+' diet.</p><div>';
     MICROS.forEach(function(m){
-      var src = m.src[d.diet] || m.src.all, w = m.watch[d.diet];
+      var src = m.src[dietKey(d.diet)] || m.src.all, w = m.watch[dietKey(d.diet)];
       h += '<div class="mrow"><div><b>'+m.n+'</b><span class="need">'+needText(m,d.gender)+' a day</span></div><div>'+esc(src)+'<br><span class="chip '+(w?'warn':'ok')+'">'+(w?'Plan this one':'Covered')+'</span></div></div>';
     });
     h += '</div><p class="foot">Calories and macros come from ingredient tables (per 100 g, raw or dry) and are approximate: oil, brand and cooking change them. Vitamin and mineral needs are typical adult values (US RDA), not a prescription.</p>';
@@ -7254,7 +7260,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
 
   function render(d,r){
     curR = r;
-    var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian'}[d.diet];
+    var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian',mix:'mixed veg and non-veg'}[d.diet];
     $('hello').innerHTML = '<div class="planhero"><div class="ph-t"><small>Your plan</small><h2>Here is your plan, '+esc(d.name)+'.</h2><p>'+esc(goalLine(d))+' on a '+dietWord+' diet.</p></div><div class="ph-art">'+frame(PL.ohpress[1],gOf())+'</div>'+journeyHtml(d,r)+'</div>';
     var stats = [
       ['Daily target', fmt(r.target), 'kcal per day', true],
@@ -7424,7 +7430,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
   function vHeight(o){return o.height>=100 && o.height<=250 ? '' : 'Enter your height between 3 ft 4 in and 8 ft 2 in.'}
   function vAge(o){return o.age>=12 && o.age<=90 ? '' : 'Enter your age in years, between 12 and 90.'}
   function vGender(o){return o.gender ? '' : 'Please choose your gender.'}
-  function vDiet(o){return o.diet ? '' : 'Choose vegan, vegetarian or non-vegetarian.'}
+  function vDiet(o){return o.diet ? '' : 'Choose vegan, vegetarian, non-vegetarian or mix.'}
   function vGoal(o){return o.goal ? '' : 'Choose whether you want to lose, gain or stay at your weight.'}
   function vBudget(o){return BUDGET[o.budget] ? '' : 'Choose a food budget.'}
   function vLoc(o){return LOCN[o.loc] ? '' : 'Choose where you will work out.'}
@@ -7619,7 +7625,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
   /* ---------- Review and edit ---------- */
   var D = null, editing = null, rvErr = {};
   var LABEL = {name:'Name',weight:'Weight',height:'Height',age:'Age',gender:'Gender',diet:'Diet',goal:'Goal',loc:'Where you train',level:'Fitness level',days:'Training days',time:'Time to reach it',budget:'Food budget'};
-  var NAMES = {gender:{male:'Male',female:'Female',other:'Other'},diet:{vegan:'Vegan',veg:'Vegetarian',nonveg:'Non-vegetarian'},goal:{lose:'Lose weight',gain:'Gain weight',maintain:'Stay stable'},budget:BUDGET_NAME,loc:LOCN,level:LVN,days:{'3':'3 days a week','4':'4 days a week','5':'5 days a week','6':'6 days a week'}};
+  var NAMES = {gender:{male:'Male',female:'Female',other:'Other'},diet:{vegan:'Vegan',veg:'Vegetarian',nonveg:'Non-vegetarian',mix:'Mix (veg + non-veg)'},goal:{lose:'Lose weight',gain:'Gain weight',maintain:'Stay stable'},budget:BUDGET_NAME,loc:LOCN,level:LVN,days:{'3':'3 days a week','4':'4 days a week','5':'5 days a week','6':'6 days a week'}};
   function amtLabel(o){return {lose:'Weight to lose',gain:'Weight to gain',maintain:'Stable weight'}[o.goal] || 'Target'}
   function showVal(o,k){
     if(k==='weight') return o.weight+' kg';
@@ -7815,7 +7821,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
 
     /* profile drop-down */
     if(hmProf){
-      var GN = {male:'Male',female:'Female',other:'Other'}, DN = {vegan:'Vegan',veg:'Vegetarian',nonveg:'Non-vegetarian'};
+      var GN = {male:'Male',female:'Female',other:'Other'}, DN = {vegan:'Vegan',veg:'Vegetarian',nonveg:'Non-vegetarian',mix:'Mix (veg + non-veg)'};
       var rows = [['Name',d.name],['Age',d.age+' years'],['Gender',GN[d.gender]||d.gender],['Height',Math.round(d.height)+' cm ('+ftIn(d.height)+')'],['Weight',r1(d.weight)+' kg'],['BMI',r.bmi.toFixed(1)+' · '+r.cat],['Diet',DN[d.diet]||d.diet],['Goal',goalLine(d)],['Trains at',LOCN[d.loc]],['Level',LVN[d.level]],['Days a week',d.days+' days'],['Daily calories',fmt(r.target)+' kcal'],['Protein',r.protein+' g a day'],['Water',r.water.toFixed(1)+' L a day']];
       h += '<div class="hx-prof"><div class="hx-profh"><div class="hx-pav">'+esc(String(d.name||'?').trim().charAt(0).toUpperCase())+'</div><div><b>'+esc(d.name)+'</b><small>Saved on this device</small></div></div><dl>'+rows.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(String(x[1]))+'</dd></div>'}).join('')+'</dl><button type="button" class="hx-goldbtn" data-hm="edit">Edit my details</button></div>';
     }
@@ -9232,7 +9238,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
 
   /* ---------- KDN AI: voice + text assistant (Hindi and English). Runs fully on the device. ----------
      Replies in the language the person spoke, with a short "typing" pause and the most natural voice the device has. */
-  var AI = {lang:'hi-IN', rec:null, on:false, heard:'', hi:true, busy:0};
+  var AI = {lang:'hi-IN', rec:null, on:false, heard:'', hi:true, busy:0, hist:[]};
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var HINUM = 'एक दो तीन चार पांच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे'.split(' ');
   var HIALT = {'पाँच':5,'छः':6,'छे':6,'सतरह':17,'अठ्ठाईस':28,'अठ्ठावन':58,'अठ्ठासी':88,'सडसठ':67,'अडसठ':68,'अडतीस':38,'अडतालीस':48};
@@ -9381,12 +9387,79 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
     return d<0 ? [' That’s '+Math.abs(d)+' kg less than last time. Nice work!',' पिछली बार से '+Math.abs(d)+' किलो कम है। बहुत बढ़िया!']
                : [' That’s '+d+' kg more than last time.',' पिछली बार से '+d+' किलो ज़्यादा है।'];
   }
+
+  /* --- questions go to the KDN AI coach on our server, which knows the person's plan --- */
+  var QRE = /(\?|(^| )(kya|kyaa|kyu|kyun|kyon|kaise|kese|kaisa|kitna|kitni|kitne|kab|kaun|kon|konsa|kaunsa|kaha|kahan|which|what|whats|how|why|when|where|should|shall|can i|could|is it|are|does|do i|is there|explain|samjhao|bataye|batayein|batao kya|sahi hai|theek hai kya|accha hai|achha hai|better|best|difference|fark|farak|vs)( |$)|क्या|क्यों|क्यूँ|कैसे|कैसा|कितना|कितनी|कितने|कब|कौन|कौनसा|कहाँ|सही है|अच्छा है|बेहतर|फर्क|फ़र्क)/;
+  var CMD = /((^| )(open|show|dikhao|dikha do|kholo|khol do|bana do|banao|bnao|bna do|make|create|start|chalu|shuru)( |$)|दिखाओ|दिखा दो|खोलो|खोल दो|बना दो|बनाओ|शुरू)/;
+  var LOGW = /(save|log|note|likh|darj|update|record|सेव|लिख|दर्ज|अपडेट)/;
+  function aiCtx(){
+    if(!S) return null;
+    var c = {};
+    try{
+      var r = curR || calc(S), dow = todayDow();
+      c.name = first(); c.gender = S.gender; c.age = S.age; c.weight = r1(S.weight); c.height = Math.round(S.height); c.bmi = r.bmi.toFixed(1)+' ('+r.cat+')';
+      c.goal = {lose:'lose weight',gain:'gain weight',maintain:'stay at the same weight'}[S.goal]||S.goal; c.amt = S.amt;
+      c.diet = {veg:'vegetarian',vegan:'vegan',nonveg:'non-vegetarian',mix:'mix (veg most of the day, one non-veg meal a day)'}[S.diet]||S.diet;
+      var pr = S.prefs||{}; c.allergy = [].concat(pr.avoid||[],pr.allergy||[]).join(', ');
+      c.kcal = r.target; c.protein = r.protein; c.water = r.water+' litres'; c.steps = (typeof stepGoal==='function') ? stepGoal() : '';
+      c.loc = S.loc; c.level = S.level; c.days = S.days; c.budget = S.budget;
+      var mp = mealPlan(S,r,dow);
+      c.meals = mp.slots.map(function(it){ return it.sl[0]+': '+it.x.n+' x'+it.m+' ('+Math.round(it.k)+' kcal, '+Math.round(it.p)+' g protein)'; }).concat(mp.tops.map(function(q){ return 'Protein add-on: '+q.t.n+' x'+q.u; })).join('; ')+'. Day total '+Math.round(mp.K)+' kcal, '+Math.round(mp.P)+' g protein.';
+      var day = weekPlan(S).days[dow];
+      c.workout = day.t+(day.items && day.items.length ? ': '+day.items.slice(0,8).map(function(it){ return (EXS[it.id]&&EXS[it.id].n)||it.id; }).join(', ') : '');
+      var wl = wEntries(); if(wl.length) c.weights = wl.slice(-5).map(function(e){ return e.kg+' kg'; }).join(', ');
+      c.today = new Date().toDateString();
+      if(typeof licPlan==='function' && typeof licensed==='function' && licensed()) c.plan = licPlan();
+    }catch(e){}
+    return c;
+  }
+  function aiAsk(raw,opt){
+    opt = opt || {};
+    var fb = opt.fb || aiConfused;
+    if(navigator.onLine===false){ fb(); return; }
+    var t = aiTyping(); AI.busy++;
+    var pro = false; try{ pro = typeof planOn==='function' && planOn('pro'); }catch(e){}
+    fetch(kApi('/api/ai/chat'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:raw,hist:AI.hist.slice(-6),ctx:aiCtx(),pro:pro})})
+      .then(function(r){ return r.json().then(function(o){ return {s:r.status,o:o||{}}; }); })
+      .then(function(x){
+        AI.busy--;
+        if(x.s===429){ t.remove(); aiSay('You’ve asked a lot of questions today, so let’s continue tomorrow. I can still log your weight and open your diet or exercises.','आज के सवालों की सीमा पूरी हो गई, कल फिर पूछिए। वजन सेव करना, डाइट या एक्सरसाइज़ खोलना अभी भी हो जाएगा।',{cls:'warn'}); return; }
+        var a = String(x.o.a||'').trim(); if(!a){ t.remove(); fb(); return; }
+        AI.hist.push({u:raw,a:a}); if(AI.hist.length>12) AI.hist.shift();
+        var hiA = /[ऀ-ॿ]/.test(a);
+        var html = '<span class="who">KDN AI</span><span>'+esc(a).replace(/\n+/g,'<br>')+'</span>';
+        if(opt.btn) html += '<button type="button" class="abtn" data-ai="'+opt.btn[0]+'"'+(opt.btn[3]?' data-v="'+esc(opt.btn[3])+'"':'')+'>'+esc(hiA && opt.btn[2] ? opt.btn[2] : opt.btn[1])+'</button>';
+        t.className = 'amsg a'; t.innerHTML = html; t.scrollIntoView({behavior:'smooth',block:'nearest'});
+        aiSpeak(a.replace(/•/g,''),hiA);
+      })
+      .catch(function(){ AI.busy--; try{ t.remove(); }catch(e){} fb(); });
+  }
+  /* "mix diet kar do", "mujhe vegan diet chahiye": change the diet type right here */
+  var DCHG = /(change|badal|badlo|बदल|kar do|kardo|kr do|krdo|karo|kro|chahiye|chaiye|chahie|चाहिए|switch|set|कर दो|करो|kar dijiye|कर दीजिए)/;
+  function dietWanted(t){
+    if(/(mix|mixed|मिक्स|dono|दोनों|veg ?\+ ?non|veg aur non|veg and non)/.test(t)) return 'mix';
+    if(/(vegan|वीगन)/.test(t)) return 'vegan';
+    if(/(non ?veg|nonveg|non-veg|नॉन ?वेज|मांसाहारी|chicken wala|egg wala|अंडा)/.test(t)) return 'nonveg';
+    if(/((^| )veg( |$)|vegetarian|शाकाहारी|वेज|shakahari)/.test(t)) return 'veg';
+    return null;
+  }
   function aiHandle(raw){
     var t = aiNorm(raw); if(!t){ aiConfused(); return; }
     try{ if(window.speechSynthesis) speechSynthesis.cancel(); if(typeof kTTSStop==='function') kTTSStop(); }catch(e){}
     AI.hi = isHindi(raw,t) || (AI.lang==='hi-IN' && !/[a-z]{3,}.*[a-z]{3,}.*[a-z]{3,}/.test(t) && /[ऀ-ॿ]/.test(raw));
     aiAdd('u',esc(raw));
-    var w = parseWeight(t), hgt = parseHeight(t);
+    var isQ = QRE.test(t), isCmd = CMD.test(t);
+    var dw = DIET_KEY.test(t) || /(veg|vegan|मिक्स|mix)/.test(t) ? dietWanted(t) : null;
+    if(dw && DCHG.test(t) && !/(kya|क्या|\?|kaun|which|better|best|accha|achha|अच्छा)/.test(t)){
+      if(needPlan()) return;
+      var DNM = {veg:['vegetarian','शाकाहारी'],vegan:['vegan','वीगन'],nonveg:['non-vegetarian','मांसाहारी'],mix:['mix (veg + non-veg): one non-veg meal a day and the rest veg','मिक्स (वेज + नॉन-वेज): दिन में एक बार नॉन-वेज, बाकी शाकाहारी']};
+      if(S.diet===dw){ aiSay('Your diet is already '+DNM[dw][0]+'.','आपकी डाइट पहले से '+DNM[dw][1]+' है।',{btn:['diet','Open my diet','डाइट खोलें']}); return; }
+      S.diet = dw; S.dsel = {}; if(S.prefs && S.prefs.avoid){ var okA = avoidFor(dw); S.prefs.avoid = S.prefs.avoid.filter(function(a){ return okA.indexOf(a)>=0; }); }
+      lsSet(S); applyProfile(true);
+      aiSay('Done! Your diet is now '+DNM[dw][0]+'. I’ve made your new meal plan with the same calories and protein.','हो गया! आपकी डाइट अब '+DNM[dw][1]+' है। नया मील प्लान उसी कैलोरी और प्रोटीन के हिसाब से बन गया है।',{cls:'ok',btn:['diet','Open my diet','डाइट खोलें']});
+      return;
+    }
+    var w = (isQ && !LOGW.test(t)) ? null : parseWeight(t), hgt = (isQ && !LOGW.test(t)) ? null : parseHeight(t);
     if(w!==null && isNaN(w)) w = null; if(hgt!==null && isNaN(hgt)) hgt = null;
     if(w!==null && hgt!==null && w===hgt) hgt = null;
     if(w!==null || hgt!==null){
@@ -9404,6 +9477,15 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
       }
       return;
     }
+    var mu = null; for(var i=0;i<MUSC.length;i++){ if(MUSC[i][1].test(t)){ mu = MUSC[i]; break; } }
+    if((isQ || t.split(' ').length>6) && !isCmd){
+      var qb = mu && !DIET_KEY.test(t) ? ['lib','Show '+mu[2]+' exercises','एक्सरसाइज़ देखें',mu[0]] : DIET_KEY.test(t) ? (S ? ['diet','Open my diet','डाइट खोलें'] : null) : EX_KEY.test(t) ? (S ? ['ex','Open my workout','वर्कआउट खोलें'] : null) : STEP_KEY.test(t) ? (S ? ['steps','Open steps','स्टेप्स खोलें'] : null) : null;
+      aiAsk(raw,{btn:qb,fb:function(){ aiLocal(t); }});
+      return;
+    }
+    aiLocal(t,raw);
+  }
+  function aiLocal(t,raw){
     var mu = null; for(var i=0;i<MUSC.length;i++){ if(MUSC[i][1].test(t)){ mu = MUSC[i]; break; } }
     if(EX_KEY.test(t) || (mu && !DIET_KEY.test(t))){
       if(mu){
@@ -9432,7 +9514,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
       aiSay('Hi'+first(true)+'! You can tell me your weight or height, ask for your diet, or say which muscle you want to work on. What would you like to do?','नमस्ते! आप मुझे अपना वजन या हाइट बता सकते हैं, डाइट माँग सकते हैं, या बोलिए किस हिस्से की एक्सरसाइज़ चाहिए। बताइए, क्या करना है?',{fast:true});
       return;
     }
-    aiConfused();
+    if(raw) aiAsk(raw); else aiConfused();
   }
   function openAI(){
     show('s-ai');
@@ -9632,7 +9714,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
     h += sel('ff-gender','Gender',[['female','Female'],['male','Male'],['other','Other']],d.gender||'female');
     h += '<div class="two"><div><label class="fl" for="ff-age">Age</label><input class="sinp" id="ff-age" type="number" inputmode="numeric" value="'+(d.age||'')+'" placeholder="Years"></div><div><label class="fl" for="ff-weight">Weight (kg)</label><input class="sinp" id="ff-weight" type="number" step="0.1" inputmode="decimal" value="'+(d.weight||'')+'" placeholder="kg"></div></div>';
     h += '<div class="two"><div><label class="fl" for="ff-ft">Height (feet)</label><input class="sinp" id="ff-ft" type="number" inputmode="numeric" value="'+ft+'" placeholder="ft"></div><div><label class="fl" for="ff-in">Height (inches)</label><input class="sinp" id="ff-in" type="number" step="0.1" inputmode="decimal" value="'+inch+'" placeholder="in"></div></div>';
-    h += sel('ff-diet','Diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian']],d.diet||'veg');
+    h += sel('ff-diet','Diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian'],['mix','Mix (veg + non-veg)']],d.diet||'veg');
     h += sel('ff-goal','Goal',[['lose','Lose weight'],['gain','Gain weight'],['maintain','Stay stable']],d.goal||'lose');
     h += '<label class="fl" for="ff-amt">Kilograms to lose or gain (or the weight to hold)</label><input class="sinp" id="ff-amt" type="number" step="0.1" inputmode="decimal" value="'+(d.amt||'')+'" placeholder="kg">';
     h += sel('ff-loc','Where they train',[['h0','Home, no equipment'],['h1','Home with dumbbells'],['gym','Gym']],d.loc||'h0');
@@ -10913,7 +10995,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
     var h = gXHead('Diet and workout plan')+'<div class="govb"><div class="gcard dark"><h3>'+esc(m.name)+'</h3><p class="ghint">Enter the member’s details to make a personal calorie, protein, meal and workout plan.</p>';
     h += gSel('Gender','dp-gender',[['female','Female'],['male','Male'],['other','Other']],d.gender||'male');
     h += '<div class="gtwo">'+gFld('Age','dp-age',d.age||'','number','inputmode="numeric" placeholder="Years"')+gFld('Weight (kg)','dp-weight',d.weight||lw||'','number','step="0.1" inputmode="decimal"')+'</div><div class="gtwo">'+gFld('Height (feet)','dp-ft',ft,'number','inputmode="numeric" placeholder="ft"')+gFld('Height (inches)','dp-in',inch,'number','step="0.1" inputmode="decimal" placeholder="in"')+'</div>';
-    h += gSel('Diet','dp-diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian']],d.diet||'veg')+gSel('Goal','dp-goal',[['lose','Lose weight'],['gain','Gain weight'],['maintain','Stay stable']],d.goal||'lose')+gFld('Kilograms to lose or gain (or the weight to hold)','dp-amt',d.amt||'','number','step="0.1" inputmode="decimal"');
+    h += gSel('Diet','dp-diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian'],['mix','Mix (veg + non-veg)']],d.diet||'veg')+gSel('Goal','dp-goal',[['lose','Lose weight'],['gain','Gain weight'],['maintain','Stay stable']],d.goal||'lose')+gFld('Kilograms to lose or gain (or the weight to hold)','dp-amt',d.amt||'','number','step="0.1" inputmode="decimal"');
     h += gSel('Where they train','dp-loc',[['h0','Home, no equipment'],['h1','Home with dumbbells'],['gym','Gym']],d.loc||'gym')+gSel('Level','dp-level',[['beginner','Beginner'],['mid','Intermediate'],['adv','Advanced']],d.level||'beginner')+gSel('Training days a week','dp-days',[[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']],d.days||4)+gSel('Food budget','dp-budget',[['low','Low'],['mid','Medium'],['high','High']],d.budget||'mid');
     return h+'<p class="gerr" id="dp-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-diet-go" data-id="'+id+'">Make the plan</button></div></div>';
   }
@@ -13016,7 +13098,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
     var h = trHead()+'<div class="gbody">'+trSub('Plan for '+m.n,'tr-cancel')+'<div class="gcard dark"><p class="ghint">Enter the member’s details to make the calorie, protein, meal and workout plan.</p>';
     h += gSel('Gender','dp-gender',[['female','Female'],['male','Male'],['other','Other']],d.gender||'male');
     h += '<div class="gtwo">'+gFld('Age','dp-age',d.age||'','number','inputmode="numeric" placeholder="Years"')+gFld('Weight (kg)','dp-weight',d.weight||'','number','step="0.1" inputmode="decimal"')+'</div><div class="gtwo">'+gFld('Height (feet)','dp-ft',ft,'number','inputmode="numeric" placeholder="ft"')+gFld('Height (inches)','dp-in',inch,'number','step="0.1" inputmode="decimal" placeholder="in"')+'</div>';
-    h += gSel('Diet','dp-diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian']],d.diet||'veg')+gSel('Goal','dp-goal',[['lose','Lose weight'],['gain','Gain weight'],['maintain','Stay stable']],d.goal||'lose')+gFld('Kilograms to lose or gain (or the weight to hold)','dp-amt',d.amt||'','number','step="0.1" inputmode="decimal"');
+    h += gSel('Diet','dp-diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian'],['mix','Mix (veg + non-veg)']],d.diet||'veg')+gSel('Goal','dp-goal',[['lose','Lose weight'],['gain','Gain weight'],['maintain','Stay stable']],d.goal||'lose')+gFld('Kilograms to lose or gain (or the weight to hold)','dp-amt',d.amt||'','number','step="0.1" inputmode="decimal"');
     h += gSel('Where they train','dp-loc',[['h0','Home, no equipment'],['h1','Home with dumbbells'],['gym','Gym']],d.loc||'gym')+gSel('Level','dp-level',[['beginner','Beginner'],['mid','Intermediate'],['adv','Advanced']],d.level||'beginner')+gSel('Training days a week','dp-days',[[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']],d.days||4)+gSel('Food budget','dp-budget',[['low','Low'],['mid','Medium'],['high','High']],d.budget||'mid');
     return h+'<p class="gerr" id="dp-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-k="tr-save">Save plan</button></div></div>';
   }
@@ -14934,7 +15016,7 @@ html.dk .fhint{color:#B9C2D0;opacity:1}
     'You':'आप','Male':'पुरुष','Female':'महिला','Other':'अन्य','days':'दिन','hours':'घंटे','steps':'कदम','today':'आज','today.':'आज।','active':'सक्रिय','about':'लगभग','open':'खुला','Fitness':'फ़िटनेस','Tracker':'ट्रैकर',
     'Mon':'सोम','Tue':'मंगल','Wed':'बुध','Thu':'गुरु','Fri':'शुक्र','Sat':'शनि','Sun':'रवि','Monday':'सोमवार','Tuesday':'मंगलवार','Wednesday':'बुधवार','Thursday':'गुरुवार','Friday':'शुक्रवार','Saturday':'शनिवार','Sunday':'रविवार',
     'Breakfast':'नाश्ता','Lunch':'दोपहर का खाना','Dinner':'रात का खाना','Mid-morning snack':'सुबह का स्नैक','Evening snack':'शाम का स्नैक','snacks':'स्नैक्स','lunch ·':'दोपहर ·','dinner ·':'रात ·','breakfast ·':'नाश्ता ·',
-    'Protein':'प्रोटीन','protein':'प्रोटीन','Carbs':'कार्ब्स','Carbohydrates':'कार्बोहाइड्रेट','Fat':'फ़ैट','Fibre':'फ़ाइबर','Calories':'कैलोरी','Vegan':'वीगन','Vegetarian':'शाकाहारी','Non-vegetarian':'मांसाहारी',
+    'Protein':'प्रोटीन','protein':'प्रोटीन','Carbs':'कार्ब्स','Carbohydrates':'कार्बोहाइड्रेट','Fat':'फ़ैट','Fibre':'फ़ाइबर','Calories':'कैलोरी','Vegan':'वीगन','Vegetarian':'शाकाहारी','Non-vegetarian':'मांसाहारी','Mix (veg + non-veg)':'मिक्स (शाकाहारी + मांसाहारी)','One non-veg meal a day, the rest veg':'दिन में एक बार नॉन-वेज, बाकी शाकाहारी',
     'Gluten':'ग्लूटेन','Chest':'छाती','Legs':'पैर','Shoulders':'कंधे','Biceps':'बाइसेप्स','Triceps':'ट्राइसेप्स','Glutes':'हिप्स','Abs & core':'पेट और कोर','Cardio':'कार्डियो','Beginner':'शुरुआती','Intermediate':'मध्यम','Advanced':'एडवांस',
     'per day':'प्रति दिन','kcal per day':'kcal प्रति दिन','of goal':'लक्ष्य का','fits you':'आपके लिए सही','exercises':'एक्सरसाइज़','training':'ट्रेनिंग','Covered':'पूरा','Best value':'सबसे किफ़ायती','Premium':'प्रीमियम',
     'Individual':'इंडिविजुअल','Family':'फ़ैमिली','Gym':'जिम','Coming soon':'जल्द आ रहा है','Congratulations!':'बधाई हो!','Not active':'चालू नहीं','Sound: On':'आवाज़: चालू','Sound: Off':'आवाज़: बंद',

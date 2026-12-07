@@ -145,7 +145,7 @@
     h += sel('ff-gender','Gender',[['female','Female'],['male','Male'],['other','Other']],d.gender||'female');
     h += '<div class="two"><div><label class="fl" for="ff-age">Age</label><input class="sinp" id="ff-age" type="number" inputmode="numeric" value="'+(d.age||'')+'" placeholder="Years"></div><div><label class="fl" for="ff-weight">Weight (kg)</label><input class="sinp" id="ff-weight" type="number" step="0.1" inputmode="decimal" value="'+(d.weight||'')+'" placeholder="kg"></div></div>';
     h += '<div class="two"><div><label class="fl" for="ff-ft">Height (feet)</label><input class="sinp" id="ff-ft" type="number" inputmode="numeric" value="'+ft+'" placeholder="ft"></div><div><label class="fl" for="ff-in">Height (inches)</label><input class="sinp" id="ff-in" type="number" step="0.1" inputmode="decimal" value="'+inch+'" placeholder="in"></div></div>';
-    h += sel('ff-diet','Diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian']],d.diet||'veg');
+    h += sel('ff-diet','Diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian'],['mix','Mix (veg + non-veg)']],d.diet||'veg');
     h += sel('ff-goal','Goal',[['lose','Lose weight'],['gain','Gain weight'],['maintain','Stay stable']],d.goal||'lose');
     h += '<label class="fl" for="ff-amt">Kilograms to lose or gain (or the weight to hold)</label><input class="sinp" id="ff-amt" type="number" step="0.1" inputmode="decimal" value="'+(d.amt||'')+'" placeholder="kg">';
     h += sel('ff-loc','Where they train',[['h0','Home, no equipment'],['h1','Home with dumbbells'],['gym','Gym']],d.loc||'h0');

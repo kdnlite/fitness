@@ -242,9 +242,9 @@
   }
   function renderNutrients(d,r){
     if(viewDow===null) viewDow = todayDow();
-    var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian'}[d.diet];
+    var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian',mix:'mixed veg and non-veg'}[d.diet];
     var mp = mealPlan(d,r,viewDow);
-    var watchCount = MICROS.filter(function(m){return m.watch[d.diet]}).length;
+    var watchCount = MICROS.filter(function(m){return m.watch[dietKey(d.diet)]}).length;
     var h = '<h3>'+DAYN[viewDow]+'’s nutrients</h3><p class="hint">Added up from every dish and ingredient in the day’s menu (change the day on the Today tab).</p>';
     h += '<div class="nsum"><span class="chip">Calories, protein, carbs, fat, fibre</span><span class="chip">10 vitamins and minerals</span>'+(watchCount ? '<span class="chip warn">'+watchCount+' need attention on a '+dietWord+' diet</span>' : '<span class="chip ok">All covered on your diet</span>')+'</div>';
     var tu = TOPL[d.diet].filter(function(tp){ return algTopOk(tp,d.prefs.allergy) && !d.prefs.avoid.some(function(a){ return tp.ing.some(function(i){ return ING[i[0]] && ING[i[0]][7].indexOf(a)>=0; }); }); })[0];
@@ -255,7 +255,7 @@
     if(rich.length) h += '<p class="hint"><b>Rich in today:</b> '+esc(rich.join('; '))+'.</p>';
     h += '<h3>Vitamins and minerals</h3><p class="hint">Typical adult daily need for your gender, with the best sources on a '+dietWord+' diet.</p><div>';
     MICROS.forEach(function(m){
-      var src = m.src[d.diet] || m.src.all, w = m.watch[d.diet];
+      var src = m.src[dietKey(d.diet)] || m.src.all, w = m.watch[dietKey(d.diet)];
       h += '<div class="mrow"><div><b>'+m.n+'</b><span class="need">'+needText(m,d.gender)+' a day</span></div><div>'+esc(src)+'<br><span class="chip '+(w?'warn':'ok')+'">'+(w?'Plan this one':'Covered')+'</span></div></div>';
     });
     h += '</div><p class="foot">Calories and macros come from ingredient tables (per 100 g, raw or dry) and are approximate: oil, brand and cooking change them. Vitamin and mineral needs are typical adult values (US RDA), not a prescription.</p>';
@@ -288,7 +288,7 @@
 
   function render(d,r){
     curR = r;
-    var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian'}[d.diet];
+    var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian',mix:'mixed veg and non-veg'}[d.diet];
     $('hello').innerHTML = '<div class="planhero"><div class="ph-t"><small>Your plan</small><h2>Here is your plan, '+esc(d.name)+'.</h2><p>'+esc(goalLine(d))+' on a '+dietWord+' diet.</p></div><div class="ph-art">'+frame(PL.ohpress[1],gOf())+'</div>'+journeyHtml(d,r)+'</div>';
     var stats = [
       ['Daily target', fmt(r.target), 'kcal per day', true],
@@ -458,7 +458,7 @@
   function vHeight(o){return o.height>=100 && o.height<=250 ? '' : 'Enter your height between 3 ft 4 in and 8 ft 2 in.'}
   function vAge(o){return o.age>=12 && o.age<=90 ? '' : 'Enter your age in years, between 12 and 90.'}
   function vGender(o){return o.gender ? '' : 'Please choose your gender.'}
-  function vDiet(o){return o.diet ? '' : 'Choose vegan, vegetarian or non-vegetarian.'}
+  function vDiet(o){return o.diet ? '' : 'Choose vegan, vegetarian, non-vegetarian or mix.'}
   function vGoal(o){return o.goal ? '' : 'Choose whether you want to lose, gain or stay at your weight.'}
   function vBudget(o){return BUDGET[o.budget] ? '' : 'Choose a food budget.'}
   function vLoc(o){return LOCN[o.loc] ? '' : 'Choose where you will work out.'}

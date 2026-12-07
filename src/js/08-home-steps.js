@@ -62,7 +62,7 @@
 
     /* profile drop-down */
     if(hmProf){
-      var GN = {male:'Male',female:'Female',other:'Other'}, DN = {vegan:'Vegan',veg:'Vegetarian',nonveg:'Non-vegetarian'};
+      var GN = {male:'Male',female:'Female',other:'Other'}, DN = {vegan:'Vegan',veg:'Vegetarian',nonveg:'Non-vegetarian',mix:'Mix (veg + non-veg)'};
       var rows = [['Name',d.name],['Age',d.age+' years'],['Gender',GN[d.gender]||d.gender],['Height',Math.round(d.height)+' cm ('+ftIn(d.height)+')'],['Weight',r1(d.weight)+' kg'],['BMI',r.bmi.toFixed(1)+' · '+r.cat],['Diet',DN[d.diet]||d.diet],['Goal',goalLine(d)],['Trains at',LOCN[d.loc]],['Level',LVN[d.level]],['Days a week',d.days+' days'],['Daily calories',fmt(r.target)+' kcal'],['Protein',r.protein+' g a day'],['Water',r.water.toFixed(1)+' L a day']];
       h += '<div class="hx-prof"><div class="hx-profh"><div class="hx-pav">'+esc(String(d.name||'?').trim().charAt(0).toUpperCase())+'</div><div><b>'+esc(d.name)+'</b><small>Saved on this device</small></div></div><dl>'+rows.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(String(x[1]))+'</dd></div>'}).join('')+'</dl><button type="button" class="hx-goldbtn" data-hm="edit">Edit my details</button></div>';
     }

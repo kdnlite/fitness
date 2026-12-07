@@ -1,6 +1,6 @@
   /* ---------- KDN AI: voice + text assistant (Hindi and English). Runs fully on the device. ----------
      Replies in the language the person spoke, with a short "typing" pause and the most natural voice the device has. */
-  var AI = {lang:'hi-IN', rec:null, on:false, heard:'', hi:true, busy:0};
+  var AI = {lang:'hi-IN', rec:null, on:false, heard:'', hi:true, busy:0, hist:[]};
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var HINUM = 'एक दो तीन चार पांच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे'.split(' ');
   var HIALT = {'पाँच':5,'छः':6,'छे':6,'सतरह':17,'अठ्ठाईस':28,'अठ्ठावन':58,'अठ्ठासी':88,'सडसठ':67,'अडसठ':68,'अडतीस':38,'अडतालीस':48};
@@ -149,12 +149,79 @@
     return d<0 ? [' That’s '+Math.abs(d)+' kg less than last time. Nice work!',' पिछली बार से '+Math.abs(d)+' किलो कम है। बहुत बढ़िया!']
                : [' That’s '+d+' kg more than last time.',' पिछली बार से '+d+' किलो ज़्यादा है।'];
   }
+
+  /* --- questions go to the KDN AI coach on our server, which knows the person's plan --- */
+  var QRE = /(\?|(^| )(kya|kyaa|kyu|kyun|kyon|kaise|kese|kaisa|kitna|kitni|kitne|kab|kaun|kon|konsa|kaunsa|kaha|kahan|which|what|whats|how|why|when|where|should|shall|can i|could|is it|are|does|do i|is there|explain|samjhao|bataye|batayein|batao kya|sahi hai|theek hai kya|accha hai|achha hai|better|best|difference|fark|farak|vs)( |$)|क्या|क्यों|क्यूँ|कैसे|कैसा|कितना|कितनी|कितने|कब|कौन|कौनसा|कहाँ|सही है|अच्छा है|बेहतर|फर्क|फ़र्क)/;
+  var CMD = /((^| )(open|show|dikhao|dikha do|kholo|khol do|bana do|banao|bnao|bna do|make|create|start|chalu|shuru)( |$)|दिखाओ|दिखा दो|खोलो|खोल दो|बना दो|बनाओ|शुरू)/;
+  var LOGW = /(save|log|note|likh|darj|update|record|सेव|लिख|दर्ज|अपडेट)/;
+  function aiCtx(){
+    if(!S) return null;
+    var c = {};
+    try{
+      var r = curR || calc(S), dow = todayDow();
+      c.name = first(); c.gender = S.gender; c.age = S.age; c.weight = r1(S.weight); c.height = Math.round(S.height); c.bmi = r.bmi.toFixed(1)+' ('+r.cat+')';
+      c.goal = {lose:'lose weight',gain:'gain weight',maintain:'stay at the same weight'}[S.goal]||S.goal; c.amt = S.amt;
+      c.diet = {veg:'vegetarian',vegan:'vegan',nonveg:'non-vegetarian',mix:'mix (veg most of the day, one non-veg meal a day)'}[S.diet]||S.diet;
+      var pr = S.prefs||{}; c.allergy = [].concat(pr.avoid||[],pr.allergy||[]).join(', ');
+      c.kcal = r.target; c.protein = r.protein; c.water = r.water+' litres'; c.steps = (typeof stepGoal==='function') ? stepGoal() : '';
+      c.loc = S.loc; c.level = S.level; c.days = S.days; c.budget = S.budget;
+      var mp = mealPlan(S,r,dow);
+      c.meals = mp.slots.map(function(it){ return it.sl[0]+': '+it.x.n+' x'+it.m+' ('+Math.round(it.k)+' kcal, '+Math.round(it.p)+' g protein)'; }).concat(mp.tops.map(function(q){ return 'Protein add-on: '+q.t.n+' x'+q.u; })).join('; ')+'. Day total '+Math.round(mp.K)+' kcal, '+Math.round(mp.P)+' g protein.';
+      var day = weekPlan(S).days[dow];
+      c.workout = day.t+(day.items && day.items.length ? ': '+day.items.slice(0,8).map(function(it){ return (EXS[it.id]&&EXS[it.id].n)||it.id; }).join(', ') : '');
+      var wl = wEntries(); if(wl.length) c.weights = wl.slice(-5).map(function(e){ return e.kg+' kg'; }).join(', ');
+      c.today = new Date().toDateString();
+      if(typeof licPlan==='function' && typeof licensed==='function' && licensed()) c.plan = licPlan();
+    }catch(e){}
+    return c;
+  }
+  function aiAsk(raw,opt){
+    opt = opt || {};
+    var fb = opt.fb || aiConfused;
+    if(navigator.onLine===false){ fb(); return; }
+    var t = aiTyping(); AI.busy++;
+    var pro = false; try{ pro = typeof planOn==='function' && planOn('pro'); }catch(e){}
+    fetch(kApi('/api/ai/chat'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({q:raw,hist:AI.hist.slice(-6),ctx:aiCtx(),pro:pro})})
+      .then(function(r){ return r.json().then(function(o){ return {s:r.status,o:o||{}}; }); })
+      .then(function(x){
+        AI.busy--;
+        if(x.s===429){ t.remove(); aiSay('You’ve asked a lot of questions today, so let’s continue tomorrow. I can still log your weight and open your diet or exercises.','आज के सवालों की सीमा पूरी हो गई, कल फिर पूछिए। वजन सेव करना, डाइट या एक्सरसाइज़ खोलना अभी भी हो जाएगा।',{cls:'warn'}); return; }
+        var a = String(x.o.a||'').trim(); if(!a){ t.remove(); fb(); return; }
+        AI.hist.push({u:raw,a:a}); if(AI.hist.length>12) AI.hist.shift();
+        var hiA = /[ऀ-ॿ]/.test(a);
+        var html = '<span class="who">KDN AI</span><span>'+esc(a).replace(/\n+/g,'<br>')+'</span>';
+        if(opt.btn) html += '<button type="button" class="abtn" data-ai="'+opt.btn[0]+'"'+(opt.btn[3]?' data-v="'+esc(opt.btn[3])+'"':'')+'>'+esc(hiA && opt.btn[2] ? opt.btn[2] : opt.btn[1])+'</button>';
+        t.className = 'amsg a'; t.innerHTML = html; t.scrollIntoView({behavior:'smooth',block:'nearest'});
+        aiSpeak(a.replace(/•/g,''),hiA);
+      })
+      .catch(function(){ AI.busy--; try{ t.remove(); }catch(e){} fb(); });
+  }
+  /* "mix diet kar do", "mujhe vegan diet chahiye": change the diet type right here */
+  var DCHG = /(change|badal|badlo|बदल|kar do|kardo|kr do|krdo|karo|kro|chahiye|chaiye|chahie|चाहिए|switch|set|कर दो|करो|kar dijiye|कर दीजिए)/;
+  function dietWanted(t){
+    if(/(mix|mixed|मिक्स|dono|दोनों|veg ?\+ ?non|veg aur non|veg and non)/.test(t)) return 'mix';
+    if(/(vegan|वीगन)/.test(t)) return 'vegan';
+    if(/(non ?veg|nonveg|non-veg|नॉन ?वेज|मांसाहारी|chicken wala|egg wala|अंडा)/.test(t)) return 'nonveg';
+    if(/((^| )veg( |$)|vegetarian|शाकाहारी|वेज|shakahari)/.test(t)) return 'veg';
+    return null;
+  }
   function aiHandle(raw){
     var t = aiNorm(raw); if(!t){ aiConfused(); return; }
     try{ if(window.speechSynthesis) speechSynthesis.cancel(); if(typeof kTTSStop==='function') kTTSStop(); }catch(e){}
     AI.hi = isHindi(raw,t) || (AI.lang==='hi-IN' && !/[a-z]{3,}.*[a-z]{3,}.*[a-z]{3,}/.test(t) && /[ऀ-ॿ]/.test(raw));
     aiAdd('u',esc(raw));
-    var w = parseWeight(t), hgt = parseHeight(t);
+    var isQ = QRE.test(t), isCmd = CMD.test(t);
+    var dw = DIET_KEY.test(t) || /(veg|vegan|मिक्स|mix)/.test(t) ? dietWanted(t) : null;
+    if(dw && DCHG.test(t) && !/(kya|क्या|\?|kaun|which|better|best|accha|achha|अच्छा)/.test(t)){
+      if(needPlan()) return;
+      var DNM = {veg:['vegetarian','शाकाहारी'],vegan:['vegan','वीगन'],nonveg:['non-vegetarian','मांसाहारी'],mix:['mix (veg + non-veg): one non-veg meal a day and the rest veg','मिक्स (वेज + नॉन-वेज): दिन में एक बार नॉन-वेज, बाकी शाकाहारी']};
+      if(S.diet===dw){ aiSay('Your diet is already '+DNM[dw][0]+'.','आपकी डाइट पहले से '+DNM[dw][1]+' है।',{btn:['diet','Open my diet','डाइट खोलें']}); return; }
+      S.diet = dw; S.dsel = {}; if(S.prefs && S.prefs.avoid){ var okA = avoidFor(dw); S.prefs.avoid = S.prefs.avoid.filter(function(a){ return okA.indexOf(a)>=0; }); }
+      lsSet(S); applyProfile(true);
+      aiSay('Done! Your diet is now '+DNM[dw][0]+'. I’ve made your new meal plan with the same calories and protein.','हो गया! आपकी डाइट अब '+DNM[dw][1]+' है। नया मील प्लान उसी कैलोरी और प्रोटीन के हिसाब से बन गया है।',{cls:'ok',btn:['diet','Open my diet','डाइट खोलें']});
+      return;
+    }
+    var w = (isQ && !LOGW.test(t)) ? null : parseWeight(t), hgt = (isQ && !LOGW.test(t)) ? null : parseHeight(t);
     if(w!==null && isNaN(w)) w = null; if(hgt!==null && isNaN(hgt)) hgt = null;
     if(w!==null && hgt!==null && w===hgt) hgt = null;
     if(w!==null || hgt!==null){
@@ -172,6 +239,15 @@
       }
       return;
     }
+    var mu = null; for(var i=0;i<MUSC.length;i++){ if(MUSC[i][1].test(t)){ mu = MUSC[i]; break; } }
+    if((isQ || t.split(' ').length>6) && !isCmd){
+      var qb = mu && !DIET_KEY.test(t) ? ['lib','Show '+mu[2]+' exercises','एक्सरसाइज़ देखें',mu[0]] : DIET_KEY.test(t) ? (S ? ['diet','Open my diet','डाइट खोलें'] : null) : EX_KEY.test(t) ? (S ? ['ex','Open my workout','वर्कआउट खोलें'] : null) : STEP_KEY.test(t) ? (S ? ['steps','Open steps','स्टेप्स खोलें'] : null) : null;
+      aiAsk(raw,{btn:qb,fb:function(){ aiLocal(t); }});
+      return;
+    }
+    aiLocal(t,raw);
+  }
+  function aiLocal(t,raw){
     var mu = null; for(var i=0;i<MUSC.length;i++){ if(MUSC[i][1].test(t)){ mu = MUSC[i]; break; } }
     if(EX_KEY.test(t) || (mu && !DIET_KEY.test(t))){
       if(mu){
@@ -200,7 +276,7 @@
       aiSay('Hi'+first(true)+'! You can tell me your weight or height, ask for your diet, or say which muscle you want to work on. What would you like to do?','नमस्ते! आप मुझे अपना वजन या हाइट बता सकते हैं, डाइट माँग सकते हैं, या बोलिए किस हिस्से की एक्सरसाइज़ चाहिए। बताइए, क्या करना है?',{fast:true});
       return;
     }
-    aiConfused();
+    if(raw) aiAsk(raw); else aiConfused();
   }
   function openAI(){
     show('s-ai');

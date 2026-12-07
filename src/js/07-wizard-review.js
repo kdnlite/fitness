@@ -150,7 +150,7 @@
   /* ---------- Review and edit ---------- */
   var D = null, editing = null, rvErr = {};
   var LABEL = {name:'Name',weight:'Weight',height:'Height',age:'Age',gender:'Gender',diet:'Diet',goal:'Goal',loc:'Where you train',level:'Fitness level',days:'Training days',time:'Time to reach it',budget:'Food budget'};
-  var NAMES = {gender:{male:'Male',female:'Female',other:'Other'},diet:{vegan:'Vegan',veg:'Vegetarian',nonveg:'Non-vegetarian'},goal:{lose:'Lose weight',gain:'Gain weight',maintain:'Stay stable'},budget:BUDGET_NAME,loc:LOCN,level:LVN,days:{'3':'3 days a week','4':'4 days a week','5':'5 days a week','6':'6 days a week'}};
+  var NAMES = {gender:{male:'Male',female:'Female',other:'Other'},diet:{vegan:'Vegan',veg:'Vegetarian',nonveg:'Non-vegetarian',mix:'Mix (veg + non-veg)'},goal:{lose:'Lose weight',gain:'Gain weight',maintain:'Stay stable'},budget:BUDGET_NAME,loc:LOCN,level:LVN,days:{'3':'3 days a week','4':'4 days a week','5':'5 days a week','6':'6 days a week'}};
   function amtLabel(o){return {lose:'Weight to lose',gain:'Weight to gain',maintain:'Stable weight'}[o.goal] || 'Target'}
   function showVal(o,k){
     if(k==='weight') return o.weight+' kg';

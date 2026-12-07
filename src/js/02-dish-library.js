@@ -5,6 +5,9 @@
   function avoidFor(diet){return diet==='vegan' ? ['gluten','nuts','soy'] : diet==='veg' ? ['dairy','gluten','nuts','soy'] : ['dairy','gluten','nuts','soy','egg','fish']}
   var CATN = {b:'Breakfast',l:'Lunch',d:'Dinner',s:'Snacks'};
   var DIETN = {v:'Vegan',g:'Vegetarian',n:'Non-vegetarian'};
+  /* Mix diet (veg + non-veg): every day has one non-veg meal (lunch on some days, dinner on others) and the rest is vegetarian. */
+  function mixNvCat(dow){ return dow%2 ? 'd' : 'l'; }
+  function dietKey(d){ return d==='mix' ? 'nonveg' : d; }
   var SLOTSETS = {
     5:[['Breakfast','breakfast',0.25,'b'],['Mid-morning snack','am',0.10,'s'],['Lunch','lunch',0.30,'l'],['Evening snack','pm',0.10,'s'],['Dinner','dinner',0.25,'d']],
     4:[['Breakfast','breakfast',0.25,'b'],['Lunch','lunch',0.35,'l'],['Evening snack','pm',0.10,'s'],['Dinner','dinner',0.30,'d']],
@@ -22,7 +25,7 @@
     return list.some(function(w){ var c = algCat(w); if(c && (x.a||[]).indexOf(c)>=0) return true; var b = w.replace(/e?s$/,''); return t.indexOf(' '+w)>=0 || (b.length>=3 && t.indexOf(' '+b)>=0); });
   }
   function algTopOk(tp,list){ return !algHit({n:tp.n,ing:tp.ing,a:[].concat.apply([],tp.ing.map(function(i){ return ING[i[0]]?ING[i[0]][7]:[]; }))},list); }
-  function dietOk(x,diet){return diet==='vegan' ? x.d==='v' : diet==='veg' ? x.d!=='n' : true}
+  function dietOk(x,diet){return diet==='vegan' ? x.d==='v' : diet==='veg' ? x.d!=='n' : diet==='nv' ? x.d==='n' : true}
   function eligible(x,o){
     var pr = o.prefs;
     if(!dietOk(x,o.diet)) return false;
@@ -44,6 +47,7 @@
   var TOPL = {
     vegan:[{n:'Roasted soya chunks',s:'30 g dry',ing:[['soya',30]],note:'Soak in hot water, squeeze, then pan roast with pepper and salt.',max:6},{n:'Tofu scramble',s:'150 g',ing:[['tofu',150]],note:'Crumble and cook with turmeric, pepper and salt.',max:3}],
     veg:[{n:'Whey protein shake',s:'1 scoop (30 g) in water',ing:[['whey',30]],note:'Mix with water or milk.',max:2},{n:'Greek yogurt',s:'200 g',ing:[['greek',200]],note:'Plain, unsweetened. Add fruit if you like.',max:2}],
+    mix:[{n:'Boiled eggs',s:'2 eggs (100 g)',ing:[['egg',100]],note:'Boil for 9 to 10 minutes. Add pepper and salt.',max:2},{n:'Whey protein shake',s:'1 scoop (30 g) in water',ing:[['whey',30]],note:'Mix with water or milk.',max:2}],
     nonveg:[{n:'Grilled chicken breast',s:'100 g raw weight',ing:[['chicken',100]],note:'Grill or pan cook with pepper and salt until no pink remains.',max:3},{n:'Whey protein shake',s:'1 scoop (30 g) in water',ing:[['whey',30]],note:'Mix with water or milk.',max:2}]
   };
   Object.keys(TOPL).forEach(function(k){TOPL[k].forEach(function(t){var n=nutOf(t.ing,1); t.k=n.k; t.p=n.p; t.c=n.c; t.f=n.f; t.fi=n.fi; t.cost=n.cost})});
@@ -89,6 +93,7 @@
   function candidates(o,r,sl,dow,si){
     var forced = o.dsel && o.dsel[dow] && o.dsel[dow][sl[1]];
     if(forced && DISHMAP[forced] && dietOk(DISHMAP[forced],o.diet) && DISHMAP[forced].cat===sl[3] && !algHit(DISHMAP[forced],o.prefs.allergy)) return [DISHMAP[forced]];
+    if(o.diet==='mix'){ var sd = sl[3]===mixNvCat(dow) ? 'nv' : 'veg'; if(sd==='nv' && !DISHES.some(function(x){ return !x.src && x.cat===sl[3] && x.d==='n' && eligible(x,Object.assign({},o,{diet:'nv'})); })) sd = 'nonveg'; o = Object.assign({},o,{diet:sd}); }
     var tk = slotTarget(r,sl);
     var all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && eligible(x,o)});
     if(!all.length) all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && dietOk(x,o.diet) && !algHit(x,o.prefs.allergy) && !o.prefs.avoid.some(function(a){return x.a.indexOf(a)>=0})});
