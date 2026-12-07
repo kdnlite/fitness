@@ -16,7 +16,7 @@
     if(k==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders for up to 600 members.'; }
     else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
   }
-  var PLANNAME = {ind:'Individual',fam:'Family',gym:'Gym'};
+  var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym'};
   function licPlan(){ var l = lic(); return l && PLANNAME[l.plan] ? l.plan : 'ind'; }
   function planOn(p){ return licensed() && licPlan()===p; }
   function healthOn(){ return licensed() && licPlan()!=='gym' && (HMED || hPeople().length>0); }

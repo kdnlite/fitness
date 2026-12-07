@@ -111,7 +111,7 @@
       var M = 768, k = Math.min(1,M/Math.max(im.width,im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
       c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u);
       var b64 = c.toDataURL('image/jpeg',.72).split(',')[1];
-      fetch(kApi('/api/food/photo'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({img:b64})})
+      fetch(kApi('/api/food/photo'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({img:b64,pro:typeof planOn==='function'&&planOn('pro')})})
         .then(function(r){ return r.json().then(function(o){ return {ok:r.ok,o:o}; }); })
         .then(function(x){
           s.busy = false;

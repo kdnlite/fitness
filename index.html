@@ -4300,7 +4300,7 @@ html.app-gym .kg2-ind{display:none!important}
 /* Plan screen: one plan only (Gym Manager) hides the picker; landing gym note */
 .plansel.one{display:none}
 .plansel button[hidden]{display:none}
-.lp-plans{max-width:820px;margin-left:auto;margin-right:auto}
+
 .lp-gymnote{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;max-width:820px;margin:16px auto 0;padding:14px 18px;border-radius:16px;border:1px dashed var(--line2,rgba(120,130,150,.4));text-decoration:none;color:inherit;font-size:.95rem;transition:background .2s}
 .lp-gymnote:hover{background:rgba(201,162,75,.08)}
 .lp-gymnote i{font-style:normal;font-weight:700;color:var(--gold,#B8902F)}
@@ -4500,6 +4500,13 @@ html.app-gym .kg2-ind{display:none!important}
           <ul class="lp-pl"><li>A separate plan for each family member</li><li>Veg, vegan and non-veg diets in one home</li><li>Medicines, reports and period tracker for each person</li><li>Everything in Individual, for every member</li></ul>
           <button class="btn lp-pick" type="button" data-pick="fam">Choose Family</button>
         </article>
+        <article class="lp-plan">
+          <div class="lp-ph"><h3>Professional</h3><span>For 1 person, premium</span></div>
+          <div class="lp-amt2"><s>₹6,499</s><b>₹4,999</b></div>
+          <p class="lp-per">About ₹55 a day</p>
+          <ul class="lp-pl"><li>Everything in Individual</li><li>3 times more food photo scans every day</li><li>Priority help on WhatsApp and email</li><li>First access to new KDN features</li></ul>
+          <button class="btn ghost lp-pick" type="button" data-pick="pro">Choose Professional</button>
+        </article>
       </div>
       <a class="lp-gymnote" href="https://kdnfitness.com/gym"><span>Own a gym? <b>KDN Gym Manager</b> has its own plan.</span><i aria-hidden="true">See Gym plans →</i></a>
       <p class="lp-note2">Have a coupon or a trainer code? You can apply it on the next screen.</p>
@@ -4571,6 +4578,7 @@ html.app-gym .kg2-ind{display:none!important}
       <div class="plansel" role="radiogroup" aria-label="Choose a plan">
         <button type="button" role="radio" data-plan="ind" aria-checked="true" class="on"><b>Individual</b><span>1 person</span></button>
         <button type="button" role="radio" data-plan="fam" aria-checked="false"><b>Family</b><span>Up to 4 people</span></button>
+        <button type="button" role="radio" data-plan="pro" aria-checked="false"><b>Professional</b><span>1 person, premium</span></button>
         <button type="button" role="radio" data-plan="gym" aria-checked="false"><b>Gym</b><span>Up to 600 members</span></button>
       </div>
       <div class="pricecard">
@@ -7528,7 +7536,7 @@ html.app-gym .kg2-ind{display:none!important}
   Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ payWant = b.getAttribute('data-pick'); setPlan(payWant); show('s-pay'); }); });
   /* links from other pages: kdnfitness.com/?plan=gym opens the plan screen with that plan picked */
   (function(){ try{ var q = new URLSearchParams(location.search), pl = q.get('plan');
-    if(pl && /^(ind|fam|gym)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
+    if(pl && /^(ind|fam|pro|gym)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
   }catch(e){} })();
 
   /* ---------- Review and edit ---------- */
@@ -9033,7 +9041,7 @@ html.app-gym .kg2-ind{display:none!important}
     if(k==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders for up to 600 members.'; }
     else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
   }
-  var PLANNAME = {ind:'Individual',fam:'Family',gym:'Gym'};
+  var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym'};
   function licPlan(){ var l = lic(); return l && PLANNAME[l.plan] ? l.plan : 'ind'; }
   function planOn(p){ return licensed() && licPlan()===p; }
   function healthOn(){ return licensed() && licPlan()!=='gym' && (HMED || hPeople().length>0); }
@@ -9395,13 +9403,15 @@ html.app-gym .kg2-ind{display:none!important}
   var PLANS = {
     ind:{was:'₹999',now:'₹799',save:'₹200',sub:'3-month plan<br>for 1 person',ticks:['Calorie and protein targets set for your body','Daily meals from 185 Indian dishes','1,100+ exercises with male and female demos','Medicine reminders, medical records and period tracker','Step tracker, weekly check-ins and KDN AI']},
     fam:{was:'₹2,499',now:'₹1,999',save:'₹500',sub:'3-month plan<br>for up to 4 people',ticks:['A separate plan for each family member','Different diets in one home: veg, vegan or non-veg','Medicines, reports and period tracker for each person','Everything in the Individual plan, for every member']},
+    pro:{was:'₹6,499',now:'₹4,999',save:'₹1,500',off:'23%',sub:'3-month plan<br>for 1 person, premium',ticks:['Everything in the Individual plan','3 times more food photo scans every day (75 a day)','Priority help on WhatsApp and email','First access to new KDN features']},
     gym:{was:'₹7,999',now:'₹6,399',save:'₹1,600',sub:'3-month plan<br>for up to 600 members',ticks:['KDN Gym Manager: members, fees and attendance','Trainers, staff and salaries in one place','A KDN plan for each member by QR code','Bills, reports and WhatsApp reminders']}
   };
   var curPlan = 'ind';
   function setPlan(k){
     if(!PLANS[k]) k = 'ind'; curPlan = k; payPlan = k; var p = PLANS[k]; payHero(k);
     $('pc-was').textContent = p.was; $('pc-now').textContent = p.now; $('pc-sub').innerHTML = p.sub;
-    $('pc-save').textContent = 'You save '+p.save+' · 20% off';
+    $('pc-save').textContent = 'You save '+p.save+' · '+(p.off||'20%')+' off';
+    var ob = document.querySelector('#s-pay .offbadge'); if(ob) ob.textContent = (p.off||'20%')+' OFF';
     $('pc-ticks').innerHTML = p.ticks.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
     if(!payBusy) $('pay-lbl').textContent = 'Pay '+p.now;
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ var on = b.getAttribute('data-plan')===k; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
@@ -9409,7 +9419,7 @@ html.app-gym .kg2-ind{display:none!important}
   Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
   /* Which plans the plan screen offers: Gym Manager pages offer only the Gym plan, fitness pages only Individual and Family */
   function payScope(sc){
-    var only = sc==='gym' ? ['gym'] : ['ind','fam'];
+    var only = sc==='gym' ? ['gym'] : ['ind','fam','pro'];
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.hidden = only.indexOf(b.getAttribute('data-plan'))<0; });
     var ps = document.querySelector('.plansel'); if(ps) ps.classList.toggle('one',only.length===1);
     if(only.indexOf(curPlan)<0) setPlan(only[0]);
@@ -14659,7 +14669,7 @@ html.app-gym .kg2-ind{display:none!important}
       var M = 768, k = Math.min(1,M/Math.max(im.width,im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
       c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u);
       var b64 = c.toDataURL('image/jpeg',.72).split(',')[1];
-      fetch(kApi('/api/food/photo'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({img:b64})})
+      fetch(kApi('/api/food/photo'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({img:b64,pro:typeof planOn==='function'&&planOn('pro')})})
         .then(function(r){ return r.json().then(function(o){ return {ok:r.ok,o:o}; }); })
         .then(function(x){
           s.busy = false;

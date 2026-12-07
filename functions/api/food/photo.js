@@ -7,6 +7,7 @@ import { json, ensureSchema, CORS, preflight } from '../../_lib/kdn.js';
 // GET returns {ready: true|false} so the app can hide the photo button when AI is not set up.
 
 const LIMIT = 25; // photos per person (IP) per day
+const LIMIT_PRO = 75; // Professional plan
 const MODELS = ['@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/meta/llama-3.2-11b-vision-instruct'];
 const PROMPT = `You are a nutrition assistant for Indian users. Look at the photo and list each food or drink you can see.
 Answer with JSON only, no other text, in this exact shape:
@@ -76,7 +77,8 @@ export async function onRequestPost({ request, env }) {
     await ensureSchema(env.DB);
     const day = new Date().toISOString().slice(0, 10), w = await who(request);
     const row = await env.DB.prepare('SELECT n FROM ai_use WHERE day=? AND who=?').bind(day, w).first();
-    if (row && row.n >= LIMIT) return json({ error: `Daily limit of ${LIMIT} photos reached. Type what you ate instead, or try tomorrow.` }, 429, CORS);
+    const lim = body.pro ? LIMIT_PRO : LIMIT;
+    if (row && row.n >= lim) return json({ error: `Daily limit of ${lim} photos reached. Type what you ate instead, or try tomorrow.` }, 429, CORS);
     await env.DB.prepare('INSERT INTO ai_use (day, who, n) VALUES (?, ?, 1) ON CONFLICT(day, who) DO UPDATE SET n = n + 1').bind(day, w).run();
     // keep only the last 3 days of counts
     const old = new Date(Date.now() - 3 * 86400000).toISOString().slice(0, 10);

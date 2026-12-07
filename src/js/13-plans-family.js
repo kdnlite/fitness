@@ -2,13 +2,15 @@
   var PLANS = {
     ind:{was:'₹999',now:'₹799',save:'₹200',sub:'3-month plan<br>for 1 person',ticks:['Calorie and protein targets set for your body','Daily meals from 185 Indian dishes','1,100+ exercises with male and female demos','Medicine reminders, medical records and period tracker','Step tracker, weekly check-ins and KDN AI']},
     fam:{was:'₹2,499',now:'₹1,999',save:'₹500',sub:'3-month plan<br>for up to 4 people',ticks:['A separate plan for each family member','Different diets in one home: veg, vegan or non-veg','Medicines, reports and period tracker for each person','Everything in the Individual plan, for every member']},
+    pro:{was:'₹6,499',now:'₹4,999',save:'₹1,500',off:'23%',sub:'3-month plan<br>for 1 person, premium',ticks:['Everything in the Individual plan','3 times more food photo scans every day (75 a day)','Priority help on WhatsApp and email','First access to new KDN features']},
     gym:{was:'₹7,999',now:'₹6,399',save:'₹1,600',sub:'3-month plan<br>for up to 600 members',ticks:['KDN Gym Manager: members, fees and attendance','Trainers, staff and salaries in one place','A KDN plan for each member by QR code','Bills, reports and WhatsApp reminders']}
   };
   var curPlan = 'ind';
   function setPlan(k){
     if(!PLANS[k]) k = 'ind'; curPlan = k; payPlan = k; var p = PLANS[k]; payHero(k);
     $('pc-was').textContent = p.was; $('pc-now').textContent = p.now; $('pc-sub').innerHTML = p.sub;
-    $('pc-save').textContent = 'You save '+p.save+' · 20% off';
+    $('pc-save').textContent = 'You save '+p.save+' · '+(p.off||'20%')+' off';
+    var ob = document.querySelector('#s-pay .offbadge'); if(ob) ob.textContent = (p.off||'20%')+' OFF';
     $('pc-ticks').innerHTML = p.ticks.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
     if(!payBusy) $('pay-lbl').textContent = 'Pay '+p.now;
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ var on = b.getAttribute('data-plan')===k; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
@@ -16,7 +18,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
   /* Which plans the plan screen offers: Gym Manager pages offer only the Gym plan, fitness pages only Individual and Family */
   function payScope(sc){
-    var only = sc==='gym' ? ['gym'] : ['ind','fam'];
+    var only = sc==='gym' ? ['gym'] : ['ind','fam','pro'];
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.hidden = only.indexOf(b.getAttribute('data-plan'))<0; });
     var ps = document.querySelector('.plansel'); if(ps) ps.classList.toggle('one',only.length===1);
     if(only.indexOf(curPlan)<0) setPlan(only[0]);
