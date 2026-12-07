@@ -253,3 +253,7 @@ body.gcam-maxed{overflow:hidden}
   .glogin.lock.v2 .glk-side .glk-brand p{font-size:.82rem}
   .glogin.lock.v2 .glk-side .glk-f input{height:50px}
 }
+/* thin golden lines between cameras in the collage */
+.gcams.m-grid:not(.zoom):not(.n1){gap:1px;background:linear-gradient(135deg,#F3D98B 0%,#C9A24B 30%,#8F6A22 55%,#E9C05A 80%,#B8862E 100%)}
+@media (-webkit-min-device-pixel-ratio:2),(min-resolution:2dppx){.gcams.m-grid:not(.zoom):not(.n1){gap:1.5px}}
+.gcams.max .gcam-hit{cursor:zoom-out}

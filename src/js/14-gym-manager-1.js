@@ -270,7 +270,7 @@
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && document.querySelector('.gcam.max,.gcams.max')) gCamMin(); });
   function gCamClick(a,b){
     var wrap = b.closest('.gcams');
-    if(a==='cam-max'){ if(!wrap) return true; if(wrap.classList.contains('m-grid')){ wrap.classList.add('zoom'); gCamShow(wrap,parseInt(b.closest('.gcam').getAttribute('data-i'),10)||0); } gCamMax(wrap); return true; }
+    if(a==='cam-max'){ if(!wrap) return true; if(wrap.classList.contains('max')){ gCamMin(); return true; } if(wrap.classList.contains('m-grid')){ wrap.classList.add('zoom'); gCamShow(wrap,parseInt(b.closest('.gcam').getAttribute('data-i'),10)||0); } gCamMax(wrap); return true; }
     if(a==='cam-min'){ gCamMin(); return true; }
     if(a==='cam-mode'){ gCamSetMode(wrap,b.getAttribute('data-v')); return true; }
     if(a==='cam-pick'){ var i = parseInt(b.getAttribute('data-v'),10)||0; if(wrap.classList.contains('m-grid')) gCamSetMode(wrap,'one'); gCamShow(wrap,i,wrap.classList.contains('m-rot')); gCamRot(wrap); return true; }
