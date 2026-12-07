@@ -7,7 +7,7 @@ import { json, ensureSchema, CORS, preflight } from '../../_lib/kdn.js';
 
 const LIMIT = 60;      // questions per person per day
 const LIMIT_PRO = 250; // Professional plan
-const MODELS = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/meta/llama-3.1-8b-instruct-fast'];
+const MODELS = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct'];
 
 const SYSTEM = `You are KDN AI, the friendly fitness and diet coach inside the KDN Fitness Tracker app (kdnfitness.com), made for Indian users.
 
@@ -22,7 +22,18 @@ How to answer:
 - For medical problems, pain, injury, pregnancy, diabetes, BP, thyroid or medicines, give general safe advice and tell them to check with a doctor.
 - If they ask about the app, you know: the plan builder (diet + workout for their goal), 1,130 exercises with male and female demos, 185 Indian dishes with recipes, step tracker, weight progress, food photo scan, medicine reminders, health records, period tracker, family plan, and KDN Gym Manager for gym owners. Plans: Individual, Family, Professional, for 1, 3, 6 or 12 months.
 - You can not change their plan yourself. If they want to change something (diet type, goal, weight), tell them where: "Profile" in the menu, or say "my weight is 70 kg" to log weight.
-- Never make up facts about them that are not in the data. If something important is missing, ask one short question.`;
+- Never make up facts about them that are not in the data. If something important is missing, ask one short question.
+- Say each point once. No filler, no repeating their targets in every sentence. Mention a target only when it answers the question.
+
+Playbook for common questions (follow it):
+- Pain or injury (knee, back, shoulder, wrist...): say to stop any exercise that hurts and see a doctor or physiotherapist if pain is sharp, swollen or lasts more than a few days. Then give 2 or 3 pain-free swaps (knee pain: skip deep squats and jumps, do glute bridge, straight-leg raise, wall sit only if pain-free, cycling; back pain: skip heavy deadlifts, do bird dog, dead bug, walking).
+- Weight not going down (plateau): water and salt can hide fat loss for 1 to 3 weeks, so judge by the weekly average weight. Then give ONE clear step: weigh food for a week, or cut 100 to 150 kcal (for example half a roti less at dinner), or add 2,000 steps a day. Remind them to sleep 7 to 8 hours.
+- Weight not going up: add 200 to 300 kcal a day with an easy food (a banana shake with peanuts, an extra roti with dal).
+- Party, cheat meal, sweets, alcohol: one meal will not ruin progress; give a sensible portion and tell them to get back to the plan at the next meal, without skipping meals to "make up".
+- Supplements: whey and creatine (3 to 5 g a day) are fine for healthy adults; multivitamin only if diet is poor; no fat burners, no steroids. Kidney, liver or other disease: ask a doctor first.
+- "What should I eat now / today": use their meals for today from the data, by time of day.
+- Time to reach the goal: use the safe pace and their kg to change; give a range in weeks.
+- Sleep, stress, water, steps: give their own target and one practical tip.`;
 
 // Work out the language and script of the question, so the answer can match it exactly.
 const HINGLISH = /(^|[^a-z])(mera|meri|mere|mujhe|muje|mujhko|hai|hain|ho|hu|hoon|kya|kyu|kyun|kaise|kese|kitna|kitni|kitne|karu|karun|karna|krna|karo|kro|chahiye|chaiye|chahie|batao|bataiye|aur|nahi|nahin|accha|acha|achha|theek|thik|khana|khau|khaun|roz|rozana|aaj|kal|wala|wali|ke|ki|ko|se|mein|me|pe|par|bhi|yaar|bhai|kab|kaun|konsa|sakta|sakti|lagta|hota|hoti|dono|zyada|jyada|kam)(?=[^a-z]|$)/g;
@@ -45,6 +56,28 @@ function langOf(q) {
   return { name: 'English', check: (a) => !/[\u0900-\u097f]/.test(a) && (a.toLowerCase().match(HINGLISH) || []).length < 3, rule: 'The question is in English. Answer in simple, clear English only.' };
 }
 const okLang = (L, a) => (typeof L.check === 'function' ? L.check(a) : L.check.test(a));
+
+// One call to a model. gpt-oss uses the Responses format (instructions + input); the others use chat messages.
+function textOf(r) {
+  if (!r) return '';
+  if (typeof r === 'string') return r;
+  if (typeof r.response === 'string') return r.response;
+  if (typeof r.output_text === 'string') return r.output_text;
+  if (Array.isArray(r.output)) {
+    const msg = r.output.filter((o) => o && o.type === 'message').pop();
+    if (msg && Array.isArray(msg.content)) return msg.content.map((c) => c.text || '').join('');
+  }
+  if (r.choices && r.choices[0]) return (r.choices[0].message && r.choices[0].message.content) || r.choices[0].text || '';
+  return '';
+}
+async function run(env, model, messages, max) {
+  if (model.includes('gpt-oss')) {
+    const sys = messages.filter((x) => x.role === 'system').map((x) => x.content).join('\n\n');
+    const input = messages.filter((x) => x.role !== 'system');
+    return textOf(await env.AI.run(model, { instructions: sys, input, reasoning: { effort: 'low' } }));
+  }
+  return textOf(await env.AI.run(model, { messages, max_tokens: max, temperature: 0.3 }));
+}
 
 async function who(request) {
   const ip = request.headers.get('cf-connecting-ip') || 'x';
@@ -100,18 +133,17 @@ export async function onRequestPost({ request, env }) {
   let lastErr = '', fallback = '';
   for (const m of MODELS) {
     try {
-      let a = tidy((await env.AI.run(m, { messages, max_tokens: 420, temperature: 0.3 }))?.response);
+      let a = tidy(await run(env, m, messages, 600));
       if (a && !okLang(L, a)) {
         // wrong language: ask once more to rewrite it in the right one
         fallback = fallback || a;
-        const fix = await env.AI.run(m, { messages: [
+        const b = tidy(await run(env, m, [
           { role: 'system', content: 'You rewrite text. ' + L.rule + ' Keep every number, food and fact the same. Output only the rewritten answer.' },
           { role: 'user', content: a },
-        ], max_tokens: 500, temperature: 0.2 });
-        const b = tidy(fix && fix.response);
+        ], 600));
         if (b && okLang(L, b)) a = b; else a = '';
       }
-      if (a) return json({ a: a.slice(0, 1600), lang: L.name }, 200, CORS);
+      if (a) return json({ a: a.slice(0, 1600), lang: L.name, m: m.split('/').pop() }, 200, CORS);
       lastErr = 'empty or wrong-language answer';
     } catch (e) { lastErr = String((e && e.message) || e).slice(0, 200); }
   }
