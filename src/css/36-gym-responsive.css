@@ -491,3 +491,6 @@ button.g6-card:active{transform:scale(.98)}
 .glogin.lock.v6 .g6-f{width:100%!important;box-sizing:border-box}
 .glogin.lock.v6 .g6-f input:focus,.glogin.lock.v6 .g6-f input:focus-visible{outline:none!important}
 .glogin.lock.v6 .g6-f:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent),0 0 28px -6px color-mix(in srgb,var(--gold) 60%,transparent)}
+/* the band behind the gym photo: fixed mountains on phones; the gym's own cover photo on bigger screens */
+.g6-band{background:url("/assets/gym-band-mountains.webp") center 45%/cover no-repeat;opacity:1}
+@media (min-width:900px){.glogin.lock.v6[style*="--bg"] .g6-band{background:var(--bg) center 40%/cover no-repeat;opacity:.9}}

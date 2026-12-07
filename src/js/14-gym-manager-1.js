@@ -365,7 +365,7 @@
     h += '<div class="g6-cards'+(cams?'':' one')+'">';
     if(cams) h += '<button type="button" class="g6-card g6-cctv" data-g="cctv" aria-haspopup="dialog" aria-label="Open CCTV cameras">'+g6('cam','g6-ci')+'<span class="g6-ct"><b>CCTV <i class="glk-cctv-dot"></i></b><small>Live</small></span>'+g6('chev','g6-chev')+'</button>';
     h += '<div class="g6-card g6-time">'+g6('clock','g6-ci')+'<span class="g6-ct"><b id="glk-time">'+gClockTxt(d)+'</b><small id="glk-date" data-s="1">'+dTxt+'</small></span></div></div>';
-    h += '<div class="g6-hero">'+(g.bg?'<div class="g6-band" aria-hidden="true"></div>':'')+'<div class="g6-ring">'+(g.logo?'<img src="'+g.logo+'" alt="'+esc(g.name)+'" decoding="async">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'</div></div>';
+    h += '<div class="g6-hero"><div class="g6-band" aria-hidden="true"></div><div class="g6-ring">'+(g.logo?'<img src="'+g.logo+'" alt="'+esc(g.name)+'" decoding="async">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'</div></div>';
     h += '<h1 class="g6-name">'+esc(g.name)+'</h1><span class="g6-pill">'+esc(g.tag||'Gym & Fitness')+'</span>';
     if(g.phone || g.address) h += '<div class="g6-chips">'+(g.phone?'<div class="g6-chip">'+g6('phone')+'<span>'+esc(g.phone)+'</span></div>':'')+(g.phone&&g.address?'<i class="g6-div" aria-hidden="true"></i>':'')+(g.address?'<div class="g6-chip">'+g6('pin')+'<span>'+esc(g.address)+'</span></div>':'')+'</div>';
     if(gS.reset){
