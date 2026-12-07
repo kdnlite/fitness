@@ -22,10 +22,20 @@
     $('pc-sub').innerHTML = p.sub.replace(/3-month plan/,m+'-month plan').replace(/3 months/,m===1?'1 month':m+' months');
     $('pc-save').textContent = 'You save '+rs(was-now)+' · '+off+'% off'+(m>1?' · '+rs(Math.round(now/m))+' a month':'');
     var ob = document.querySelector('#s-pay .offbadge'); if(ob) ob.textContent = off+'% OFF';
-    Array.prototype.forEach.call(document.querySelectorAll('#durpick button'),function(b){ var bm = +b.getAttribute('data-m'), on = bm===m, bn = durPrice(k,bm), bw = durWas(k,bm);
+    /* price card tilts toward the pointer, with a sheen that follows it */
+  (function(){
+    var pc = document.querySelector('#s-pay .pricecard'); if(!pc || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var raf = 0;
+    function mv(e){ var r = pc.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height; if(x<0||x>1||y<0||y>1) return;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(function(){ pc.classList.add('tilting'); pc.style.setProperty('--ry',((x-.5)*10).toFixed(2)+'deg'); pc.style.setProperty('--rx',((.5-y)*8).toFixed(2)+'deg'); pc.style.setProperty('--mx',(x*100).toFixed(1)+'%'); pc.style.setProperty('--my',(y*100).toFixed(1)+'%'); }); }
+    function out(){ pc.classList.remove('tilting'); pc.style.setProperty('--rx','0deg'); pc.style.setProperty('--ry','0deg'); }
+    pc.addEventListener('pointermove',mv); pc.addEventListener('pointerleave',out); pc.addEventListener('pointerup',out); pc.addEventListener('pointercancel',out);
+  })();
+  Array.prototype.forEach.call(document.querySelectorAll('#durpick button'),function(b){ var bm = +b.getAttribute('data-m'), on = bm===m, bn = durPrice(k,bm), bw = durWas(k,bm);
       b.classList.toggle('on',on); b.setAttribute('aria-checked',on); var t = b.querySelector('em'); if(t) t.textContent = bm===1 ? rs(bn) : 'Save '+Math.round((1-bn/bw)*100)+'%'; });
     $('pc-ticks').innerHTML = p.ticks.map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
     if(!payBusy) $('pay-lbl').textContent = 'Pay '+p.now;
+    var pcard = document.querySelector('#s-pay .pricecard'); if(pcard){ pcard.classList.remove('swap'); void pcard.offsetWidth; pcard.classList.add('swap'); }
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ var on = b.getAttribute('data-plan')===k; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });

@@ -1,0 +1,51 @@
+/* ===== Plan screen in 3D: lifted plan cards, a tilting price card with a moving sheen ===== */
+#s-pay{--p3-card:linear-gradient(160deg,#FFFFFF 0%,#F7F2E7 100%);--p3-line:rgba(20,32,43,.10);--p3-tx:#14202B;--p3-mu:#5D6B78;--p3-glow:rgba(201,162,75,.45);--p3-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 24px -10px rgba(20,32,43,.25),0 2px 6px rgba(20,32,43,.06)}
+html.dk #s-pay{--p3-card:linear-gradient(160deg,#1B2740 0%,#0F1626 100%);--p3-line:rgba(255,255,255,.10);--p3-tx:#EEF2F8;--p3-mu:#9AA6B8;--p3-glow:rgba(233,192,90,.35);--p3-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 14px 30px -12px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.35)}
+html.dk.gk #s-pay{--p3-card:linear-gradient(160deg,#1C1C1C 0%,#0E0E0E 100%)}
+
+/* plan picker: separate cards that lift and tilt */
+#s-pay .plansel{background:none;border:0;padding:6px 2px 10px;gap:10px;perspective:900px}
+#s-pay .plansel button{position:relative;background:var(--p3-card);border:1px solid var(--p3-line);border-radius:18px;padding:14px 8px 12px;color:var(--p3-tx);box-shadow:var(--p3-shadow);transform-style:preserve-3d;transform:translateY(0) rotateX(0) rotateY(0);transition:transform .45s cubic-bezier(.2,.9,.25,1.2),box-shadow .35s,border-color .3s;will-change:transform}
+#s-pay .plansel button b{color:var(--p3-tx);transform:translateZ(18px)}
+#s-pay .plansel button span{color:var(--p3-mu);transform:translateZ(10px)}
+#s-pay .plansel button:hover{transform:translateY(-3px) rotateX(7deg)}
+#s-pay .plansel button:active{transform:translateY(0) scale(.97)}
+#s-pay .plansel button.on{color:var(--p3-tx);border-color:var(--gold,#C9A24B);transform:translateY(-7px) scale(1.04) rotateX(6deg);box-shadow:0 0 0 1.5px var(--gold,#C9A24B),0 18px 34px -14px var(--p3-glow),var(--p3-shadow)}
+#s-pay .plansel button.on::before{content:"";position:absolute;left:18%;right:18%;top:-1px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,transparent,var(--gold,#C9A24B),transparent)}
+#s-pay .plansel button.on::after{content:"✓";position:absolute;top:-9px;right:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--gold,#C9A24B);color:#14202B;font:800 .72rem/1 system-ui,sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.25);animation:p3pop .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes p3pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* length picker */
+#s-pay .durpick{perspective:800px}
+#s-pay .durpick button{background:var(--p3-card);border-color:var(--p3-line);color:var(--p3-tx);box-shadow:var(--p3-shadow);transition:transform .4s cubic-bezier(.2,.9,.25,1.2),border-color .15s,box-shadow .3s}
+#s-pay .durpick button b{color:var(--p3-tx)}
+html.dk #s-pay .durpick em{color:#5BD69A}
+#s-pay .durpick button.on{border-color:var(--gold,#C9A24B);transform:translateY(-4px) rotateX(8deg);box-shadow:0 0 0 1px var(--gold,#C9A24B),0 12px 24px -12px var(--p3-glow),var(--p3-shadow)}
+
+/* price card: tilts toward the finger/mouse, sheen follows */
+#s-pay .pricecard{--rx:0deg;--ry:0deg;--mx:50%;--my:0%;background:var(--p3-card);border-color:var(--p3-line);transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .4s;box-shadow:0 30px 60px -30px rgba(20,32,43,.45),0 10px 24px -12px var(--p3-glow),var(--p3-shadow)}
+#s-pay .pricecard.tilting{transition:transform .08s linear}
+#s-pay .pricecard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:soft-light;opacity:.9;z-index:2}
+html.dk #s-pay .pricecard::before{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(233,192,90,.16),transparent 45%);mix-blend-mode:normal}
+#s-pay .pricecard .pr,#s-pay .pricecard .ticks{transform:translateZ(26px)}
+#s-pay .pricecard .save{transform:translateZ(16px)}
+#s-pay .pricecard #pc-now{display:inline-block;background:linear-gradient(180deg,var(--p3-tx) 30%,#B58A2E 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.dk #s-pay .pricecard #pc-now{background:linear-gradient(180deg,#FFFFFF 20%,#E9C05A 140%);-webkit-background-clip:text;background-clip:text}
+#s-pay .pricecard .offbadge{box-shadow:0 6px 14px rgba(0,0,0,.25)}
+#s-pay .pricecard.swap{animation:p3swap .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes p3swap{0%{opacity:.4;transform:perspective(1100px) rotateY(-14deg) translateZ(-40px)}100%{opacity:1;transform:perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry))}}
+#s-pay .pricecard .ticks li{animation:p3tick .5s cubic-bezier(.2,.8,.2,1) backwards}
+#s-pay .pricecard .ticks li:nth-child(2){animation-delay:.05s}#s-pay .pricecard .ticks li:nth-child(3){animation-delay:.1s}#s-pay .pricecard .ticks li:nth-child(4){animation-delay:.15s}#s-pay .pricecard .ticks li:nth-child(5){animation-delay:.2s}
+@keyframes p3tick{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+#s-pay .pricecard #pay-btn{transform:translateZ(30px);box-shadow:0 12px 26px -10px rgba(20,32,43,.55)}
+
+/* text that must stay readable in dark mode */
+html.dk #s-pay .plansel button.on,html.dk #s-pay .plansel button.on b{color:#FFFFFF}
+html.dk .lp-gymnote{color:#E8ECF4;border-color:rgba(255,255,255,.18)}
+html.dk .lp-gymnote i{color:#E9C05A}
+html.dk .lp-durs{color:#B9C2D0;opacity:1}
+html.dk .falg-in input,html.dk .falg-wi{color:#EEF2F8;border-color:rgba(255,255,255,.22)}
+html.dk .falg-in input::placeholder,html.dk .falg-wi::placeholder{color:#8792A5}
+html.dk .fhint{color:#B9C2D0;opacity:1}
+
+@media (prefers-reduced-motion:reduce){#s-pay .plansel button,#s-pay .durpick button,#s-pay .pricecard{transition:none;animation:none}#s-pay .pricecard .ticks li,#s-pay .plansel button.on::after{animation:none}}
