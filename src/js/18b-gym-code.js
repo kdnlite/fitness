@@ -85,7 +85,7 @@
     if(a==='x-jdel'){ done(); gKeep(gRender); return true; }
     if(a==='x-jadd'){
       var k = r.kind==='trainer' ? 'trainers' : 'members';
-      if(k==='members' && G.members.length>=GMAX){ toast('The limit of '+GMAX+' members is reached.'); return true; }
+      if(k==='members' && G.members.length>=gMax()){ gLimitHit(); return true; }
       done();
       gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,'')}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
       var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0;

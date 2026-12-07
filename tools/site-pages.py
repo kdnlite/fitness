@@ -44,7 +44,7 @@ def page(path, title, desc, body, active='', lang='en', head='', jsonld=None):
 <script>(function(){{try{{var t=localStorage.getItem('kdn.theme')||'auto';if(t==='light'||(t==='auto'&&!matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('lt')}}catch(e){{}}}})();</script>
 <link rel="icon" href="/assets/icon-192.png">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=11">
 {head}{ld}
 </head>
 <body>
@@ -204,11 +204,14 @@ GYM = f'''
 <section class="sec" id="download"><div class="card gold dlcard"><div class="dlhead"><img src="/assets/icon-gym-192.png" width="64" height="64" alt=""><div><div class="eye">Download</div><h2 style="margin:6px 0 4px">Get KDN Gym Manager</h2><p class="muted" style="margin:0">You can download it on your Android phone and on your Windows computer, or use it in any browser.</p></div></div>
 <div class="dlbs"><span class="dlb soon" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="#2FD27A"/><path d="M4 3.5l12.5 7L13 12z" fill="#4FC3F7"/><path d="M4 20.5l12.5-7L13 12z" fill="#FF5252"/><path d="M16.5 10.5L20 12.5l-3.5 2L13 12z" fill="#FFD54F"/></svg><span><small>Get it on</small><b>Google Play</b></span><em>Coming soon</em></span><a class="dlb win" href="https://github.com/kdnlite/fitness/releases/download/desktop/KDN-Gym-Manager-Setup.exe" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4FC3F7" d="M3 5.3l7.5-1v7.3H3zM11.5 4.2L21 3v8.6h-9.5zM3 12.5h7.5v7.3L3 18.7zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span><small>Download for</small><b>Windows</b></span><em>Download now</em></a></div>
 <p class="muted" style="font-size:.84rem;margin:12px 0 0">Windows 10 and 11. If Windows says “Windows protected your PC”, click More info, then Run anyway.</p></div></section>
-<h2>One price for the whole gym</h2>
-<div class="g2">
-<div class="card gold"><div class="eye">Gym plan · 3 months</div><div class="price" id="gp"><s>₹7,999</s><b>₹6,399</b></div><p>Up to 600 members. All Gym Manager features. Works on phone, tablet and computer.</p><div class="row" style="margin-top:14px"><a class="btn" href="/?plan=gym">Choose the Gym plan</a></div></div>
-<div class="card"><h3 style="margin-top:0">How to start</h3><ol style="margin:6px 0 0"><li>Choose the Gym plan and pay once.</li><li>Open Gym Manager, add your gym name and a 4-digit PIN.</li><li>Add your members and start collecting fees.</li></ol><p style="margin-top:10px">Want to see it first? <a href="/contact?topic=gym">Ask for a free demo</a> and we will walk you through it.</p></div>
+<h2>Gym plans</h2>
+<p class="muted" style="margin-top:-6px">Every plan lasts 3 months and includes all Gym Manager features. Pick the size of your gym.</p>
+<div class="g3">
+<div class="card"><div class="eye">Gym Basic</div><div class="price" id="gp-gym"><s>₹7,999</s><b>₹6,399</b></div><ul class="tick"><li>Up to 600 members</li><li>Members, fees, attendance, staff and salaries</li><li>Bills, reports, Social studio and WhatsApp reminders</li><li>A KDN plan for each member by QR code</li></ul><a class="btn ghost wide" href="/?plan=gym">Choose Basic</a></div>
+<div class="card gold"><div class="eye">Gym Pro · Most popular</div><div class="price" id="gp-gymp"><s>₹12,499</s><b>₹10,000</b></div><ul class="tick"><li>Everything in Basic</li><li>Up to 1,500 members</li><li>Your own gym website: kdnfitness.com/yourgym</li><li>Free trial requests from the website come to Gym Manager</li></ul><a class="btn wide" href="/?plan=gymp">Choose Pro</a></div>
+<div class="card"><div class="eye">Gym Elite</div><div class="price" id="gp-gyme"><s>₹18,749</s><b>₹15,000</b></div><ul class="tick"><li>Everything in Pro</li><li>Unlimited members</li><li>Priority help on WhatsApp</li><li>We help you move your old member list into KDN</li></ul><a class="btn ghost wide" href="/?plan=gyme">Choose Elite</a></div>
 </div>
+<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How to start</h3><ol style="margin:6px 0 0"><li>Choose a Gym plan and pay once.</li><li>Open Gym Manager, add your gym name and a 4-digit PIN.</li><li>Add your members and start collecting fees.</li></ol></div>
 
 <h2>Questions gym owners ask</h2>
 <div class="card"><h3 style="margin-top:0">Do my members need to pay for the app?</h3><p>No. Members get their KDN plan from your gym's QR code. The Gym plan covers it.</p>
@@ -217,7 +220,7 @@ GYM = f'''
 </div>
 {endcta('See Gym Manager in action', 'Tell us your gym name and city and we will set up a free demo.', 'Ask for a demo', '/contact?topic=gym')}
 </div>
-<script>fetch('/api/public/content').then(function(r){{return r.json()}}).then(function(c){{var p=c&&c.plans&&c.plans.gym;if(p&&p.price){{var f=function(n){{return '₹'+Number(n).toLocaleString('en-IN')}};document.getElementById('gp').innerHTML=(p.mrp?'<s>'+f(p.mrp)+'</s>':'')+'<b>'+f(p.price)+'</b>'}}}}).catch(function(){{}});</script>
+<script>fetch('/api/public/content').then(function(r){{return r.json()}}).then(function(c){{var f=function(n){{return '₹'+Number(n).toLocaleString('en-IN')}};['gym','gymp','gyme'].forEach(function(k){{var p=c&&c.plans&&c.plans[k],e=document.getElementById('gp-'+k);if(p&&p.price&&e)e.innerHTML=(p.mrp?'<s>'+f(p.mrp)+'</s>':'')+'<b>'+f(p.price)+'</b>'}})}}).catch(function(){{}});</script>
 '''
 urls.append(page('gym.html', 'KDN Gym Manager · Gym management app for Indian gyms',
                  'Manage gym members, fees, attendance, trainers, salaries, bills and WhatsApp reminders from one phone. One price for up to 600 members.',

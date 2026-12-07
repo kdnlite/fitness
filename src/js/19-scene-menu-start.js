@@ -185,7 +185,7 @@
       '<p class="kg2-foot">'+(lic ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'Up to 600 members. The Gym plan unlocks the manager for your own gym.')+'</p>'+
     '</div>';
   }
-  document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym'){ payWant = 'gym'; setPlan('gym'); } show('s-pay'); } });
+  document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym'){ payWant = 'gym'; setPlan(licensed() && licPlan()==='gym' && gymTier()==='basic' ? 'gymp' : 'gym'); } show('s-pay'); } });
   /* ---------- Landing: KDN gym reel plays only while it is on screen ---------- */
   (function(){
     var v = $('lpgym'); if(!v || !('IntersectionObserver' in window)) return;
@@ -215,7 +215,7 @@
     renderFoods();
     heroKick();
     if(APPK==='gym'){ var lsb = document.querySelector('.lgsub'); if(lsb) lsb.innerHTML = 'Gym<br>Manager'; document.title = 'KDN Gym Manager'; try{ setPlan('gym'); }catch(e){} show('s-gym'); }
-    else { if(APPK==='fit'){ try{ if(payPlan==='gym') setPlan('ind'); }catch(e){} } if(S) openHome(); }
+    else { if(APPK==='fit'){ try{ if(planKey(payPlan)==='gym') setPlan('ind'); }catch(e){} } if(S) openHome(); }
     document.body.classList.toggle('onland', !$('s-landing').hidden);
   })();
 

@@ -217,3 +217,9 @@ html.lt .ghero{--bg:#0B1220;background:#0B1220}
 .gind svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gind b{color:#E9C05A}.gind i{font-style:normal;color:#E9C05A}
 html.lt .gind{color:#fff}
+
+/* gym plan cards */
+.g3 .card{display:flex;flex-direction:column}.g3 .card>.btn{margin-top:auto}
+ul.tick{list-style:none;padding:0;margin:10px 0 16px;display:flex;flex-direction:column;gap:7px}
+ul.tick li{padding-left:24px;position:relative}ul.tick li:before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid #C9A24B;border-bottom:2px solid #C9A24B;transform:rotate(-45deg)}
+.btn.wide{display:flex;width:100%;justify-content:center;text-align:center}

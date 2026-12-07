@@ -2,7 +2,7 @@ import { json, bad, now, cleanEmail, PLANS, getContent, sendMail, activate, welc
 
 // Razorpay -> Settings -> Webhooks: URL https://kdnfitness.com/api/razorpay/webhook,
 // events payment.captured, payment.failed, refund.processed; same secret as RAZORPAY_WEBHOOK_SECRET.
-// At checkout, pass notes: { email, plan: 'ind'|'fam'|'pro'|'gym', name?, coupon? }.
+// At checkout, pass notes: { email, plan: 'ind'|'fam'|'pro'|'gym'|'gymp'|'gyme', name?, coupon? }.
 
 async function hmacHex(secret, data) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);

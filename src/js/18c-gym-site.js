@@ -24,6 +24,9 @@
   }
   function zSiteHtml(){
     var h = '<div class="ghead2"><h3>Gym website</h3><p>Your own page on the internet with your plans, photos, timings and trainers. People can WhatsApp you, call you or book a free trial from it.</p></div>';
+    if(typeof gymHasWebsite==='function' && !gymHasWebsite() && !G.gym.site){
+      return h+'<div class="gcard dark"><h4>Comes with Gym Pro and Gym Elite</h4><p class="ghint">Your plan is Gym Basic. Move to Gym Pro to get your own website at kdnfitness.com/yourgym, with free trial requests coming straight here.</p><button type="button" class="gbtn gold wide" data-g="x-upgrade">See Gym Pro</button></div>';
+    }
     if(!G.gym.code){
       return h+'<div class="gcard dark"><h4>First, get your gym code</h4><p class="ghint">Your website is linked to your gym code. It takes one tap.</p><button type="button" class="gbtn gold wide" data-g="tab" data-t="join">Get my gym code</button></div>';
     }

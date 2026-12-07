@@ -234,7 +234,7 @@
     if(risk) rows.push(row('rep','M4 20V10M10 20V4M16 20v-7',risk+' may stop coming','No visit in 10 or more days'));
     if(G.gym.code && G.joinN) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4',G.joinN+' join request'+(G.joinN===1?'':'s'),'People who used your gym code'));
     else if(!G.gym.code) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4','Get your gym code','Members join your gym with one code'));
-    if(G.gym.code && !G.gym.site) rows.push(row('site','M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18','Get your gym website','kdnfitness.com/yourgym with plans and photos'));
+    if(G.gym.code && !G.gym.site && typeof gymHasWebsite==='function' && gymHasWebsite()) rows.push(row('site','M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18','Get your gym website','kdnfitness.com/yourgym with plans and photos'));
     if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) rows.push(row('backup','M12 4v11M7 11l5 5 5-5M5 20h14','Back up your data',G.lastBackup?'Last backup '+gDiff(gToday(),gD(G.lastBackup))+' days ago':'No backup saved yet'));
     if(typeof jLoad==='function' && G.gym.code) jLoad(false);
     var st = function(nm,l,t,cls){ return '<button type="button" class="gst '+(cls||'')+'" data-g="tab" data-t="'+t+'"><b>'+nm+'</b><span>'+l+'</span></button>'; };
@@ -536,7 +536,7 @@
     if(a==='x-lead-st'){ e = G.leads.filter(function(x){return x.id===id})[0]; if(e){ e.status = v; gSave(); gS.ov = null; gRender(); toast(v==='lost'?'Marked as lost.':'Enquiry reopened.'); } return; }
     if(a==='x-lead-conv'){
       e = G.leads.filter(function(x){return x.id===id})[0]; if(!e) return;
-      if(G.members.length>=GMAX){ toast('The limit of '+GMAX+' members is reached.'); return; }
+      if(G.members.length>=gMax()){ gLimitHit(); return; }
       gS.leadId = id; gS.prefill = {name:e.name,mobile:e.mobile}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:'members',id:''}; gRender(); ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0; return;
     }
     if(a==='x-diet' || a==='x-diet-edit'){ e = gFind('members',id); if(!e) return; if(a==='x-diet') gS.x.back = {type:'detail',k:'members',id:id}; gS.x.dw = null; gS.ov = {type:'x',page:(a==='x-diet' && e.prof)?'dietview':'dietform',id:id}; gRender(); ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0; return; }

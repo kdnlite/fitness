@@ -144,7 +144,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ payWant = b.getAttribute('data-pick'); setPlan(payWant); show('s-pay'); }); });
   /* links from other pages: kdnfitness.com/?plan=gym opens the plan screen with that plan picked */
   (function(){ try{ var q = new URLSearchParams(location.search), pl = q.get('plan');
-    if(pl && /^(ind|fam|pro|gym)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
+    if(pl && /^(ind|fam|pro|gym|gymp|gyme)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
   }catch(e){} })();
 
   /* ---------- Review and edit ---------- */

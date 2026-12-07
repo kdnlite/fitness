@@ -3,7 +3,9 @@
     ind:{was:'₹999',now:'₹799',save:'₹200',sub:'3-month plan<br>for 1 person',ticks:['Calorie and protein targets set for your body','Daily meals from 185 Indian dishes','1,100+ exercises with male and female demos','Medicine reminders, medical records and period tracker','Step tracker, weekly check-ins and KDN AI']},
     fam:{was:'₹2,499',now:'₹1,999',save:'₹500',sub:'3-month plan<br>for up to 4 people',ticks:['A separate plan for each family member','Different diets in one home: veg, vegan or non-veg','Medicines, reports and period tracker for each person','Everything in the Individual plan, for every member']},
     pro:{was:'₹6,499',now:'₹4,999',save:'₹1,500',off:'23%',sub:'3-month plan<br>for 1 person, premium',ticks:['Everything in the Individual plan','3 times more food photo scans every day (75 a day)','Priority help on WhatsApp and email','First access to new KDN features']},
-    gym:{was:'₹7,999',now:'₹6,399',save:'₹1,600',sub:'3-month plan<br>for up to 600 members',ticks:['KDN Gym Manager: members, fees and attendance','Trainers, staff and salaries in one place','A KDN plan for each member by QR code','Bills, reports and WhatsApp reminders']}
+    gym:{was:'₹7,999',now:'₹6,399',save:'₹1,600',sub:'Gym Basic · 3 months<br>up to 600 members',ticks:['KDN Gym Manager: members, fees and attendance','Trainers, staff and salaries in one place','A KDN plan for each member by QR code','Bills, reports, Social studio and WhatsApp reminders']},
+    gymp:{was:'₹12,499',now:'₹10,000',save:'₹2,499',sub:'Gym Pro · 3 months<br>up to 1,500 members',ticks:['Everything in Gym Basic','Up to 1,500 members','Your own gym website: kdnfitness.com/yourgym','Free trial requests from the website come straight to Gym Manager']},
+    gyme:{was:'₹18,749',now:'₹15,000',save:'₹3,749',sub:'Gym Elite · 3 months<br>unlimited members',ticks:['Everything in Gym Pro','Unlimited members','Priority help on WhatsApp','We help you move your old member list into KDN']}
   };
   var curPlan = 'ind';
   function setPlan(k){
@@ -18,7 +20,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
   /* Which plans the plan screen offers: Gym Manager pages offer only the Gym plan, fitness pages only Individual and Family */
   function payScope(sc){
-    var only = sc==='gym' ? ['gym'] : ['ind','fam','pro'];
+    var only = sc==='gym' ? ['gym','gymp','gyme'] : ['ind','fam','pro'];
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.hidden = only.indexOf(b.getAttribute('data-plan'))<0; });
     var ps = document.querySelector('.plansel'); if(ps) ps.classList.toggle('one',only.length===1);
     if(only.indexOf(curPlan)<0) setPlan(only[0]);
@@ -31,8 +33,9 @@
     m.hidden = false; m.className = 'cpmsg';
     if(!v){ m.textContent = 'Enter a coupon code first.'; m.classList.add('bad'); return; }
     if(COUPONS.indexOf(v)<0){ m.textContent = 'That coupon is not valid. Check the spelling and try again.'; m.classList.add('bad'); return; }
-    if(licensed() && licPlan()===curPlan){ m.textContent = 'Your '+PLANNAME[curPlan]+' plan is already active. Time left is shown in the menu.'; m.classList.add('ok'); return; }
-    var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:v,plan:curPlan};
+    var tierOf = function(k){ return k==='gyme'?'elite':k==='gymp'?'pro':k==='gym'?'basic':''; };
+    if(licensed() && licPlan()===planKey(curPlan) && (planKey(curPlan)!=='gym' || gymTier()===tierOf(curPlan))){ m.textContent = 'Your '+(planKey(curPlan)==='gym'?gymTierName(tierOf(curPlan)):PLANNAME[curPlan]+' plan')+' is already active. Time left is shown in the menu.'; m.classList.add('ok'); return; }
+    var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:v,plan:planKey(curPlan)}; if(tierOf(curPlan)) l.tier = tierOf(curPlan);
     licSet(l); licMem = l;
     m.hidden = true; $('cp-in').value = '';
     $('done-until').textContent = 'Valid until '+untilTxt(l)+'. You can see the time left in the menu.';
@@ -45,16 +48,21 @@
   });
   function afterPay(){
     clearTimeout(doneTimer);
-    if(payPlan==='gym') show('s-gym');
+    if(planKey(payPlan)==='gym') show('s-gym');
     else if(payPlan==='fam' && S) show('s-family');
     else if(S) openHome(); else { show('s-form'); goStep(0); }
   }
   $('done-go').addEventListener('click',afterPay);
+  $('act-up').addEventListener('click',function(){
+    var nx = gymTier()==='pro' ? 'gyme' : 'gymp';
+    paySetMode('buy'); payScope('gym'); setPlan(nx);
+    var n = $('pay-note'); n.textContent = 'Your '+gymTierName()+' plan on this phone will be replaced by the plan you pick. Your members and data stay as they are.'; n.hidden = false; window.scrollTo(0,0);
+  });
   $('act-go').addEventListener('click',function(){
     /* came for a different plan: each plan is bought on its own, so show that plan to buy */
-    if(payWant && licensed() && licPlan()!==payWant && PLANS[payWant]){ paySetMode('buy'); payScope(payWant==='gym'?'gym':'fit'); setPlan(payWant); var n = $('pay-note'); n.textContent = 'Your '+PLANNAME[licPlan()]+' plan on this phone will be replaced by the '+PLANNAME[payWant]+' plan.'; n.hidden = false; window.scrollTo(0,0); return; }
+    if(payWant && licensed() && licPlan()!==planKey(payWant) && PLANS[payWant]){ paySetMode('buy'); payScope(planKey(payWant)==='gym'?'gym':'fit'); setPlan(payWant); var n = $('pay-note'); n.textContent = 'Your '+PLANNAME[licPlan()]+' plan on this phone will be replaced by the '+PLANNAME[planKey(payWant)]+' plan.'; n.hidden = false; window.scrollTo(0,0); return; }
     payWant = '';
-    if(payPlan==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
+    if(planKey(payPlan)==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
 
   /* ---------- Family pack: you and 2 family members ---------- */
   var FKEY = 'kdn.family.v1', FAM = null, famForm = null, famDel = null;

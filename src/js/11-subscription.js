@@ -3,9 +3,9 @@
      The coupon and its expiry are checked in this browser only. */
   var LICKEY = 'kdn.lic.v1', COUPON = 'maingaribhu', COUPONS = ['maingaribhu','5001'], LIC_DAYS = 30;  /* 5001 = tester coupon */
   function licGet(){ try{ var t = localStorage.getItem(LICKEY); var o = t ? JSON.parse(t) : null; return (o && o.end>0 && o.start>0) ? o : null; }catch(e){ return null; } }
-  function licSet(o){ try{ localStorage.setItem(LICKEY,JSON.stringify(o)); }catch(e){} }
+  function licSet(o){ if(o && (o.plan==='gymp' || o.plan==='gyme')){ o.tier = o.plan==='gyme' ? 'elite' : 'pro'; o.plan = 'gym'; } try{ localStorage.setItem(LICKEY,JSON.stringify(o)); }catch(e){} }
   var licMem = null; /* fallback when storage is blocked */
-  function lic(){ return licGet() || licMem; }
+  function lic(){ var l = licGet() || licMem; if(l && (l.plan==='gymp' || l.plan==='gyme')){ l.tier = l.plan==='gyme' ? 'elite' : 'pro'; l.plan = 'gym'; } return l; }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */
   var payPlan = 'ind', payWant = '', payFrom = '', PAYHERO = null;
@@ -13,10 +13,17 @@
   function payHero(k){
     var a = $('pay-k'), h = $('pay-h'), p = $('pay-p'); if(!a||!h||!p) return;
     if(!PAYHERO) PAYHERO = [a.textContent,h.textContent,p.textContent];
-    if(k==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders for up to 600 members.'; }
+    if(planKey(k)==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders, with a plan for every size of gym.'; }
     else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
   }
   var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym'};
+  /* Gym Manager has three tiers on the same Gym license: Basic, Pro and Elite (stored as lic.tier) */
+  var GYMTIERS = {gym:{k:'basic',n:'Gym Basic',max:600},gymp:{k:'pro',n:'Gym Pro',max:1500},gyme:{k:'elite',n:'Gym Elite',max:0}};
+  function planKey(k){ return /^gym/.test(String(k||'')) ? 'gym' : k; }
+  function gymTier(){ var l = lic(); return l && l.plan==='gym' && /^(pro|elite)$/.test(l.tier) ? l.tier : 'basic'; }
+  function gymTierName(t){ t = t||gymTier(); return t==='elite' ? 'Gym Elite' : t==='pro' ? 'Gym Pro' : 'Gym Basic'; }
+  function gymMaxMembers(){ var t = gymTier(); return t==='elite' ? 0 : t==='pro' ? 1500 : 600; }
+  function gymHasWebsite(){ return gymTier()!=='basic'; }
   function licPlan(){ var l = lic(); return l && PLANNAME[l.plan] ? l.plan : 'ind'; }
   function planOn(p){ return licensed() && licPlan()===p; }
   function healthOn(){ return licensed() && licPlan()!=='gym' && (HMED || hPeople().length>0); }
@@ -48,7 +55,7 @@
   function payShow(){
     var l = lic(), on = licensed();
     /* The page decides which plans show: Gym Manager pages show the Gym plan, fitness pages show the fitness plans */
-    var sc = payWant ? (payWant==='gym'?'gym':'fit') : (APPK==='gym' || payFrom==='s-gym' || payFrom==='s-trainer') ? 'gym' : 'fit';
+    var sc = payWant ? (planKey(payWant)==='gym'?'gym':'fit') : (APPK==='gym' || payFrom==='s-gym' || payFrom==='s-trainer') ? 'gym' : 'fit';
     payScope(sc);
     var note = $('pay-note');
     if(payNoteTxt){ note.textContent = payNoteTxt; note.hidden = false; payNoteTxt = ''; } else note.hidden = true;
@@ -60,15 +67,17 @@
       note.hidden = false;
     } else if(on){
       paySetMode('active');
-      payPlan = licPlan(); payHero(payWant||payPlan);
-      $('act-title').textContent = 'Coupon active · '+PLANNAME[payPlan]+' plan';
-      $('act-sub').textContent = 'Full access to the '+PLANNAME[payPlan]+' plan until '+untilTxt(l)+'.';
-      $('act-go').textContent = payPlan==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
-      if(payWant && payWant!==payPlan && PLANNAME[payWant]){
+      payPlan = licPlan(); payHero(payWant||payPlan); if(payPlan==='gym') payPlan = gymTier()==='elite'?'gyme':gymTier()==='pro'?'gymp':'gym';
+      var pn = planKey(payPlan)==='gym' ? gymTierName() : PLANNAME[payPlan]+' plan';
+      $('act-title').textContent = 'Coupon active · '+pn;
+      $('act-sub').textContent = 'Full access to '+pn+' until '+untilTxt(l)+'.'+(planKey(payPlan)==='gym' && gymTier()!=='elite' ? ' Need more members or the gym website? Pick a bigger Gym plan below.' : '');
+      $('act-up').hidden = !(planKey(payPlan)==='gym' && gymTier()!=='elite' && !payWant);
+      $('act-go').textContent = planKey(payPlan)==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
+      if(payWant && planKey(payWant)!==planKey(payPlan) && PLANNAME[planKey(payWant)]){
         /* came here for another plan (e.g. from Gym Manager): each plan gives access only to itself */
-        $('act-title').textContent = PLANNAME[payWant]+' plan needed';
-        $('act-sub').textContent = 'This phone has the '+PLANNAME[payPlan]+' plan. '+(payWant==='gym'?'Gym Manager':'The '+PLANNAME[payWant]+' plan')+' needs its own '+PLANNAME[payWant]+' plan.';
-        $('act-go').textContent = 'Get the '+PLANNAME[payWant]+' plan';
+        var wk = planKey(payWant); $('act-title').textContent = PLANNAME[wk]+' plan needed';
+        $('act-sub').textContent = 'This phone has the '+(planKey(payPlan)==='gym'?gymTierName():PLANNAME[payPlan]+' plan')+'. '+(wk==='gym'?'Gym Manager':'The '+PLANNAME[wk]+' plan')+' needs its own '+PLANNAME[wk]+' plan.';
+        $('act-go').textContent = 'Get the '+PLANNAME[wk]+' plan';
       }
     } else { paySetMode('buy'); payHero(curPlan); }
     $('payart').innerHTML = '<div class="pa m">'+frame(PL.ohpress[1],'m')+'</div><div class="pa f">'+frame(PL.ohpress[1],'f')+'</div>';

@@ -1,7 +1,11 @@
   /* ---------- Gym manager ----------
      Everything is stored in this browser (IndexedDB). The PIN is stored as a salted hash, but this is a convenience lock,
      not bank-grade security: anyone with access to the browser profile and developer tools can read the stored data. */
-  var GMAX = 500, GREM = 3;
+  var GREM = 3;
+  /* Members allowed by the Gym plan: Basic 600, Pro 1,500, Elite unlimited */
+  function gMax(){ var m = typeof gymMaxMembers==='function' ? gymMaxMembers() : 600; return m || 100000; }
+  function gLimitTxt(){ var t = typeof gymTierName==='function' ? gymTierName() : 'Gym'; return t+' allows up to '+gMax().toLocaleString('en-IN')+' members. Move to a bigger Gym plan to add more.'; }
+  function gLimitHit(){ toast(gLimitTxt()); }
   var GDB = {db:null,tried:false,mem:null}, G = null, gT = null, gTO = null, gLock = {n:0,until:0};
   var gS = {mf:'all',x:{},prefill:null,leadId:'',wa:null,bill:null,view:'loading',tab:'members',q:'',n:50,ov:null,tmp:{},pin:'',err:'',nextTouched:false,del:false,reset:false};
   var GPLANS = [['m1','Monthly',1],['m3','Quarterly (3 months)',3],['m6','Half-yearly (6 months)',6],['m12','Yearly',12]];
@@ -213,7 +217,7 @@
     h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+'</div>';
     h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
     h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('site')+mi('join')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
-    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i" data-g="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>';
+    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
     return h+'</aside></div>';
   }
   function gDrawer(open){
@@ -321,7 +325,7 @@
   /* --- actions --- */
   function gNextNo(){
     var used = {}; G.members.forEach(function(m){ used[m.no] = 1; });
-    for(var i=1;i<=GMAX;i++) if(!used[i]) return i;
+    for(var i=1;i<=gMax();i++) if(!used[i]) return i;
     return 0;
   }
   function gSaveForm(k,id){
@@ -348,7 +352,7 @@
     if(err){ var el = $('gf-err'); el.textContent = err; el.hidden = false; return; }
     if(e){ Object.keys(o).forEach(function(key){ e[key] = o[key]; }); }
     else {
-      if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = 'The limit of '+GMAX+' members is reached.'; el2.hidden = false; return; } o.no = no; }
+      if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = gLimitTxt(); el2.hidden = false; return; } o.no = no; }
       o.id = gId(); o.paid = []; gList(k).push(o);
       if(isM && gS.leadId){ var ld = (G.leads||[]).filter(function(x){return x.id===gS.leadId})[0]; if(ld){ ld.status = 'joined'; ld.mid = o.id; } }
       gS.leadId = ''; gS.prefill = null;
@@ -436,11 +440,13 @@
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;
     if(a==='drawer'){ gDrawer(); return; }
     if(a==='lock'){ gLockNow(); return; }
+    if(a==='logout'){ var dw0 = $('gdw'); if(dw0 && dw0.classList.contains('open')) gDrawer(false); gLockNow(); toast('Logged out. Enter your PIN to open Gym Manager again.'); return; }
+    if(a==='x-upgrade'){ show('s-pay'); var up = $('act-up'); if(up && !up.hidden) up.click(); return; }
     if(a==='edit-gym'){ gS.view = 'setup'; gS.tmp = {logo:G.gym.logo||'',bg:G.gym.bg||'',mode:'edit'}; gRender(); window.scrollTo(0,0); return; }
     if(a==='tab'){ var dw = $('gdw'), fromDw = dw && dw.classList.contains('open'); gS.tab = b.getAttribute('data-t'); gS.q = ''; gS.n = 50; gS.ov = null; var go = function(){ gRender(); window.scrollTo(0,0); }; if(fromDw){ gDrawer(false); setTimeout(go,180); } else go(); return; }
     if(a==='more'){ gS.n += 50; var l = $('g-list'); if(l) l.innerHTML = gListHtml(gS.tab); return; }
     if(a==='add'){
-      if(k==='members' && G.members.length>=GMAX){ toast('The limit of '+GMAX+' members is reached.'); return; }
+      if(k==='members' && G.members.length>=gMax()){ gLimitHit(); return; }
       gS.tmp = {photo:''}; gS.ov = {type:'form',k:k,id:''}; gRender(); var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0; return;
     }
     if(a==='open'){ gS.ov = {type:'detail',k:k,id:id}; gS.del = false; gRender(); return; }

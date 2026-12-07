@@ -122,3 +122,9 @@ html.app-gym .kg2-ind{display:none!important}
 .lp-gymnote:hover{background:rgba(201,162,75,.08)}
 .lp-gymnote i{font-style:normal;font-weight:700;color:var(--gold,#B8902F)}
 .plansel:not(.one){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+
+/* Gym plan card and log out */
+#gymroot .gplanc{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--gline);margin-bottom:10px}
+#gymroot .gplanc>div{flex:1;min-width:0}#gymroot .gplanc b{display:block;color:var(--gold)}#gymroot .gplanc small{color:var(--gmute);font-size:.82rem}
+#gymroot .glogout b,#gymroot .gdw-i.glogout{color:#E86A5C}
+#gymroot .glogout .gmk{color:#E86A5C}

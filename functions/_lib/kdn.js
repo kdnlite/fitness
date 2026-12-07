@@ -1,14 +1,16 @@
 import { buildMessage, smtpSend, cloudflareConnect } from './smtp.js';
 // Shared helpers for KDN Fitness Pages Functions.
 
-export const PLANS = { ind: 'Individual', fam: 'Family', pro: 'Professional', gym: 'Gym' };
+export const PLANS = { ind: 'Individual', fam: 'Family', pro: 'Professional', gym: 'Gym Basic', gymp: 'Gym Pro', gyme: 'Gym Elite' };
 
 export const DEFAULT_CONTENT = {
   plans: {
     ind: { price: 799, mrp: 999, per: 'About ₹9 a day' },
     fam: { price: 1999, mrp: 2499, per: 'About ₹500 per person' },
     pro: { price: 4999, mrp: 6499, per: 'About ₹55 a day' },
-    gym: { price: 6399, mrp: 7999, per: 'One price for the whole gym' },
+    gym: { price: 6399, mrp: 7999, per: 'Up to 600 members' },
+    gymp: { price: 10000, mrp: 12499, per: 'Up to 1,500 members and a gym website' },
+    gyme: { price: 15000, mrp: 18749, per: 'Unlimited members' },
   },
   banner: { on: false, text: '', link: '' },
   signature: 'Team KDN Fitness\nsupport@kdnfitness.com',

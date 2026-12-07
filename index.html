@@ -4305,6 +4305,12 @@ html.app-gym .kg2-ind{display:none!important}
 .lp-gymnote:hover{background:rgba(201,162,75,.08)}
 .lp-gymnote i{font-style:normal;font-weight:700;color:var(--gold,#B8902F)}
 .plansel:not(.one){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+
+/* Gym plan card and log out */
+#gymroot .gplanc{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--gline);margin-bottom:10px}
+#gymroot .gplanc>div{flex:1;min-width:0}#gymroot .gplanc b{display:block;color:var(--gold)}#gymroot .gplanc small{color:var(--gmute);font-size:.82rem}
+#gymroot .glogout b,#gymroot .gdw-i.glogout{color:#E86A5C}
+#gymroot .glogout .gmk{color:#E86A5C}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4572,14 +4578,16 @@ html.app-gym .kg2-ind{display:none!important}
     <p class="note" id="pay-note" hidden></p>
     <p class="note" id="pay-gym" hidden></p>
     <div id="pay-active" hidden>
-      <div class="actcard"><div class="acth"><span class="dot"></span><b id="act-title">Coupon active</b></div><p id="act-sub"></p><div class="cd" id="act-cd" aria-live="off"></div><div class="actsw" id="act-sw" hidden></div><button class="btn wide" type="button" id="act-go">Open my plan</button></div>
+      <div class="actcard"><div class="acth"><span class="dot"></span><b id="act-title">Coupon active</b></div><p id="act-sub"></p><div class="cd" id="act-cd" aria-live="off"></div><div class="actsw" id="act-sw" hidden></div><button class="btn wide" type="button" id="act-go">Open my plan</button><button class="btn ghost wide" type="button" id="act-up" hidden>See bigger Gym plans</button></div>
     </div>
     <div id="pay-buy">
       <div class="plansel" role="radiogroup" aria-label="Choose a plan">
         <button type="button" role="radio" data-plan="ind" aria-checked="true" class="on"><b>Individual</b><span>1 person</span></button>
         <button type="button" role="radio" data-plan="fam" aria-checked="false"><b>Family</b><span>Up to 4 people</span></button>
         <button type="button" role="radio" data-plan="pro" aria-checked="false"><b>Professional</b><span>1 person, premium</span></button>
-        <button type="button" role="radio" data-plan="gym" aria-checked="false"><b>Gym</b><span>Up to 600 members</span></button>
+        <button type="button" role="radio" data-plan="gym" aria-checked="false"><b>Basic</b><span>600 members</span></button>
+        <button type="button" role="radio" data-plan="gymp" aria-checked="false"><b>Pro</b><span>1,500 + website</span></button>
+        <button type="button" role="radio" data-plan="gyme" aria-checked="false"><b>Elite</b><span>Unlimited</span></button>
       </div>
       <div class="pricecard">
         <span class="offbadge" aria-hidden="true">20% OFF</span>
@@ -7536,7 +7544,7 @@ html.app-gym .kg2-ind{display:none!important}
   Array.prototype.forEach.call(document.querySelectorAll('.lp-pick'),function(b){ b.addEventListener('click',function(){ payWant = b.getAttribute('data-pick'); setPlan(payWant); show('s-pay'); }); });
   /* links from other pages: kdnfitness.com/?plan=gym opens the plan screen with that plan picked */
   (function(){ try{ var q = new URLSearchParams(location.search), pl = q.get('plan');
-    if(pl && /^(ind|fam|pro|gym)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
+    if(pl && /^(ind|fam|pro|gym|gymp|gyme)$/.test(pl)){ setTimeout(function(){ payWant = pl; setPlan(pl); show('s-pay'); try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} },0); }
   }catch(e){} })();
 
   /* ---------- Review and edit ---------- */
@@ -9028,9 +9036,9 @@ html.app-gym .kg2-ind{display:none!important}
      The coupon and its expiry are checked in this browser only. */
   var LICKEY = 'kdn.lic.v1', COUPON = 'maingaribhu', COUPONS = ['maingaribhu','5001'], LIC_DAYS = 30;  /* 5001 = tester coupon */
   function licGet(){ try{ var t = localStorage.getItem(LICKEY); var o = t ? JSON.parse(t) : null; return (o && o.end>0 && o.start>0) ? o : null; }catch(e){ return null; } }
-  function licSet(o){ try{ localStorage.setItem(LICKEY,JSON.stringify(o)); }catch(e){} }
+  function licSet(o){ if(o && (o.plan==='gymp' || o.plan==='gyme')){ o.tier = o.plan==='gyme' ? 'elite' : 'pro'; o.plan = 'gym'; } try{ localStorage.setItem(LICKEY,JSON.stringify(o)); }catch(e){} }
   var licMem = null; /* fallback when storage is blocked */
-  function lic(){ return licGet() || licMem; }
+  function lic(){ var l = licGet() || licMem; if(l && (l.plan==='gymp' || l.plan==='gyme')){ l.tier = l.plan==='gyme' ? 'elite' : 'pro'; l.plan = 'gym'; } return l; }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */
   var payPlan = 'ind', payWant = '', payFrom = '', PAYHERO = null;
@@ -9038,10 +9046,17 @@ html.app-gym .kg2-ind{display:none!important}
   function payHero(k){
     var a = $('pay-k'), h = $('pay-h'), p = $('pay-p'); if(!a||!h||!p) return;
     if(!PAYHERO) PAYHERO = [a.textContent,h.textContent,p.textContent];
-    if(k==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders for up to 600 members.'; }
+    if(planKey(k)==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks 3 months of Gym Manager: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders, with a plan for every size of gym.'; }
     else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
   }
   var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym'};
+  /* Gym Manager has three tiers on the same Gym license: Basic, Pro and Elite (stored as lic.tier) */
+  var GYMTIERS = {gym:{k:'basic',n:'Gym Basic',max:600},gymp:{k:'pro',n:'Gym Pro',max:1500},gyme:{k:'elite',n:'Gym Elite',max:0}};
+  function planKey(k){ return /^gym/.test(String(k||'')) ? 'gym' : k; }
+  function gymTier(){ var l = lic(); return l && l.plan==='gym' && /^(pro|elite)$/.test(l.tier) ? l.tier : 'basic'; }
+  function gymTierName(t){ t = t||gymTier(); return t==='elite' ? 'Gym Elite' : t==='pro' ? 'Gym Pro' : 'Gym Basic'; }
+  function gymMaxMembers(){ var t = gymTier(); return t==='elite' ? 0 : t==='pro' ? 1500 : 600; }
+  function gymHasWebsite(){ return gymTier()!=='basic'; }
   function licPlan(){ var l = lic(); return l && PLANNAME[l.plan] ? l.plan : 'ind'; }
   function planOn(p){ return licensed() && licPlan()===p; }
   function healthOn(){ return licensed() && licPlan()!=='gym' && (HMED || hPeople().length>0); }
@@ -9073,7 +9088,7 @@ html.app-gym .kg2-ind{display:none!important}
   function payShow(){
     var l = lic(), on = licensed();
     /* The page decides which plans show: Gym Manager pages show the Gym plan, fitness pages show the fitness plans */
-    var sc = payWant ? (payWant==='gym'?'gym':'fit') : (APPK==='gym' || payFrom==='s-gym' || payFrom==='s-trainer') ? 'gym' : 'fit';
+    var sc = payWant ? (planKey(payWant)==='gym'?'gym':'fit') : (APPK==='gym' || payFrom==='s-gym' || payFrom==='s-trainer') ? 'gym' : 'fit';
     payScope(sc);
     var note = $('pay-note');
     if(payNoteTxt){ note.textContent = payNoteTxt; note.hidden = false; payNoteTxt = ''; } else note.hidden = true;
@@ -9085,15 +9100,17 @@ html.app-gym .kg2-ind{display:none!important}
       note.hidden = false;
     } else if(on){
       paySetMode('active');
-      payPlan = licPlan(); payHero(payWant||payPlan);
-      $('act-title').textContent = 'Coupon active · '+PLANNAME[payPlan]+' plan';
-      $('act-sub').textContent = 'Full access to the '+PLANNAME[payPlan]+' plan until '+untilTxt(l)+'.';
-      $('act-go').textContent = payPlan==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
-      if(payWant && payWant!==payPlan && PLANNAME[payWant]){
+      payPlan = licPlan(); payHero(payWant||payPlan); if(payPlan==='gym') payPlan = gymTier()==='elite'?'gyme':gymTier()==='pro'?'gymp':'gym';
+      var pn = planKey(payPlan)==='gym' ? gymTierName() : PLANNAME[payPlan]+' plan';
+      $('act-title').textContent = 'Coupon active · '+pn;
+      $('act-sub').textContent = 'Full access to '+pn+' until '+untilTxt(l)+'.'+(planKey(payPlan)==='gym' && gymTier()!=='elite' ? ' Need more members or the gym website? Pick a bigger Gym plan below.' : '');
+      $('act-up').hidden = !(planKey(payPlan)==='gym' && gymTier()!=='elite' && !payWant);
+      $('act-go').textContent = planKey(payPlan)==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
+      if(payWant && planKey(payWant)!==planKey(payPlan) && PLANNAME[planKey(payWant)]){
         /* came here for another plan (e.g. from Gym Manager): each plan gives access only to itself */
-        $('act-title').textContent = PLANNAME[payWant]+' plan needed';
-        $('act-sub').textContent = 'This phone has the '+PLANNAME[payPlan]+' plan. '+(payWant==='gym'?'Gym Manager':'The '+PLANNAME[payWant]+' plan')+' needs its own '+PLANNAME[payWant]+' plan.';
-        $('act-go').textContent = 'Get the '+PLANNAME[payWant]+' plan';
+        var wk = planKey(payWant); $('act-title').textContent = PLANNAME[wk]+' plan needed';
+        $('act-sub').textContent = 'This phone has the '+(planKey(payPlan)==='gym'?gymTierName():PLANNAME[payPlan]+' plan')+'. '+(wk==='gym'?'Gym Manager':'The '+PLANNAME[wk]+' plan')+' needs its own '+PLANNAME[wk]+' plan.';
+        $('act-go').textContent = 'Get the '+PLANNAME[wk]+' plan';
       }
     } else { paySetMode('buy'); payHero(curPlan); }
     $('payart').innerHTML = '<div class="pa m">'+frame(PL.ohpress[1],'m')+'</div><div class="pa f">'+frame(PL.ohpress[1],'f')+'</div>';
@@ -9404,7 +9421,9 @@ html.app-gym .kg2-ind{display:none!important}
     ind:{was:'₹999',now:'₹799',save:'₹200',sub:'3-month plan<br>for 1 person',ticks:['Calorie and protein targets set for your body','Daily meals from 185 Indian dishes','1,100+ exercises with male and female demos','Medicine reminders, medical records and period tracker','Step tracker, weekly check-ins and KDN AI']},
     fam:{was:'₹2,499',now:'₹1,999',save:'₹500',sub:'3-month plan<br>for up to 4 people',ticks:['A separate plan for each family member','Different diets in one home: veg, vegan or non-veg','Medicines, reports and period tracker for each person','Everything in the Individual plan, for every member']},
     pro:{was:'₹6,499',now:'₹4,999',save:'₹1,500',off:'23%',sub:'3-month plan<br>for 1 person, premium',ticks:['Everything in the Individual plan','3 times more food photo scans every day (75 a day)','Priority help on WhatsApp and email','First access to new KDN features']},
-    gym:{was:'₹7,999',now:'₹6,399',save:'₹1,600',sub:'3-month plan<br>for up to 600 members',ticks:['KDN Gym Manager: members, fees and attendance','Trainers, staff and salaries in one place','A KDN plan for each member by QR code','Bills, reports and WhatsApp reminders']}
+    gym:{was:'₹7,999',now:'₹6,399',save:'₹1,600',sub:'Gym Basic · 3 months<br>up to 600 members',ticks:['KDN Gym Manager: members, fees and attendance','Trainers, staff and salaries in one place','A KDN plan for each member by QR code','Bills, reports, Social studio and WhatsApp reminders']},
+    gymp:{was:'₹12,499',now:'₹10,000',save:'₹2,499',sub:'Gym Pro · 3 months<br>up to 1,500 members',ticks:['Everything in Gym Basic','Up to 1,500 members','Your own gym website: kdnfitness.com/yourgym','Free trial requests from the website come straight to Gym Manager']},
+    gyme:{was:'₹18,749',now:'₹15,000',save:'₹3,749',sub:'Gym Elite · 3 months<br>unlimited members',ticks:['Everything in Gym Pro','Unlimited members','Priority help on WhatsApp','We help you move your old member list into KDN']}
   };
   var curPlan = 'ind';
   function setPlan(k){
@@ -9419,7 +9438,7 @@ html.app-gym .kg2-ind{display:none!important}
   Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.addEventListener('click',function(){ setPlan(b.getAttribute('data-plan')); }); });
   /* Which plans the plan screen offers: Gym Manager pages offer only the Gym plan, fitness pages only Individual and Family */
   function payScope(sc){
-    var only = sc==='gym' ? ['gym'] : ['ind','fam','pro'];
+    var only = sc==='gym' ? ['gym','gymp','gyme'] : ['ind','fam','pro'];
     Array.prototype.forEach.call(document.querySelectorAll('.plansel button'),function(b){ b.hidden = only.indexOf(b.getAttribute('data-plan'))<0; });
     var ps = document.querySelector('.plansel'); if(ps) ps.classList.toggle('one',only.length===1);
     if(only.indexOf(curPlan)<0) setPlan(only[0]);
@@ -9432,8 +9451,9 @@ html.app-gym .kg2-ind{display:none!important}
     m.hidden = false; m.className = 'cpmsg';
     if(!v){ m.textContent = 'Enter a coupon code first.'; m.classList.add('bad'); return; }
     if(COUPONS.indexOf(v)<0){ m.textContent = 'That coupon is not valid. Check the spelling and try again.'; m.classList.add('bad'); return; }
-    if(licensed() && licPlan()===curPlan){ m.textContent = 'Your '+PLANNAME[curPlan]+' plan is already active. Time left is shown in the menu.'; m.classList.add('ok'); return; }
-    var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:v,plan:curPlan};
+    var tierOf = function(k){ return k==='gyme'?'elite':k==='gymp'?'pro':k==='gym'?'basic':''; };
+    if(licensed() && licPlan()===planKey(curPlan) && (planKey(curPlan)!=='gym' || gymTier()===tierOf(curPlan))){ m.textContent = 'Your '+(planKey(curPlan)==='gym'?gymTierName(tierOf(curPlan)):PLANNAME[curPlan]+' plan')+' is already active. Time left is shown in the menu.'; m.classList.add('ok'); return; }
+    var now = Date.now(), l = {start:now,end:now+LIC_DAYS*86400000,code:v,plan:planKey(curPlan)}; if(tierOf(curPlan)) l.tier = tierOf(curPlan);
     licSet(l); licMem = l;
     m.hidden = true; $('cp-in').value = '';
     $('done-until').textContent = 'Valid until '+untilTxt(l)+'. You can see the time left in the menu.';
@@ -9446,16 +9466,21 @@ html.app-gym .kg2-ind{display:none!important}
   });
   function afterPay(){
     clearTimeout(doneTimer);
-    if(payPlan==='gym') show('s-gym');
+    if(planKey(payPlan)==='gym') show('s-gym');
     else if(payPlan==='fam' && S) show('s-family');
     else if(S) openHome(); else { show('s-form'); goStep(0); }
   }
   $('done-go').addEventListener('click',afterPay);
+  $('act-up').addEventListener('click',function(){
+    var nx = gymTier()==='pro' ? 'gyme' : 'gymp';
+    paySetMode('buy'); payScope('gym'); setPlan(nx);
+    var n = $('pay-note'); n.textContent = 'Your '+gymTierName()+' plan on this phone will be replaced by the plan you pick. Your members and data stay as they are.'; n.hidden = false; window.scrollTo(0,0);
+  });
   $('act-go').addEventListener('click',function(){
     /* came for a different plan: each plan is bought on its own, so show that plan to buy */
-    if(payWant && licensed() && licPlan()!==payWant && PLANS[payWant]){ paySetMode('buy'); payScope(payWant==='gym'?'gym':'fit'); setPlan(payWant); var n = $('pay-note'); n.textContent = 'Your '+PLANNAME[licPlan()]+' plan on this phone will be replaced by the '+PLANNAME[payWant]+' plan.'; n.hidden = false; window.scrollTo(0,0); return; }
+    if(payWant && licensed() && licPlan()!==planKey(payWant) && PLANS[payWant]){ paySetMode('buy'); payScope(planKey(payWant)==='gym'?'gym':'fit'); setPlan(payWant); var n = $('pay-note'); n.textContent = 'Your '+PLANNAME[licPlan()]+' plan on this phone will be replaced by the '+PLANNAME[planKey(payWant)]+' plan.'; n.hidden = false; window.scrollTo(0,0); return; }
     payWant = '';
-    if(payPlan==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
+    if(planKey(payPlan)==='gym') show('s-gym'); else if(payPlan==='fam' && S) show('s-family'); else if(S) openHome(); else show('s-intro'); });
 
   /* ---------- Family pack: you and 2 family members ---------- */
   var FKEY = 'kdn.family.v1', FAM = null, famForm = null, famDel = null;
@@ -9591,7 +9616,11 @@ html.app-gym .kg2-ind{display:none!important}
   /* ---------- Gym manager ----------
      Everything is stored in this browser (IndexedDB). The PIN is stored as a salted hash, but this is a convenience lock,
      not bank-grade security: anyone with access to the browser profile and developer tools can read the stored data. */
-  var GMAX = 500, GREM = 3;
+  var GREM = 3;
+  /* Members allowed by the Gym plan: Basic 600, Pro 1,500, Elite unlimited */
+  function gMax(){ var m = typeof gymMaxMembers==='function' ? gymMaxMembers() : 600; return m || 100000; }
+  function gLimitTxt(){ var t = typeof gymTierName==='function' ? gymTierName() : 'Gym'; return t+' allows up to '+gMax().toLocaleString('en-IN')+' members. Move to a bigger Gym plan to add more.'; }
+  function gLimitHit(){ toast(gLimitTxt()); }
   var GDB = {db:null,tried:false,mem:null}, G = null, gT = null, gTO = null, gLock = {n:0,until:0};
   var gS = {mf:'all',x:{},prefill:null,leadId:'',wa:null,bill:null,view:'loading',tab:'members',q:'',n:50,ov:null,tmp:{},pin:'',err:'',nextTouched:false,del:false,reset:false};
   var GPLANS = [['m1','Monthly',1],['m3','Quarterly (3 months)',3],['m6','Half-yearly (6 months)',6],['m12','Yearly',12]];
@@ -9803,7 +9832,7 @@ html.app-gym .kg2-ind{display:none!important}
     h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+'</div>';
     h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
     h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('site')+mi('join')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
-    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i" data-g="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>';
+    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
     return h+'</aside></div>';
   }
   function gDrawer(open){
@@ -9911,7 +9940,7 @@ html.app-gym .kg2-ind{display:none!important}
   /* --- actions --- */
   function gNextNo(){
     var used = {}; G.members.forEach(function(m){ used[m.no] = 1; });
-    for(var i=1;i<=GMAX;i++) if(!used[i]) return i;
+    for(var i=1;i<=gMax();i++) if(!used[i]) return i;
     return 0;
   }
   function gSaveForm(k,id){
@@ -9938,7 +9967,7 @@ html.app-gym .kg2-ind{display:none!important}
     if(err){ var el = $('gf-err'); el.textContent = err; el.hidden = false; return; }
     if(e){ Object.keys(o).forEach(function(key){ e[key] = o[key]; }); }
     else {
-      if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = 'The limit of '+GMAX+' members is reached.'; el2.hidden = false; return; } o.no = no; }
+      if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = gLimitTxt(); el2.hidden = false; return; } o.no = no; }
       o.id = gId(); o.paid = []; gList(k).push(o);
       if(isM && gS.leadId){ var ld = (G.leads||[]).filter(function(x){return x.id===gS.leadId})[0]; if(ld){ ld.status = 'joined'; ld.mid = o.id; } }
       gS.leadId = ''; gS.prefill = null;
@@ -10026,11 +10055,13 @@ html.app-gym .kg2-ind{display:none!important}
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;
     if(a==='drawer'){ gDrawer(); return; }
     if(a==='lock'){ gLockNow(); return; }
+    if(a==='logout'){ var dw0 = $('gdw'); if(dw0 && dw0.classList.contains('open')) gDrawer(false); gLockNow(); toast('Logged out. Enter your PIN to open Gym Manager again.'); return; }
+    if(a==='x-upgrade'){ show('s-pay'); var up = $('act-up'); if(up && !up.hidden) up.click(); return; }
     if(a==='edit-gym'){ gS.view = 'setup'; gS.tmp = {logo:G.gym.logo||'',bg:G.gym.bg||'',mode:'edit'}; gRender(); window.scrollTo(0,0); return; }
     if(a==='tab'){ var dw = $('gdw'), fromDw = dw && dw.classList.contains('open'); gS.tab = b.getAttribute('data-t'); gS.q = ''; gS.n = 50; gS.ov = null; var go = function(){ gRender(); window.scrollTo(0,0); }; if(fromDw){ gDrawer(false); setTimeout(go,180); } else go(); return; }
     if(a==='more'){ gS.n += 50; var l = $('g-list'); if(l) l.innerHTML = gListHtml(gS.tab); return; }
     if(a==='add'){
-      if(k==='members' && G.members.length>=GMAX){ toast('The limit of '+GMAX+' members is reached.'); return; }
+      if(k==='members' && G.members.length>=gMax()){ gLimitHit(); return; }
       gS.tmp = {photo:''}; gS.ov = {type:'form',k:k,id:''}; gRender(); var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0; return;
     }
     if(a==='open'){ gS.ov = {type:'detail',k:k,id:id}; gS.del = false; gRender(); return; }
@@ -10596,7 +10627,7 @@ html.app-gym .kg2-ind{display:none!important}
     if(risk) rows.push(row('rep','M4 20V10M10 20V4M16 20v-7',risk+' may stop coming','No visit in 10 or more days'));
     if(G.gym.code && G.joinN) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4',G.joinN+' join request'+(G.joinN===1?'':'s'),'People who used your gym code'));
     else if(!G.gym.code) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4','Get your gym code','Members join your gym with one code'));
-    if(G.gym.code && !G.gym.site) rows.push(row('site','M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18','Get your gym website','kdnfitness.com/yourgym with plans and photos'));
+    if(G.gym.code && !G.gym.site && typeof gymHasWebsite==='function' && gymHasWebsite()) rows.push(row('site','M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18','Get your gym website','kdnfitness.com/yourgym with plans and photos'));
     if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) rows.push(row('backup','M12 4v11M7 11l5 5 5-5M5 20h14','Back up your data',G.lastBackup?'Last backup '+gDiff(gToday(),gD(G.lastBackup))+' days ago':'No backup saved yet'));
     if(typeof jLoad==='function' && G.gym.code) jLoad(false);
     var st = function(nm,l,t,cls){ return '<button type="button" class="gst '+(cls||'')+'" data-g="tab" data-t="'+t+'"><b>'+nm+'</b><span>'+l+'</span></button>'; };
@@ -10898,7 +10929,7 @@ html.app-gym .kg2-ind{display:none!important}
     if(a==='x-lead-st'){ e = G.leads.filter(function(x){return x.id===id})[0]; if(e){ e.status = v; gSave(); gS.ov = null; gRender(); toast(v==='lost'?'Marked as lost.':'Enquiry reopened.'); } return; }
     if(a==='x-lead-conv'){
       e = G.leads.filter(function(x){return x.id===id})[0]; if(!e) return;
-      if(G.members.length>=GMAX){ toast('The limit of '+GMAX+' members is reached.'); return; }
+      if(G.members.length>=gMax()){ gLimitHit(); return; }
       gS.leadId = id; gS.prefill = {name:e.name,mobile:e.mobile}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:'members',id:''}; gRender(); ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0; return;
     }
     if(a==='x-diet' || a==='x-diet-edit'){ e = gFind('members',id); if(!e) return; if(a==='x-diet') gS.x.back = {type:'detail',k:'members',id:id}; gS.x.dw = null; gS.ov = {type:'x',page:(a==='x-diet' && e.prof)?'dietview':'dietform',id:id}; gRender(); ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0; return; }
@@ -11703,6 +11734,9 @@ html.app-gym .kg2-ind{display:none!important}
     var h = '<div class="ghead2"><h3>More</h3><p>Everything else for running your gym.</p></div>';
     ZGRP.forEach(function(g){ var list = g[1].filter(function(id){ return by[id]; }); if(list.length) h += '<div class="zgrp"><h4>'+g[0]+'</h4>'+list.map(function(id){ return btn(by[id]); }).join('')+'</div>'; });
     var rest = items.filter(function(x){ return !used[x[0]]; }); if(rest.length) h += '<div class="zgrp"><h4>Other</h4>'+rest.map(btn).join('')+'</div>';
+    var tn = typeof gymTierName==='function' ? gymTierName() : 'Gym', mx = gMax();
+    h += '<div class="zgrp"><h4>Account</h4><div class="gplanc"><div><b>'+esc(tn)+'</b><small>'+G.members.length.toLocaleString('en-IN')+(mx<100000?' of '+mx.toLocaleString('en-IN'):'')+' members'+(typeof gymHasWebsite==='function' && gymHasWebsite()?' · gym website included':'')+'</small></div>'+(tn!=='Gym Elite'?'<button type="button" class="gbtn ghost" data-g="x-upgrade">Upgrade</button>':'')+'</div>'+
+      '<button type="button" class="gmk2 glogout" data-g="logout"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span><b>Log out</b><small>Your gym data stays on this device. Open again with your PIN.</small></span><i>›</i></button></div>';
     return h;
   }
   function zHomeHtml(){
@@ -12337,7 +12371,7 @@ html.app-gym .kg2-ind{display:none!important}
     if(a==='x-jdel'){ done(); gKeep(gRender); return true; }
     if(a==='x-jadd'){
       var k = r.kind==='trainer' ? 'trainers' : 'members';
-      if(k==='members' && G.members.length>=GMAX){ toast('The limit of '+GMAX+' members is reached.'); return true; }
+      if(k==='members' && G.members.length>=gMax()){ gLimitHit(); return true; }
       done();
       gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,'')}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
       var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0;
@@ -12371,6 +12405,9 @@ html.app-gym .kg2-ind{display:none!important}
   }
   function zSiteHtml(){
     var h = '<div class="ghead2"><h3>Gym website</h3><p>Your own page on the internet with your plans, photos, timings and trainers. People can WhatsApp you, call you or book a free trial from it.</p></div>';
+    if(typeof gymHasWebsite==='function' && !gymHasWebsite() && !G.gym.site){
+      return h+'<div class="gcard dark"><h4>Comes with Gym Pro and Gym Elite</h4><p class="ghint">Your plan is Gym Basic. Move to Gym Pro to get your own website at kdnfitness.com/yourgym, with free trial requests coming straight here.</p><button type="button" class="gbtn gold wide" data-g="x-upgrade">See Gym Pro</button></div>';
+    }
     if(!G.gym.code){
       return h+'<div class="gcard dark"><h4>First, get your gym code</h4><p class="ghint">Your website is linked to your gym code. It takes one tap.</p><button type="button" class="gbtn gold wide" data-g="tab" data-t="join">Get my gym code</button></div>';
     }
@@ -12607,7 +12644,7 @@ html.app-gym .kg2-ind{display:none!important}
       '<p class="kg2-foot">'+(lic ? 'Your plan now is '+PLANNAME[licPlan()]+'. The Gym Manager comes only with the Gym plan.' : 'Up to 600 members. The Gym plan unlocks the manager for your own gym.')+'</p>'+
     '</div>';
   }
-  document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym'){ payWant = 'gym'; setPlan('gym'); } show('s-pay'); } });
+  document.addEventListener('click',function(ev){ var b = ev.target.closest('[data-unlock]'); if(b){ ev.preventDefault(); if(typeof setPlan==='function' && curScreen==='s-gym'){ payWant = 'gym'; setPlan(licensed() && licPlan()==='gym' && gymTier()==='basic' ? 'gymp' : 'gym'); } show('s-pay'); } });
   /* ---------- Landing: KDN gym reel plays only while it is on screen ---------- */
   (function(){
     var v = $('lpgym'); if(!v || !('IntersectionObserver' in window)) return;
@@ -12637,7 +12674,7 @@ html.app-gym .kg2-ind{display:none!important}
     renderFoods();
     heroKick();
     if(APPK==='gym'){ var lsb = document.querySelector('.lgsub'); if(lsb) lsb.innerHTML = 'Gym<br>Manager'; document.title = 'KDN Gym Manager'; try{ setPlan('gym'); }catch(e){} show('s-gym'); }
-    else { if(APPK==='fit'){ try{ if(payPlan==='gym') setPlan('ind'); }catch(e){} } if(S) openHome(); }
+    else { if(APPK==='fit'){ try{ if(planKey(payPlan)==='gym') setPlan('ind'); }catch(e){} } if(S) openHome(); }
     document.body.classList.toggle('onland', !$('s-landing').hidden);
   })();
 
