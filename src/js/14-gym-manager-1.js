@@ -139,50 +139,90 @@
   function gymLeave(){ gClearSet(); gFlush(); gS.view = 'loading'; document.body.classList.remove('noscroll'); clearTimeout(gTO); }
   function gLockNow(){ gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.ov = null; document.body.classList.remove('noscroll'); gRender(); window.scrollTo(0,0); }
 
-  /* --- live camera as the cover: a CCTV/IP camera link plays where the cover photo would be --- */
-  function gCams(g){ var l = Array.isArray(g && g.cams) ? g.cams.filter(function(c){ return c && c.u; }) : []; if(!l.length && g && g.cam) l = [{u:g.cam,n:''}]; return l.slice(0,4); }
+  /* --- live cameras as the cover (up to 6): grid, one camera, or rotating every 30 seconds --- */
+  var GCAMMAX = 6, GROT = 30000;
+  function gCams(g){ var l = Array.isArray(g && g.cams) ? g.cams.filter(function(c){ return c && c.u; }) : []; if(!l.length && g && g.cam) l = [{u:g.cam,n:''}]; return l.slice(0,GCAMMAX); }
   function gCamOn(g){ return !!(g && g.cover==='cam' && gCams(g).length); }
   function gCamKind(u){
     if(/(^|\.)youtu(\.be|be\.com)\//i.test(u.replace(/^https?:\/\/(www\.|m\.)?/i,''))) return 'yt';
     if(/\.m3u8(\?|#|$)/i.test(u)) return 'hls';
-    if(/\.(mp4|webm)(\?|#|$)/i.test(u)) return 'vid';
+    if(/\.(mp4|webm|mov)(\?|#|$)/i.test(u)) return 'vid';
     if(/\.(jpe?g|png|webp)(\?|#|$)|mjpe?g|snapshot|\.cgi(\?|#|$)|action=stream|faststream|video\.mjpg/i.test(u)) return 'img';
     return 'web';
   }
   function gYtId(u){ var m = u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
-  function gCamTile(u,name,i,many){
-    var k = gCamKind(u), m = '';
-    if(k==='yt'){ var id = gYtId(u); m = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1" title="Live camera" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : ''; }
+  /* LIVE shows only for a real live feed: camera snapshots/MJPEG, a YouTube live link, or an .m3u8 stream that turns out to be live.
+     Recorded videos (mp4, normal YouTube videos) and pages we cannot check show just the camera name. */
+  function gCamLive0(k,u){ return k==='img' ? 'y' : k==='yt' ? (/\/live(\/|$|\?)|[?&]live=1/i.test(u) ? 'y' : 'n') : k==='hls' ? '?' : 'n'; }
+  function gCamMode(){ var m = ''; try{ m = localStorage.getItem('kdn.gym.cammode')||''; }catch(e){} var p = m.split(':'); return {m:/^(grid|one|rot)$/.test(p[0])?p[0]:'grid',i:parseInt(p[1],10)||0,snd:p[2]==='1'}; }
+  function gCamModeSet(o){ try{ localStorage.setItem('kdn.gym.cammode',o.m+':'+o.i+':'+(o.snd?1:0)); }catch(e){} }
+  function gCamTile(c,i,many){
+    var u = c.u, k = gCamKind(u), m = '', nm = c.n || (many ? 'Camera '+(i+1) : '');
+    if(k==='yt'){ var id = gYtId(u); m = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&loop=1&playlist='+id+'&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+esc(nm||'Camera')+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : ''; }
     else if(k==='hls' || k==='vid') m = '<video class="gcam-v" data-k="'+k+'" data-src="'+esc(u)+'" autoplay muted playsinline loop disablepictureinpicture></video>';
-    else if(k==='img') m = '<img class="gcam-i" data-src="'+esc(u)+'" alt="Live camera">';
-    else m = '<iframe src="'+esc(u)+'" title="Live camera" allow="autoplay; fullscreen" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
-    var nm = name || (many ? 'Camera '+(i+1) : '');
-    return '<div class="gcam" data-k="'+k+'" data-i="'+i+'"><span class="gcam-live"><i></i>LIVE'+(nm?' · '+esc(nm):'')+'</span>'+m+
+    else if(k==='img') m = '<img class="gcam-i" data-src="'+esc(u)+'" alt="'+esc(nm||'Camera')+'">';
+    else m = '<iframe src="'+esc(u)+'" title="'+esc(nm||'Camera')+'" allow="autoplay; fullscreen" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
+    var lv = gCamLive0(k,u);
+    return '<div class="gcam'+(lv==='y'?' live':'')+'" data-k="'+k+'" data-i="'+i+'"><span class="gcam-tag"><i></i><b>LIVE</b>'+(nm?'<em>'+esc(nm)+'</em>':'')+'</span>'+m+
       '<button type="button" class="gcam-hit" data-g="cam-max" aria-label="Open '+esc(nm||'camera')+' full screen"><span class="gcam-ex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span></button>'+
-      '<button type="button" class="gcam-close" data-g="cam-min" aria-label="Close full screen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
       '<div class="gcam-off" hidden><b>Camera is offline</b><span>Check the camera link in Gym profile.</span></div></div>';
   }
   function gCamHtml(g){
-    var l = gCams(g), key = l.map(function(c){ return c.u; }).join('|');
-    return '<div class="gcams n'+l.length+'" data-cams="'+esc(key)+'">'+l.map(function(c,i){ return gCamTile(c.u,c.n,i,l.length>1); }).join('')+'</div>';
+    var l = gCams(g), key = l.map(function(c){ return c.u; }).join('|'), st = gCamMode(), many = l.length>1;
+    if(st.i>=l.length) st.i = 0;
+    var ic = {grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',one:'M4 5h16v14H4z',rot:'M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5'};
+    var h = '<div class="gcams n'+l.length+' m-'+(many?st.m:'one')+(st.snd?' snd':'')+'" data-cams="'+esc(key)+'" data-cur="'+st.i+'">';
+    h += l.map(function(c,i){ return gCamTile(c,i,many).replace('class="gcam','class="gcam'+(i===st.i?' cur':'')); }).join('');
+    h += '<div class="gcam-brand" aria-hidden="true">'+(g.logo?'<img src="'+g.logo+'" alt="">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<b>'+esc(g.name)+'</b></div>';
+    h += '<i class="gcam-prog" aria-hidden="true"></i>';
+    h += '<div class="gcam-bar">';
+    if(many) h += '<div class="gcam-seg" role="radiogroup" aria-label="Camera view">'+[['grid','All'],['one','One'],['rot','Rotate']].map(function(x){ return '<button type="button" role="radio" aria-checked="'+(st.m===x[0])+'" class="'+(st.m===x[0]?'on':'')+'" data-g="cam-mode" data-v="'+x[0]+'" title="'+x[1]+'"><svg viewBox="0 0 24 24"><path d="'+ic[x[0]]+'"/></svg><span>'+x[1]+'</span></button>'; }).join('')+'</div>';
+    if(many) h += '<div class="gcam-pick">'+l.map(function(c,i){ return '<button type="button" class="'+(i===st.i?'on':'')+'" data-g="cam-pick" data-v="'+i+'" title="'+esc(c.n||'Camera '+(i+1))+'">'+(i+1)+'</button>'; }).join('')+'</div>';
+    h += '<button type="button" class="gcam-snd" data-g="cam-snd" aria-pressed="'+st.snd+'" aria-label="Sound '+(st.snd?'off':'on')+'"><svg viewBox="0 0 24 24"><path class="s-on" d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="s-off" d="M4 9h4l5-4v14l-5-4H4zM16 9l5 6M21 9l-5 6"/></svg></button>';
+    h += '<button type="button" class="gcam-close" data-g="cam-min" aria-label="Close full screen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    return h+'</div></div>';
   }
-  /* one camera full screen: the browser's own full screen where it works, otherwise it fills the window */
-  function gCamMax(tile){
-    if(!tile) return;
-    var fs = tile.requestFullscreen || tile.webkitRequestFullscreen;
-    tile.classList.add('max'); document.body.classList.add('gcam-maxed');
-    if(fs){ try{ var r = fs.call(tile); if(r && r.catch) r.catch(function(){}); }catch(e){} }
-  }
-  function gCamMin(){
-    var t = document.querySelector('.gcam.max'); if(t) t.classList.remove('max'); document.body.classList.remove('gcam-maxed');
-    var fe = document.fullscreenElement || document.webkitFullscreenElement;
-    if(fe){ try{ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }catch(e){} }
-  }
-  document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement){ var t = document.querySelector('.gcam.max'); if(t){ t.classList.remove('max'); document.body.classList.remove('gcam-maxed'); } } });
-  document.addEventListener('webkitfullscreenchange',function(){ if(!document.webkitFullscreenElement){ var t = document.querySelector('.gcam.max'); if(t){ t.classList.remove('max'); document.body.classList.remove('gcam-maxed'); } } });
-  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && document.querySelector('.gcam.max')) gCamMin(); });
-  var gCamT = 0, gHlsP = null;
+  var gCamT = 0, gHlsP = null, gRotT = 0;
   function gCamOff(box){ var o = box.querySelector('.gcam-off'); if(o) o.hidden = false; box.classList.add('off'); }
+  function gCamSetLive(box,on){ box.classList.toggle('live',!!on); }
+  function gYtCmd(fr,f){ try{ fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*'); }catch(e){} }
+  /* sound: only one camera plays sound, the one you are looking at (the chosen/rotating one, the one full screen, or the first in the grid) */
+  function gCamAudio(wrap){
+    if(!wrap) return; var snd = wrap.classList.contains('snd'), mx = wrap.querySelector('.gcam.max'), cur = mx || wrap.querySelector('.gcam.cur') || wrap.querySelector('.gcam');
+    Array.prototype.forEach.call(wrap.querySelectorAll('.gcam'),function(t){
+      var on = snd && t===cur, v = t.querySelector('video'), fr = t.querySelector('iframe');
+      if(v){ v.muted = !on; if(on){ try{ v.play().catch(function(){}); }catch(e){} } }
+      if(fr && t.getAttribute('data-k')==='yt') gYtCmd(fr,on?'unMute':'mute');
+      t.classList.toggle('aud',on);
+    });
+  }
+  /* in "One" mode the hidden cameras pause to save data; grid and rotate keep all of them running */
+  function gCamVis(wrap){
+    var m = wrap.classList.contains('m-grid') ? 'grid' : 'x';
+    Array.prototype.forEach.call(wrap.querySelectorAll('.gcam'),function(t){ var v = t.querySelector('video'); if(!v || !v.src && !v._hls) return; var show = m==='grid' || t.classList.contains('cur') || wrap.classList.contains('m-rot'); if(show){ try{ v.play().catch(function(){}); }catch(e){} } else { try{ v.pause(); }catch(e){} } });
+  }
+  function gCamShow(wrap,i,anim){
+    var tiles = wrap.querySelectorAll('.gcam'); if(!tiles.length) return; i = (i+tiles.length)%tiles.length;
+    var go = function(){
+      Array.prototype.forEach.call(tiles,function(t,j){ t.classList.toggle('cur',j===i); });
+      Array.prototype.forEach.call(wrap.querySelectorAll('.gcam-pick button'),function(b,j){ b.classList.toggle('on',j===i); });
+      wrap.setAttribute('data-cur',i); var st = gCamMode(); st.i = i; gCamModeSet(st); gCamVis(wrap); gCamAudio(wrap);
+    };
+    if(!anim){ go(); return; }
+    var br = wrap.querySelector('.gcam-brand'); wrap.classList.remove('swap'); void wrap.offsetWidth; wrap.classList.add('swap');
+    setTimeout(go,480); setTimeout(function(){ wrap.classList.remove('swap'); },1000);
+  }
+  function gCamRot(wrap){
+    clearInterval(gRotT); if(!wrap || !wrap.classList.contains('m-rot')) return;
+    var pr = wrap.querySelector('.gcam-prog'); var restart = function(){ if(pr){ pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run'); } };
+    restart();
+    gRotT = setInterval(function(){ if(!document.body.contains(wrap)){ clearInterval(gRotT); return; } if(document.hidden) return; gCamShow(wrap,(parseInt(wrap.getAttribute('data-cur'),10)||0)+1,true); restart(); },GROT);
+  }
+  function gCamSetMode(wrap,m){
+    if(!wrap) return; ['grid','one','rot'].forEach(function(x){ wrap.classList.toggle('m-'+x,x===m); });
+    Array.prototype.forEach.call(wrap.querySelectorAll('.gcam-seg button'),function(b){ var on = b.getAttribute('data-v')===m; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); });
+    var st = gCamMode(); st.m = m; gCamModeSet(st); gCamVis(wrap); gCamAudio(wrap); gCamRot(wrap);
+  }
   function gCamStart(){
     clearInterval(gCamT);
     Array.prototype.forEach.call(document.querySelectorAll('#gymroot .gcam'),function(box){
@@ -191,21 +231,53 @@
       if(v){
         var u = v.getAttribute('data-src'), hls = v.getAttribute('data-k')==='hls';
         v.addEventListener('error',function(){ gCamOff(box); });
+        if(hls) v.addEventListener('loadedmetadata',function(){ if(v.duration===Infinity) gCamSetLive(box,true); });
         if(!hls || v.canPlayType('application/vnd.apple.mpegurl')){ v.src = u; try{ v.play().catch(function(){}); }catch(e){} return; }
         gHlsP = gHlsP || new Promise(function(res,rej){ if(window.Hls) return res(window.Hls); var sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'; sc.onload = function(){ res(window.Hls); }; sc.onerror = rej; document.head.appendChild(sc); });
-        gHlsP.then(function(H){ if(!H || !H.isSupported()) return gCamOff(box); var h = new H({lowLatencyMode:true,liveSyncDurationCount:2}); h.loadSource(u); h.attachMedia(v); h.on(H.Events.ERROR,function(e,d){ if(d && d.fatal) gCamOff(box); }); v.play().catch(function(){}); }).catch(function(){ gCamOff(box); });
+        gHlsP.then(function(H){ if(!H || !H.isSupported()) return gCamOff(box); var h = new H({lowLatencyMode:true,liveSyncDurationCount:2}); v._hls = h; h.loadSource(u); h.attachMedia(v); h.on(H.Events.LEVEL_LOADED,function(e,d){ gCamSetLive(box,!!(d && d.details && d.details.live)); }); h.on(H.Events.ERROR,function(e,d){ if(d && d.fatal) gCamOff(box); }); v.play().catch(function(){}); }).catch(function(){ gCamOff(box); });
       }
       if(im){
         var u2 = im.getAttribute('data-src'), still = /\.(jpe?g|png|webp)(\?|#|$)|snapshot/i.test(u2) && !/mjpe?g|stream/i.test(u2);
-        im.onerror = function(){ gCamOff(box); }; im.onload = function(){ box.classList.remove('off'); var o = box.querySelector('.gcam-off'); if(o) o.hidden = true; };
+        im.onerror = function(){ gCamOff(box); gCamSetLive(box,false); }; im.onload = function(){ box.classList.remove('off'); var o = box.querySelector('.gcam-off'); if(o) o.hidden = true; };
         im.src = u2;
         if(still) box._still = function(){ im.src = u2+(u2.indexOf('?')<0?'?':'&')+'t='+Date.now(); };
       }
     });
     var stills = Array.prototype.filter.call(document.querySelectorAll('#gymroot .gcam'),function(b){ return b._still; });
-    if(stills.length) gCamT = setInterval(function(){ if(document.hidden) return; stills.forEach(function(b){ if(document.body.contains(b)) b._still(); }); },2000);
+    if(stills.length) gCamT = setInterval(function(){ if(document.hidden) return; stills.forEach(function(b){ if(document.body.contains(b) && b.offsetParent) b._still(); }); },2000);
+    var wrap = document.querySelector('#gymroot .gcams');
+    if(wrap && !wrap._on){ wrap._on = 1; setTimeout(function(){ gCamVis(wrap); gCamAudio(wrap); },600); gCamRot(wrap);
+      Array.prototype.forEach.call(wrap.querySelectorAll('iframe'),function(fr){ fr.addEventListener('load',function(){ setTimeout(function(){ gCamAudio(wrap); },800); }); }); }
   }
-  /* the camera keeps playing when the page is drawn again (switching tabs, typing the PIN) */
+  /* full screen: in "All" one camera, in "One"/"Rotate" the whole view (so rotating carries on) */
+  function gCamMax(el){
+    if(!el) return;
+    el.classList.add('max'); document.body.classList.add('gcam-maxed');
+    var fs = el.requestFullscreen || el.webkitRequestFullscreen;
+    if(fs){ try{ var r = fs.call(el); if(r && r.catch) r.catch(function(){}); }catch(e){} }
+    gCamAudio(el);
+  }
+  function gCamMin(){
+    Array.prototype.forEach.call(document.querySelectorAll('.gcam.max,.gcams.max'),function(t){ t.classList.remove('max','zoom'); });
+    document.body.classList.remove('gcam-maxed');
+    var fe = document.fullscreenElement || document.webkitFullscreenElement;
+    if(fe){ try{ (document.exitFullscreen || document.webkitExitFullscreen).call(document); }catch(e){} }
+    gCamAudio(document.querySelector('#gymroot .gcams'));
+  }
+  function gCamFsOut(){ if(!(document.fullscreenElement || document.webkitFullscreenElement) && document.querySelector('.gcam.max,.gcams.max')){ Array.prototype.forEach.call(document.querySelectorAll('.gcam.max,.gcams.max'),function(t){ t.classList.remove('max','zoom'); }); document.body.classList.remove('gcam-maxed'); gCamAudio(document.querySelector('#gymroot .gcams')); } }
+  document.addEventListener('fullscreenchange',gCamFsOut);
+  document.addEventListener('webkitfullscreenchange',gCamFsOut);
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && document.querySelector('.gcam.max,.gcams.max')) gCamMin(); });
+  function gCamClick(a,b){
+    var wrap = b.closest('.gcams');
+    if(a==='cam-max'){ if(!wrap) return true; if(wrap.classList.contains('m-grid')){ wrap.classList.add('zoom'); gCamShow(wrap,parseInt(b.closest('.gcam').getAttribute('data-i'),10)||0); } gCamMax(wrap); return true; }
+    if(a==='cam-min'){ gCamMin(); return true; }
+    if(a==='cam-mode'){ gCamSetMode(wrap,b.getAttribute('data-v')); return true; }
+    if(a==='cam-pick'){ var i = parseInt(b.getAttribute('data-v'),10)||0; if(wrap.classList.contains('m-grid')) gCamSetMode(wrap,'one'); gCamShow(wrap,i,wrap.classList.contains('m-rot')); gCamRot(wrap); return true; }
+    if(a==='cam-snd'){ var on = !wrap.classList.contains('snd'); wrap.classList.toggle('snd',on); b.setAttribute('aria-pressed',on); b.setAttribute('aria-label','Sound '+(on?'off':'on')); var st = gCamMode(); st.snd = on; gCamModeSet(st); gCamAudio(wrap); return true; }
+    return false;
+  }
+  /* the cameras keep playing when the page is drawn again (switching tabs, typing the PIN) */
   function gCamKeep(){ var b = document.querySelector('#gymroot .gcams'); return b && b.querySelector('.gcam') && b.querySelector('.gcam')._on ? b : null; }
   function gCamPut(old){ if(!old) return; var nb = document.querySelector('#gymroot .gcams'); if(nb && nb.getAttribute('data-cams')===old.getAttribute('data-cams')) nb.parentNode.replaceChild(old,nb); }
 
@@ -233,8 +305,8 @@
     h += '<div class="gcard"><div class="gphrow">'+gPhotoPick('logo','Profile photo',gS.tmp.logo,true)+gPhotoPick('bg','Background photo',gS.tmp.bg,false)+'</div>';
     var cov = gS.tmp.cover || g.cover || 'photo', cams = gCams(g);
     h += '<div class="gcovpick"><span class="gl">Cover on the PIN page and dashboard</span><div class="gseg" role="radiogroup"><button type="button" role="radio" aria-checked="'+(cov==='photo')+'" class="'+(cov==='photo'?'on':'')+'" data-g="cov" data-v="photo">Background photo</button><button type="button" role="radio" aria-checked="'+(cov==='cam')+'" class="'+(cov==='cam'?'on':'')+'" data-g="cov" data-v="cam"><i class="gcam-dot"></i>Live CCTV camera</button></div>';
-    h += '<div class="gcamf"'+(cov==='cam'?'':' hidden')+'><span class="gl">Camera live links <small>(up to 4, shown together; tap one to see it full screen)</small></span>';
-    for(var ci=0;ci<4;ci++){ var cc = cams[ci]||{u:'',n:''}; h += '<div class="gcamrow"><span class="gcamno">'+(ci+1)+'</span><input class="gin gcam-n" id="gs-camn'+ci+'" maxlength="24" placeholder="'+['Entrance','Weights area','Cardio area','Reception'][ci]+'" value="'+esc(cc.n||'')+'" autocomplete="off" aria-label="Camera '+(ci+1)+' name"><input class="gin gcam-u" id="gs-cam'+ci+'" type="url" inputmode="url" placeholder="'+(ci?'https://… (optional)':'https://… live link')+'" value="'+esc(cc.u||'')+'" autocomplete="off" spellcheck="false" aria-label="Camera '+(ci+1)+' link"></div>'; }
+    h += '<div class="gcamf"'+(cov==='cam'?'':' hidden')+'><span class="gl">Camera live links <small>(up to 6; show them all, one, or rotating every 30 seconds; tap to see full screen)</small></span>';
+    for(var ci=0;ci<GCAMMAX;ci++){ var cc = cams[ci]||{u:'',n:''}; h += '<div class="gcamrow"><span class="gcamno">'+(ci+1)+'</span><input class="gin gcam-n" id="gs-camn'+ci+'" maxlength="24" placeholder="'+['Entrance','Weights area','Cardio area','Reception','Locker room','Parking'][ci]+'" value="'+esc(cc.n||'')+'" autocomplete="off" aria-label="Camera '+(ci+1)+' name"><input class="gin gcam-u" id="gs-cam'+ci+'" type="url" inputmode="url" placeholder="'+(ci?'https://… (optional)':'https://… live link')+'" value="'+esc(cc.u||'')+'" autocomplete="off" spellcheck="false" aria-label="Camera '+(ci+1)+' link"></div>'; }
     h += '<p class="ghelp">Works with a link that starts with <b>https://</b>: a live stream ending in .m3u8, an MJPEG or snapshot link from your camera or DVR, a YouTube Live link, or the share link of your camera’s cloud viewer. A plain DVR address like <b>rtsp://</b> or <b>http://192.168…</b> cannot play in a browser. The link is saved only on this device. The camera is visible to anyone who can see this screen.</p><p class="gerr" id="gs-camerr" hidden></p></div></div>';
     h += '<label class="gl" for="gs-name">Gym name</label><input class="gin" id="gs-name" maxlength="50" placeholder="For example, Iron House Fitness" value="'+esc(g.name||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-addr">Address</label><textarea class="gin" id="gs-addr" rows="3" maxlength="200" placeholder="Street, area, city">'+esc(g.address||'')+'</textarea>';
@@ -494,7 +566,7 @@
     else if((!edit || p1 || p2) && p1!==p2) err = 'The two PINs do not match.';
     else if((!edit || p1) && !$('gs-ok').checked) err = 'Please tick the box to confirm that you have noted your PIN.';
     var covV = gS.tmp.cover || (edit ? G.gym.cover : '') || 'photo', camsV = [];
-    for(var cj=0;cj<4;cj++){ var cu = $('gs-cam'+cj), cn = $('gs-camn'+cj); if(cu && cu.value.trim()) camsV.push({u:cu.value.trim(),n:cn?cn.value.trim():''}); }
+    for(var cj=0;cj<GCAMMAX;cj++){ var cu = $('gs-cam'+cj), cn = $('gs-camn'+cj); if(cu && cu.value.trim()) camsV.push({u:cu.value.trim(),n:cn?cn.value.trim():''}); }
     if(!err && covV==='cam'){
       if(!camsV.length) err = 'Paste at least one camera live link, or choose Background photo.';
       camsV.some(function(c,ix){
@@ -530,8 +602,7 @@
       if($('gr-in').value.trim().toUpperCase()!=='DELETE'){ toast('Type DELETE to confirm.'); return; }
       gWipe(); gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; gS.reset = false; gRender(); toast('Gym data erased.'); return;
     }
-    if(a==='cam-max'){ gCamMax(b.closest('.gcam')); return; }
-    if(a==='cam-min'){ gCamMin(); return; }
+    if(a.indexOf('cam-')===0 && gCamClick(a,b)) return;
     if(a==='cov'){ var cv = b.getAttribute('data-v'); gS.tmp.cover = cv; Array.prototype.forEach.call(b.parentNode.children,function(x){ var on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); }); var cf = document.querySelector('.gcamf'); if(cf){ cf.hidden = cv!=='cam'; if(cv==='cam'){ var ci = $('gs-cam0'); if(ci) ci.focus(); } } return; }
     if(gS.view!=='dash') return;
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;

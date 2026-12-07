@@ -105,39 +105,91 @@
 }
 @media (prefers-reduced-motion:reduce){.glk-photo img{animation:none}}
 
-/* ---------- Live CCTV cameras as the cover: 1 to 4 in a collage, tap one for full screen ---------- */
-.gcams{position:relative;width:100%;aspect-ratio:16/9;display:grid;gap:3px;background:#000;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08)}
-.gcams.n1{grid-template-columns:1fr}
-.gcams.n2{grid-template-columns:1fr 1fr}
-.gcams.n3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.gcams.n3 .gcam:first-child{grid-row:1/3}
-.gcams.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+/* ---------- Live cameras as the cover (1 to 6): All / One / Rotate, sound, full screen ---------- */
+.gcams{position:relative;width:100%;aspect-ratio:16/9;display:grid;gap:3px;background:#000;border-radius:20px;overflow:hidden;box-shadow:0 18px 50px -12px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);isolation:isolate}
+.gcams.m-grid.n1{grid-template-columns:1fr}
+.gcams.m-grid.n2{grid-template-columns:1fr 1fr}
+.gcams.m-grid.n3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.gcams.m-grid.n3 .gcam:first-child{grid-row:1/3}
+.gcams.m-grid.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.gcams.m-grid.n5{grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr}
+.gcams.m-grid.n5 .gcam{grid-column:span 2}.gcams.m-grid.n5 .gcam:nth-child(-n+2){grid-column:span 3}
+.gcams.m-grid.n6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
 .gcam{position:relative;min-width:0;min-height:0;background:#000;overflow:hidden}
 .gcam>iframe,.gcam>video,.gcam>img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000;display:block}
-.gcams:not(.n1) .gcam>video,.gcams:not(.n1) .gcam>img{object-fit:cover}
-.gcam-live{position:absolute;z-index:3;top:8px;left:8px;max-width:calc(100% - 56px);display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:800 .64rem/1.2 var(--font-body,system-ui);letter-spacing:.1em;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gcam-live i,.gcam-dot{width:8px;height:8px;border-radius:50%;background:#FF3B30;flex:none;animation:gcamPulse 1.6s infinite;display:inline-block}
+.gcams.m-grid:not(.n1):not(.zoom) .gcam>video,.gcams.m-grid:not(.n1):not(.zoom) .gcam>img{object-fit:cover}
+/* One / Rotate / zoomed: a single camera fills the frame */
+.gcams.m-one,.gcams.m-rot,.gcams.zoom{display:block}
+.gcams.m-one .gcam,.gcams.m-rot .gcam,.gcams.zoom .gcam{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.gcams.m-one .gcam.cur,.gcams.m-rot .gcam.cur,.gcams.zoom .gcam.cur{opacity:1;visibility:visible;transition:opacity .45s}
+.gcams:is(.m-one,.m-rot,.zoom) .gcam-hit .gcam-ex{display:none}
+/* name tag; LIVE + red dot only for a real live feed */
+.gcam-tag{position:absolute;z-index:3;top:8px;left:8px;max-width:calc(100% - 56px);display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:700 .66rem/1.2 var(--font-body,system-ui);letter-spacing:.06em;pointer-events:none;white-space:nowrap}
+.gcam-tag em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.gcam-tag i,.gcam-tag b{display:none}
+.gcam.live .gcam-tag i{display:inline-block}
+.gcam.live .gcam-tag b{display:inline;font-weight:800;letter-spacing:.12em}
+.gcam.live .gcam-tag b+em::before{content:"· ";opacity:.7}
+.gcam:not(.live) .gcam-tag:not(:has(em)){display:none}
+.gcam-tag i,.gcam-dot{width:8px;height:8px;border-radius:50%;background:#FF3B30;flex:none;animation:gcamPulse 1.6s infinite}
+.gcam-dot{display:inline-block}
+.gcam-tag i{display:none}
+.gcam.live:not(.off) .gcam-tag i{display:inline-block}
 @keyframes gcamPulse{0%{box-shadow:0 0 0 0 rgba(255,59,48,.65)}70%{box-shadow:0 0 0 8px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.gcams.snd .gcam.aud{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 80%,transparent)}
 .gcam-hit{position:absolute;inset:0;z-index:2;border:0;background:transparent;cursor:zoom-in;padding:0;transition:background .2s}
-.gcam-hit:hover,.gcam-hit:focus-visible{background:rgba(255,255,255,.06);outline:none}
-.gcam-ex{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;opacity:.85;transition:transform .2s,opacity .2s}
+.gcam-hit:hover,.gcam-hit:focus-visible{background:rgba(255,255,255,.05);outline:none}
+.gcam-ex{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;opacity:.85;transition:transform .2s,opacity .2s}
 .gcam-hit:hover .gcam-ex{transform:scale(1.08);opacity:1}
-.gcam-ex svg,.gcam-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.gcam-close{display:none}
-.gcam.off .gcam-live{display:none}
+.gcams svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.gcam.off .gcam-tag i,.gcam.off .gcam-tag b{display:none}
 .gcam-off{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:12px;background:radial-gradient(circle at 50% 40%,#1b1b20,#060607);color:#fff}
 .gcam-off[hidden]{display:none}
 .gcam-off b{font-size:.95rem}.gcam-off span{font-size:.78rem;opacity:.7}
-/* full screen (browser full screen, or filling the window where that is not allowed) */
-.gcam.max{position:fixed;inset:0;z-index:2147483000;width:100vw;height:100vh;height:100dvh;border-radius:0;animation:gcamGrow .3s cubic-bezier(.2,.8,.2,1)}
-.gcam:fullscreen{width:100%;height:100%;background:#000}
-.gcam:-webkit-full-screen{width:100%;height:100%;background:#000}
-.gcams .gcam.max>video,.gcams .gcam.max>img,.gcam:fullscreen>video,.gcam:fullscreen>img{object-fit:contain}
-.gcam.max .gcam-hit{display:none}
-.gcam.max .gcam-live{top:max(14px,env(safe-area-inset-top));left:14px;font-size:.78rem;padding:6px 12px}
-.gcam.max .gcam-close{display:grid;place-items:center;position:absolute;z-index:4;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;cursor:pointer}
+/* control bar */
+.gcam-bar{position:absolute;z-index:6;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px;border-radius:16px;background:rgba(10,10,12,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px -10px rgba(0,0,0,.7);opacity:.9;transition:opacity .25s,transform .25s;max-width:calc(100% - 16px)}
+.gcams:hover .gcam-bar,.gcam-bar:focus-within{opacity:1}
+.gcam-seg{display:flex;gap:2px;padding:2px;border-radius:12px;background:rgba(255,255,255,.06)}
+.gcam-bar button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:34px;height:34px;padding:0 9px;border:0;border-radius:10px;background:transparent;color:rgba(255,255,255,.82);font:700 .74rem var(--font-body,system-ui);cursor:pointer;transition:background .2s,color .2s}
+.gcam-bar button:hover{background:rgba(255,255,255,.1);color:#fff}
+.gcam-seg button.on{background:var(--gold);color:var(--gon,#111)}
+.gcam-pick{display:none;gap:2px}
+.gcams:is(.m-one,.m-rot,.zoom) .gcam-pick{display:flex}
+.gcam-pick button{min-width:30px;padding:0;border-radius:50%;width:30px;height:30px}
+.gcam-pick button.on{background:rgba(255,255,255,.92);color:#111}
+.gcam-snd .s-on{display:none}.gcams.snd .gcam-snd .s-on{display:inline}.gcams.snd .gcam-snd .s-off{display:none}
+.gcams.snd .gcam-snd{color:var(--gold)}
+.gcam-close{display:none!important}
+.gcams.max .gcam-close{display:inline-flex!important}
+@media (max-width:480px){.gcam-seg button span{display:none}.gcam-bar{bottom:6px;gap:3px;padding:3px}.gcam-bar button{height:30px;min-width:30px;padding:0 6px}.gcam-pick button{width:26px;height:26px;min-width:26px}.gcams.m-grid:not(.n1) .gcam-tag{font-size:.54rem;padding:3px 7px;top:5px;left:5px}.gcams.m-grid:not(.n1) .gcam-ex{width:24px;height:24px;right:5px;top:5px}.gcams.m-grid:not(.n1) .gcam-ex svg{width:14px;height:14px}}
+/* rotate: progress line and the 1-second gym logo + name between cameras */
+.gcam-prog{position:absolute;z-index:5;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--gold) 50%,#fff));box-shadow:0 0 10px var(--gold);display:none}
+.gcams.m-rot:not(.zoom) .gcam-prog{display:block}
+.gcam-prog.run{animation:gcamProg 30s linear forwards}
+@keyframes gcamProg{from{width:0}to{width:100%}}
+.gcam-brand{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(70% 70% at 50% 50%,rgba(10,10,12,.78),rgba(0,0,0,.94));color:#fff;overflow:hidden}
+.gcam-brand::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-45%;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--gold) 45%,transparent),transparent);filter:blur(6px)}
+.gcam-brand img,.gcam-brand span{width:clamp(64px,14%,120px);aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 18%,transparent),0 12px 40px rgba(0,0,0,.6)}
+.gcam-brand span{display:grid;place-items:center;background:#111;color:var(--gold);font:800 2.4rem var(--font-display,system-ui)}
+.gcam-brand b{font:800 clamp(1.2rem,3.4vw,2.4rem)/1.1 var(--font-display,system-ui);letter-spacing:-.01em;text-align:center;padding:0 16px;background:linear-gradient(180deg,#fff 30%,var(--gold) 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gcams.swap .gcam-brand{visibility:visible;animation:gcamBrand 1s cubic-bezier(.3,.7,.2,1) forwards}
+.gcams.swap .gcam-brand::before{animation:gcamSweep 1s cubic-bezier(.4,0,.2,1) forwards}
+.gcams.swap .gcam-brand img,.gcams.swap .gcam-brand span{animation:gcamLogo 1s cubic-bezier(.2,1.3,.4,1) forwards}
+.gcams.swap .gcam-brand b{animation:gcamName 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes gcamBrand{0%{opacity:0}22%{opacity:1}78%{opacity:1}100%{opacity:0}}
+@keyframes gcamSweep{from{left:-45%}to{left:110%}}
+@keyframes gcamLogo{0%{transform:scale(.6) rotate(-12deg);opacity:0}35%{transform:scale(1.06) rotate(0);opacity:1}75%{transform:scale(1)}100%{transform:scale(1.12);opacity:0}}
+@keyframes gcamName{0%{transform:translateY(14px);opacity:0;letter-spacing:.12em}40%{transform:none;opacity:1;letter-spacing:-.01em}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+/* full screen */
+.gcams.max{position:fixed;inset:0;z-index:2147483000;width:100vw!important;height:100vh;height:100dvh;max-width:none!important;max-height:none!important;aspect-ratio:auto;border-radius:0!important;margin:0!important;animation:gcamGrow .3s cubic-bezier(.2,.8,.2,1)}
+.gcams:fullscreen{width:100%!important;height:100%;border-radius:0;aspect-ratio:auto}
+.gcams:-webkit-full-screen{width:100%!important;height:100%;border-radius:0}
+.gcams.max .gcam>video,.gcams.max .gcam>img,.gcams:fullscreen .gcam>video{object-fit:contain}
+.gcams.max .gcam-hit{cursor:default}
+.gcams.max .gcam-tag{top:max(14px,env(safe-area-inset-top));left:14px;font-size:.8rem;padding:6px 12px}
+.gcams.max .gcam-bar{bottom:max(16px,env(safe-area-inset-bottom))}
 body.gcam-maxed{overflow:hidden}
-@keyframes gcamGrow{from{opacity:.4;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes gcamGrow{from{opacity:.4;transform:scale(.94)}to{opacity:1;transform:none}}
 .glogin.lock.v2.cam:not([style*="--bg"])::before{background:radial-gradient(80% 60% at 70% 40%,color-mix(in srgb,var(--gold) 22%,#08080a),#08080a 70%);filter:none}
 .glk-photo .gcams{max-height:44vh;max-height:44dvh;width:min(100%,calc(44dvh*16/9))}
 .gtop.v2.cam .gcov .gcams{border-radius:0;box-shadow:none;max-height:min(40vh,360px);width:min(100%,calc(min(40vh,360px)*16/9));margin:0 auto}
@@ -147,7 +199,7 @@ body.gcam-maxed{overflow:hidden}
 @media (min-width:1024px){
   .gtop.v2.cam .gcov .gcams{width:min(100%,calc(340px*16/9));max-height:340px;border-radius:18px;box-shadow:0 14px 40px -12px rgba(0,0,0,.8)}
 }
-@media (max-width:480px){.gcams:not(.n1) .gcam-live{font-size:.56rem;padding:3px 7px;top:5px;left:5px}.gcams:not(.n1) .gcam-ex{width:26px;height:26px;right:5px;bottom:5px}}
+@media (prefers-reduced-motion:reduce){.gcams.swap .gcam-brand,.gcams.swap .gcam-brand *,.gcams.swap .gcam-brand::before{animation-duration:.01s}}
 .gcovpick{margin:14px 0 4px;display:flex;flex-direction:column;gap:8px}
 .gcovpick .gseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border:1px solid var(--gline);border-radius:16px;background:color-mix(in srgb,var(--gold) 4%,transparent)}
 .gcovpick .gseg button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:0;border-radius:12px;background:none;color:var(--gsoft);font:600 .9rem var(--font-body,system-ui);cursor:pointer;transition:background .2s,color .2s}
