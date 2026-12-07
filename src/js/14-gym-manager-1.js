@@ -139,9 +139,55 @@
   function gymLeave(){ gClearSet(); gFlush(); gS.view = 'loading'; document.body.classList.remove('noscroll'); clearTimeout(gTO); }
   function gLockNow(){ gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.ov = null; document.body.classList.remove('noscroll'); gRender(); window.scrollTo(0,0); }
 
+  /* --- live camera as the cover: a CCTV/IP camera link plays where the cover photo would be --- */
+  function gCamOn(g){ return !!(g && g.cover==='cam' && g.cam); }
+  function gCamKind(u){
+    if(/(^|\.)youtu(\.be|be\.com)\//i.test(u.replace(/^https?:\/\/(www\.|m\.)?/i,''))) return 'yt';
+    if(/\.m3u8(\?|#|$)/i.test(u)) return 'hls';
+    if(/\.(mp4|webm)(\?|#|$)/i.test(u)) return 'vid';
+    if(/\.(jpe?g|png|webp)(\?|#|$)|mjpe?g|snapshot|\.cgi(\?|#|$)|action=stream|faststream|video\.mjpg/i.test(u)) return 'img';
+    return 'web';
+  }
+  function gYtId(u){ var m = u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|\/shorts\/)([\w-]{11})/); return m ? m[1] : ''; }
+  function gCamHtml(g){
+    var u = String(g.cam||''), k = gCamKind(u), m = '';
+    if(k==='yt'){ var id = gYtId(u); m = id ? '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1" title="Live camera" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>' : ''; }
+    else if(k==='hls' || k==='vid') m = '<video class="gcam-v" data-k="'+k+'" data-src="'+esc(u)+'" autoplay muted playsinline loop disablepictureinpicture></video>';
+    else if(k==='img') m = '<img class="gcam-i" data-src="'+esc(u)+'" alt="Live camera">';
+    else m = '<iframe src="'+esc(u)+'" title="Live camera" allow="autoplay; fullscreen" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>';
+    return '<div class="gcam" data-cam="'+esc(u)+'" data-k="'+k+'"><span class="gcam-live"><i></i>LIVE</span>'+m+'<div class="gcam-off" hidden><b>Camera is offline</b><span>Check the camera link in Gym profile.</span></div></div>';
+  }
+  var gCamT = 0, gHlsP = null;
+  function gCamOff(box){ var o = box.querySelector('.gcam-off'); if(o) o.hidden = false; box.classList.add('off'); }
+  function gCamStart(){
+    clearInterval(gCamT);
+    Array.prototype.forEach.call(document.querySelectorAll('#gymroot .gcam'),function(box){
+      if(box._on) return; box._on = 1;
+      var v = box.querySelector('video.gcam-v'), im = box.querySelector('img.gcam-i');
+      if(v){
+        var u = v.getAttribute('data-src'), hls = v.getAttribute('data-k')==='hls';
+        v.addEventListener('error',function(){ gCamOff(box); });
+        if(!hls || v.canPlayType('application/vnd.apple.mpegurl')){ v.src = u; try{ v.play().catch(function(){}); }catch(e){} return; }
+        gHlsP = gHlsP || new Promise(function(res,rej){ if(window.Hls) return res(window.Hls); var sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'; sc.onload = function(){ res(window.Hls); }; sc.onerror = rej; document.head.appendChild(sc); });
+        gHlsP.then(function(H){ if(!H || !H.isSupported()) return gCamOff(box); var h = new H({lowLatencyMode:true,liveSyncDurationCount:2}); h.loadSource(u); h.attachMedia(v); h.on(H.Events.ERROR,function(e,d){ if(d && d.fatal) gCamOff(box); }); v.play().catch(function(){}); }).catch(function(){ gCamOff(box); });
+      }
+      if(im){
+        var u2 = im.getAttribute('data-src'), still = /\.(jpe?g|png|webp)(\?|#|$)|snapshot/i.test(u2) && !/mjpe?g|stream/i.test(u2);
+        im.onerror = function(){ gCamOff(box); }; im.onload = function(){ box.classList.remove('off'); var o = box.querySelector('.gcam-off'); if(o) o.hidden = true; };
+        im.src = u2;
+        if(still) box._still = function(){ im.src = u2+(u2.indexOf('?')<0?'?':'&')+'t='+Date.now(); };
+      }
+    });
+    var stills = Array.prototype.filter.call(document.querySelectorAll('#gymroot .gcam'),function(b){ return b._still; });
+    if(stills.length) gCamT = setInterval(function(){ if(document.hidden) return; stills.forEach(function(b){ if(document.body.contains(b)) b._still(); }); },2000);
+  }
+  /* the camera keeps playing when the page is drawn again (switching tabs, typing the PIN) */
+  function gCamKeep(){ var b = document.querySelector('#gymroot .gcam'); return b && b._on ? b : null; }
+  function gCamPut(old){ if(!old) return; var nb = document.querySelector('#gymroot .gcam'); if(nb && nb.getAttribute('data-cam')===old.getAttribute('data-cam')) nb.parentNode.replaceChild(old,nb); }
+
   /* --- rendering --- */
   function gRender(){
-    var root = $('gymroot'), v = gS.view;
+    var root = $('gymroot'), v = gS.view, keepCam = gCamKeep();
     gApplySet();
     if(v==='loading') root.innerHTML = '<div class="gcenter"><div class="gspin"></div></div>';
     else if(v==='setup') root.innerHTML = gSetupHtml();
@@ -150,6 +196,7 @@
     else if(v==='dash') root.innerHTML = gDashHtml();
     if(v==='dash' && typeof gBillAfter==='function') gBillAfter();
     document.body.classList.toggle('noscroll',v==='dash' && !!gS.ov);
+    gCamPut(keepCam); gCamStart();
     gAfterRender();
     if(typeof stAfter==='function') stAfter();
   }
@@ -160,6 +207,10 @@
     var edit = gS.tmp.mode==='edit', g = edit ? G.gym : {};
     var h = '<div class="gsetup"><div class="gbanner"'+gBg(gS.tmp.bg)+' id="gp-bgbox"><div class="gshade"></div><div class="gbn"><small>KDN Gym manager</small><h2>'+(edit?'Gym profile':'Set up your gym')+'</h2><p>'+(edit?'Update your gym’s details.':'Add your gym’s details once. Your members, trainers and employees will be saved under this gym.')+'</p></div></div>';
     h += '<div class="gcard"><div class="gphrow">'+gPhotoPick('logo','Profile photo',gS.tmp.logo,true)+gPhotoPick('bg','Background photo',gS.tmp.bg,false)+'</div>';
+    var cov = gS.tmp.cover || g.cover || 'photo', cam = gS.tmp.cam!=null ? gS.tmp.cam : (g.cam||'');
+    h += '<div class="gcovpick"><span class="gl">Cover on the PIN page and dashboard</span><div class="gseg" role="radiogroup"><button type="button" role="radio" aria-checked="'+(cov==='photo')+'" class="'+(cov==='photo'?'on':'')+'" data-g="cov" data-v="photo">Background photo</button><button type="button" role="radio" aria-checked="'+(cov==='cam')+'" class="'+(cov==='cam'?'on':'')+'" data-g="cov" data-v="cam"><i class="gcam-dot"></i>Live CCTV camera</button></div>';
+    h += '<div class="gcamf"'+(cov==='cam'?'':' hidden')+'><label class="gl" for="gs-cam">Camera live link</label><input class="gin" id="gs-cam" type="url" inputmode="url" placeholder="https://… (live link from your camera app or DVR)" value="'+esc(cam)+'" autocomplete="off" spellcheck="false">';
+    h += '<p class="ghelp">Works with a link that starts with <b>https://</b>: a live stream ending in .m3u8, an MJPEG or snapshot link from your camera or DVR, a YouTube Live link, or the share link of your camera’s cloud viewer. A plain DVR address like <b>rtsp://</b> or <b>http://192.168…</b> cannot play in a browser. The link is saved only on this device. The camera is visible to anyone who can see this screen.</p><p class="gerr" id="gs-camerr" hidden></p></div></div>';
     h += '<label class="gl" for="gs-name">Gym name</label><input class="gin" id="gs-name" maxlength="50" placeholder="For example, Iron House Fitness" value="'+esc(g.name||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-addr">Address</label><textarea class="gin" id="gs-addr" rows="3" maxlength="200" placeholder="Street, area, city">'+esc(g.address||'')+'</textarea>';
     h += '<label class="gl" for="gs-phone">Gym phone number</label><input class="gin" id="gs-phone" type="tel" inputmode="numeric" maxlength="18" placeholder="10-digit number" value="'+esc(g.phone||'')+'" autocomplete="off">';
@@ -174,7 +225,8 @@
     var g = G.gym, d = new Date();
     /* With a cover photo the photo gets its own area (whole photo, nothing on top of it) and the
        clock, gym details and PIN sit beside it on wide screens, below it on phones. */
-    var h = g.bg ? '<div class="glogin lock v2"'+gBg(g.bg)+'><div class="glk-photo"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div><div class="glk glk-side">'
+    var h = gCamOn(g) ? '<div class="glogin lock v2 cam"'+gBg(g.bg)+'><div class="glk-photo">'+gCamHtml(g)+'</div><div class="glk glk-side">'
+          : g.bg ? '<div class="glogin lock v2"'+gBg(g.bg)+'><div class="glk-photo"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div><div class="glk glk-side">'
                  : '<div class="glogin lock"><div class="gshade lk"></div><div class="glk">';
     h += '<div class="glk-clock"><b id="glk-time">'+gClockTxt(d)+'</b><span id="glk-date">'+d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+'</span></div>';
     h += '<div class="glk-brand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<h1>'+esc(g.name)+'</h1>';
@@ -201,7 +253,8 @@
   function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='more') return ['home','members','trainers','employees','money','bills'].indexOf(k)<0; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
-    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>':'<div class="gshade"></div>')+'<div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.address?'<p>'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
+    var cv = gCamOn(g) || g.bg;
+    var h = '<div class="gdash"><div class="gtop'+(cv?' hasbg v2':'')+(gCamOn(g)?' cam':'')+'"'+gBg(g.bg)+'>'+(gCamOn(g)?'<div class="gcov">'+gCamHtml(g)+'</div>':g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>':'<div class="gshade"></div>')+'<div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.address?'<p>'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
     h += '<nav class="gnav" aria-label="Gym sections"><i class="gnav-ind" aria-hidden="true"></i>'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
@@ -415,15 +468,23 @@
     else if((!edit || p1 || p2) && !/^\d{4}$/.test(p1)) err = 'The PIN must be exactly 4 digits.';
     else if((!edit || p1 || p2) && p1!==p2) err = 'The two PINs do not match.';
     else if((!edit || p1) && !$('gs-ok').checked) err = 'Please tick the box to confirm that you have noted your PIN.';
+    var covV = gS.tmp.cover || (edit ? G.gym.cover : '') || 'photo', camI = $('gs-cam'), camV = camI ? camI.value.trim() : '';
+    if(!err && covV==='cam'){
+      if(!camV) err = 'Paste your camera’s live link, or choose Background photo.';
+      else if(/^(rtsp|rtmp|rtp):/i.test(camV)) err = 'An rtsp:// link cannot play in a browser. Use the https:// live or share link from your camera app or DVR.';
+      else if(/^http:\/\//i.test(camV)) err = 'The link must start with https://. Browsers block http:// cameras on a secure site.';
+      else if(!/^https:\/\/[^\s]+$/i.test(camV)) err = 'Enter a full link that starts with https://';
+    }
+    if(covV!=='cam') camV = camV || '';
     if(err){ var el = $('gs-err'); el.textContent = err; el.hidden = false; return; }
     if(edit){
-      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||'';
+      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV;
       if(p1){ gHash(p1,G.gym.salt,false,function(h){ G.gym.hash = h; gSave(); gS.view = 'dash'; gRender(); toast('Saved. Your PIN was changed.'); }); return; }
       gSave(); gS.view = 'dash'; gRender(); toast('Saved.'); return;
     }
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash(p1,salt,false,function(h){
-      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
+      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
       gMig(); gSave(); gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.tmp = {}; gRender(); window.scrollTo(0,0); toast('Gym saved. Enter your PIN to log in.');
     });
   }
@@ -439,6 +500,7 @@
       if($('gr-in').value.trim().toUpperCase()!=='DELETE'){ toast('Type DELETE to confirm.'); return; }
       gWipe(); gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; gS.reset = false; gRender(); toast('Gym data erased.'); return;
     }
+    if(a==='cov'){ var cv = b.getAttribute('data-v'); gS.tmp.cover = cv; Array.prototype.forEach.call(b.parentNode.children,function(x){ var on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); }); var cf = document.querySelector('.gcamf'); if(cf){ cf.hidden = cv!=='cam'; if(cv==='cam'){ var ci = $('gs-cam'); if(ci) ci.focus(); } } return; }
     if(gS.view!=='dash') return;
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;
     if(a==='drawer'){ gDrawer(); return; }
