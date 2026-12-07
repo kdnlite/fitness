@@ -77,7 +77,7 @@
     if(!LVN[o.level]) o.level = 'beginner';
     o.days = parseInt(o.days,10); if(!(o.days>=3 && o.days<=6)) o.days = 4;
     var pr = o.prefs || {};
-    o.prefs = {avoid:Array.isArray(pr.avoid)?pr.avoid:[], quick:!!pr.quick, protein:!!pr.protein, meals:(pr.meals===3||pr.meals===4)?pr.meals:5};
+    o.prefs = {avoid:Array.isArray(pr.avoid)?pr.avoid:[], allergy:Array.isArray(pr.allergy)?pr.allergy.filter(function(w){ return typeof w==='string' && w; }).slice(0,20):[], quick:!!pr.quick, protein:!!pr.protein, meals:(pr.meals===3||pr.meals===4)?pr.meals:5};
     if(!o.dsel || typeof o.dsel!=='object') o.dsel = {};
     if(!o.log || typeof o.log!=='object') o.log = {};
     if(!o.custom || typeof o.custom!=='object') o.custom = {};
@@ -153,11 +153,12 @@
   var dietSel = null, dietSetOpen = false;
   function dietSettingsHtml(d,r){
     var pr = d.prefs, cn = countBy(d);
-    var h = '<details class="dset"'+(dietSetOpen?' open':'')+'><summary><span><b>Diet settings</b><small>Budget, meals a day, foods to avoid</small></span><span class="fchev" aria-hidden="true"></span></summary><div class="dsetb">';
+    var h = '<details class="dset"'+(dietSetOpen?' open':'')+'><summary><span><b>Diet settings</b><small>Budget, meals a day, food allergies</small></span><span class="fchev" aria-hidden="true"></span></summary><div class="dsetb">';
     h += '<div class="fcard">';
     h += '<div class="frow"><span class="fl">Budget</span><div class="cbs">'+Object.keys(BUDGET_NAME).map(function(b){return chipBtn('budget',b,BUDGET_NAME[b],d.budget===b)}).join('')+'</div></div>';
     h += '<div class="frow"><span class="fl">Meals a day</span><div class="cbs">'+[3,4,5].map(function(n){return chipBtn('meals',n,n+' meals',pr.meals===n)}).join('')+'</div></div>';
-    h += '<div class="frow"><span class="fl">Avoid</span><div class="cbs">'+avoidFor(d.diet).map(function(a){return chipBtn('avoid',a,AVOID_OPTS[a],pr.avoid.indexOf(a)>=0)}).join('')+'</div></div>';
+    h += '<div class="frow"><span class="fl">Allergic to</span><div class="cbs">'+avoidFor(d.diet).map(function(a){return chipBtn('avoid',a,AVOID_OPTS[a],pr.avoid.indexOf(a)>=0)}).join('')+'</div></div>';
+    h += '<div class="frow falg"><span class="fl">Other allergies</span><div class="falg-b"><div class="falg-in"><input type="text" id="alg-in" maxlength="80" placeholder="For example: peanuts, mushroom, banana" aria-label="Foods you are allergic to" autocomplete="off"><button type="button" class="btn sm" data-f="alg-add" data-v="1">Add</button></div>'+(pr.allergy.length?'<div class="cbs">'+pr.allergy.map(function(w){ return '<button type="button" class="cb on falg-x" data-f="alg-rm" data-v="'+esc(w)+'" aria-label="Remove '+esc(w)+'">'+esc(w)+' <span aria-hidden="true">×</span></button>'; }).join('')+'</div>':'')+'<p class="fhint">Dishes with these foods are removed from your diet. Add several, separated by commas.</p></div></div>';
     h += '<div class="frow"><span class="fl">Only show</span><div class="cbs">'+chipBtn('quick','1','Quick: 15 min or less',pr.quick)+chipBtn('protein','1','High protein',pr.protein)+'</div></div>';
     h += '<div class="fmeta"><span>Dishes that match: <b>'+cn.b[0]+'</b> breakfast · <b>'+cn.l[0]+'</b> lunch · <b>'+cn.d[0]+'</b> dinner · <b>'+cn.s[0]+'</b> snacks</span><button type="button" class="linkbtn" data-f="reset" data-v="1">Reset my dish choices</button></div></div>';
     h += '<h3>Portion guide for your goal</h3><div class="meal" style="grid-template-columns:1fr"><ul>'+PORTION[r.dir].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
@@ -207,6 +208,8 @@
       if(f==='budget') S.budget = v;
       else if(f==='meals') S.prefs.meals = parseInt(v,10);
       else if(f==='avoid'){ var i = S.prefs.avoid.indexOf(v); if(i>=0) S.prefs.avoid.splice(i,1); else S.prefs.avoid.push(v); }
+      else if(f==='alg-add'){ var ai = $('alg-in'), add = algParse(ai ? ai.value : ''); if(!add.length){ if(ai) ai.focus(); return; } S.prefs.allergy = (S.prefs.allergy||[]).concat(add.filter(function(w){ return (S.prefs.allergy||[]).indexOf(w)<0; })).slice(0,20); toast('Diet updated. Dishes with '+add.join(', ')+' are removed.'); refocus = '#alg-in'; refreshDiet(); return; }
+      else if(f==='alg-rm'){ S.prefs.allergy = (S.prefs.allergy||[]).filter(function(w){ return w!==v; }); refocus = '#alg-in'; refreshDiet(); return; }
       else if(f==='quick') S.prefs.quick = !S.prefs.quick;
       else if(f==='protein') S.prefs.protein = !S.prefs.protein;
       else if(f==='reset') S.dsel = {};
@@ -244,7 +247,8 @@
     var watchCount = MICROS.filter(function(m){return m.watch[d.diet]}).length;
     var h = '<h3>'+DAYN[viewDow]+'’s nutrients</h3><p class="hint">Added up from every dish and ingredient in the day’s menu (change the day on the Today tab).</p>';
     h += '<div class="nsum"><span class="chip">Calories, protein, carbs, fat, fibre</span><span class="chip">10 vitamins and minerals</span>'+(watchCount ? '<span class="chip warn">'+watchCount+' need attention on a '+dietWord+' diet</span>' : '<span class="chip ok">All covered on your diet</span>')+'</div>';
-    var pNote = mp.P >= r.protein*0.95 ? '' : 'Real food falls a little short here. Add a top-up such as '+TOPL[d.diet][0].n.toLowerCase()+' ('+TOPL[d.diet][0].s+', about '+Math.round(TOPL[d.diet][0].p)+' g protein).';
+    var tu = TOPL[d.diet].filter(function(tp){ return algTopOk(tp,d.prefs.allergy) && !d.prefs.avoid.some(function(a){ return tp.ing.some(function(i){ return ING[i[0]] && ING[i[0]][7].indexOf(a)>=0; }); }); })[0];
+    var pNote = (mp.P >= r.protein*0.95 || !tu) ? '' : 'Real food falls a little short here. Add a top-up such as '+tu.n.toLowerCase()+' ('+tu.s+', about '+Math.round(tu.p)+' g protein).';
     h += '<div class="nbars">'+barRow('Calories',mp.K,r.target,'kcal')+barRow('Protein',mp.P,r.protein,'g',pNote)+barRow('Carbohydrates',mp.C,r.carbs,'g')+barRow('Fat',mp.F,r.fat,'g')+barRow('Fibre',mp.FI,r.fibre,'g')+barRow('Water (drink)',r.water,r.water,'litres','About 35 ml for every kg of body weight.')+'</div>';
     var rich = [], seen = {};
     mp.slots.forEach(function(s){ if(s.x.rich) s.x.rich.split('; ').forEach(function(t){ if(!seen[t]){seen[t]=1; rich.push(t)} }); });

@@ -26,6 +26,7 @@
   }
   function setMode(m){var r = f.querySelector('input[name=tmode][value='+m+']'); if(r) r.checked = true}
   function fillForm(o){
+    if($('allergy')) $('allergy').value = (o && o.prefs && o.prefs.allergy || (S && S.prefs && S.prefs.allergy) || []).join(', ');
     $('name').value = o.name||''; $('weight').value = o.weight>0?o.weight:''; $('age').value = o.age>0?o.age:'';
     if(o.height>0){ var t = Math.round(o.height/2.54*10)/10, ft = Math.floor(t/12); $('hft').value = ft; $('hin').value = r1(t-ft*12); }
     else { $('hft').value = ''; $('hin').value = ''; }
@@ -257,12 +258,14 @@
       var m = FV[KEYS[i]](D);
       if(m){ rvErr = {}; rvErr[KEYS[i]] = m; editing = KEYS[i]; renderReview(); $('rverr').textContent = 'Please fix this detail first.'; return; }
     }
-    var prev = S, nw = normalize(clone(D)), changed = !prev;
+    var prev = S, nw = normalize(clone(D)), changed = !prev, algIn = $('allergy') ? algParse($('allergy').value) : [];
     if(prev){ ['weight','height','age','gender','goal','amt','tmode','weeks','loc','level','days'].forEach(function(k){ if(prev[k]!==nw[k]) changed = true; }); }
     if(prev){ nw.log = prev.log; nw.wlog = prev.wlog; nw.stepGoal = prev.stepGoal; nw.dsel = prev.dsel; nw.prefs = prev.prefs; nw.startDate = prev.startDate; nw.startWeight = prev.startWeight; nw.kcalAdj = prev.kcalAdj; nw.adjFrom = prev.adjFrom;
       /* keep everything else the person has built up: added foods and exercises, streaks and badges, reminders, measurements, photos, workout history, grocery ticks */
       ['custom','wtime','eng','rem','meas','photos','wkh','groc','stride','motion'].forEach(function(k){ if(prev[k]!==undefined && nw[k]===undefined) nw[k] = prev[k]; }); }
     S = nw; S.savedAt = new Date().toISOString();
+    if(!S.prefs) S.prefs = {avoid:[],allergy:[],quick:false,protein:false,meals:5};
+    S.prefs.allergy = (S.prefs.allergy||[]).concat(algIn.filter(function(w){ return (S.prefs.allergy||[]).indexOf(w)<0; })).slice(0,20);
     if(prev && (prev.diet!==S.diet || prev.goal!==S.goal || prev.budget!==S.budget)){ S.dsel = {}; }
     if(changed){ S.startDate = todayKey(); S.startWeight = S.weight; S.kcalAdj = 0; S.adjFrom = S.startDate; S.wlog = S.wlog || {}; S.wlog[S.startDate] = S.weight; }
     var ok = lsSet(S);

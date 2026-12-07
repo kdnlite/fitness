@@ -95,7 +95,7 @@
     h += '<div class="gcard dark"><h4>Today · '+list.length+' check-in'+(list.length===1?'':'s')+'</h4>';
     if(!list.length) h += '<p class="ghint">No one has checked in yet today.</p>';
     else h += list.slice(0,60).map(function(r){ var e = gFind('members',r[0]); return '<div class="grh gat">'+(e?gAvatar(e,'sm'):'<span class="gav sm">?</span>')+'<div class="gn"><b>'+esc(e?e.name:'(deleted member)')+'</b><small>'+(e?'No. '+e.no:'')+'</small></div><span class="gr"><b>'+gT12(r[1])+'</b></span><button type="button" class="giconb sm" data-g="x-ciundo" data-id="'+r[0]+'" aria-label="Remove this check-in"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'; }).join('');
-    h += '</div>';
+    h += '</div>'+(typeof gWeekHtml==='function'?gWeekHtml():'');
     /* peak hours, last 30 days */
     var hrs = {}, mxh = 0, from = gK(new Date(gToday().getTime()-30*86400000)), total = 0, hi;
     Object.keys(G.att).forEach(function(d){ if(d>=from) G.att[d].forEach(function(r){ var hh = +r[1].slice(0,2); hrs[hh] = (hrs[hh]||0)+1; total++; }); });
@@ -219,20 +219,29 @@
     if(due.length>4) h += '<button type="button" class="gbtn ghost wide sm" data-g="tab" data-t="rem">'+(due.length-4)+' more due</button>';
     return h+'</div>';
   }
+  /* Home: a calm first page. Greeting, four numbers, what needs you today, four quick actions.
+     Everything else lives in the bottom bar, the More page and the side menu. */
   function gHomeHtml(){
-    var rem = gReminders(), n = gRemCount(), feeDue = rem.filter(function(x){ return x.k==='members'; }).length, today = gK(gToday()), list = (G.att[today]||[]).slice().reverse(), f = gFin(gMk());
-    var h = gHeroHtml()+'<div class="gstats">'+gStat(G.members.length+'<small>/'+GMAX+'</small>','Members')+gStat(list.length,'In today')+gStat(feeDue,'Fees due soon',feeDue?'warn':'')+gStat(G.trainers.length+G.employees.length,'Staff')+'</div>';
-    h += '<div class="ghome2"><div class="gh-a">'+gCollectHtml()+jHomeBanner();
-    if(n) h += '<button type="button" class="gbanner2" data-g="tab" data-t="rem"><b>'+n+' reminder'+(n===1?'':'s')+'</b><span>Fees, salaries, service and follow-ups due within '+GREM+' days</span><i>›</i></button>';
-    if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) h += '<button type="button" class="gbanner2 bk" data-g="tab" data-t="backup"><b>Back up your data</b><span>'+(G.lastBackup?'Last backup was '+gDiff(gToday(),gD(G.lastBackup))+' days ago.':'You have not saved a backup yet.')+' Phones can be lost.</span><i>›</i></button>';
-    h += '<button type="button" class="gmake" data-g="b-new"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><span><b>Make a bill</b><small>Invoice for a member, trainer or employee</small></span><i>›</i></button>';
-    h += '<div class="gquick">'+[['tab','att','Check in','M5 12l5 5 9-10'],['add','members','Add member','M12 5v14M5 12h14'],['tab','leads','Add enquiry','M4 6h16v10H8l-4 4zM8 10h8'],['tab','ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5']].map(function(x){ return '<button type="button" data-g="'+x[0]+'" '+(x[0]==='add'?'data-k="'+x[1]+'"':'data-t="'+x[1]+'"')+'><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg><span>'+x[2]+'</span></button>'; }).join('')+'</div>';
-    h += '<button type="button" class="gmake" data-g="tab" data-t="studio"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2"/></svg></span><span><b>Social studio</b><small>Add your gym’s intro, outro and frame to a video</small></span><i>›</i></button>';
-    h += '</div><div class="gh-b">'+zHomeHtml();
-    h += gWeekHtml();
-    h += '<div class="gcard dark gsnap"><div class="grh"><h4>'+gMonthLbl(gMk())+'</h4><button type="button" class="glink" data-g="tab" data-t="money">Details</button></div><div class="gthree"><div><small>Collected</small><b>'+gMoney(f.col)+'</b></div><div><small>Spent</small><b>'+gMoney(f.out)+'</b></div><div><small>Profit</small><b class="'+(f.profit<0?'neg':'pos')+'">'+(f.profit<0?'−':'')+gMoney(Math.abs(f.profit))+'</b></div></div></div>';
-    h += '<div class="gcard dark"><div class="grh"><h4>Checked in today</h4><button type="button" class="glink" data-g="tab" data-t="att">Open</button></div>'+(list.length?list.slice(0,5).map(function(r){ var e = gFind('members',r[0]); return '<div class="gdr"><span>'+esc(e?e.name:'(deleted)')+'</span><b>'+gT12(r[1])+'</b></div>'; }).join(''):'<p class="ghint">No one yet. Use Check in when members arrive.</p>')+'</div>';
-    return h+'</div></div>';
+    var n = gRemCount(), today = gK(gToday()), inn = (G.att[today]||[]).length, rows = [];
+    var due = G.members.filter(function(m){ return gPayable('members',m) && gOk(m.next) && gDue(m.next).dd<=0; });
+    var feeSoon = gReminders().filter(function(x){ return x.k==='members'; }).length;
+    var row = function(t,ic,title,sub,cls){ return '<button type="button" class="gtd '+(cls||'')+'" data-g="tab" data-t="'+t+'"><span class="gtd-i"><svg viewBox="0 0 24 24"><path d="'+ic+'"/></svg></span><span class="gtd-t"><b>'+title+'</b><small>'+sub+'</small></span><i>›</i></button>'; };
+    if(due.length){ var tot = due.reduce(function(t,m){ return t+(m.fee||0); },0); rows.push(row('rem','M4 6h16v12H4zM4 10h16M8 15h3',gMoney(tot)+' to collect',due.length+' member'+(due.length===1?'':'s')+' due today or overdue','hot')); }
+    if(n) rows.push(row('rem','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n+' reminder'+(n===1?'':'s'),'Fees, salaries and follow-ups in the next '+GREM+' days'));
+    var bd = G.members.filter(function(m){ return gOk(m.dob) && m.dob.slice(5)===today.slice(5); });
+    if(bd.length) rows.push(row('eng','M5 21h14v-8H5zM12 13V8',bd.length===1?esc(bd[0].name)+'’s birthday':bd.length+' birthdays today','Send a wish on WhatsApp'));
+    var risk = typeof zRisk==='function' ? zRisk().length : 0;
+    if(risk) rows.push(row('rep','M4 20V10M10 20V4M16 20v-7',risk+' may stop coming','No visit in 10 or more days'));
+    if(G.gym.code && G.joinN) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4',G.joinN+' join request'+(G.joinN===1?'':'s'),'People who used your gym code'));
+    else if(!G.gym.code) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4','Get your gym code','Members join your gym with one code'));
+    if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) rows.push(row('backup','M12 4v11M7 11l5 5 5-5M5 20h14','Back up your data',G.lastBackup?'Last backup '+gDiff(gToday(),gD(G.lastBackup))+' days ago':'No backup saved yet'));
+    if(typeof jLoad==='function' && G.gym.code) jLoad(false);
+    var st = function(nm,l,t,cls){ return '<button type="button" class="gst '+(cls||'')+'" data-g="tab" data-t="'+t+'"><b>'+nm+'</b><span>'+l+'</span></button>'; };
+    var h = gHeroHtml()+'<div class="gstats">'+st(G.members.length,'Members','members')+st(inn,'In today','att')+st(feeSoon,'Fees due',feeSoon?'rem':'members',feeSoon?'warn':'')+st(G.trainers.length+G.employees.length,'Staff','trainers')+'</div>';
+    h += '<div class="gsec"><h3>Today</h3>'+(rows.length ? '<div class="gtdl">'+rows.slice(0,4).join('')+'</div>' : '<div class="gtd ok"><span class="gtd-i"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="gtd-t"><b>All clear</b><small>Nothing needs you right now</small></span></div>')+'</div>';
+    h += '<div class="gsec"><h3>Quick actions</h3><div class="gqa">'+[['tab','att','Check in','M5 12l5 5 9-10'],['add','members','Add member','M12 5v14M5 12h14'],['b-new','','Make bill','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],['tab','leads','Enquiry','M4 6h16v10H8l-4 4zM8 10h8']].map(function(x){ return '<button type="button" data-g="'+x[0]+'"'+(x[0]==='add'?' data-k="'+x[1]+'"':x[1]?' data-t="'+x[1]+'"':'')+'><span><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><small>'+x[2]+'</small></button>'; }).join('')+'</div></div>';
+    h += '<button type="button" class="gall" data-g="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>All sections</button>';
+    return h;
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([

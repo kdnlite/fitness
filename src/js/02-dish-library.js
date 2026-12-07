@@ -10,12 +10,25 @@
     4:[['Breakfast','breakfast',0.25,'b'],['Lunch','lunch',0.35,'l'],['Evening snack','pm',0.10,'s'],['Dinner','dinner',0.30,'d']],
     3:[['Breakfast','breakfast',0.30,'b'],['Lunch','lunch',0.40,'l'],['Dinner','dinner',0.30,'d']]
   };
+  /* Food allergies: the person types any foods (peanuts, milk, mushroom...). Known allergy words block the whole
+     allergen group; any other word blocks every dish whose name or ingredients contain it. */
+  var ALGW = {dairy:['milk','dairy','doodh','paneer','curd','dahi','cheese','ghee','butter','makhan','yogurt','yoghurt','cream','lactose','whey','khoya','mawa','lassi','chaas','buttermilk','casein'],gluten:['gluten','wheat','atta','maida','gehu','gehun','suji','sooji','rava','semolina','barley','jau','dalia','bread','roti','chapati'],nuts:['nut','nuts','almond','badam','cashew','kaju','walnut','akhrot','pista','pistachio','peanut','peanuts','groundnut','moongphali','mungfali','mungphali'],soy:['soy','soya','tofu','soybean'],egg:['egg','eggs','anda','ande'],fish:['fish','machli','machhli','seafood','prawn','prawns','shrimp','jhinga','tuna','salmon']};
+  function algParse(t){ return String(t||'').toLowerCase().split(/[,;\n\/]+|\band\b|\baur\b/).map(function(w){ return w.replace(/[^a-z\u0900-\u097f ]/g,' ').replace(/\s+/g,' ').trim(); }).filter(function(w,i,a){ return w.length>=2 && a.indexOf(w)===i; }).slice(0,20); }
+  function algCat(w){ var k = Object.keys(ALGW); for(var i=0;i<k.length;i++) if(ALGW[k[i]].indexOf(w)>=0 || ALGW[k[i]].indexOf(w.replace(/e?s$/,''))>=0) return k[i]; return ''; }
+  function algTxt(x){ if(x._at===undefined) x._at = ' '+(x.n+' '+(x.ing||[]).map(function(i){ return (ING[i[0]]?ING[i[0]][0]:'')+' '+i[0]; }).join(' ')).toLowerCase().replace(/[^a-z\u0900-\u097f]+/g,' ')+' '; return x._at; }
+  function algHit(x,list){
+    if(!list || !list.length) return false;
+    var t = algTxt(x);
+    return list.some(function(w){ var c = algCat(w); if(c && (x.a||[]).indexOf(c)>=0) return true; var b = w.replace(/e?s$/,''); return t.indexOf(' '+w)>=0 || (b.length>=3 && t.indexOf(' '+b)>=0); });
+  }
+  function algTopOk(tp,list){ return !algHit({n:tp.n,ing:tp.ing,a:[].concat.apply([],tp.ing.map(function(i){ return ING[i[0]]?ING[i[0]][7]:[]; }))},list); }
   function dietOk(x,diet){return diet==='vegan' ? x.d==='v' : diet==='veg' ? x.d!=='n' : true}
   function eligible(x,o){
     var pr = o.prefs;
     if(!dietOk(x,o.diet)) return false;
     if(x.pr > BUDGET[o.budget]) return false;
     if(pr.avoid.some(function(a){return x.a.indexOf(a)>=0})) return false;
+    if(algHit(x,pr.allergy)) return false;
     if(pr.quick && x.q > 15) return false;
     if(pr.protein && x.p*4/x.k < 0.2) return false;
     return true;
@@ -75,9 +88,11 @@
   function slotTarget(r,sl){return r.target*sl[2]}
   function candidates(o,r,sl,dow,si){
     var forced = o.dsel && o.dsel[dow] && o.dsel[dow][sl[1]];
-    if(forced && DISHMAP[forced] && dietOk(DISHMAP[forced],o.diet) && DISHMAP[forced].cat===sl[3]) return [DISHMAP[forced]];
+    if(forced && DISHMAP[forced] && dietOk(DISHMAP[forced],o.diet) && DISHMAP[forced].cat===sl[3] && !algHit(DISHMAP[forced],o.prefs.allergy)) return [DISHMAP[forced]];
     var tk = slotTarget(r,sl);
     var all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && eligible(x,o)});
+    if(!all.length) all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && dietOk(x,o.diet) && !algHit(x,o.prefs.allergy) && !o.prefs.avoid.some(function(a){return x.a.indexOf(a)>=0})});
+    if(!all.length) all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && dietOk(x,o.diet) && !algHit(x,o.prefs.allergy)});
     if(!all.length) all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && dietOk(x,o.diet)});
     var ok = all.filter(function(x){var m=tk/x.k; return m>=0.6 && m<=2.2});
     if(ok.length<6) ok = all.filter(function(x){var m=tk/x.k; return m>=0.5 && m<=2.5});
@@ -90,10 +105,10 @@
   }
   var MPC = {};
   function mealPlan(o,r,dow){
-    var ck = [dow,r.target,r.protein,o.diet,o.budget,o.prefs.meals,o.prefs.quick,o.prefs.protein,o.prefs.avoid.join(','),JSON.stringify(o.dsel&&o.dsel[dow]||{})].join('|');
+    var ck = [dow,r.target,r.protein,o.diet,o.budget,o.prefs.meals,o.prefs.quick,o.prefs.protein,o.prefs.avoid.join(','),(o.prefs.allergy||[]).join(','),JSON.stringify(o.dsel&&o.dsel[dow]||{})].join('|');
     if(MPC[ck]) return MPC[ck];
     var slots = SLOTSETS[o.prefs.meals], lists = slots.map(function(sl,i){return candidates(o,r,sl,dow,i)});
-    var tops = TOPL[o.diet], T = r.target, PT = r.protein, t1 = tops[0], t2 = tops[1];
+    var tops = TOPL[o.diet].map(function(tp){ var bad = !algTopOk(tp,o.prefs.allergy) || o.prefs.avoid.some(function(a){ return tp.ing.some(function(i){ return ING[i[0]] && ING[i[0]][7].indexOf(a)>=0; }); }); return bad ? Object.assign({},tp,{max:0}) : tp; }), T = r.target, PT = r.protein, t1 = tops[0], t2 = tops[1];
     var best = null, idx = [], n = slots.length;
     function evalCombo(u1,u2){
       var tk = u1*t1.k+u2*t2.k, tp = u1*t1.p+u2*t2.p;

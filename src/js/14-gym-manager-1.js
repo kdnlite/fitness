@@ -194,12 +194,33 @@
   function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='more') return ['home','members','trainers','employees','money','bills'].indexOf(k)<0; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
-    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gpic"></div>':'')+'<div class="gshade"></div><div class="gtin"><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.address?'<p>'+esc(g.address)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="tab" data-t="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></button><button type="button" class="giconb" data-g="edit-gym" aria-label="Gym profile"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
+    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gpic"></div>':'')+'<div class="gshade"></div><div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.address?'<p>'+esc(g.address)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
     h += '<nav class="gnav" aria-label="Gym sections">'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
+    h += gDrawerHtml();
     if(gS.ov) h += gOvHtml();
     return h;
+  }
+  /* Side menu: every section in one place, opened from the menu button */
+  function gDrawerHtml(){
+    var g = G.gym, n = gRemCount(), on = function(t){ return gS.tab===t ? ' on' : ''; };
+    var it = function(t,l,d,badge){ return '<button type="button" class="gdw-i'+on(t)+'" data-g="tab" data-t="'+t+'"><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg><span>'+l+'</span>'+(badge?'<em>'+badge+'</em>':'')+'</button>'; };
+    var more = {}; (typeof zMoreItems==='function' ? zMoreItems() : []).forEach(function(x){ more[x[0]] = x; });
+    var mi = function(t){ var x = more[t]; return x ? it(t,x[1],x[3]) : ''; };
+    var h = '<div class="gdw" id="gdw" aria-hidden="true"><div class="gdw-bg" data-g="drawer"></div><aside class="gdw-p" role="dialog" aria-label="Menu">';
+    h += '<div class="gdw-h">'+(g.logo?'<img class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name)+'</b><small>Gym manager</small></div><button type="button" class="giconb sm" data-g="drawer" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+    h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+'</div>';
+    h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
+    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('join')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
+    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i" data-g="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>';
+    return h+'</aside></div>';
+  }
+  function gDrawer(open){
+    var d = $('gdw'); if(!d) return; if(open===undefined) open = !d.classList.contains('open');
+    d.classList.toggle('open',open); d.setAttribute('aria-hidden',open?'false':'true');
+    var mb = document.querySelector('.gmenu'); if(mb) mb.setAttribute('aria-expanded',open?'true':'false');
+    document.body.classList.toggle('noscroll',open || !!gS.ov);
   }
   function gTabHtml(){
     var t = gS.tab;
@@ -369,6 +390,7 @@
     if(v.length===4){ var pi = $('gl-pin'); if(pi) pi.blur(); setTimeout(gTryPin,120); }
   }
   document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape' && curScreen==='s-gym' && gS.view==='dash'){ var dw = $('gdw'); if(dw && dw.classList.contains('open')){ gDrawer(false); return; } }
     if(curScreen!=='s-gym' || gS.view!=='login' || gS.reset) return;
     var pi = $('gl-pin'); if(pi && document.activeElement!==pi && /^\d$/.test(ev.key) && !/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')){ pi.focus(); }
   });
@@ -412,9 +434,10 @@
     }
     if(gS.view!=='dash') return;
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;
+    if(a==='drawer'){ gDrawer(); return; }
     if(a==='lock'){ gLockNow(); return; }
     if(a==='edit-gym'){ gS.view = 'setup'; gS.tmp = {logo:G.gym.logo||'',bg:G.gym.bg||'',mode:'edit'}; gRender(); window.scrollTo(0,0); return; }
-    if(a==='tab'){ gS.tab = b.getAttribute('data-t'); gS.q = ''; gS.n = 50; gS.ov = null; gRender(); window.scrollTo(0,0); return; }
+    if(a==='tab'){ var dw = $('gdw'), fromDw = dw && dw.classList.contains('open'); gS.tab = b.getAttribute('data-t'); gS.q = ''; gS.n = 50; gS.ov = null; var go = function(){ gRender(); window.scrollTo(0,0); }; if(fromDw){ gDrawer(false); setTimeout(go,180); } else go(); return; }
     if(a==='more'){ gS.n += 50; var l = $('g-list'); if(l) l.innerHTML = gListHtml(gS.tab); return; }
     if(a==='add'){
       if(k==='members' && G.members.length>=GMAX){ toast('The limit of '+GMAX+' members is reached.'); return; }

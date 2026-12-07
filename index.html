@@ -4181,6 +4181,79 @@ html:not(.dk) body.onland #s-landing .lp-fc b{color:#0B1220}
 html:not(.dk) body.onland #s-landing .lp-gymlink span{color:#454E63}
 html:not(.dk) body.onland .lp-walk{background:transparent}
 html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
+/* Gym manager: calm home, side menu, floating bottom bar */
+.gtin .gmenu{flex:0 0 auto;margin-right:2px}
+.gtin{align-items:center}
+#gbody .gstats .gst{cursor:pointer;font:inherit;color:inherit;transition:transform .2s,border-color .2s}
+#gbody .gstats .gst:active{transform:scale(.96)}
+#gbody .gstats .gst.warn{border-color:#c9822e}
+.gsec{margin:18px 0 0}
+.gsec h3{font:700 .78rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--gmute);margin:0 4px 10px}
+.gtdl{background:var(--card);border:1px solid var(--gline);border-radius:18px;overflow:hidden}
+.gtd{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:none;border:0;border-top:1px solid var(--gline);color:var(--gtext);text-align:left;font:inherit;cursor:pointer;transition:background .2s}
+.gtdl .gtd:first-child{border-top:0}
+.gtd:hover{background:var(--c3)}
+.gtd.ok{background:var(--card);border:1px solid var(--gline);border-radius:18px;cursor:default}
+.gtd-i{flex:0 0 40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c5);color:var(--gold)}
+.gtd.hot .gtd-i{background:var(--gold);color:var(--gon)}
+.gtd.ok .gtd-i{background:var(--gokbg);color:var(--gok)}
+.gtd-i svg,.gqa svg,.gdw svg,.gall svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gtd-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gtd-t b{font:700 1rem var(--font-body)}
+.gtd-t small{color:var(--gmute);font-size:.82rem;line-height:1.3}
+.gtd>i{font-style:normal;color:var(--gmute);font-size:1.3rem}
+.gqa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gqa button{background:none;border:0;color:var(--gtext);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font:inherit;padding:0}
+.gqa button>span{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;background:var(--card);border:1px solid var(--gline);color:var(--gold);transition:transform .2s,background .2s}
+.gqa button:active>span{transform:scale(.92)}
+.gqa button:hover>span{background:var(--c5)}
+.gqa svg{width:24px;height:24px}
+.gqa small{font:600 .78rem var(--font-body);text-align:center}
+.gall{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:22px 0 8px;padding:13px;background:none;border:1px dashed var(--gline2);border-radius:14px;color:var(--gsoft);font:600 .9rem var(--font-body);cursor:pointer}
+/* side menu */
+.gdw{position:fixed;inset:0;z-index:60;pointer-events:none}
+.gdw-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s}
+.gdw-p{position:absolute;top:0;bottom:0;left:0;width:min(320px,86vw);background:var(--gbg0);border-right:1px solid var(--gline);transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain;padding:0 10px calc(20px + env(safe-area-inset-bottom));box-shadow:18px 0 40px rgba(0,0,0,.4)}
+.gdw.open{pointer-events:auto}
+.gdw.open .gdw-bg{opacity:1}
+.gdw.open .gdw-p{transform:none}
+.gdw-h{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:10px;padding:16px 6px 12px;background:var(--gbg0);border-bottom:1px solid var(--gline)}
+.gdw-h>div{flex:1;min-width:0}
+.gdw-h b{display:block;font:700 1rem var(--font-display);color:var(--gtext);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdw-h small{color:var(--gmute);font-size:.78rem}
+.gdw-s{padding:10px 0 4px}
+.gdw-s h5{margin:6px 10px 6px;font:700 .7rem var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--gmute)}
+.gdw-i{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;background:none;border:0;border-radius:12px;color:var(--gsoft);font:600 .95rem var(--font-body);text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.gdw-i:hover{background:var(--card)}
+.gdw-i.on{background:var(--card2);color:var(--gold)}
+.gdw-i span{flex:1}
+.gdw-i em{font-style:normal;background:#D9473E;color:#fff;font:700 .7rem var(--font-body);min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+/* bottom bar: five equal tabs, floating pill, soft active highlight (phones and tablets; desktop keeps the side rail) */
+@media (max-width:1023px){
+  .gnav{grid-template-columns:repeat(5,1fr)}
+  .gnav button{z-index:0;transition:color .2s}
+  .gnav button svg{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .gnav button.on svg{transform:translateY(-2px)}
+  .gnav button.on::before{content:"";position:absolute;top:4px;left:50%;width:46px;height:30px;margin-left:-23px;border-radius:15px;background:var(--c5);z-index:-1;animation:gpill .3s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes gpill{from{transform:scaleX(.4);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:699px){
+  .gnav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--gline);border-radius:22px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .gdash{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){.gdw-p,.gdw-bg,.gnav button svg{transition:none}.gnav button.on::before{animation:none}}
+/* Diet: food allergies */
+.falg-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.falg-in{display:flex;gap:8px}
+.falg-in input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;font:inherit}
+.falg-x span{opacity:.7;margin-left:2px}
+.fhint{margin:0;font-size:.8rem;opacity:.75}
+.falg-w{display:block;margin:18px 0 6px;font-size:.95rem}
+.falg-w span{opacity:.6;font-size:.8rem;margin-left:4px}
+.falg-wi{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit;font:inherit}
+.frow>.fl{display:block;width:auto;height:auto;margin:0;vertical-align:baseline}
+.falg-in input,.falg-wi{background:transparent;border:1.5px solid var(--line2,rgba(120,130,150,.45));color:inherit}
+.falg-in input:focus,.falg-wi:focus{outline:2px solid var(--gold,#C9A24B);outline-offset:1px}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -4648,6 +4721,9 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
           <label class="opt"><input type="radio" name="budget" value="mid"><span>Medium · ₹₹<em>Adds paneer, oats, soy milk</em></span></label>
           <label class="opt"><input type="radio" name="budget" value="high"><span>High · ₹₹₹<em>Adds chicken, fish, nuts</em></span></label>
         </div>
+        <label class="falg-w" for="allergy"><b>Any food allergies?</b> <span>Optional</span></label>
+        <input type="text" id="allergy" class="falg-wi" maxlength="120" placeholder="For example: peanuts, milk, mushroom" autocomplete="off">
+        <p class="hint">We remove these foods from your diet. You can change this later in Diet settings.</p>
       </fieldset>
       <div class="err" id="err" role="alert"></div>
       <div class="nav">
@@ -5439,12 +5515,25 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     4:[['Breakfast','breakfast',0.25,'b'],['Lunch','lunch',0.35,'l'],['Evening snack','pm',0.10,'s'],['Dinner','dinner',0.30,'d']],
     3:[['Breakfast','breakfast',0.30,'b'],['Lunch','lunch',0.40,'l'],['Dinner','dinner',0.30,'d']]
   };
+  /* Food allergies: the person types any foods (peanuts, milk, mushroom...). Known allergy words block the whole
+     allergen group; any other word blocks every dish whose name or ingredients contain it. */
+  var ALGW = {dairy:['milk','dairy','doodh','paneer','curd','dahi','cheese','ghee','butter','makhan','yogurt','yoghurt','cream','lactose','whey','khoya','mawa','lassi','chaas','buttermilk','casein'],gluten:['gluten','wheat','atta','maida','gehu','gehun','suji','sooji','rava','semolina','barley','jau','dalia','bread','roti','chapati'],nuts:['nut','nuts','almond','badam','cashew','kaju','walnut','akhrot','pista','pistachio','peanut','peanuts','groundnut','moongphali','mungfali','mungphali'],soy:['soy','soya','tofu','soybean'],egg:['egg','eggs','anda','ande'],fish:['fish','machli','machhli','seafood','prawn','prawns','shrimp','jhinga','tuna','salmon']};
+  function algParse(t){ return String(t||'').toLowerCase().split(/[,;\n\/]+|\band\b|\baur\b/).map(function(w){ return w.replace(/[^a-z\u0900-\u097f ]/g,' ').replace(/\s+/g,' ').trim(); }).filter(function(w,i,a){ return w.length>=2 && a.indexOf(w)===i; }).slice(0,20); }
+  function algCat(w){ var k = Object.keys(ALGW); for(var i=0;i<k.length;i++) if(ALGW[k[i]].indexOf(w)>=0 || ALGW[k[i]].indexOf(w.replace(/e?s$/,''))>=0) return k[i]; return ''; }
+  function algTxt(x){ if(x._at===undefined) x._at = ' '+(x.n+' '+(x.ing||[]).map(function(i){ return (ING[i[0]]?ING[i[0]][0]:'')+' '+i[0]; }).join(' ')).toLowerCase().replace(/[^a-z\u0900-\u097f]+/g,' ')+' '; return x._at; }
+  function algHit(x,list){
+    if(!list || !list.length) return false;
+    var t = algTxt(x);
+    return list.some(function(w){ var c = algCat(w); if(c && (x.a||[]).indexOf(c)>=0) return true; var b = w.replace(/e?s$/,''); return t.indexOf(' '+w)>=0 || (b.length>=3 && t.indexOf(' '+b)>=0); });
+  }
+  function algTopOk(tp,list){ return !algHit({n:tp.n,ing:tp.ing,a:[].concat.apply([],tp.ing.map(function(i){ return ING[i[0]]?ING[i[0]][7]:[]; }))},list); }
   function dietOk(x,diet){return diet==='vegan' ? x.d==='v' : diet==='veg' ? x.d!=='n' : true}
   function eligible(x,o){
     var pr = o.prefs;
     if(!dietOk(x,o.diet)) return false;
     if(x.pr > BUDGET[o.budget]) return false;
     if(pr.avoid.some(function(a){return x.a.indexOf(a)>=0})) return false;
+    if(algHit(x,pr.allergy)) return false;
     if(pr.quick && x.q > 15) return false;
     if(pr.protein && x.p*4/x.k < 0.2) return false;
     return true;
@@ -5504,9 +5593,11 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
   function slotTarget(r,sl){return r.target*sl[2]}
   function candidates(o,r,sl,dow,si){
     var forced = o.dsel && o.dsel[dow] && o.dsel[dow][sl[1]];
-    if(forced && DISHMAP[forced] && dietOk(DISHMAP[forced],o.diet) && DISHMAP[forced].cat===sl[3]) return [DISHMAP[forced]];
+    if(forced && DISHMAP[forced] && dietOk(DISHMAP[forced],o.diet) && DISHMAP[forced].cat===sl[3] && !algHit(DISHMAP[forced],o.prefs.allergy)) return [DISHMAP[forced]];
     var tk = slotTarget(r,sl);
     var all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && eligible(x,o)});
+    if(!all.length) all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && dietOk(x,o.diet) && !algHit(x,o.prefs.allergy) && !o.prefs.avoid.some(function(a){return x.a.indexOf(a)>=0})});
+    if(!all.length) all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && dietOk(x,o.diet) && !algHit(x,o.prefs.allergy)});
     if(!all.length) all = DISHES.filter(function(x){return !x.src && x.cat===sl[3] && dietOk(x,o.diet)});
     var ok = all.filter(function(x){var m=tk/x.k; return m>=0.6 && m<=2.2});
     if(ok.length<6) ok = all.filter(function(x){var m=tk/x.k; return m>=0.5 && m<=2.5});
@@ -5519,10 +5610,10 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
   }
   var MPC = {};
   function mealPlan(o,r,dow){
-    var ck = [dow,r.target,r.protein,o.diet,o.budget,o.prefs.meals,o.prefs.quick,o.prefs.protein,o.prefs.avoid.join(','),JSON.stringify(o.dsel&&o.dsel[dow]||{})].join('|');
+    var ck = [dow,r.target,r.protein,o.diet,o.budget,o.prefs.meals,o.prefs.quick,o.prefs.protein,o.prefs.avoid.join(','),(o.prefs.allergy||[]).join(','),JSON.stringify(o.dsel&&o.dsel[dow]||{})].join('|');
     if(MPC[ck]) return MPC[ck];
     var slots = SLOTSETS[o.prefs.meals], lists = slots.map(function(sl,i){return candidates(o,r,sl,dow,i)});
-    var tops = TOPL[o.diet], T = r.target, PT = r.protein, t1 = tops[0], t2 = tops[1];
+    var tops = TOPL[o.diet].map(function(tp){ var bad = !algTopOk(tp,o.prefs.allergy) || o.prefs.avoid.some(function(a){ return tp.ing.some(function(i){ return ING[i[0]] && ING[i[0]][7].indexOf(a)>=0; }); }); return bad ? Object.assign({},tp,{max:0}) : tp; }), T = r.target, PT = r.protein, t1 = tops[0], t2 = tops[1];
     var best = null, idx = [], n = slots.length;
     function evalCombo(u1,u2){
       var tk = u1*t1.k+u2*t2.k, tp = u1*t1.p+u2*t2.p;
@@ -6820,7 +6911,7 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     if(!LVN[o.level]) o.level = 'beginner';
     o.days = parseInt(o.days,10); if(!(o.days>=3 && o.days<=6)) o.days = 4;
     var pr = o.prefs || {};
-    o.prefs = {avoid:Array.isArray(pr.avoid)?pr.avoid:[], quick:!!pr.quick, protein:!!pr.protein, meals:(pr.meals===3||pr.meals===4)?pr.meals:5};
+    o.prefs = {avoid:Array.isArray(pr.avoid)?pr.avoid:[], allergy:Array.isArray(pr.allergy)?pr.allergy.filter(function(w){ return typeof w==='string' && w; }).slice(0,20):[], quick:!!pr.quick, protein:!!pr.protein, meals:(pr.meals===3||pr.meals===4)?pr.meals:5};
     if(!o.dsel || typeof o.dsel!=='object') o.dsel = {};
     if(!o.log || typeof o.log!=='object') o.log = {};
     if(!o.custom || typeof o.custom!=='object') o.custom = {};
@@ -6896,11 +6987,12 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
   var dietSel = null, dietSetOpen = false;
   function dietSettingsHtml(d,r){
     var pr = d.prefs, cn = countBy(d);
-    var h = '<details class="dset"'+(dietSetOpen?' open':'')+'><summary><span><b>Diet settings</b><small>Budget, meals a day, foods to avoid</small></span><span class="fchev" aria-hidden="true"></span></summary><div class="dsetb">';
+    var h = '<details class="dset"'+(dietSetOpen?' open':'')+'><summary><span><b>Diet settings</b><small>Budget, meals a day, food allergies</small></span><span class="fchev" aria-hidden="true"></span></summary><div class="dsetb">';
     h += '<div class="fcard">';
     h += '<div class="frow"><span class="fl">Budget</span><div class="cbs">'+Object.keys(BUDGET_NAME).map(function(b){return chipBtn('budget',b,BUDGET_NAME[b],d.budget===b)}).join('')+'</div></div>';
     h += '<div class="frow"><span class="fl">Meals a day</span><div class="cbs">'+[3,4,5].map(function(n){return chipBtn('meals',n,n+' meals',pr.meals===n)}).join('')+'</div></div>';
-    h += '<div class="frow"><span class="fl">Avoid</span><div class="cbs">'+avoidFor(d.diet).map(function(a){return chipBtn('avoid',a,AVOID_OPTS[a],pr.avoid.indexOf(a)>=0)}).join('')+'</div></div>';
+    h += '<div class="frow"><span class="fl">Allergic to</span><div class="cbs">'+avoidFor(d.diet).map(function(a){return chipBtn('avoid',a,AVOID_OPTS[a],pr.avoid.indexOf(a)>=0)}).join('')+'</div></div>';
+    h += '<div class="frow falg"><span class="fl">Other allergies</span><div class="falg-b"><div class="falg-in"><input type="text" id="alg-in" maxlength="80" placeholder="For example: peanuts, mushroom, banana" aria-label="Foods you are allergic to" autocomplete="off"><button type="button" class="btn sm" data-f="alg-add" data-v="1">Add</button></div>'+(pr.allergy.length?'<div class="cbs">'+pr.allergy.map(function(w){ return '<button type="button" class="cb on falg-x" data-f="alg-rm" data-v="'+esc(w)+'" aria-label="Remove '+esc(w)+'">'+esc(w)+' <span aria-hidden="true">×</span></button>'; }).join('')+'</div>':'')+'<p class="fhint">Dishes with these foods are removed from your diet. Add several, separated by commas.</p></div></div>';
     h += '<div class="frow"><span class="fl">Only show</span><div class="cbs">'+chipBtn('quick','1','Quick: 15 min or less',pr.quick)+chipBtn('protein','1','High protein',pr.protein)+'</div></div>';
     h += '<div class="fmeta"><span>Dishes that match: <b>'+cn.b[0]+'</b> breakfast · <b>'+cn.l[0]+'</b> lunch · <b>'+cn.d[0]+'</b> dinner · <b>'+cn.s[0]+'</b> snacks</span><button type="button" class="linkbtn" data-f="reset" data-v="1">Reset my dish choices</button></div></div>';
     h += '<h3>Portion guide for your goal</h3><div class="meal" style="grid-template-columns:1fr"><ul>'+PORTION[r.dir].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
@@ -6950,6 +7042,8 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
       if(f==='budget') S.budget = v;
       else if(f==='meals') S.prefs.meals = parseInt(v,10);
       else if(f==='avoid'){ var i = S.prefs.avoid.indexOf(v); if(i>=0) S.prefs.avoid.splice(i,1); else S.prefs.avoid.push(v); }
+      else if(f==='alg-add'){ var ai = $('alg-in'), add = algParse(ai ? ai.value : ''); if(!add.length){ if(ai) ai.focus(); return; } S.prefs.allergy = (S.prefs.allergy||[]).concat(add.filter(function(w){ return (S.prefs.allergy||[]).indexOf(w)<0; })).slice(0,20); toast('Diet updated. Dishes with '+add.join(', ')+' are removed.'); refocus = '#alg-in'; refreshDiet(); return; }
+      else if(f==='alg-rm'){ S.prefs.allergy = (S.prefs.allergy||[]).filter(function(w){ return w!==v; }); refocus = '#alg-in'; refreshDiet(); return; }
       else if(f==='quick') S.prefs.quick = !S.prefs.quick;
       else if(f==='protein') S.prefs.protein = !S.prefs.protein;
       else if(f==='reset') S.dsel = {};
@@ -6987,7 +7081,8 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     var watchCount = MICROS.filter(function(m){return m.watch[d.diet]}).length;
     var h = '<h3>'+DAYN[viewDow]+'’s nutrients</h3><p class="hint">Added up from every dish and ingredient in the day’s menu (change the day on the Today tab).</p>';
     h += '<div class="nsum"><span class="chip">Calories, protein, carbs, fat, fibre</span><span class="chip">10 vitamins and minerals</span>'+(watchCount ? '<span class="chip warn">'+watchCount+' need attention on a '+dietWord+' diet</span>' : '<span class="chip ok">All covered on your diet</span>')+'</div>';
-    var pNote = mp.P >= r.protein*0.95 ? '' : 'Real food falls a little short here. Add a top-up such as '+TOPL[d.diet][0].n.toLowerCase()+' ('+TOPL[d.diet][0].s+', about '+Math.round(TOPL[d.diet][0].p)+' g protein).';
+    var tu = TOPL[d.diet].filter(function(tp){ return algTopOk(tp,d.prefs.allergy) && !d.prefs.avoid.some(function(a){ return tp.ing.some(function(i){ return ING[i[0]] && ING[i[0]][7].indexOf(a)>=0; }); }); })[0];
+    var pNote = (mp.P >= r.protein*0.95 || !tu) ? '' : 'Real food falls a little short here. Add a top-up such as '+tu.n.toLowerCase()+' ('+tu.s+', about '+Math.round(tu.p)+' g protein).';
     h += '<div class="nbars">'+barRow('Calories',mp.K,r.target,'kcal')+barRow('Protein',mp.P,r.protein,'g',pNote)+barRow('Carbohydrates',mp.C,r.carbs,'g')+barRow('Fat',mp.F,r.fat,'g')+barRow('Fibre',mp.FI,r.fibre,'g')+barRow('Water (drink)',r.water,r.water,'litres','About 35 ml for every kg of body weight.')+'</div>';
     var rich = [], seen = {};
     mp.slots.forEach(function(s){ if(s.x.rich) s.x.rich.split('; ').forEach(function(t){ if(!seen[t]){seen[t]=1; rich.push(t)} }); });
@@ -7268,6 +7363,7 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
   }
   function setMode(m){var r = f.querySelector('input[name=tmode][value='+m+']'); if(r) r.checked = true}
   function fillForm(o){
+    if($('allergy')) $('allergy').value = (o && o.prefs && o.prefs.allergy || (S && S.prefs && S.prefs.allergy) || []).join(', ');
     $('name').value = o.name||''; $('weight').value = o.weight>0?o.weight:''; $('age').value = o.age>0?o.age:'';
     if(o.height>0){ var t = Math.round(o.height/2.54*10)/10, ft = Math.floor(t/12); $('hft').value = ft; $('hin').value = r1(t-ft*12); }
     else { $('hft').value = ''; $('hin').value = ''; }
@@ -7499,12 +7595,14 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
       var m = FV[KEYS[i]](D);
       if(m){ rvErr = {}; rvErr[KEYS[i]] = m; editing = KEYS[i]; renderReview(); $('rverr').textContent = 'Please fix this detail first.'; return; }
     }
-    var prev = S, nw = normalize(clone(D)), changed = !prev;
+    var prev = S, nw = normalize(clone(D)), changed = !prev, algIn = $('allergy') ? algParse($('allergy').value) : [];
     if(prev){ ['weight','height','age','gender','goal','amt','tmode','weeks','loc','level','days'].forEach(function(k){ if(prev[k]!==nw[k]) changed = true; }); }
     if(prev){ nw.log = prev.log; nw.wlog = prev.wlog; nw.stepGoal = prev.stepGoal; nw.dsel = prev.dsel; nw.prefs = prev.prefs; nw.startDate = prev.startDate; nw.startWeight = prev.startWeight; nw.kcalAdj = prev.kcalAdj; nw.adjFrom = prev.adjFrom;
       /* keep everything else the person has built up: added foods and exercises, streaks and badges, reminders, measurements, photos, workout history, grocery ticks */
       ['custom','wtime','eng','rem','meas','photos','wkh','groc','stride','motion'].forEach(function(k){ if(prev[k]!==undefined && nw[k]===undefined) nw[k] = prev[k]; }); }
     S = nw; S.savedAt = new Date().toISOString();
+    if(!S.prefs) S.prefs = {avoid:[],allergy:[],quick:false,protein:false,meals:5};
+    S.prefs.allergy = (S.prefs.allergy||[]).concat(algIn.filter(function(w){ return (S.prefs.allergy||[]).indexOf(w)<0; })).slice(0,20);
     if(prev && (prev.diet!==S.diet || prev.goal!==S.goal || prev.budget!==S.budget)){ S.dsel = {}; }
     if(changed){ S.startDate = todayKey(); S.startWeight = S.weight; S.kcalAdj = 0; S.adjFrom = S.startDate; S.wlog = S.wlog || {}; S.wlog[S.startDate] = S.weight; }
     var ok = lsSet(S);
@@ -9601,12 +9699,33 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
   function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='more') return ['home','members','trainers','employees','money','bills'].indexOf(k)<0; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
-    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gpic"></div>':'')+'<div class="gshade"></div><div class="gtin"><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.address?'<p>'+esc(g.address)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="tab" data-t="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg></button><button type="button" class="giconb" data-g="edit-gym" aria-label="Gym profile"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
+    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gpic"></div>':'')+'<div class="gshade"></div><div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.address?'<p>'+esc(g.address)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
     h += '<nav class="gnav" aria-label="Gym sections">'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
+    h += gDrawerHtml();
     if(gS.ov) h += gOvHtml();
     return h;
+  }
+  /* Side menu: every section in one place, opened from the menu button */
+  function gDrawerHtml(){
+    var g = G.gym, n = gRemCount(), on = function(t){ return gS.tab===t ? ' on' : ''; };
+    var it = function(t,l,d,badge){ return '<button type="button" class="gdw-i'+on(t)+'" data-g="tab" data-t="'+t+'"><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg><span>'+l+'</span>'+(badge?'<em>'+badge+'</em>':'')+'</button>'; };
+    var more = {}; (typeof zMoreItems==='function' ? zMoreItems() : []).forEach(function(x){ more[x[0]] = x; });
+    var mi = function(t){ var x = more[t]; return x ? it(t,x[1],x[3]) : ''; };
+    var h = '<div class="gdw" id="gdw" aria-hidden="true"><div class="gdw-bg" data-g="drawer"></div><aside class="gdw-p" role="dialog" aria-label="Menu">';
+    h += '<div class="gdw-h">'+(g.logo?'<img class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name)+'</b><small>Gym manager</small></div><button type="button" class="giconb sm" data-g="drawer" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+    h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+'</div>';
+    h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
+    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('join')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
+    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i" data-g="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button></div>';
+    return h+'</aside></div>';
+  }
+  function gDrawer(open){
+    var d = $('gdw'); if(!d) return; if(open===undefined) open = !d.classList.contains('open');
+    d.classList.toggle('open',open); d.setAttribute('aria-hidden',open?'false':'true');
+    var mb = document.querySelector('.gmenu'); if(mb) mb.setAttribute('aria-expanded',open?'true':'false');
+    document.body.classList.toggle('noscroll',open || !!gS.ov);
   }
   function gTabHtml(){
     var t = gS.tab;
@@ -9776,6 +9895,7 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     if(v.length===4){ var pi = $('gl-pin'); if(pi) pi.blur(); setTimeout(gTryPin,120); }
   }
   document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape' && curScreen==='s-gym' && gS.view==='dash'){ var dw = $('gdw'); if(dw && dw.classList.contains('open')){ gDrawer(false); return; } }
     if(curScreen!=='s-gym' || gS.view!=='login' || gS.reset) return;
     var pi = $('gl-pin'); if(pi && document.activeElement!==pi && /^\d$/.test(ev.key) && !/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')){ pi.focus(); }
   });
@@ -9819,9 +9939,10 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     }
     if(gS.view!=='dash') return;
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;
+    if(a==='drawer'){ gDrawer(); return; }
     if(a==='lock'){ gLockNow(); return; }
     if(a==='edit-gym'){ gS.view = 'setup'; gS.tmp = {logo:G.gym.logo||'',bg:G.gym.bg||'',mode:'edit'}; gRender(); window.scrollTo(0,0); return; }
-    if(a==='tab'){ gS.tab = b.getAttribute('data-t'); gS.q = ''; gS.n = 50; gS.ov = null; gRender(); window.scrollTo(0,0); return; }
+    if(a==='tab'){ var dw = $('gdw'), fromDw = dw && dw.classList.contains('open'); gS.tab = b.getAttribute('data-t'); gS.q = ''; gS.n = 50; gS.ov = null; var go = function(){ gRender(); window.scrollTo(0,0); }; if(fromDw){ gDrawer(false); setTimeout(go,180); } else go(); return; }
     if(a==='more'){ gS.n += 50; var l = $('g-list'); if(l) l.innerHTML = gListHtml(gS.tab); return; }
     if(a==='add'){
       if(k==='members' && G.members.length>=GMAX){ toast('The limit of '+GMAX+' members is reached.'); return; }
@@ -10250,7 +10371,7 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     h += '<div class="gcard dark"><h4>Today · '+list.length+' check-in'+(list.length===1?'':'s')+'</h4>';
     if(!list.length) h += '<p class="ghint">No one has checked in yet today.</p>';
     else h += list.slice(0,60).map(function(r){ var e = gFind('members',r[0]); return '<div class="grh gat">'+(e?gAvatar(e,'sm'):'<span class="gav sm">?</span>')+'<div class="gn"><b>'+esc(e?e.name:'(deleted member)')+'</b><small>'+(e?'No. '+e.no:'')+'</small></div><span class="gr"><b>'+gT12(r[1])+'</b></span><button type="button" class="giconb sm" data-g="x-ciundo" data-id="'+r[0]+'" aria-label="Remove this check-in"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'; }).join('');
-    h += '</div>';
+    h += '</div>'+(typeof gWeekHtml==='function'?gWeekHtml():'');
     /* peak hours, last 30 days */
     var hrs = {}, mxh = 0, from = gK(new Date(gToday().getTime()-30*86400000)), total = 0, hi;
     Object.keys(G.att).forEach(function(d){ if(d>=from) G.att[d].forEach(function(r){ var hh = +r[1].slice(0,2); hrs[hh] = (hrs[hh]||0)+1; total++; }); });
@@ -10374,20 +10495,29 @@ html:not(.dk) body.onland .lp-walk .lp-loop{filter:brightness(1.015)}
     if(due.length>4) h += '<button type="button" class="gbtn ghost wide sm" data-g="tab" data-t="rem">'+(due.length-4)+' more due</button>';
     return h+'</div>';
   }
+  /* Home: a calm first page. Greeting, four numbers, what needs you today, four quick actions.
+     Everything else lives in the bottom bar, the More page and the side menu. */
   function gHomeHtml(){
-    var rem = gReminders(), n = gRemCount(), feeDue = rem.filter(function(x){ return x.k==='members'; }).length, today = gK(gToday()), list = (G.att[today]||[]).slice().reverse(), f = gFin(gMk());
-    var h = gHeroHtml()+'<div class="gstats">'+gStat(G.members.length+'<small>/'+GMAX+'</small>','Members')+gStat(list.length,'In today')+gStat(feeDue,'Fees due soon',feeDue?'warn':'')+gStat(G.trainers.length+G.employees.length,'Staff')+'</div>';
-    h += '<div class="ghome2"><div class="gh-a">'+gCollectHtml()+jHomeBanner();
-    if(n) h += '<button type="button" class="gbanner2" data-g="tab" data-t="rem"><b>'+n+' reminder'+(n===1?'':'s')+'</b><span>Fees, salaries, service and follow-ups due within '+GREM+' days</span><i>›</i></button>';
-    if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) h += '<button type="button" class="gbanner2 bk" data-g="tab" data-t="backup"><b>Back up your data</b><span>'+(G.lastBackup?'Last backup was '+gDiff(gToday(),gD(G.lastBackup))+' days ago.':'You have not saved a backup yet.')+' Phones can be lost.</span><i>›</i></button>';
-    h += '<button type="button" class="gmake" data-g="b-new"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><span><b>Make a bill</b><small>Invoice for a member, trainer or employee</small></span><i>›</i></button>';
-    h += '<div class="gquick">'+[['tab','att','Check in','M5 12l5 5 9-10'],['add','members','Add member','M12 5v14M5 12h14'],['tab','leads','Add enquiry','M4 6h16v10H8l-4 4zM8 10h8'],['tab','ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5']].map(function(x){ return '<button type="button" data-g="'+x[0]+'" '+(x[0]==='add'?'data-k="'+x[1]+'"':'data-t="'+x[1]+'"')+'><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg><span>'+x[2]+'</span></button>'; }).join('')+'</div>';
-    h += '<button type="button" class="gmake" data-g="tab" data-t="studio"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2"/></svg></span><span><b>Social studio</b><small>Add your gym’s intro, outro and frame to a video</small></span><i>›</i></button>';
-    h += '</div><div class="gh-b">'+zHomeHtml();
-    h += gWeekHtml();
-    h += '<div class="gcard dark gsnap"><div class="grh"><h4>'+gMonthLbl(gMk())+'</h4><button type="button" class="glink" data-g="tab" data-t="money">Details</button></div><div class="gthree"><div><small>Collected</small><b>'+gMoney(f.col)+'</b></div><div><small>Spent</small><b>'+gMoney(f.out)+'</b></div><div><small>Profit</small><b class="'+(f.profit<0?'neg':'pos')+'">'+(f.profit<0?'−':'')+gMoney(Math.abs(f.profit))+'</b></div></div></div>';
-    h += '<div class="gcard dark"><div class="grh"><h4>Checked in today</h4><button type="button" class="glink" data-g="tab" data-t="att">Open</button></div>'+(list.length?list.slice(0,5).map(function(r){ var e = gFind('members',r[0]); return '<div class="gdr"><span>'+esc(e?e.name:'(deleted)')+'</span><b>'+gT12(r[1])+'</b></div>'; }).join(''):'<p class="ghint">No one yet. Use Check in when members arrive.</p>')+'</div>';
-    return h+'</div></div>';
+    var n = gRemCount(), today = gK(gToday()), inn = (G.att[today]||[]).length, rows = [];
+    var due = G.members.filter(function(m){ return gPayable('members',m) && gOk(m.next) && gDue(m.next).dd<=0; });
+    var feeSoon = gReminders().filter(function(x){ return x.k==='members'; }).length;
+    var row = function(t,ic,title,sub,cls){ return '<button type="button" class="gtd '+(cls||'')+'" data-g="tab" data-t="'+t+'"><span class="gtd-i"><svg viewBox="0 0 24 24"><path d="'+ic+'"/></svg></span><span class="gtd-t"><b>'+title+'</b><small>'+sub+'</small></span><i>›</i></button>'; };
+    if(due.length){ var tot = due.reduce(function(t,m){ return t+(m.fee||0); },0); rows.push(row('rem','M4 6h16v12H4zM4 10h16M8 15h3',gMoney(tot)+' to collect',due.length+' member'+(due.length===1?'':'s')+' due today or overdue','hot')); }
+    if(n) rows.push(row('rem','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n+' reminder'+(n===1?'':'s'),'Fees, salaries and follow-ups in the next '+GREM+' days'));
+    var bd = G.members.filter(function(m){ return gOk(m.dob) && m.dob.slice(5)===today.slice(5); });
+    if(bd.length) rows.push(row('eng','M5 21h14v-8H5zM12 13V8',bd.length===1?esc(bd[0].name)+'’s birthday':bd.length+' birthdays today','Send a wish on WhatsApp'));
+    var risk = typeof zRisk==='function' ? zRisk().length : 0;
+    if(risk) rows.push(row('rep','M4 20V10M10 20V4M16 20v-7',risk+' may stop coming','No visit in 10 or more days'));
+    if(G.gym.code && G.joinN) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4',G.joinN+' join request'+(G.joinN===1?'':'s'),'People who used your gym code'));
+    else if(!G.gym.code) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4','Get your gym code','Members join your gym with one code'));
+    if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) rows.push(row('backup','M12 4v11M7 11l5 5 5-5M5 20h14','Back up your data',G.lastBackup?'Last backup '+gDiff(gToday(),gD(G.lastBackup))+' days ago':'No backup saved yet'));
+    if(typeof jLoad==='function' && G.gym.code) jLoad(false);
+    var st = function(nm,l,t,cls){ return '<button type="button" class="gst '+(cls||'')+'" data-g="tab" data-t="'+t+'"><b>'+nm+'</b><span>'+l+'</span></button>'; };
+    var h = gHeroHtml()+'<div class="gstats">'+st(G.members.length,'Members','members')+st(inn,'In today','att')+st(feeSoon,'Fees due',feeSoon?'rem':'members',feeSoon?'warn':'')+st(G.trainers.length+G.employees.length,'Staff','trainers')+'</div>';
+    h += '<div class="gsec"><h3>Today</h3>'+(rows.length ? '<div class="gtdl">'+rows.slice(0,4).join('')+'</div>' : '<div class="gtd ok"><span class="gtd-i"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="gtd-t"><b>All clear</b><small>Nothing needs you right now</small></span></div>')+'</div>';
+    h += '<div class="gsec"><h3>Quick actions</h3><div class="gqa">'+[['tab','att','Check in','M5 12l5 5 9-10'],['add','members','Add member','M12 5v14M5 12h14'],['b-new','','Make bill','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],['tab','leads','Enquiry','M4 6h16v10H8l-4 4zM8 10h8']].map(function(x){ return '<button type="button" data-g="'+x[0]+'"'+(x[0]==='add'?' data-k="'+x[1]+'"':x[1]?' data-t="'+x[1]+'"':'')+'><span><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><small>'+x[2]+'</small></button>'; }).join('')+'</div></div>';
+    h += '<button type="button" class="gall" data-g="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>All sections</button>';
+    return h;
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([
