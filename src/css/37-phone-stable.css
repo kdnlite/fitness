@@ -192,3 +192,51 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   body.gymmode .gtop .gmenu,body.gymmode .gtop .gtb{margin-top:8px}
   body.gymmode .gtop .ghi{bottom:10px}
 }
+
+/* ===================== Desktop Gym Manager v2 (≥1024px) ===================== */
+@media (min-width:1024px){
+  /* sidebar: KDN logo, icon + label rows, gold active pill */
+  body.gymmode .gnav{width:232px;padding:96px 14px 24px;gap:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 6%,var(--gbg0)),var(--gbg0) 40%);border-right:1px solid color-mix(in srgb,var(--gold) 18%,var(--gline));box-shadow:8px 0 30px -18px rgba(0,0,0,.6)}
+  body.gymmode .gnav::before{content:"";position:absolute;left:22px;right:22px;top:26px;height:46px;background:url("/assets/kdn-logo-900.webp") left center/contain no-repeat;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+  body.gymmode .gnav::after{display:none}
+  body.gymmode .gnav button{flex-direction:row;justify-content:flex-start;gap:14px;min-height:50px;padding:0 16px;border-radius:14px;font:600 .95rem var(--font-body);color:var(--gmute);transition:background .2s,color .2s,transform .15s}
+  body.gymmode .gnav button svg{width:22px;height:22px;transform:none!important}
+  body.gymmode .gnav button.on{color:#1A1405;background:linear-gradient(145deg,var(--g1,#F3D77F),var(--gold));box-shadow:0 4px 0 var(--gold2,#8a6a1a),0 10px 20px -10px color-mix(in srgb,var(--gold) 60%,transparent)}
+  body.gymmode .gnav button.on::before{display:none}
+  body.gymmode .gnav button:hover:not(.on){background:color-mix(in srgb,var(--gold) 8%,transparent);color:var(--gtext)}
+  body.gymmode .gnav em{left:auto;right:12px;top:50%;transform:translateY(-50%)}
+  body.gymmode .gdash{max-width:1320px;padding:0 28px 40px 260px;margin:0 auto}
+  /* top: cover photo banner a little slimmer */
+  body.gymmode .gtop.hasbg.v2{margin:22px 0 0}
+  body.gymmode .gtop.v2 .gcov{min-height:220px}
+  body.gymmode .gtop.v2 .gcov img{max-height:280px}
+  body.gymmode .gtop .ghi{display:none}
+  /* home grid: 12 columns, everything lined up */
+  body.gymmode .ghome{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;align-items:stretch;padding-top:22px;height:auto!important;zoom:1!important;overflow:visible!important}
+  body.gymmode .ghome>*{margin:0!important}
+  body.gymmode .ghome>.ghero{grid-column:1/8;grid-row:1}
+  body.gymmode .ghome>.gstats{grid-column:8/13;grid-row:1;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  body.gymmode .ghome>.gstats .gst{min-height:0;border-radius:20px}
+  body.gymmode .ghome>.gsec-ai{grid-column:1/8;grid-row:2;align-self:stretch}
+  body.gymmode .ghome>.gsec-ai .gai{height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:22px}
+  body.gymmode .ghome>.gsec-qa{grid-column:8/13;grid-row:2}
+  body.gymmode .ghome>.gsec-td{grid-column:1/13;grid-row:3}
+  body.gymmode .ghome>.gsec-td .gtdl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  body.gymmode .ghome>.gall{display:none!important}
+  body.gymmode .ghome h3{margin:0 0 12px;font-size:.78rem;letter-spacing:.18em}
+  body.gymmode .ghome>.gsec-qa .gqa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  body.gymmode .ghome>.gsec-qa .gqa button{min-height:86px}
+  /* the AI card on desktop: bigger title and box */
+  body.gymmode .gsec-ai .gai-h b{font-size:1.35rem}
+  body.gymmode .gsec-ai .gai-f{padding:7px 7px 7px 20px}
+  body.gymmode .gsec-ai .gai-f input{font-size:1.02rem;min-height:46px}
+  body.gymmode .gsec-ai .gai-f .gai-go,body.gymmode .gsec-ai .gai-f .gai-mic{width:48px;height:48px}
+}
+@media (min-width:1600px){ body.gymmode .gdash{max-width:1480px} }
+@media (min-width:1024px){
+  body.gymmode .gbody{padding:0 0 24px}
+  body.gymmode .ghome .gstats .gst b{font-size:2rem}
+  body.gymmode .ghome .gsec-qa .gqa button{min-height:88px;padding:14px 18px}
+  body.gymmode .ghome .gsec-qa .gqa button:hover{transform:translateY(-2px)}
+  body.gymmode .ghome .gsec-qa .gqa small{font-size:1.02rem}
+}

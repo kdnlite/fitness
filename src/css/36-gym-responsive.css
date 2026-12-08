@@ -502,7 +502,7 @@ button.g6-card:active{transform:scale(.98)}
 }
 
 /* ================= phone home: no "All sections", centre options as 3D buttons ================= */
-@media (max-width:699px){
+@media (max-width:699px),(min-width:1024px){
   .ghome>.gall{display:none}
   .ghome{--k3top:color-mix(in srgb,var(--card) 92%,#fff);--k3bot:color-mix(in srgb,var(--card) 88%,var(--gold));--k3edge:color-mix(in srgb,var(--gold) 55%,var(--c5,#000));--k3sh:color-mix(in srgb,var(--gold) 30%,rgba(0,0,0,.35))}
   /* stat tiles */
@@ -524,7 +524,7 @@ button.g6-card:active{transform:scale(.98)}
   .ghome .gsec-qa .gqa button svg{width:22px;height:22px;stroke-width:2.4}
   .ghome .gsec-qa .gqa small{font-size:.95rem;font-weight:700;color:var(--gtext);line-height:1.15}
 }
-@media (max-width:699px){
+@media (max-width:699px),(min-width:1024px){
   .ghome .gstats .gst{background:linear-gradient(180deg,var(--k3top),var(--k3bot))!important;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--gline))!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 5px 0 var(--k3edge),0 12px 18px -8px var(--k3sh)!important;margin-bottom:5px}
   .ghome .gstats .gst:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 var(--k3edge),0 4px 8px -4px var(--k3sh)!important}
 }
