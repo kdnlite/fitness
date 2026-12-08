@@ -5160,6 +5160,29 @@ html.dk .avbtn{background:#131C30;border-color:rgba(233,207,156,.18)}
 .avsave:active{transform:translateY(2px);box-shadow:0 2px 0 #8a6a1a}
 .ph-art.phav{padding:0;cursor:pointer;position:relative;font:inherit;background:#fff;aspect-ratio:100/102}
 .ph-art.phav .hx-avimg,.ph-art.phav .hx-avani{width:100%;height:100%}
+
+/* ===== Plan journey card: 3D weight bar and milestone tiles ===== */
+.journey .jrow b{white-space:nowrap;font-size:clamp(1.3rem,6vw,1.7rem)}
+.journey .jrow .jm{flex:1;font-size:11px;line-height:1.35;padding:0 4px 4px}
+.journey .jtrack{height:22px;margin:16px 2px 14px}
+.journey .jtrack::before{inset:4px 0;border-radius:999px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(255,255,255,.06));box-shadow:inset 0 2px 4px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.12)}
+.journey .jtrack::after{content:"";position:absolute;left:3px;right:3px;top:6px;height:10px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(255,255,255,.55),#E9CF9C 55%,#C9A24A);box-shadow:inset 0 2px 2px rgba(255,255,255,.45),inset 0 -2px 3px rgba(120,80,10,.45),0 0 12px rgba(233,207,156,.35)}
+.journey .jtrack i{top:0;width:22px;height:22px;z-index:1;background:radial-gradient(circle at 35% 30%,#fff,#C9D2E4 45%,#7C8AA6);box-shadow:0 3px 6px rgba(0,0,0,.5),inset 0 -2px 3px rgba(0,0,0,.25)}
+.journey .jtrack i.e{background:radial-gradient(circle at 35% 30%,#FFF6D6,#E9CF9C 45%,#A57E2C);box-shadow:0 0 0 5px rgba(233,207,156,.22),0 3px 8px rgba(0,0,0,.5)}
+.journey .miles{gap:8px;margin-top:14px}
+.journey .miles>div{padding:10px 4px 9px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(233,207,156,.18);
+  box-shadow:0 4px 0 rgba(233,207,156,.28),0 8px 14px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+.journey .miles small{font-size:9.5px;letter-spacing:.06em;white-space:nowrap}
+.journey .miles b{display:block;margin-top:3px;white-space:nowrap;font-size:clamp(.8rem,3.6vw,.98rem)}
+.journey .miles>div:last-child{background:linear-gradient(180deg,rgba(233,207,156,.32),rgba(233,207,156,.12));border-color:rgba(233,207,156,.45)}
+.journey .jnote{margin-top:14px;line-height:1.5}
+/* Weight progress / other links on dark themes */
+html.dk .golinks button{background:linear-gradient(180deg,#18233A,#131C30);border-color:rgba(233,207,156,.2);color:#E8ECF4;box-shadow:0 4px 0 rgba(233,207,156,.22),0 10px 18px -10px rgba(0,0,0,.6)}
+html.dk .golinks b{color:#F2F4F8}
+html.dk .golinks small{color:#A9B3C7}
+html.dk.gk .golinks button{background:linear-gradient(180deg,#1A1A1A,#121212)}
+.golinks button:active{transform:translateY(2px)}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
