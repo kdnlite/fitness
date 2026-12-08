@@ -84,7 +84,7 @@ html.dk body:not(.gymmode) input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000p
 .gai-chips button:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--gold) 35%,var(--gline))}
 .gai-f{position:relative;display:flex;gap:8px;align-items:center;background:var(--gbg0);border:1px solid var(--gline);border-radius:999px;padding:5px 5px 5px 16px}
 .gai-f:focus-within{border-color:var(--gold)}
-html body.gymmode .gai-f input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;font:500 16px var(--font-body);min-height:40px;padding:0}
+html body.gymmode .gai-f input{flex:1 1 auto;width:100%;max-width:none;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;font:500 16px var(--font-body);min-height:40px;padding:0}
 .gai-f .gai-go,.gai-f .gai-mic{flex:none;width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:linear-gradient(145deg,var(--g1,#F3D77F),var(--gold));box-shadow:0 3px 0 var(--gold2,#8a6a1a)}
 .gai-f .gai-go:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2,#8a6a1a)}
 .gai-f .gai-go svg{width:20px;height:20px;fill:#1A1405;stroke:none}
@@ -182,4 +182,13 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   body.gymmode .gtop .ghi.r span svg{display:inline-block;vertical-align:-1px;margin:0 3px 0 0}
   body.gymmode .gtop .ghi.l span{white-space:nowrap;text-overflow:ellipsis}
   body.gymmode .gtop .ghi svg{flex:none;width:10px;height:10px;margin-top:1px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+/* shorter phones: a slimmer top bar */
+@media (max-width:699px) and (max-height:760px){
+  body.gymmode .gtop .gbrand .gl-logo.sm{width:58px;height:58px}
+  body.gymmode .gtop .gbrand{gap:4px}
+  body.gymmode .gtop .gbrand h1{font-size:1.2rem}
+  body.gymmode .gtop .gtin{padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important;padding-bottom:12px!important}
+  body.gymmode .gtop .gmenu,body.gymmode .gtop .gtb{margin-top:8px}
+  body.gymmode .gtop .ghi{bottom:10px}
 }

@@ -231,7 +231,13 @@
     var h = document.querySelector('#gymroot .ghome'); if(!h || innerWidth>=700){ R.setProperty('--ghz','1'); return; }
     R.setProperty('--ghz','1');
     h.style.justifyContent = 'flex-start';
-    var need = h.scrollHeight + 12, z = Math.max(.6, Math.min(1, h.clientHeight/need));
+    var need = h.scrollHeight + 12, z = Math.max(.4, Math.min(1, h.clientHeight/need));
     h.style.justifyContent = ''; R.setProperty('--ghz',z.toFixed(3));
   }
   window.addEventListener('resize',function(){ setTimeout(gTopH,60); });
+  window.addEventListener('orientationchange',function(){ setTimeout(gTopH,300); });
+  try{ document.fonts && document.fonts.ready.then(function(){ setTimeout(gTopH,50); }); }catch(e){}
+  /* re-fit whenever the top bar or the home changes size (logo loads, fonts, theme, rotation) */
+  if(window.ResizeObserver){ var gRO = new ResizeObserver(function(){ clearTimeout(gRO.t); gRO.t = setTimeout(gTopH,40); }), gROseen = null;
+    setInterval(function(){ var t = document.querySelector('#gymroot .gtop'); if(t && t!==gROseen){ gROseen = t; gRO.observe(t); } },700); }
+  document.addEventListener('load',function(e){ if(e.target && e.target.closest && e.target.closest('#gymroot .gtop')) setTimeout(gTopH,30); },true);
