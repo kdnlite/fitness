@@ -143,3 +143,11 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
     min-height:calc(100dvh - var(--gtopH,130px) - 96px - env(safe-area-inset-bottom,0px))}
   body.gymmode .ghome>*{margin-top:0!important;margin-bottom:0!important}
 }
+
+/* ===== Phone PIN page: one fixed screen, nothing scrolls or bounces ===== */
+@media (max-width:699px){
+  html:has(#gymroot .glogin.lock.v6),html:has(#gymroot .glogin.lock.v6) body{overflow:hidden;height:100%;overscroll-behavior:none}
+  body.gymmode .glogin.lock.v6{position:fixed;inset:0;min-height:0;height:100%;overflow:hidden!important;overscroll-behavior:none;z-index:20}
+  body.gymmode .glogin.lock.v6 .glk6{min-height:0;height:100%;overflow:hidden}
+}
+@media (max-width:699px) and (max-height:620px){ body.gymmode .glogin.lock.v6 .glk6{zoom:.86} }

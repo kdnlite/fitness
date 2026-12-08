@@ -5045,6 +5045,14 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
     min-height:calc(100dvh - var(--gtopH,130px) - 96px - env(safe-area-inset-bottom,0px))}
   body.gymmode .ghome>*{margin-top:0!important;margin-bottom:0!important}
 }
+
+/* ===== Phone PIN page: one fixed screen, nothing scrolls or bounces ===== */
+@media (max-width:699px){
+  html:has(#gymroot .glogin.lock.v6),html:has(#gymroot .glogin.lock.v6) body{overflow:hidden;height:100%;overscroll-behavior:none}
+  body.gymmode .glogin.lock.v6{position:fixed;inset:0;min-height:0;height:100%;overflow:hidden!important;overscroll-behavior:none;z-index:20}
+  body.gymmode .glogin.lock.v6 .glk6{min-height:0;height:100%;overflow:hidden}
+}
+@media (max-width:699px) and (max-height:620px){ body.gymmode .glogin.lock.v6 .glk6{zoom:.86} }
 /* ===== Yoga page ===== */
 .ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
 .ycard{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface,#fff);cursor:pointer;
@@ -9673,8 +9681,8 @@ html.dk .ysh{background:#0B1220}
     sensorStop(); lsDel(); try{ localStorage.removeItem('kdn.gym.v1'); }catch(e){} if(typeof hClearAll==='function') hClearAll(); if(typeof pClearAll==='function') pClearAll(); S = null; curR = null; viewDow = null; userKg = null; figG = null; D = null; f.reset(); amtGoal = null; tKey = null;
     $('home').innerHTML = '';
     syncAuth(); renderWelcome(); renderLibrary(); setFoodDiet('veg');
-    go('home');
-    toast('Logged out. Your saved details were removed from this device.');
+    if(typeof kLogout==='function') kLogout('fit'); else go('home');
+    toast('Logged out. Enter your coupon code to log in again.');
   });
   var toastT = null;
   function toast(msg){
@@ -9858,6 +9866,12 @@ html.dk .ysh{background:#0B1220}
   function licSetPlan(p,l){ var c = lic(); if(!l.plan) l.plan = p; if(!c || c.end<l.end){ licSet(l); licMem = l; } }
   function licSwitch(p){ var l = lic(); if(!l || !PLANNAME[p]) return; l.plan = p; licSet(l); licMem = l; kWasOn = null; tickLic(); }
   function openPlans(){ show('s-pay'); }
+  /* Log out = this device forgets the plan. It stays logged out until a coupon (or payment) is entered again. Saved data is kept. */
+  function kLogout(scope){
+    try{ localStorage.removeItem(LICKEY); }catch(e){} licMem = null;
+    payWant = scope==='gym' ? 'gym' : ''; payNoteTxt = 'You are logged out. Enter your coupon code or pick a plan to log in again.';
+    kWasOn = null; tickLic(); show('s-pay');
+  }
   function two(n){ return n<10 ? '0'+n : ''+n; }
   function cdParts(ms){
     var s = Math.max(0,Math.floor(ms/1000));
@@ -9898,7 +9912,9 @@ html.dk .ysh{background:#0B1220}
       var pn = planKey(payPlan)==='gym' ? gymTierName() : PLANNAME[payPlan]+' plan';
       $('act-title').textContent = 'Coupon active · '+pn;
       $('act-sub').textContent = 'Full access to '+pn+' until '+untilTxt(l)+'.'+(planKey(payPlan)==='gym' && gymTier()!=='elite' ? ' Need more members or the gym website? Pick a bigger Gym plan below.' : '');
-      $('act-up').hidden = !(planKey(payPlan)==='gym' && gymTier()!=='elite' && !payWant);
+      var isG = planKey(payPlan)==='gym';
+      $('act-up').hidden = !!payWant || (isG ? gymTier()==='elite' : false);
+      $('act-up').textContent = isG ? 'Upgrade · see bigger Gym plans' : (payPlan==='pro' ? 'See other fitness plans' : 'Upgrade · see bigger plans');
       $('act-go').textContent = planKey(payPlan)==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
       if(payWant && planKey(payWant)!==planKey(payPlan) && PLANNAME[planKey(payWant)]){
         /* came here for another plan (e.g. from Gym Manager): each plan gives access only to itself */
@@ -10364,9 +10380,17 @@ html.dk .ysh{background:#0B1220}
   }
   $('done-go').addEventListener('click',afterPay);
   $('act-up').addEventListener('click',function(){
-    var nx = gymTier()==='pro' ? 'gyme' : 'gymp';
-    paySetMode('buy'); payScope('gym'); setPlan(nx);
-    var n = $('pay-note'); n.textContent = 'Your '+gymTierName()+' plan on this phone will be replaced by the plan you pick. Your members and data stay as they are.'; n.hidden = false; window.scrollTo(0,0);
+    var n = $('pay-note');
+    if(licPlan()==='gym'){
+      var nx = gymTier()==='pro' ? 'gyme' : 'gymp';
+      paySetMode('buy'); payScope('gym'); setPlan(nx);
+      n.textContent = 'Your '+gymTierName()+' plan on this phone will be replaced by the plan you pick. Your members and data stay as they are.';
+    } else {
+      var cp = licPlan(), fx = cp==='ind' ? 'pro' : cp==='fam' ? 'pro' : 'fam';
+      paySetMode('buy'); payScope('fit'); setPlan(fx);
+      n.textContent = 'Your '+PLANNAME[cp]+' plan on this phone will be replaced by the plan you pick. Pay online or use a coupon. Your saved plan and data stay as they are.';
+    }
+    n.hidden = false; window.scrollTo(0,0);
   });
   $('act-go').addEventListener('click',function(){
     /* came for a different plan: each plan is bought on its own, so show that plan to buy */
@@ -11199,7 +11223,7 @@ html.dk .ysh{background:#0B1220}
     }
     if(a==='ginfo'){ gInfoPop(true); return; }
     if(a==='ginfo-x'){ gInfoPop(false); return; }
-    if(a==='pin-eye'){ var pi = $('gl-pin'); if(pi){ var show = pi.type==='password'; pi.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed',show); b.setAttribute('aria-label',show?'Hide PIN':'Show PIN'); b.classList.toggle('on',show); } return; }
+    if(a==='pin-eye'){ var pi = $('gl-pin'); if(pi){ var shw = pi.type==='password'; pi.type = shw ? 'text' : 'password'; b.setAttribute('aria-pressed',shw); b.setAttribute('aria-label',shw?'Hide PIN':'Show PIN'); b.classList.toggle('on',shw); } return; }
     if(a==='cctv'){ gCamPop(true); return; }
     if(a==='cctv-x'){ gCamPop(false); return; }
     if(a.indexOf('cam-')===0 && gCamClick(a,b)) return;
@@ -11208,7 +11232,7 @@ html.dk .ysh{background:#0B1220}
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;
     if(a==='drawer'){ gDrawer(); return; }
     if(a==='lock'){ gLockNow(); return; }
-    if(a==='logout'){ var dw0 = $('gdw'); if(dw0 && dw0.classList.contains('open')) gDrawer(false); gLockNow(); toast('Logged out. Enter your PIN to open Gym Manager again.'); return; }
+    if(a==='logout'){ var dw0 = $('gdw'); if(dw0 && dw0.classList.contains('open')) gDrawer(false); gLockNow(); if(typeof kLogout==='function') kLogout('gym'); toast('Logged out. Enter your coupon code to log in again. Your gym data is safe on this device.'); return; }
     if(a==='x-upgrade'){ show('s-pay'); var up = $('act-up'); if(up && !up.hidden) up.click(); return; }
     if(a==='edit-gym'){ gS.view = 'setup'; gS.tmp = {logo:G.gym.logo||'',bg:G.gym.bg||'',mode:'edit'}; gRender(); window.scrollTo(0,0); return; }
     if(a==='tab'){ var dw = $('gdw'), fromDw = dw && dw.classList.contains('open'); gS.tab = b.getAttribute('data-t'); gS.q = ''; gS.n = 50; gS.ov = null; var go = function(){ gRender(); window.scrollTo(0,0); }; if(fromDw){ gDrawer(false); setTimeout(go,180); } else go(); return; }
@@ -12890,7 +12914,7 @@ html.dk .ysh{background:#0B1220}
     var rest = items.filter(function(x){ return !used[x[0]]; }); if(rest.length) h += '<div class="zgrp"><h4>Other</h4>'+rest.map(btn).join('')+'</div>';
     var tn = typeof gymTierName==='function' ? gymTierName() : 'Gym', mx = gMax();
     h += '<div class="zgrp"><h4>Account</h4><div class="gplanc"><div><b>'+esc(tn)+'</b><small>'+G.members.length.toLocaleString('en-IN')+(mx<100000?' of '+mx.toLocaleString('en-IN'):'')+' members'+(typeof gymHasWebsite==='function' && gymHasWebsite()?' · gym website included':'')+'</small></div>'+(tn!=='Gym Elite'?'<button type="button" class="gbtn ghost" data-g="x-upgrade">Upgrade</button>':'')+'</div>'+
-      '<button type="button" class="gmk2 glogout" data-g="logout"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span><b>Log out</b><small>Your gym data stays on this device. Open again with your PIN.</small></span><i>›</i></button></div>';
+      '<button type="button" class="gmk2 glogout" data-g="logout"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span><b>Log out</b><small>Logs out this device. Log in again with your coupon code. Your gym data stays saved.</small></span><i>›</i></button></div>';
     return h;
   }
   function zHomeHtml(){

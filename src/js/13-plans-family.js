@@ -76,9 +76,17 @@
   }
   $('done-go').addEventListener('click',afterPay);
   $('act-up').addEventListener('click',function(){
-    var nx = gymTier()==='pro' ? 'gyme' : 'gymp';
-    paySetMode('buy'); payScope('gym'); setPlan(nx);
-    var n = $('pay-note'); n.textContent = 'Your '+gymTierName()+' plan on this phone will be replaced by the plan you pick. Your members and data stay as they are.'; n.hidden = false; window.scrollTo(0,0);
+    var n = $('pay-note');
+    if(licPlan()==='gym'){
+      var nx = gymTier()==='pro' ? 'gyme' : 'gymp';
+      paySetMode('buy'); payScope('gym'); setPlan(nx);
+      n.textContent = 'Your '+gymTierName()+' plan on this phone will be replaced by the plan you pick. Your members and data stay as they are.';
+    } else {
+      var cp = licPlan(), fx = cp==='ind' ? 'pro' : cp==='fam' ? 'pro' : 'fam';
+      paySetMode('buy'); payScope('fit'); setPlan(fx);
+      n.textContent = 'Your '+PLANNAME[cp]+' plan on this phone will be replaced by the plan you pick. Pay online or use a coupon. Your saved plan and data stay as they are.';
+    }
+    n.hidden = false; window.scrollTo(0,0);
   });
   $('act-go').addEventListener('click',function(){
     /* came for a different plan: each plan is bought on its own, so show that plan to buy */

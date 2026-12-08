@@ -33,8 +33,8 @@
     sensorStop(); lsDel(); try{ localStorage.removeItem('kdn.gym.v1'); }catch(e){} if(typeof hClearAll==='function') hClearAll(); if(typeof pClearAll==='function') pClearAll(); S = null; curR = null; viewDow = null; userKg = null; figG = null; D = null; f.reset(); amtGoal = null; tKey = null;
     $('home').innerHTML = '';
     syncAuth(); renderWelcome(); renderLibrary(); setFoodDiet('veg');
-    go('home');
-    toast('Logged out. Your saved details were removed from this device.');
+    if(typeof kLogout==='function') kLogout('fit'); else go('home');
+    toast('Logged out. Enter your coupon code to log in again.');
   });
   var toastT = null;
   function toast(msg){

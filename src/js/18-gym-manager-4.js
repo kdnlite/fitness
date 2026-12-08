@@ -75,7 +75,7 @@
     var rest = items.filter(function(x){ return !used[x[0]]; }); if(rest.length) h += '<div class="zgrp"><h4>Other</h4>'+rest.map(btn).join('')+'</div>';
     var tn = typeof gymTierName==='function' ? gymTierName() : 'Gym', mx = gMax();
     h += '<div class="zgrp"><h4>Account</h4><div class="gplanc"><div><b>'+esc(tn)+'</b><small>'+G.members.length.toLocaleString('en-IN')+(mx<100000?' of '+mx.toLocaleString('en-IN'):'')+' members'+(typeof gymHasWebsite==='function' && gymHasWebsite()?' · gym website included':'')+'</small></div>'+(tn!=='Gym Elite'?'<button type="button" class="gbtn ghost" data-g="x-upgrade">Upgrade</button>':'')+'</div>'+
-      '<button type="button" class="gmk2 glogout" data-g="logout"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span><b>Log out</b><small>Your gym data stays on this device. Open again with your PIN.</small></span><i>›</i></button></div>';
+      '<button type="button" class="gmk2 glogout" data-g="logout"><span class="gmk"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></span><span><b>Log out</b><small>Logs out this device. Log in again with your coupon code. Your gym data stays saved.</small></span><i>›</i></button></div>';
     return h;
   }
   function zHomeHtml(){

@@ -31,6 +31,12 @@
   function licSetPlan(p,l){ var c = lic(); if(!l.plan) l.plan = p; if(!c || c.end<l.end){ licSet(l); licMem = l; } }
   function licSwitch(p){ var l = lic(); if(!l || !PLANNAME[p]) return; l.plan = p; licSet(l); licMem = l; kWasOn = null; tickLic(); }
   function openPlans(){ show('s-pay'); }
+  /* Log out = this device forgets the plan. It stays logged out until a coupon (or payment) is entered again. Saved data is kept. */
+  function kLogout(scope){
+    try{ localStorage.removeItem(LICKEY); }catch(e){} licMem = null;
+    payWant = scope==='gym' ? 'gym' : ''; payNoteTxt = 'You are logged out. Enter your coupon code or pick a plan to log in again.';
+    kWasOn = null; tickLic(); show('s-pay');
+  }
   function two(n){ return n<10 ? '0'+n : ''+n; }
   function cdParts(ms){
     var s = Math.max(0,Math.floor(ms/1000));
@@ -71,7 +77,9 @@
       var pn = planKey(payPlan)==='gym' ? gymTierName() : PLANNAME[payPlan]+' plan';
       $('act-title').textContent = 'Coupon active · '+pn;
       $('act-sub').textContent = 'Full access to '+pn+' until '+untilTxt(l)+'.'+(planKey(payPlan)==='gym' && gymTier()!=='elite' ? ' Need more members or the gym website? Pick a bigger Gym plan below.' : '');
-      $('act-up').hidden = !(planKey(payPlan)==='gym' && gymTier()!=='elite' && !payWant);
+      var isG = planKey(payPlan)==='gym';
+      $('act-up').hidden = !!payWant || (isG ? gymTier()==='elite' : false);
+      $('act-up').textContent = isG ? 'Upgrade · see bigger Gym plans' : (payPlan==='pro' ? 'See other fitness plans' : 'Upgrade · see bigger plans');
       $('act-go').textContent = planKey(payPlan)==='gym' ? 'Open Gym Manager' : payPlan==='fam' ? 'Open my family plan' : 'Open my plan';
       if(payWant && planKey(payWant)!==planKey(payPlan) && PLANNAME[planKey(payWant)]){
         /* came here for another plan (e.g. from Gym Manager): each plan gives access only to itself */

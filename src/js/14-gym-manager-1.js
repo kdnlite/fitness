@@ -692,7 +692,7 @@
     }
     if(a==='ginfo'){ gInfoPop(true); return; }
     if(a==='ginfo-x'){ gInfoPop(false); return; }
-    if(a==='pin-eye'){ var pi = $('gl-pin'); if(pi){ var show = pi.type==='password'; pi.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed',show); b.setAttribute('aria-label',show?'Hide PIN':'Show PIN'); b.classList.toggle('on',show); } return; }
+    if(a==='pin-eye'){ var pi = $('gl-pin'); if(pi){ var shw = pi.type==='password'; pi.type = shw ? 'text' : 'password'; b.setAttribute('aria-pressed',shw); b.setAttribute('aria-label',shw?'Hide PIN':'Show PIN'); b.classList.toggle('on',shw); } return; }
     if(a==='cctv'){ gCamPop(true); return; }
     if(a==='cctv-x'){ gCamPop(false); return; }
     if(a.indexOf('cam-')===0 && gCamClick(a,b)) return;
@@ -701,7 +701,7 @@
     if(a.indexOf('b-')===0 && gBillAct(a,b)) return;
     if(a==='drawer'){ gDrawer(); return; }
     if(a==='lock'){ gLockNow(); return; }
-    if(a==='logout'){ var dw0 = $('gdw'); if(dw0 && dw0.classList.contains('open')) gDrawer(false); gLockNow(); toast('Logged out. Enter your PIN to open Gym Manager again.'); return; }
+    if(a==='logout'){ var dw0 = $('gdw'); if(dw0 && dw0.classList.contains('open')) gDrawer(false); gLockNow(); if(typeof kLogout==='function') kLogout('gym'); toast('Logged out. Enter your coupon code to log in again. Your gym data is safe on this device.'); return; }
     if(a==='x-upgrade'){ show('s-pay'); var up = $('act-up'); if(up && !up.hidden) up.click(); return; }
     if(a==='edit-gym'){ gS.view = 'setup'; gS.tmp = {logo:G.gym.logo||'',bg:G.gym.bg||'',mode:'edit'}; gRender(); window.scrollTo(0,0); return; }
     if(a==='tab'){ var dw = $('gdw'), fromDw = dw && dw.classList.contains('open'); gS.tab = b.getAttribute('data-t'); gS.q = ''; gS.n = 50; gS.ov = null; var go = function(){ gRender(); window.scrollTo(0,0); }; if(fromDw){ gDrawer(false); setTimeout(go,180); } else go(); return; }
