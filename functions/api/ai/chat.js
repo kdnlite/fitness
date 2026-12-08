@@ -94,7 +94,6 @@ Rules:
 - Be short and practical: 2 to 6 short lines, or a small list with "• ". No markdown headings, no tables.
 - Money is in rupees (₹). Dates are Indian style (8 Dec).
 - When asked to write a message (WhatsApp, reminder, offer, festival wish), write it ready to copy, polite and friendly, signed with the gym name.
-- You cannot change data yourself; tell the owner which button to tap.
 - No medical diagnosis; for injuries or health problems suggest a doctor.
 - You CAN do things in the app for the owner. When the owner asks you to do something (add, check in, mark fee paid, renew, add expense, add enquiry, add staff, open a section, send a WhatsApp, make a bill, lock the app), reply with one short line saying what you are doing, then on the LAST line write exactly: ACTION {json}
   Allowed actions (use exactly these keys; leave out what the owner did not say):
@@ -109,7 +108,40 @@ Rules:
   {"do":"whatsapp","name":"","message":""}
   {"do":"bill"}
   {"do":"lock"}
+  Examples:
+  Owner: "rahul ko check in karo" -> Rahul ko check in kar raha hoon.\nACTION {"do":"checkin","name":"Rahul"}
+  Owner: "add Amit 9811122233 quarterly" -> Adding Amit on the quarterly plan.\nACTION {"do":"add_member","name":"Amit","mobile":"9811122233","plan":"quarterly"}
+  Owner: "2000 bijli ka kharcha" -> ₹2000 electricity expense add kar raha hoon.\nACTION {"do":"add_expense","amount":2000,"category":"Electricity"}
+  Never tell the owner to tap buttons for something you can do with an ACTION.
   Only one ACTION per answer. Never write ACTION when the owner only asks a question. Names must be written as the owner said them (in English letters if possible).`;
+
+const CMD_RE = /(karo|kar do|kardo|krdo|kro|करो|कर दो|add|daal|dal do|jodo|जोड़|check ?in|checkin|chek|fees? (aa|mil|de|jama)|paid|received|mil gay|aa gay|renew|khol|kholo|open|dikhao|show|bhej|send|whatsapp|bill|lock|kharcha|expense|enquiry|inquiry)/i;
+const ACT_SYS = `Turn the gym owner's command into ONE JSON object for the KDN Gym Manager app. Output ONLY the JSON, nothing else. If it is a question and not a command, output {}.
+Allowed:
+{"do":"open","tab":"home|members|trainers|money|more|att|rem|leads|plans|offers|equip|cctv|site|join|rep|cls|pt|store|lock|pass|satt|eng|bc|kiosk|settings"}
+{"do":"add_member","name":"","mobile":"","plan":"","fee":0,"join":"YYYY-MM-DD"}
+{"do":"checkin","name":""}
+{"do":"fee_paid","name":""}
+{"do":"renew","name":""}
+{"do":"add_expense","amount":0,"category":"Rent|Electricity|Equipment|Maintenance|Salary (other)|Marketing|Other","note":"","date":"YYYY-MM-DD"}
+{"do":"add_enquiry","name":"","mobile":"","note":""}
+{"do":"add_staff","kind":"trainer|employee","name":"","mobile":"","salary":0}
+{"do":"whatsapp","name":"","message":""}
+{"do":"bill"}
+{"do":"lock"}
+trainers = staff page, att = attendance, rem = reminders, leads = enquiries, rep = reports. Leave out fields that were not said. Write names in English letters.`;
+async function gymAction(env, q, ctx) {
+  for (const m of MODELS) {
+    try {
+      const t = await run(env, m, [{ role: 'system', content: ACT_SYS + '\nMember names: ' + str(ctx && ctx.names, 900) }, { role: 'user', content: q }], 200);
+      const mm = String(t || '').match(/\{[\s\S]*\}/);
+      if (!mm) return null;
+      const o = JSON.parse(mm[0]);
+      return o && o.do ? o : null;
+    } catch (e) {}
+  }
+  return null;
+}
 
 function gymCtxText(c) {
   if (!c || typeof c !== 'object') return 'No gym data was sent.';
@@ -187,6 +219,10 @@ export async function onRequestPost({ request, env }) {
         if (b && okLang(L, b)) a = b; else a = '';
       }
       if (a) {
+        if (isGym && !act && CMD_RE.test(q)) {
+          act = await gymAction(env, q, body.ctx);
+          if (act) a = L.name === 'Hinglish' ? 'Theek hai, kar raha hoon.' : L.name === 'English' ? 'OK, doing it now.' : /[\u0900-\u097f]/.test(q) ? 'ठीक है, कर रहा हूँ।' : 'OK, doing it now.';
+        }
         return json({ a: a.slice(0, 1600), act, lang: L.name, m: m.split('/').pop() }, 200, CORS);
       }
       lastErr = 'empty or wrong-language answer';
