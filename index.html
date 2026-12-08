@@ -5142,6 +5142,17 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   body.gymmode .ghome .gsec-qa .gqa button:hover{transform:translateY(-2px)}
   body.gymmode .ghome .gsec-qa .gqa small{font-size:1.02rem}
 }
+/* desktop: task bar at the bottom as a solid footer (nothing shows under it) */
+@media (min-width:1024px){
+  body.gymmode .gnav{top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;width:auto!important;
+    display:flex!important;flex-direction:row;justify-content:center;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;border-radius:0!important;
+    border:0!important;border-top:1px solid color-mix(in srgb,var(--gold) 28%,var(--gline))!important;
+    background:var(--gbg0)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 -14px 30px -18px rgba(0,0,0,.7)!important}
+  body.gymmode .gnav::before{display:none}
+  body.gymmode .gnav-ind{display:none!important}
+  body.gymmode .gnav button{flex:0 0 auto;min-width:150px;justify-content:center;min-height:52px;padding:0 22px;gap:10px}
+  body.gymmode .gdash{padding:0 28px 110px!important}
+}
 /* ===== Yoga page ===== */
 .ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
 .ycard{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface,#fff);cursor:pointer;
