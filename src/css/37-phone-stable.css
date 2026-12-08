@@ -130,3 +130,4 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   .gai-h .gai-tt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gai-show{padding:8px 11px}
 }
+.gai>.gai-h{margin-bottom:12px}

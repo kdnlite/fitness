@@ -233,7 +233,6 @@
     var risk = typeof zRisk==='function' ? zRisk().length : 0;
     if(risk) rows.push(row('rep','M4 20V10M10 20V4M16 20v-7',risk+' may stop coming','No visit in 10 or more days'));
     if(G.gym.code && G.joinN) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4',G.joinN+' join request'+(G.joinN===1?'':'s'),'People who used your gym code'));
-    else if(!G.gym.code) rows.push(row('join','M4 7h16v10H4zM8 11h2M12 11h4','Get your gym code','Members join your gym with one code'));
     if(G.gym.code && !G.gym.site && typeof gymHasWebsite==='function' && gymHasWebsite()) rows.push(row('site','M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18','Get your gym website','kdnfitness.com/yourgym with plans and photos'));
     if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) rows.push(row('backup','M12 4v11M7 11l5 5 5-5M5 20h14','Back up your data',G.lastBackup?'Last backup '+gDiff(gToday(),gD(G.lastBackup))+' days ago':'No backup saved yet'));
     if(typeof jLoad==='function' && G.gym.code) jLoad(false);

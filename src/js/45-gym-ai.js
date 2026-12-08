@@ -54,8 +54,7 @@
     var h = '<div class="gsec gsec-ai"><div class="gai" id="gai">';
     h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Speak or type · your gym assistant</small></div>';
     h += '<button type="button" class="gai-show" data-gai="show">'+(n?'Show chat <em>'+Math.ceil(n/2)+'</em>':'Show chat')+'</button></div>';
-    h += '<p class="gai-hi">Ask anything, or tell me what to do: “add member Rahul monthly”, “check in Priya”, “Amit ki fees aa gayi”, “₹2000 bijli ka kharcha”.</p>';
-    h += gAiChips(hi)+gAiForm('gai-in');
+    h += gAiForm('gai-in');
     return h+'</div></div>';
   }
   function gAiChips(hi){ return '<div class="gai-chips">'+GAI_CHIPS.map(function(c){ var q = hi?c[1]:c[0]; return '<button type="button" data-gai="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>'; }).join('')+'</div>'; }
