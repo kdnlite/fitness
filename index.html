@@ -5153,6 +5153,45 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   body.gymmode .gnav button{flex:0 0 auto;min-width:150px;justify-content:center;min-height:52px;padding:0 22px;gap:10px}
   body.gymmode .gdash{padding:0 28px 110px!important}
 }
+/* ===== desktop polish v3 ===== */
+.gai-dchips{display:none}
+@media (min-width:1024px){
+  /* banner: slimmer, name + gold tagline, info as neat chips */
+  body.gymmode .gtop.hasbg.v2{grid-template-columns:minmax(320px,.85fr) minmax(0,1.6fr);border-radius:26px;overflow:hidden}
+  body.gymmode .gtop.v2 .gcov{min-height:0;padding:12px}
+  body.gymmode .gtop.v2 .gcov img{max-height:230px;border-radius:18px}
+  body.gymmode .gtop.hasbg.v2 .gtin{padding:18px 22px;gap:10px}
+  body.gymmode .gtop.v2 .gl-logo.sm{width:72px;height:72px}
+  body.gymmode .gtop .gbrand p.gtag{display:block;margin:2px 0 0;color:var(--gold);font-weight:700;letter-spacing:.06em;font-size:.95rem}
+  body.gymmode .gtop .gbrand p.gadr,body.gymmode .gtop .gbrand p.gph{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 0 0;padding:6px 12px;border-radius:999px;
+    border:1px solid color-mix(in srgb,var(--gold) 25%,var(--gline));background:color-mix(in srgb,var(--gold) 6%,transparent);font-size:.82rem;color:var(--gsoft,var(--gtext))}
+  body.gymmode .gtop .gbrand p.gph{color:var(--gold)}
+  /* greeting card a touch richer */
+  body.gymmode .ghome>.ghero{border-radius:24px;box-shadow:0 6px 0 color-mix(in srgb,var(--gold) 40%,#000 30%),0 20px 40px -20px rgba(0,0,0,.7)}
+  /* KDN AI: suggestion chips fill the card on desktop */
+  body.gymmode .ghome .gai-dchips{display:block}
+  body.gymmode .ghome .gai-dchips .gai-chips{flex-wrap:wrap;overflow:visible;padding:0}
+  body.gymmode .ghome .gai-dchips .gai-chips button{font-size:.85rem;padding:9px 14px}
+  body.gymmode .ghome .gai-dchips .gai-chips button:hover{background:color-mix(in srgb,var(--gold) 14%,var(--gbg0));transform:translateY(-1px)}
+  /* section titles with a small gold rule */
+  body.gymmode .ghome h3{display:flex;align-items:center;gap:10px;color:var(--gsoft,var(--gmute))}
+  body.gymmode .ghome h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 35%,transparent),transparent)}
+  /* stat tiles: bigger numbers, label spacing */
+  body.gymmode .ghome .gstats .gst{padding:16px 8px 14px}
+  body.gymmode .ghome .gstats .gst span{letter-spacing:.16em}
+  /* footer buttons: smooth hover */
+  body.gymmode .gnav button:hover:not(.on){background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gtext)}
+}
+@media (min-width:1024px){
+  body.gymmode .ghome>.gsec-ai{grid-row:2/4}
+  body.gymmode .ghome>.gsec-td{grid-column:8/13;grid-row:3}
+  body.gymmode .ghome>.gsec-td .gtdl{grid-template-columns:1fr}
+}
+@media (min-width:1024px){
+  body.gymmode .ghome{gap:18px;padding-top:18px}
+  body.gymmode .gtop.v2 .gcov img{max-height:205px}
+  body.gymmode .gtop.hasbg.v2{margin-top:16px}
+}
 /* ===== Yoga page ===== */
 .ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:12px}
 .ycard{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface,#fff);cursor:pointer;
@@ -16989,7 +17028,7 @@ html.dk #s-result .btn:not(.ghost):active{transform:translateY(3px);box-shadow:0
     var h = '<div class="gsec gsec-ai"><div class="gai" id="gai">';
     h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Speak or type · your gym assistant</small></div>';
     h += '<button type="button" class="gai-show" data-gai="show">'+(n?'Show chat <em>'+Math.ceil(n/2)+'</em>':'Show chat')+'</button></div>';
-    h += gAiForm('gai-in');
+    h += '<div class="gai-dchips">'+gAiChips(hi)+'</div>'+gAiForm('gai-in');
     setTimeout(gTopH,0); setTimeout(gTopH,450);
     return h+'</div></div>';
   }

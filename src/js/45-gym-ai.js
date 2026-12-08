@@ -54,7 +54,7 @@
     var h = '<div class="gsec gsec-ai"><div class="gai" id="gai">';
     h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Speak or type · your gym assistant</small></div>';
     h += '<button type="button" class="gai-show" data-gai="show">'+(n?'Show chat <em>'+Math.ceil(n/2)+'</em>':'Show chat')+'</button></div>';
-    h += gAiForm('gai-in');
+    h += '<div class="gai-dchips">'+gAiChips(hi)+'</div>'+gAiForm('gai-in');
     setTimeout(gTopH,0); setTimeout(gTopH,450);
     return h+'</div></div>';
   }
