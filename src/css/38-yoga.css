@@ -87,3 +87,32 @@ html.dk .golinks b{color:#F2F4F8}
 html.dk .golinks small{color:#A9B3C7}
 html.dk.gk .golinks button{background:linear-gradient(180deg,#1A1A1A,#121212)}
 .golinks button:active{transform:translateY(2px)}
+
+/* ===== Track page: premium look (dark themes) ===== */
+html.dk #s-result .planhero{position:relative;overflow:hidden;border:1px solid rgba(233,207,156,.22);
+  background:radial-gradient(120% 70% at 100% 0%,rgba(233,207,156,.16),transparent 55%),radial-gradient(90% 60% at 0% 100%,rgba(88,120,190,.18),transparent 60%),linear-gradient(160deg,#22304F,#141C30 70%);
+  box-shadow:0 8px 0 rgba(233,207,156,.18),0 24px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+html.dk #s-result .planhero .ph-t small{color:#E9CF9C;letter-spacing:.14em}
+html.dk #s-result .planhero h2{background:linear-gradient(180deg,#FFFFFF,#D9DEEA);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.dk #s-result .ph-art{box-shadow:0 0 0 2px rgba(233,207,156,.7),0 0 26px rgba(233,207,156,.25),0 10px 20px rgba(0,0,0,.45)}
+/* stat tiles */
+html.dk #stats.stats{gap:12px}
+html.dk #stats .stat{position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(233,207,156,.16);
+  background:linear-gradient(180deg,#1B2640,#121A2C);box-shadow:0 5px 0 rgba(233,207,156,.16),0 14px 24px -16px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.07)}
+html.dk #stats .stat::before{content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(233,207,156,.75),transparent)}
+html.dk #stats .stat small{color:#E9CF9C;letter-spacing:.12em}
+html.dk #stats .stat b{color:#F5F6FA;text-shadow:0 2px 10px rgba(233,207,156,.15)}
+html.dk #stats .stat.big{background:linear-gradient(160deg,#F6E3B4,#D8B66A 60%,#B88F3E);border-color:#F3D98F;box-shadow:0 5px 0 #8A6A1A,0 16px 26px -14px rgba(184,143,62,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+html.dk #stats .stat.big::before{display:none}
+html.dk #stats .stat.big small,html.dk #stats .stat.big b,html.dk #stats .stat.big span{color:#1A1405;text-shadow:none}
+#stats .stat:last-child:nth-child(odd){grid-column:1/-1}
+/* notes */
+html.dk #notes .note{border-radius:18px;border:1px solid rgba(233,190,100,.25);border-left-width:4px;background:linear-gradient(180deg,rgba(233,190,100,.12),rgba(233,190,100,.05));box-shadow:0 10px 20px -16px rgba(0,0,0,.7)}
+html.dk #notes .note.ok{border-color:rgba(90,200,150,.3);background:linear-gradient(180deg,rgba(90,200,150,.12),rgba(90,200,150,.04))}
+/* day chips: today is gold and readable */
+html.dk #s-result .dchip{border-radius:16px;background:linear-gradient(180deg,#1B2640,#131C30);box-shadow:0 3px 0 rgba(233,207,156,.18)}
+html.dk #s-result .dchip.on{background:linear-gradient(160deg,#F6E3B4,#D2AE5F);border-color:#F3D98F;box-shadow:0 3px 0 #8A6A1A}
+html.dk #s-result .dchip.on b,html.dk #s-result .dchip.on i{color:#1A1405}
+/* edit plan button */
+html.dk #s-result .btn:not(.ghost){border-radius:16px;background:linear-gradient(160deg,#F6E3B4,#D2AE5F);color:#1A1405;box-shadow:0 5px 0 #8A6A1A,0 14px 24px -12px rgba(184,143,62,.55);border:0}
+html.dk #s-result .btn:not(.ghost):active{transform:translateY(3px);box-shadow:0 2px 0 #8A6A1A}
