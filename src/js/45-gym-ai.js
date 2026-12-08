@@ -55,7 +55,7 @@
     h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Speak or type · your gym assistant</small></div>';
     h += '<button type="button" class="gai-show" data-gai="show">'+(n?'Show chat <em>'+Math.ceil(n/2)+'</em>':'Show chat')+'</button></div>';
     h += gAiForm('gai-in');
-    setTimeout(gTopH,0);
+    setTimeout(gTopH,0); setTimeout(gTopH,450);
     return h+'</div></div>';
   }
   function gAiChips(hi){ return '<div class="gai-chips">'+GAI_CHIPS.map(function(c){ var q = hi?c[1]:c[0]; return '<button type="button" data-gai="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>'; }).join('')+'</div>'; }
@@ -225,5 +225,13 @@
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && GAI.open) gAiPop(false); });
   /* the home page fills the space between the top bar and the bottom bar */
-  function gTopH(){ var t = document.querySelector('#gymroot .gtop'); if(t) document.documentElement.style.setProperty('--gtopH',t.offsetHeight+'px'); }
+  function gTopH(){
+    var R = document.documentElement.style, t = document.querySelector('#gymroot .gtop'); if(t) R.setProperty('--gtopH',t.offsetHeight+'px');
+    /* phones: shrink the home a little when it would not fit on one screen */
+    var h = document.querySelector('#gymroot .ghome'); if(!h || innerWidth>=700){ R.setProperty('--ghz','1'); return; }
+    R.setProperty('--ghz','1');
+    h.style.justifyContent = 'flex-start';
+    var need = h.scrollHeight + 12, z = Math.max(.6, Math.min(1, h.clientHeight/need));
+    h.style.justifyContent = ''; R.setProperty('--ghz',z.toFixed(3));
+  }
   window.addEventListener('resize',function(){ setTimeout(gTopH,60); });
