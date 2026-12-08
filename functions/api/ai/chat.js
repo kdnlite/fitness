@@ -95,7 +95,21 @@ Rules:
 - Money is in rupees (₹). Dates are Indian style (8 Dec).
 - When asked to write a message (WhatsApp, reminder, offer, festival wish), write it ready to copy, polite and friendly, signed with the gym name.
 - You cannot change data yourself; tell the owner which button to tap.
-- No medical diagnosis; for injuries or health problems suggest a doctor.`;
+- No medical diagnosis; for injuries or health problems suggest a doctor.
+- You CAN do things in the app for the owner. When the owner asks you to do something (add, check in, mark fee paid, renew, add expense, add enquiry, add staff, open a section, send a WhatsApp, make a bill, lock the app), reply with one short line saying what you are doing, then on the LAST line write exactly: ACTION {json}
+  Allowed actions (use exactly these keys; leave out what the owner did not say):
+  {"do":"open","tab":"home|members|trainers|money|more|att|rem|leads|plans|offers|equip|cctv|site|join|rep|cls|pt|store|lock|pass|satt|eng|bc|kiosk|settings"}  (trainers = staff, att = attendance/check-in, rem = reminders, leads = enquiries, rep = reports, eng = birthdays, bc = broadcast)
+  {"do":"add_member","name":"","mobile":"","plan":"monthly|quarterly|half-yearly|yearly or a plan name","fee":0,"join":"YYYY-MM-DD"}
+  {"do":"checkin","name":""}
+  {"do":"fee_paid","name":""}
+  {"do":"renew","name":""}
+  {"do":"add_expense","amount":0,"category":"Rent|Electricity|Equipment|Maintenance|Salary (other)|Marketing|Other","note":"","date":"YYYY-MM-DD"}
+  {"do":"add_enquiry","name":"","mobile":"","note":""}
+  {"do":"add_staff","kind":"trainer|employee","name":"","mobile":"","salary":0}
+  {"do":"whatsapp","name":"","message":""}
+  {"do":"bill"}
+  {"do":"lock"}
+  Only one ACTION per answer. Never write ACTION when the owner only asks a question. Names must be written as the owner said them (in English letters if possible).`;
 
 function gymCtxText(c) {
   if (!c || typeof c !== 'object') return 'No gym data was sent.';
@@ -107,7 +121,7 @@ function gymCtxText(c) {
   add('Renewals in the next 7 days', c.soon); add('Birthdays today', c.bday); add('Members not seen for 10+ days', c.risk);
   add('Plans (name, months, ₹)', c.plans); add('Trainers', c.trainers); add('Other staff', c.staff); add('Open enquiries', c.leads);
   add('This month income ₹', c.income); add('This month salaries ₹', c.salaries); add('This month expenses ₹', c.expenses); add('This month profit ₹', c.profit);
-  add('Last month income ₹', c.lastIncome); add('Gym code for members to join', c.code);
+  add('Last month income ₹', c.lastIncome); add('Member names', c.names); add('Gym code for members to join', c.code);
   return lines.length ? lines.join('\n') : 'No gym data was sent.';
 }
 
@@ -155,24 +169,30 @@ export async function onRequestPost({ request, env }) {
   messages.push({ role: 'user', content: q + '\n\n(' + L.rule + ')' });
 
   const tidy = (a) => String(a || '').trim().replace(/\*\*/g, '').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').trim();
-  let lastErr = '', fallback = '';
+  let lastErr = '', fallback = '', fbAct = null;
   for (const m of MODELS) {
     try {
-      let a = tidy(await run(env, m, messages, 600));
+      let a = tidy(await run(env, m, messages, 600)), act = null;
+      if (isGym && a) {
+        const mm = a.match(/ACTION\s*:?\s*(\{[\s\S]*\})\s*$/);
+        if (mm) { try { act = JSON.parse(mm[1]); } catch {} a = a.slice(0, mm.index).trim() || 'OK.'; }
+      }
       if (a && !okLang(L, a)) {
         // wrong language: ask once more to rewrite it in the right one
-        fallback = fallback || a;
+        if (!fallback) { fallback = a; fbAct = act; }
         const b = tidy(await run(env, m, [
           { role: 'system', content: 'You rewrite text. ' + L.rule + ' Keep every number, food and fact the same. Output only the rewritten answer.' },
           { role: 'user', content: a },
         ], 600));
         if (b && okLang(L, b)) a = b; else a = '';
       }
-      if (a) return json({ a: a.slice(0, 1600), lang: L.name, m: m.split('/').pop() }, 200, CORS);
+      if (a) {
+        return json({ a: a.slice(0, 1600), act, lang: L.name, m: m.split('/').pop() }, 200, CORS);
+      }
       lastErr = 'empty or wrong-language answer';
     } catch (e) { lastErr = String((e && e.message) || e).slice(0, 200); }
   }
-  if (fallback) return json({ a: fallback.slice(0, 1600), lang: L.name }, 200, CORS);
+  if (fallback) return json({ a: fallback.slice(0, 1600), act: fbAct, lang: L.name }, 200, CORS);
   return json({ error: 'AI is busy, try again.', detail: lastErr }, 502, CORS);
 }
 
