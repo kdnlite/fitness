@@ -55,6 +55,7 @@
     h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Speak or type · your gym assistant</small></div>';
     h += '<button type="button" class="gai-show" data-gai="show">'+(n?'Show chat <em>'+Math.ceil(n/2)+'</em>':'Show chat')+'</button></div>';
     h += gAiForm('gai-in');
+    setTimeout(gTopH,0);
     return h+'</div></div>';
   }
   function gAiChips(hi){ return '<div class="gai-chips">'+GAI_CHIPS.map(function(c){ var q = hi?c[1]:c[0]; return '<button type="button" data-gai="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>'; }).join('')+'</div>'; }
@@ -223,3 +224,6 @@
     e.preventDefault(); var i = f.querySelector('input'); var q = i.value; i.value = ''; gAiAsk(q);
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && GAI.open) gAiPop(false); });
+  /* the home page fills the space between the top bar and the bottom bar */
+  function gTopH(){ var t = document.querySelector('#gymroot .gtop'); if(t) document.documentElement.style.setProperty('--gtopH',t.offsetHeight+'px'); }
+  window.addEventListener('resize',function(){ setTimeout(gTopH,60); });

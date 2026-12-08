@@ -5033,6 +5033,18 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   .gai-show{padding:8px 11px}
 }
 .gai>.gai-h{margin-bottom:12px}
+
+/* phone gym header: taller, name + small tagline only (no address); content spread down to the bottom bar */
+.gtop .gbrand p.gtag{display:none}
+@media (max-width:699px){
+  body.gymmode .gtop .gtin{padding-top:calc(env(safe-area-inset-top,0px) + 22px)!important;padding-bottom:22px!important;align-items:center}
+  body.gymmode .gtop .gbrand p.gadr,body.gymmode .gtop .gbrand p.gph{display:none!important}
+  body.gymmode .gtop .gbrand p.gtag{display:block;margin:3px 0 0;font-size:.82rem;line-height:1.3;color:var(--gold);opacity:.9;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.gymmode .gtop .gbrand h1{font-size:1.5rem}
+  body.gymmode .ghome{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding-top:18px;box-sizing:border-box;
+    min-height:calc(100dvh - var(--gtopH,130px) - 96px - env(safe-area-inset-bottom,0px))}
+  body.gymmode .ghome>*{margin-top:0!important;margin-bottom:0!important}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -10889,7 +10901,7 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='more') return ['home','members','trainers','employees','money','bills'].indexOf(k)<0; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
-    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>':'<div class="gshade"></div>')+'<div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.address?'<p>'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
+    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>':'<div class="gshade"></div>')+'<div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
     h += '<nav class="gnav" aria-label="Gym sections"><i class="gnav-ind" aria-hidden="true"></i>'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
@@ -16711,6 +16723,7 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
     h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Speak or type · your gym assistant</small></div>';
     h += '<button type="button" class="gai-show" data-gai="show">'+(n?'Show chat <em>'+Math.ceil(n/2)+'</em>':'Show chat')+'</button></div>';
     h += gAiForm('gai-in');
+    setTimeout(gTopH,0);
     return h+'</div></div>';
   }
   function gAiChips(hi){ return '<div class="gai-chips">'+GAI_CHIPS.map(function(c){ var q = hi?c[1]:c[0]; return '<button type="button" data-gai="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>'; }).join('')+'</div>'; }
@@ -16879,6 +16892,9 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
     e.preventDefault(); var i = f.querySelector('input'); var q = i.value; i.value = ''; gAiAsk(q);
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && GAI.open) gAiPop(false); });
+  /* the home page fills the space between the top bar and the bottom bar */
+  function gTopH(){ var t = document.querySelector('#gymroot .gtop'); if(t) document.documentElement.style.setProperty('--gtopH',t.offsetHeight+'px'); }
+  window.addEventListener('resize',function(){ setTimeout(gTopH,60); });
   /* ==== KDN NATIVE APP START ====
      Runs only inside the Android app (Capacitor). On the website NATIVE is false and nothing here runs. */
   var NP = NATIVE ? (window.Capacitor.Plugins || {}) : {};
