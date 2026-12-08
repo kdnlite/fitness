@@ -327,6 +327,7 @@
     h += '<label class="gl" for="gs-name">Gym name</label><input class="gin" id="gs-name" maxlength="50" placeholder="For example, Iron House Fitness" value="'+esc(g.name||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-addr">Address</label><textarea class="gin" id="gs-addr" rows="3" maxlength="200" placeholder="Street, area, city">'+esc(g.address||'')+'</textarea>';
     h += '<label class="gl" for="gs-phone">Gym phone number</label><input class="gin" id="gs-phone" type="tel" inputmode="numeric" maxlength="18" placeholder="10-digit number" value="'+esc(g.phone||'')+'" autocomplete="off">';
+    h += '<label class="gl" for="gs-email">Email <small>(optional)</small></label><input class="gin" id="gs-email" type="email" inputmode="email" maxlength="60" placeholder="gym@example.com" value="'+esc(g.email||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-tag">Tagline <small>(optional, shown under the name)</small></label><input class="gin" id="gs-tag" maxlength="32" placeholder="Unisex gym and fitness" value="'+esc(g.tag||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-hours">Opening hours <small>(optional)</small></label><input class="gin" id="gs-hours" maxlength="80" placeholder="Mon to Sat 5 AM to 10 PM, Sun 6 AM to 12 PM" value="'+esc(g.hours||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-about">About the gym <small>(optional, for visitors)</small></label><textarea class="gin" id="gs-about" rows="3" maxlength="300" placeholder="Facilities, trainers, parking, AC, steam room…">'+esc(g.about||'')+'</textarea>';
@@ -438,7 +439,7 @@
   function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='more') return ['home','members','trainers','employees','money','bills'].indexOf(k)<0; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
-    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>':'<div class="gshade"></div>')+'<div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
+    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>':'<div class="gshade"></div>')+'<div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div>'+gHdInfo(g)+'<div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
     h += '<nav class="gnav" aria-label="Gym sections"><i class="gnav-ind" aria-hidden="true"></i>'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
@@ -447,6 +448,13 @@
     return h;
   }
   /* Side menu: every section in one place, opened from the menu button */
+  /* phone header corners: phone + email on the left, address on the right */
+  function gHdInfo(g){
+    var ic = function(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'; };
+    var L = (g.phone?'<span>'+ic('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+esc(g.phone)+'</span>':'')+(g.email?'<span>'+ic('M3 6h18v12H3zM3 7l9 6 9-6')+esc(g.email)+'</span>':'');
+    var R = g.address ? '<span>'+ic('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5')+esc(g.address)+'</span>' : '';
+    return (L?'<div class="ghi l">'+L+'</div>':'')+(R?'<div class="ghi r">'+R+'</div>':'');
+  }
   function gDrawerHtml(){
     var g = G.gym, n = gRemCount(), on = function(t){ return gS.tab===t ? ' on' : ''; };
     var it = function(t,l,d,badge){ return '<button type="button" class="gdw-i'+on(t)+'" data-g="tab" data-t="'+t+'"><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg><span>'+l+'</span>'+(badge?'<em>'+badge+'</em>':'')+'</button>'; };
@@ -667,14 +675,14 @@
     var camV = camsV.length ? camsV[0].u : '';
     if(err){ var el = $('gs-err'); el.textContent = err; el.hidden = false; return; }
     if(edit){
-      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV; G.gym.tag = gsV('gs-tag'); G.gym.hours = gsV('gs-hours'); G.gym.about = gsV('gs-about'); try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
+      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV; G.gym.tag = gsV('gs-tag'); G.gym.email = gsV('gs-email'); G.gym.hours = gsV('gs-hours'); G.gym.about = gsV('gs-about'); try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
       if(p1){ gHash(p1,G.gym.salt,false,function(h){ G.gym.hash = h; gSave(); gS.view = 'dash'; gRender(); toast('Saved. Your PIN was changed.'); }); return; }
       gSave(); gS.view = 'dash'; gRender(); toast('Saved.'); return;
     }
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash(p1,salt,false,function(h){
       try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
-      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,tag:gsV('gs-tag'),hours:gsV('gs-hours'),about:gsV('gs-about'),salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
+      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,tag:gsV('gs-tag'),email:gsV('gs-email'),hours:gsV('gs-hours'),about:gsV('gs-about'),salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
       gMig(); gSave(); gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.tmp = {}; gRender(); window.scrollTo(0,0); toast('Gym saved. Enter your PIN to log in.');
     });
   }

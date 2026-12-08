@@ -169,3 +169,17 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
     justify-content:space-evenly!important;gap:10px!important;padding-top:10px!important;padding-bottom:6px}
   body.gymmode .gdash:has(.ghome){padding-bottom:0}
 }
+/* header corner info (phones only) */
+.gtop .ghi{display:none}
+@media (max-width:699px){
+  body.gymmode .gtop .gtin{position:relative}
+  body.gymmode .gtop .ghi{display:flex;flex-direction:column;gap:3px;position:absolute;bottom:14px;max-width:31%;z-index:2;
+    font:500 .66rem/1.25 var(--font-body);letter-spacing:.01em;color:var(--gsoft,rgba(255,255,255,.72));-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  body.gymmode .gtop .ghi.l{left:14px;align-items:flex-start;text-align:left}
+  body.gymmode .gtop .ghi.r{right:14px;align-items:flex-end;text-align:right}
+  body.gymmode .gtop .ghi span{display:flex;align-items:flex-start;gap:4px;max-width:100%;overflow:hidden}
+  body.gymmode .gtop .ghi.r span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  body.gymmode .gtop .ghi.r span svg{display:inline-block;vertical-align:-1px;margin:0 3px 0 0}
+  body.gymmode .gtop .ghi.l span{white-space:nowrap;text-overflow:ellipsis}
+  body.gymmode .gtop .ghi svg{flex:none;width:10px;height:10px;margin-top:1px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
