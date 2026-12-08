@@ -1,0 +1,32 @@
+/* ===== Inputs: neutral, never blue. Dark theme = bright text on charcoal, light theme = dark text on white ===== */
+input,select,textarea{caret-color:currentColor;-webkit-tap-highlight-color:transparent}
+:where(html:not(.dk)) :where(input,select,textarea){color:#14161A}
+:where(html:not(.dk)) :where(input,textarea)::placeholder{color:#8A8F99}
+html.dk input,html.dk select,html.dk textarea,
+html.dk input[type=text],html.dk input[type=number],html.dk input[type=date],html.dk input[type=time],html.dk input[type=email],html.dk input[type=tel],html.dk input[type=search],html.dk input[type=password],
+html.dk .qwrap input,html.dk .hs-body input[type=time],html.dk .ek-tm input,html.dk .ek-tm select,html.dk .fq-in input,html.dk .pg-mf input{background:#1A1B1F;color:#F5F5F7;-webkit-text-fill-color:#F5F5F7;border-color:rgba(255,255,255,.16)}
+html.dk .gr-it input{background:#1A1B1F}
+html.dk .gr-it input:checked{background:#B8934A}
+html.dk input::placeholder,html.dk textarea::placeholder{color:#8E9099}
+html.dk ::selection{background:rgba(233,207,156,.35);color:#fff}
+/* keep the special see-through fields as they were */
+html.dk .tkst input,html.dk .gsearch input{background:none}
+/* focus: soft gold ring instead of the blue browser ring */
+input:focus,select:focus,textarea:focus{outline:none;border-color:#C9A24A;box-shadow:0 0 0 3px rgba(201,162,74,.25)}
+.tkst input:focus,.gsearch input:focus{box-shadow:none}
+/* iPhone autofill paints fields blue/yellow: keep our colours */
+html:not(.dk) body:not(.gymmode) input:-webkit-autofill,html:not(.dk) body:not(.gymmode) input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #fff inset;-webkit-text-fill-color:#14161A;transition:background-color 9999s}
+html.dk input:-webkit-autofill,html.dk input:-webkit-autofill:hover,html.dk input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #1A1B1F inset;-webkit-text-fill-color:#F5F5F7}
+/* gym app fields follow the gym light/dark theme */
+#gymroot input.gin,#gymroot select.gin,#gymroot textarea.gin,#trainerroot input.gin,#trainerroot select.gin,#trainerroot textarea.gin{-webkit-text-fill-color:var(--gtext)}
+.glk-f input,.g6-f input,.trcard #tr-in{-webkit-text-fill-color:#fff}
+
+/* ===== Phones: header and bottom bar stay put (no bounce, no scrolling away) ===== */
+@media (max-width:699px){
+  html,body{overscroll-behavior-y:none}
+  /* gym dashboard top bar sticks to the top */
+  body.gymmode .gtop{position:sticky!important;top:0;z-index:28;background:var(--gbg0,#0b0b0d)}
+  body.gymmode .gtop.hasbg.v2{overflow:visible}
+  /* bottom bars never slide or fade */
+  .gnav,.bnav{position:fixed!important;transform:none!important;transition:none!important}
+}
