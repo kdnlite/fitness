@@ -1,25 +1,32 @@
-/* ===== Inputs: neutral, never blue. Dark theme = bright text on charcoal, light theme = dark text on white ===== */
+/* ===== Inputs: neutral, never blue. Fitness dark theme = bright text on charcoal, light theme = dark text on white.
+   Gym screens follow the gym's own light/dark theme. ===== */
 input,select,textarea{caret-color:currentColor;-webkit-tap-highlight-color:transparent}
+/* no square box when typing: the field's own rounded border shows focus */
+input:not([type=checkbox]):not([type=radio]):is(:focus,:focus-visible),select:is(:focus,:focus-visible),textarea:is(:focus,:focus-visible),
+#gymroot :is(input,select,textarea):is(:focus,:focus-visible),#trainerroot :is(input,select,textarea):is(:focus,:focus-visible){outline:none!important}
+.gsearch:focus-within{border-color:var(--gold)}
 :where(html:not(.dk)) :where(input,select,textarea){color:#14161A}
 :where(html:not(.dk)) :where(input,textarea)::placeholder{color:#8A8F99}
-html.dk input,html.dk select,html.dk textarea,
-html.dk input[type=text],html.dk input[type=number],html.dk input[type=date],html.dk input[type=time],html.dk input[type=email],html.dk input[type=tel],html.dk input[type=search],html.dk input[type=password],
-html.dk .qwrap input,html.dk .hs-body input[type=time],html.dk .ek-tm input,html.dk .ek-tm select,html.dk .fq-in input,html.dk .pg-mf input{background:#1A1B1F;color:#F5F5F7;-webkit-text-fill-color:#F5F5F7;border-color:rgba(255,255,255,.16)}
-html.dk .gr-it input{background:#1A1B1F}
-html.dk .gr-it input:checked{background:#B8934A}
-html.dk input::placeholder,html.dk textarea::placeholder{color:#8E9099}
+html.dk body:not(.gymmode) input,html.dk body:not(.gymmode) select,html.dk body:not(.gymmode) textarea,
+html.dk body:not(.gymmode) input[type=text],html.dk body:not(.gymmode) input[type=number],html.dk body:not(.gymmode) input[type=date],html.dk body:not(.gymmode) input[type=time],html.dk body:not(.gymmode) input[type=email],html.dk body:not(.gymmode) input[type=tel],html.dk body:not(.gymmode) input[type=search],html.dk body:not(.gymmode) input[type=password],
+html.dk body:not(.gymmode) .qwrap input,html.dk body:not(.gymmode) .hs-body input[type=time],html.dk body:not(.gymmode) .ek-tm input,html.dk body:not(.gymmode) .ek-tm select,html.dk body:not(.gymmode) .fq-in input,html.dk body:not(.gymmode) .pg-mf input{background:#1A1B1F;color:#F5F5F7;-webkit-text-fill-color:#F5F5F7;border-color:rgba(255,255,255,.16)}
+html.dk body:not(.gymmode) .gr-it input{background:#1A1B1F}
+html.dk body:not(.gymmode) .gr-it input:checked{background:#B8934A}
+html.dk body:not(.gymmode) input::placeholder,html.dk body:not(.gymmode) textarea::placeholder{color:#8E9099;-webkit-text-fill-color:#8E9099}
 html.dk ::selection{background:rgba(233,207,156,.35);color:#fff}
-/* keep the special see-through fields as they were */
-html.dk .tkst input,html.dk .gsearch input{background:none}
-/* focus: soft gold ring instead of the blue browser ring */
-input:focus,select:focus,textarea:focus{outline:none;border-color:#C9A24A;box-shadow:0 0 0 3px rgba(201,162,74,.25)}
-.tkst input:focus,.gsearch input:focus{box-shadow:none}
+html.dk body:not(.gymmode) .tkst input{background:none}
+/* gym screens: colours come from the gym theme (light gym = dark text, dark gym = bright text) */
+html body.gymmode input:not([type=checkbox]):not([type=radio]):not([type=range]),html body.gymmode select,html body.gymmode textarea{color:var(--gtext);-webkit-text-fill-color:var(--gtext)}
+html.dk body.gymmode input:not([type=checkbox]):not([type=radio]):not([type=range]),html.dk body.gymmode select,html.dk body.gymmode textarea{background-color:var(--card);border-color:var(--gline)}
+html body.gymmode input::placeholder,html body.gymmode textarea::placeholder{color:var(--gmute);-webkit-text-fill-color:var(--gmute)}
+html body.gymmode .gsearch input{background:transparent!important;border:0!important;box-shadow:none!important}
+html.dk body.gymmode .glk-f input{background:rgba(255,255,255,.16)}
+html.dk body.gymmode .g6-f input{background:none;border:0}
+html body.gymmode .glk-f input,html body.gymmode .g6-f input,.trcard #tr-in{-webkit-text-fill-color:#fff}
+html body.gymmode .glk-f input::placeholder,html body.gymmode .g6-f input::placeholder{color:rgba(255,255,255,.7);-webkit-text-fill-color:rgba(255,255,255,.7)}
 /* iPhone autofill paints fields blue/yellow: keep our colours */
-html:not(.dk) body:not(.gymmode) input:-webkit-autofill,html:not(.dk) body:not(.gymmode) input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #fff inset;-webkit-text-fill-color:#14161A;transition:background-color 9999s}
-html.dk input:-webkit-autofill,html.dk input:-webkit-autofill:hover,html.dk input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 1000px #1A1B1F inset;-webkit-text-fill-color:#F5F5F7}
-/* gym app fields follow the gym light/dark theme */
-#gymroot input.gin,#gymroot select.gin,#gymroot textarea.gin,#trainerroot input.gin,#trainerroot select.gin,#trainerroot textarea.gin{-webkit-text-fill-color:var(--gtext)}
-.glk-f input,.g6-f input,.trcard #tr-in{-webkit-text-fill-color:#fff}
+html:not(.dk) body:not(.gymmode) input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset;-webkit-text-fill-color:#14161A}
+html.dk body:not(.gymmode) input:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #1A1B1F inset;-webkit-text-fill-color:#F5F5F7}
 
 /* ===== Phones: header and bottom bar stay put (no bounce, no scrolling away) ===== */
 @media (max-width:699px){
