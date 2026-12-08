@@ -10646,7 +10646,33 @@ button.g6-card:active{transform:scale(.98)}
     tag:'M3 12V4h8l10 10-8 8zM7.5 8.5h.01'
   };
   function g6(i,c){ return '<svg viewBox="0 0 24 24" class="'+(c||'')+'" aria-hidden="true"><path d="'+G6I[i]+'"/></svg>'; }
+  /* tablets and computers: the earlier side-by-side PIN page (details + PIN on the left, cover photo or cameras on the right) */
+  function gLoginWide(){
+    var g = G.gym, d = new Date();
+    /* With a cover photo the photo gets its own area (whole photo, nothing on top of it) and the
+       clock, gym details and PIN sit beside it on wide screens, below it on phones. */
+    var h = gCamOn(g) ? '<div class="glogin lock v2 cam"'+gBg(g.bg)+'><div class="glk-photo">'+gCamHtml(g)+'</div><div class="glk glk-side">'
+          : g.bg ? '<div class="glogin lock v2"'+gBg(g.bg)+'><div class="glk-photo"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div><div class="glk glk-side">'
+                 : '<div class="glogin lock"><div class="gshade lk"></div><div class="glk">';
+    h += '<div class="glk-clock"><b id="glk-time">'+gClockTxt(d)+'</b><span id="glk-date">'+d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+'</span></div>';
+    h += '<div class="glk-brand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<h1>'+esc(g.name)+'</h1>';
+    if(g.phone) h += '<p class="glk-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'+esc(g.phone)+'</p>';
+    if(g.address) h += '<p class="glk-ad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(g.address)+'</p>';
+    h += '</div>';
+    if(gS.reset){
+      h += '<div class="gcard dark glk-card"><h3>Forgot your PIN?</h3><p>A forgotten PIN cannot be recovered. You can erase this gym’s saved data on this device and set up again. This cannot be undone.</p><label class="gl" for="gr-in">Type DELETE to confirm</label><input class="gin" id="gr-in" autocomplete="off" autocapitalize="characters"><div class="grow"><button type="button" class="gbtn danger" data-g="reset-yes">Erase everything</button><button type="button" class="gbtn ghost" data-g="reset-no">Back</button></div></div>';
+    } else {
+      h += '<form class="glk-pin" id="gl-form" autocomplete="off" novalidate><label for="gl-pin" class="glk-l">Enter PIN to unlock</label><div class="glk-f'+(gS.err==='bad'?' shake':'')+'"><input id="gl-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="PIN" aria-label="4-digit PIN" value="'+esc(gS.pin)+'"><button type="submit" class="glk-go" aria-label="Unlock"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><p class="gerr" id="gl-err" role="alert"'+(gS.err?'':' hidden')+'>'+(gS.err==='bad' ? 'Wrong PIN. Please try again.' : esc(gS.err))+'</p></form>';
+      h += '<div class="glk-links"><button type="button" class="glink" data-g="forgot">Forgot PIN?</button><button type="button" class="glink gexit2" data-g="s-exit">Exit to KDN home</button></div>';
+    }
+    return h+'</div></div>';
+  }
+  function gWide(){ return !!(window.matchMedia && matchMedia('(min-width:700px)').matches); }
+  var gWideWas = null;
+  window.addEventListener('resize',function(){ var w = gWide(); if(gWideWas!==null && w!==gWideWas && gS && gS.view==='login'){ gS.noFocus = 1; gRender(); gS.noFocus = 0; } gWideWas = w; });
   function gLoginHtml(){
+    gWideWas = gWide();
+    if(gWideWas) return gLoginWide();
     var g = G.gym, d = new Date(), cams = gCams(g).length;
     var dTxt = d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
     var h = '<div class="glogin lock v6'+(g.bg?'':' nobg')+'"'+gBg(g.bg)+'><div class="glk6">';
