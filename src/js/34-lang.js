@@ -22,7 +22,7 @@
     'Individual':'इंडिविजुअल','Family':'फ़ैमिली','Gym':'जिम','Coming soon':'जल्द आ रहा है','Congratulations!':'बधाई हो!','Not active':'चालू नहीं','Sound: On':'आवाज़: चालू','Sound: Off':'आवाज़: बंद',
     /* home */
     'Good morning':'सुप्रभात','Good afternoon':'नमस्ते','Good evening':'शुभ संध्या','My plan':'मेरा प्लान','My profile':'मेरी प्रोफ़ाइल','Edit plan':'प्लान बदलें','KDN Premium':'KDN प्रीमियम','KDN Free':'KDN फ़्री',
-    'Subscription time left':'सब्सक्रिप्शन में बचा समय','Today’s diet, workout and tracker':'आज की डाइट, वर्कआउट और ट्रैकर','Ask anything · Hindi & English':'कुछ भी पूछें · हिंदी और अंग्रेज़ी',
+    'Subscription time left':'सब्सक्रिप्शन में बचा समय','With KDN for':'KDN के साथ','Today’s diet, workout and tracker':'आज की डाइट, वर्कआउट और ट्रैकर','Ask anything · Hindi & English':'कुछ भी पूछें · हिंदी और अंग्रेज़ी',
     'Your body details and goal':'आपके शरीर की जानकारी और लक्ष्य','Change weight, goal, diet or days':'वज़न, लक्ष्य, डाइट या दिन बदलें','Food gallery':'खाने की गैलरी','Workout gallery':'वर्कआउट गैलरी','Gallery':'गैलरी',
     'Indian dishes with recipes':'भारतीय व्यंजन, रेसिपी के साथ','exercises by muscle':'मांसपेशियों के हिसाब से एक्सरसाइज़','Today’s score':'आज का स्कोर','Start your streak':'अपनी स्ट्रीक शुरू करें','Walk to fill your steps':'कदम पूरे करने के लिए चलें',
     'Finish today’s workout':'आज का वर्कआउट पूरा करें','Perfect day!':'शानदार दिन!','Great day so far':'अब तक बढ़िया दिन','Badges':'बैज','Reminders':'रिमाइंडर','Weekly report':'साप्ताहिक रिपोर्ट','On':'चालू','New':'नया',
@@ -121,7 +121,7 @@
     [/^Well done, (.+)!$/,'शाबाश, $1!'],[/^New badge: (.+)!$/,'नया बैज: $1!'],[/^Earned (.+)$/,'मिला $1'],[/^(\d+) date(s)? · last (.+)\. Saved only on this phone\.$/,'$1 तारीखें · आख़िरी $3। सिर्फ़ इसी फ़ोन में सेव।'],
     [/^Question (\d+) of (\d+)$/,'सवाल $1 / $2'],[/^About (\d+) weeks?$/,'लगभग $1 हफ़्ते'],[/^About (\d+) months?$/,'लगभग $1 महीने'],
     [/^Lose ([\d.]+) kg \(([\d.]+) to ([\d.]+) kg\)$/,'$1 kg घटाना ($2 से $3 kg)'],[/^Gain ([\d.]+) kg \(([\d.]+) to ([\d.]+) kg\)$/,'$1 kg बढ़ाना ($2 से $3 kg)'],[/^Stay at ([\d.]+) kg$/,'$1 kg पर बने रहना'],
-    [/^Premium active · until (.+)$/,'प्रीमियम चालू · $1 तक'],[/^Active · (.+) left$/,'चालू · $1 बाकी'],[/^on a vegan diet\.$/,'वीगन डाइट पर।'],[/^on a vegetarian diet\.$/,'शाकाहारी डाइट पर।'],[/^on a non-vegetarian diet\.$/,'मांसाहारी डाइट पर।'],[/^Pay ₹([\d,]+)$/,'₹$1 चुकाएँ'],[/^(\d+) exercises\. Open any one for the pictures, calories burned and alternatives\.$/,'$1 एक्सरसाइज़। फ़ोटो, जली कैलोरी और विकल्प देखने के लिए किसी को भी खोलें।']
+    [/^Premium active · until (.+)$/,'प्रीमियम चालू · $1 तक'],[/^(.+) · (.+) · valid till (.+)$/,'$1 · $2 · $3 तक मान्य'],[/^Active · (.+) left$/,'चालू · $1 बाकी'],[/^on a vegan diet\.$/,'वीगन डाइट पर।'],[/^on a vegetarian diet\.$/,'शाकाहारी डाइट पर।'],[/^on a non-vegetarian diet\.$/,'मांसाहारी डाइट पर।'],[/^Pay ₹([\d,]+)$/,'₹$1 चुकाएँ'],[/^(\d+) exercises\. Open any one for the pictures, calories burned and alternatives\.$/,'$1 एक्सरसाइज़। फ़ोटो, जली कैलोरी और विकल्प देखने के लिए किसी को भी खोलें।']
   ]); }
   function hiText(t){
     var D = hiDict(), k = t.replace(/\s+/g,' ').trim(); if(!k) return null;

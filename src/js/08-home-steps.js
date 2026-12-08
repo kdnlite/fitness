@@ -33,8 +33,11 @@
   function hmSubTxt(){
     var l = lic(); if(!l) return {on:false,big:'Not active',small:'Tap to see plans'};
     var ms = l.end-Date.now(); if(ms<=0) return {on:false,big:'Expired',small:'Tap to renew'};
-    var p = cdParts(ms);
-    return {on:true,big:p.d+'d '+two(p.h)+'h '+two(p.m)+'m '+two(p.s)+'s',small:'Premium active · until '+new Date(l.end).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),pct:Math.max(0,Math.min(1,ms/(l.end-l.start)))};
+    /* counts up: how long you have been with KDN on this plan (positive), with the plan name and valid-till date */
+    var up = Math.max(0,Date.now()-l.start), p = cdParts(up), tot = Math.max(1,l.end-l.start);
+    var pn = l.plan==='gym' ? (typeof gymTierName==='function' ? gymTierName() : 'Gym') : (PLANNAME[l.plan]||'Individual')+' plan';
+    var days = Math.round(tot/864e5), len = days>=360 ? '12-month' : days>=175 ? '6-month' : days>=85 ? '3-month' : days+'-day';
+    return {on:true,big:p.d+'d '+two(p.h)+'h '+two(p.m)+'m '+two(p.s)+'s',small:pn+' · '+len+' · valid till '+new Date(l.end).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}),pct:Math.max(0.02,Math.min(1,up/tot))};
   }
   function renderHome(){
     if(!S || !curR) { $('home').innerHTML = ''; return; }
@@ -47,7 +50,7 @@
     h += '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?'KDN Premium':'KDN Free')+'</div></div>';
 
     /* subscription timer */
-    h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+'" data-hm="sub"><span class="hx-subl"><small>Subscription time left</small><b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span></span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
+    h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+'" data-hm="sub"><span class="hx-subl"><small>With KDN for</small><b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span></span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
 
     if(typeof eHomeCard==='function') h += eHomeCard();
     /* main tiles */
