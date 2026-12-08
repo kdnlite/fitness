@@ -5024,6 +5024,14 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
 .gai-hide:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold2,#8a6a1a)}
 .gai-sheet .gai-chips{padding-top:6px}
 @media (min-width:700px){.gai-pop{align-items:center}.gai-sheet{border-radius:26px;border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,var(--gline));height:min(80vh,720px)}}
+
+/* phone polish: footer corners never show content, labels stay on one line */
+@media (max-width:699px){
+  body.gymmode .gnav{border-radius:0;border-top:1px solid color-mix(in srgb,var(--gold) 30%,var(--gline))}
+  .ghome .gsec-qa .gqa button small{white-space:nowrap;text-align:left;font-size:1rem}
+  .gai-h .gai-tt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gai-show{padding:8px 11px}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -16700,7 +16708,7 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   function gAiHtml(){
     var hi = gAiHi(), n = GAI.msgs.length;
     var h = '<div class="gsec gsec-ai"><div class="gai" id="gai">';
-    h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Your gym assistant · speak or type</small></div>';
+    h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Speak or type · your gym assistant</small></div>';
     h += '<button type="button" class="gai-show" data-gai="show">'+(n?'Show chat <em>'+Math.ceil(n/2)+'</em>':'Show chat')+'</button></div>';
     h += '<p class="gai-hi">Ask anything, or tell me what to do: “add member Rahul monthly”, “check in Priya”, “Amit ki fees aa gayi”, “₹2000 bijli ka kharcha”.</p>';
     h += gAiChips(hi)+gAiForm('gai-in');
