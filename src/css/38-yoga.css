@@ -29,3 +29,25 @@
 @media (prefers-reduced-motion:reduce){.yimg .yend,.yplay .yend{animation:none;opacity:1}}
 html.dk .ycard{background:#131C30;border-color:rgba(233,207,156,.18)}
 html.dk .ysh{background:#0B1220}
+/* ===== Home photo picker ===== */
+button.hx-av{position:relative;padding:0;border:0;cursor:pointer;display:block}
+.hx-avimg{width:100%;height:100%;object-fit:cover;display:block}
+.hx-avani{width:100%;height:100%;display:grid;place-items:center;font-size:58px;line-height:1}
+.hx-avcam{position:absolute;right:5px;bottom:5px;width:26px;height:26px;border-radius:50%;background:rgba(10,14,25,.75);display:grid;place-items:center;font-style:normal}
+.hx-avcam svg{width:15px;height:15px;fill:none;stroke:#E9CF9C;stroke-width:2;stroke-linejoin:round}
+.avov{position:fixed;inset:0;z-index:2147481000;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;animation:gaiIn .2s ease}
+.avov.out{animation:gaiOut .18s ease forwards}
+.avsh{width:100%;max-width:520px;box-sizing:border-box;padding:16px 16px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;background:var(--bg,#fff);color:var(--fg);animation:gaiUp .26s cubic-bezier(.2,.9,.25,1)}
+.avh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.avh b{font:800 1.15rem var(--font-display)}
+.avx{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);font-size:1.4rem;line-height:1;cursor:pointer}
+.avrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.avbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:1px solid var(--line);cursor:pointer;font:700 .9rem var(--font-body);background:var(--surface,#fff);box-shadow:0 4px 0 rgba(184,147,74,.35)}
+.avbtn svg{width:26px;height:26px;fill:none;stroke:#B8934A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.avlab{margin:16px 0 8px;font:700 .85rem var(--font-body);color:var(--muted)}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.avgrid button{aspect-ratio:1;border:0;border-radius:18px;font-size:2.1rem;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.avgrid button:active,.avbtn:active{transform:translateY(2px)}
+.avreset{margin-top:14px;width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--fg);font:700 .9rem var(--font-body);cursor:pointer}
+html.dk .avsh{background:#0B1220}
+html.dk .avbtn{background:#131C30;border-color:rgba(233,207,156,.18)}
