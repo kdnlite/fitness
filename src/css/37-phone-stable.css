@@ -290,3 +290,38 @@ html.gai-lock,html.gai-lock body{overflow:hidden}
   body.gymmode .gtop.v2 .gcov img{max-height:205px}
   body.gymmode .gtop.hasbg.v2{margin-top:16px}
 }
+/* ===== desktop v4: no greeting card; 4 stats in one row, KDN AI + Quick actions, Today at the bottom; one fixed screen ===== */
+@media (min-width:1024px){
+  html:has(#gymroot .ghome):not(:has(.gov)):not(:has(#gdw.open)),
+  html:has(#gymroot .ghome):not(:has(.gov)):not(:has(#gdw.open)) body{overflow:hidden!important;overscroll-behavior:none}
+  body.gymmode .ghome{zoom:var(--ghz,1)!important;height:calc(var(--ghH,640px) / var(--ghz,1))!important;box-sizing:border-box;
+    grid-template-rows:auto minmax(0,1fr) auto;padding-top:16px!important;gap:16px!important;overflow:hidden!important}
+  body.gymmode .ghome.gfit-m{height:auto!important;grid-template-rows:auto auto auto}
+  body.gymmode .ghome>.ghero{display:none!important}
+  body.gymmode .ghome>.gstats{grid-column:1/13!important;grid-row:1!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+  body.gymmode .ghome>.gstats .gst{padding:14px 10px 12px}
+  body.gymmode .ghome>.gsec-ai{grid-column:1/8!important;grid-row:2!important;display:flex;flex-direction:column;min-height:0}
+  body.gymmode .ghome>.gsec-ai .gai{flex:1 1 auto;height:auto!important;min-height:0}
+  body.gymmode .ghome>.gsec-qa{grid-column:8/13!important;grid-row:2!important;display:flex;flex-direction:column;min-height:0}
+  body.gymmode .ghome>.gsec-qa .gqa{flex:1 1 auto;grid-template-rows:repeat(2,minmax(0,1fr))}
+  body.gymmode .ghome>.gsec-qa .gqa button{min-height:76px!important;height:100%}
+  body.gymmode .ghome>.gsec-td{grid-column:1/13!important;grid-row:3!important}
+  body.gymmode .ghome>.gsec-td .gtdl{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}
+  body.gymmode .ghome .gai-dchips{display:none!important}
+}
+/* short desktop windows: a slimmer banner leaves more room */
+@media (min-width:1024px) and (max-height:820px){
+  body.gymmode .gtop.v2 .gcov img{max-height:150px!important}
+  body.gymmode .gtop.hasbg.v2{margin-top:10px!important}
+  body.gymmode .gtop.hasbg.v2 .gtin{padding:12px 20px}
+  body.gymmode .gtop.v2 .gl-logo.sm{width:58px;height:58px}
+}
+.gai-mid{display:none}
+#gdw:not(.open) .gdw-p{box-shadow:none!important}
+@media (min-width:1024px){
+  body.gymmode .ghome .gai-mid{display:flex;flex:1 1 auto;min-height:0;align-items:center;justify-content:center;pointer-events:none}
+  body.gymmode .ghome .gai-mid svg{width:clamp(40px,9vh,96px);height:auto;color:var(--gold);fill:currentColor;opacity:.16;filter:drop-shadow(0 10px 24px color-mix(in srgb,var(--gold) 45%,transparent));animation:gaiMid 4s ease-in-out infinite}
+  body.gymmode .ghome.gfit-m .gai-mid{flex:0 0 0;overflow:hidden}
+}
+@keyframes gaiMid{50%{transform:scale(1.08) rotate(8deg);opacity:.26}}
+@media (prefers-reduced-motion:reduce){.gai-mid svg{animation:none!important}}

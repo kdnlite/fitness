@@ -166,7 +166,7 @@
     b.addEventListener('click',function(ev){ ev.stopPropagation(); kLangToggle(); });
   })();
   /* ---- theme: Auto (follows the phone), Dark, Light ---- */
-  function kTheme(v){ if(v){ try{ localStorage.setItem('kdn.theme',v); }catch(e){} } var t = 'auto'; try{ t = localStorage.getItem('kdn.theme') || 'auto'; }catch(e){} return t; }
+  function kTheme(v){ if(v){ try{ localStorage.setItem('kdn.theme',v); }catch(e){} } var t = 'light'; try{ t = localStorage.getItem('kdn.theme') || 'light'; }catch(e){} return t; }
   function kThemeApply(){
     var t = kTheme(), d = t==='dark' || t==='gold' || (t==='auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dk',!!d);

@@ -55,9 +55,10 @@
   /* ---------- Gym settings, themes, home extras ---------- */
   var GACC = [['gold','Gold','#E9C05A'],['emerald','Emerald','#58E4A3'],['royal','Royal','#588BE4'],['rose','Rose','#E45887'],['violet','Violet','#9958E4'],['ember','Ember','#E48758']];
   function gSet(){
-    if(!G) return {theme:'dark',accent:'gold',rem:3,lock:0,dens:'cozy'};
+    if(!G) return {theme:'light',accent:'gold',rem:3,lock:0,dens:'cozy'};
     var s = G.set; if(!s || typeof s!=='object') s = G.set = {};
-    if(['dark','light','auto'].indexOf(s.theme)<0) s.theme = 'dark';
+    if(['dark','light','auto'].indexOf(s.theme)<0) s.theme = 'light';
+    try{ if(localStorage.getItem('kdn.glight')){ s.theme = 'light'; localStorage.removeItem('kdn.glight'); if(typeof gFlush==='function') setTimeout(function(){ try{ gFlush(); }catch(e){} },0); } }catch(e){}
     if(!GACC.some(function(a){ return a[0]===s.accent; })) s.accent = 'gold';
     if([1,3,5,7].indexOf(s.rem)<0) s.rem = 3;
     if([0,1,5,15].indexOf(s.lock)<0) s.lock = 0;

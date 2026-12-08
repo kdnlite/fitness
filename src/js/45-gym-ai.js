@@ -54,7 +54,7 @@
     var h = '<div class="gsec gsec-ai"><div class="gai" id="gai">';
     h += '<div class="gai-h"><i class="gai-ic" aria-hidden="true">'+GAI_SPARK+'</i><div class="gai-tt"><b>KDN AI</b><small>Speak or type · your gym assistant</small></div>';
     h += '<button type="button" class="gai-show" data-gai="show">'+(n?'Show chat <em>'+Math.ceil(n/2)+'</em>':'Show chat')+'</button></div>';
-    h += '<div class="gai-dchips">'+gAiChips(hi)+'</div>'+gAiForm('gai-in');
+    h += '<div class="gai-mid" aria-hidden="true">'+GAI_SPARK+'</div>'+gAiForm('gai-in');
     setTimeout(gTopH,0); setTimeout(gTopH,450);
     return h+'</div></div>';
   }
@@ -227,11 +227,22 @@
   /* the home page fills the space between the top bar and the bottom bar */
   function gTopH(){
     var R = document.documentElement.style, t = document.querySelector('#gymroot .gtop'); if(t) R.setProperty('--gtopH',t.offsetHeight+'px');
-    /* phones: shrink the home a little when it would not fit on one screen */
-    var h = document.querySelector('#gymroot .ghome'); if(!h || innerWidth>=700){ R.setProperty('--ghz','1'); return; }
+    var h = document.querySelector('#gymroot .ghome');
+    if(!h || (innerWidth>=700 && innerWidth<1024)){ R.setProperty('--ghz','1'); return; }
     R.setProperty('--ghz','1');
+    if(innerWidth>=1024){
+      /* desktop: the home is one fixed screen between the banner and the task bar; shrink it a little when the window is short */
+      var nav = document.querySelector('#gymroot .gnav'), fh = nav ? nav.offsetHeight : 76;
+      if(window.scrollY) window.scrollTo(0,0);
+      var top = h.getBoundingClientRect().top, avail = Math.max(260, innerHeight - top - fh - 14);
+      R.setProperty('--ghH',avail+'px');
+      h.classList.add('gfit-m'); var need = h.offsetHeight + 2; h.classList.remove('gfit-m');
+      R.setProperty('--ghz',Math.max(.5, Math.min(1, avail/need)).toFixed(3));
+      return;
+    }
+    /* phones: shrink the home a little when it would not fit on one screen */
     h.style.justifyContent = 'flex-start';
-    var need = h.scrollHeight + 12, z = Math.max(.4, Math.min(1, h.clientHeight/need));
+    var need2 = h.scrollHeight + 12, z = Math.max(.4, Math.min(1, h.clientHeight/need2));
     h.style.justifyContent = ''; R.setProperty('--ghz',z.toFixed(3));
   }
   window.addEventListener('resize',function(){ setTimeout(gTopH,60); });

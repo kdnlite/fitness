@@ -41,7 +41,7 @@ def page(path, title, desc, body, active='', lang='en', head='', jsonld=None):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{SITE}/assets/kdn-hero-4k-1200.webp">
 <meta name="theme-color" content="#0B1220">
-<script>(function(){{try{{var t=localStorage.getItem('kdn.theme')||'auto';if(t==='light'||(t==='auto'&&!matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('lt')}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem('kdn.theme')||'light';if(t==='light'||(t==='auto'&&!matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('lt')}}catch(e){{}}}})();</script>
 <link rel="icon" href="/assets/icon-192.png">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css?v=11">

@@ -28,7 +28,7 @@
   function planOn(p){ return licensed() && licPlan()===p; }
   function healthOn(){ return licensed() && licPlan()!=='gym' && (HMED || hPeople().length>0); }
   function licOf(p){ return lic(); }
-  function licSetPlan(p,l){ var c = lic(); if(!l.plan) l.plan = p; if(!c || c.end<l.end){ licSet(l); licMem = l; } }
+  function licSetPlan(p,l){ var c = lic(); if(!l.plan) l.plan = p; if(!c){ /* fresh login: start in the light theme; they can change it later */ try{ localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.glight','1'); }catch(e){} try{ kThemeApply(); }catch(e){} } if(!c || c.end<l.end){ licSet(l); licMem = l; } }
   function licSwitch(p){ var l = lic(); if(!l || !PLANNAME[p]) return; l.plan = p; licSet(l); licMem = l; kWasOn = null; tickLic(); }
   function openPlans(){ show('s-pay'); }
   /* Log out = this device forgets the plan. It stays logged out until a coupon (or payment) is entered again. Saved data is kept. */
