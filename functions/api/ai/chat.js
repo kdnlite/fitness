@@ -87,6 +87,30 @@ async function who(request) {
 
 const str = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').slice(0, n).trim();
 
+const GYM_SYSTEM = `You are KDN AI, the smart assistant inside KDN Gym Manager (kdnfitness.com), helping an Indian gym owner run their gym.
+You help with: members and fees due, renewals, collecting payments politely, attendance, staff and salaries, expenses and profit, enquiries and follow-ups, getting more members, offers and pricing ideas, WhatsApp messages to members, gym rules, timings, hygiene, equipment care and basic training advice for members.
+Rules:
+- Use the gym's real numbers given below when they answer the question. Never invent members, names or amounts that are not given. If something is not in the data, say where in the app to find it (Members, Money, Staff, Reminders, Check in, Enquiries, Reports).
+- Be short and practical: 2 to 6 short lines, or a small list with "• ". No markdown headings, no tables.
+- Money is in rupees (₹). Dates are Indian style (8 Dec).
+- When asked to write a message (WhatsApp, reminder, offer, festival wish), write it ready to copy, polite and friendly, signed with the gym name.
+- You cannot change data yourself; tell the owner which button to tap.
+- No medical diagnosis; for injuries or health problems suggest a doctor.`;
+
+function gymCtxText(c) {
+  if (!c || typeof c !== 'object') return 'No gym data was sent.';
+  const lines = [];
+  const add = (k, v) => { if (v !== undefined && v !== null && v !== '') lines.push(k + ': ' + str(typeof v === 'object' ? JSON.stringify(v) : v, 900)); };
+  add('Gym name', c.gym); add('City / area', c.area); add('Opening hours', c.hours); add('Today', c.today);
+  add('Total members', c.members); add('Active members', c.active); add('Expired members', c.expired); add('Checked in today', c.inToday);
+  add('Fees due today or overdue (count)', c.dueN); add('Fees due today or overdue (total ₹)', c.dueAmt); add('Members due or overdue (name, ₹, due date)', c.dueList);
+  add('Renewals in the next 7 days', c.soon); add('Birthdays today', c.bday); add('Members not seen for 10+ days', c.risk);
+  add('Plans (name, months, ₹)', c.plans); add('Trainers', c.trainers); add('Other staff', c.staff); add('Open enquiries', c.leads);
+  add('This month income ₹', c.income); add('This month salaries ₹', c.salaries); add('This month expenses ₹', c.expenses); add('This month profit ₹', c.profit);
+  add('Last month income ₹', c.lastIncome); add('Gym code for members to join', c.code);
+  return lines.length ? lines.join('\n') : 'No gym data was sent.';
+}
+
 function ctxText(c) {
   if (!c || typeof c !== 'object') return 'The person has not made a plan yet.';
   const lines = [];
@@ -120,7 +144,8 @@ export async function onRequestPost({ request, env }) {
     await env.DB.prepare('INSERT INTO ai_use (day, who, n) VALUES (?, ?, 1) ON CONFLICT(day, who) DO UPDATE SET n = n + 1').bind(day, w).run();
   }
 
-  const messages = [{ role: 'system', content: SYSTEM + '\n\nWhat we know about this person:\n' + ctxText(body.ctx) }];
+  const isGym = body.mode === 'gym';
+  const messages = [{ role: 'system', content: isGym ? GYM_SYSTEM + '\n\nThis gym right now:\n' + gymCtxText(body.ctx) : SYSTEM + '\n\nWhat we know about this person:\n' + ctxText(body.ctx) }];
   (Array.isArray(body.hist) ? body.hist : []).slice(-6).forEach((h) => {
     const u = str(h && h.u, 500), a = str(h && h.a, 800);
     if (u && a) { messages.push({ role: 'user', content: u }); messages.push({ role: 'assistant', content: a }); }
