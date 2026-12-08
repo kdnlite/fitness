@@ -289,7 +289,7 @@
   function render(d,r){
     curR = r;
     var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian',mix:'mixed veg and non-veg'}[d.diet];
-    $('hello').innerHTML = '<div class="planhero"><div class="ph-t"><small>Your plan</small><h2>Here is your plan, '+esc(d.name)+'.</h2><p>'+esc(goalLine(d))+' on a '+dietWord+' diet.</p></div><div class="ph-art">'+frame(PL.ohpress[1],gOf())+'</div>'+journeyHtml(d,r)+'</div>';
+    $('hello').innerHTML = '<div class="planhero"><div class="ph-t"><small>Your plan</small><h2>Here is your plan, '+esc(d.name)+'.</h2><p>'+esc(goalLine(d))+' on a '+dietWord+' diet.</p></div><button type="button" class="ph-art phav" data-av="open" aria-label="Change your photo">'+(typeof avHtml==='function'?avHtml():frame(PL.ohpress[1],gOf()))+'</button>'+journeyHtml(d,r)+'</div>';
     var stats = [
       ['Daily target', fmt(r.target), 'kcal per day', true],
       ['Protein', r.protein+' g', 'per day'],
