@@ -4866,6 +4866,12 @@ button.g6-card:active{transform:scale(.98)}
 /* the band behind the gym photo: fixed mountains on phones; the gym's own cover photo on bigger screens */
 .g6-band{background:url("/assets/gym-band-mountains.webp") center 45%/cover no-repeat;opacity:1}
 @media (min-width:900px){.glogin.lock.v6[style*="--bg"] .g6-band{background:var(--bg) center 40%/cover no-repeat;opacity:.9}}
+/* phone dashboard: no cover photo and no greeting card; just the gym bar (menu, logo, name, address, lock) */
+@media (max-width:699px){
+  .gtop.hasbg.v2 .gcov{display:none}
+  .gtop.hasbg.v2 .gtin{padding-top:max(14px,env(safe-area-inset-top))}
+  .ghome>.ghero{display:none}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
