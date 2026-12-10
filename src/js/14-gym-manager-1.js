@@ -386,14 +386,12 @@
     if(gWideWas) return gLoginWide();
     var g = G.gym, d = new Date(), cams = gCams(g).length;
     var dTxt = d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
-    var h = '<div class="glogin lock v6'+(g.bg?'':' nobg')+'"'+gBg(g.bg)+'><div class="glk6">';
-    h += '<header class="g6-top"><button type="button" class="g6-ib" data-g="ginfo" aria-haspopup="dialog" aria-label="About this gym">'+g6('info')+'</button>';
+    var h = '<div class="glogin lock v6'+(g.bg?'':' nobg')+'"'+gBg(g.bg)+'><div class="glk6 g7">';
+    h += '<header class="g6-top g7-top"><span class="g6-ib g6-sp" aria-hidden="true"></span>';
     h += '<div class="g6-brand"><img class="g6-kdn" src="assets/kdn-logo-900.webp" srcset="assets/kdn-logo-900.webp 900w, assets/kdn-logo-hd.webp 1781w" sizes="200px" alt="KDN" width="900" height="316" decoding="async"><span class="g6-sub"><i></i>GYM MANAGER<i></i></span></div><span class="g6-ib g6-sp" aria-hidden="true"></span></header>';
-    h += '<div class="g7-row'+(cams?'':' one')+'">';
-    if(cams) h += '<button type="button" class="g7-cctv" data-g="cctv" aria-haspopup="dialog" aria-label="Open CCTV cameras"><i class="g7-live" aria-hidden="true"></i><span>LIVE</span>'+g6('cam','g7-ci')+'<b>CCTV</b></button>';
-    h += '<div class="g7-time"><b id="glk-time">'+gClockTxt(d)+'</b><small id="glk-date" data-s="1">'+dTxt+'</small></div></div>';
+    if(cams) h += '<div class="g7-row"><button type="button" class="g7-cctv" data-g="cctv" aria-haspopup="dialog" aria-label="Open CCTV cameras"><i class="g7-live" aria-hidden="true"></i><span>LIVE</span>'+g6('cam','g7-ci')+'<b>CCTV</b></button></div>';
     h += '<div class="g6-hero"><div class="g6-band" aria-hidden="true"></div><div class="g6-ring">'+(g.logo?'<img src="'+g.logo+'" alt="'+esc(g.name)+'" decoding="async">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'</div></div>';
-    h += '<h1 class="g6-name">'+esc(g.name)+'</h1><span class="g6-pill">'+esc(g.tag||'Gym & Fitness')+'</span>';
+    h += '<h1 class="g6-name">'+esc(g.name)+'</h1><div class="g7-clock"><b id="glk-time">'+gClockTxt(d)+'</b><i aria-hidden="true"></i><small id="glk-date" data-s="1">'+dTxt+'</small></div>';
     if(g.phone || g.email || g.address) h += '<div class="g7-contact">'+((g.phone||g.email)?'<div class="g7-l1">'+(g.phone?'<span>'+g6('phone')+esc(g.phone)+'</span>':'')+(g.phone&&g.email?'<i aria-hidden="true">·</i>':'')+(g.email?'<span>'+esc(g.email)+'</span>':'')+'</div>':'')+(g.address?'<div class="g7-l2">'+g6('pin')+'<span>'+esc(g.address)+'</span></div>':'')+'</div>';
     if(gS.reset){
       h += '<div class="gcard dark glk-card"><h3>Forgot your PIN?</h3><p>A forgotten PIN cannot be recovered. You can erase this gym’s saved data on this device and set up again. This cannot be undone.</p><label class="gl" for="gr-in">Type DELETE to confirm</label><input class="gin" id="gr-in" autocomplete="off" autocapitalize="characters"><div class="grow"><button type="button" class="gbtn danger" data-g="reset-yes">Erase everything</button><button type="button" class="gbtn ghost" data-g="reset-no">Back</button></div></div>';
