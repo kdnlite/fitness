@@ -8,7 +8,11 @@ import { json, ensureSchema, now, CORS, preflight } from '../../_lib/kdn.js';
 //   POST {a:'join', code, kind, name, mobile, note, website} -> {ok}    (public request)
 //   POST {a:'list', code, key}           -> {ok, items:[...]}           (owner)
 //   POST {a:'done', code, key, ids:[..]} -> {ok}                        (owner removes handled requests)
+//   POST {a:'plan-set', code, key, tok, name, data} -> {ok}               (owner/trainer sends a member's exercises and diet)
+//   POST {a:'plan-del', code, key, tok} -> {ok}                           (owner removes it)
+//   POST {a:'plan-get', code, tok} -> {ok, gym, name, data, at}           (member app reads its own plan; tok is a random secret per member)
 const CODE = /^[A-Z0-9]{4,14}$/;
+const TOK = /^[a-z0-9]{10,24}$/;
 const clean = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 14);
 async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('kdn-gym:' + t)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
 async function owner(db, code, key) {
@@ -82,6 +86,28 @@ export async function onRequestPost({ request, env }) {
     }
     const r = await db.prepare('SELECT id, kind, name, mobile, note, created_at FROM gym_requests WHERE code=? ORDER BY created_at DESC LIMIT 200').bind(code).all();
     return json({ ok: true, items: r.results || [] }, 200, CORS);
+  }
+  if (b.a === 'plan-set' || b.a === 'plan-del') {
+    const g = await owner(db, code, String(b.key || ''));
+    if (!g) return json({ ok: false, error: 'not owner' }, 200, CORS);
+    const tok = String(b.tok || ''); if (!TOK.test(tok)) return json({ ok: false, error: 'bad member link' }, 200, CORS);
+    const th = await sha('plan:' + tok);
+    if (b.a === 'plan-del') { await db.prepare('DELETE FROM gym_plans WHERE code=? AND tok_hash=?').bind(code, th).run(); return json({ ok: true }, 200, CORS); }
+    const data = typeof b.data === 'string' ? b.data : JSON.stringify(b.data || {});
+    if (data.length > 60000) return json({ ok: false, error: 'This plan is too big. Remove a few items.' }, 200, CORS);
+    const n = await db.prepare('SELECT COUNT(*) AS n FROM gym_plans WHERE code=?').bind(code).first();
+    if (n && n.n >= 5000) return json({ ok: false, error: 'Too many member plans for this gym.' }, 200, CORS);
+    await db.prepare('INSERT INTO gym_plans (code,tok_hash,name,data,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(code,tok_hash) DO UPDATE SET name=excluded.name, data=excluded.data, updated_at=excluded.updated_at').bind(code, th, String(b.name || '').slice(0, 60), data, t).run();
+    return json({ ok: true, at: t }, 200, CORS);
+  }
+
+  if (b.a === 'plan-get') {
+    const tok = String(b.tok || ''); if (!TOK.test(tok)) return json({ ok: false, error: 'Check the link from your gym.' }, 200, CORS);
+    if (!(await limit(db, request, 'gymplan', 400))) return json({ ok: false, error: 'Too many checks today. Try again tomorrow.' }, 200, CORS);
+    const r = await db.prepare('SELECT p.name, p.data, p.updated_at, g.name AS gym FROM gym_plans p JOIN gym_codes g ON g.code=p.code WHERE p.code=? AND p.tok_hash=?').bind(code, await sha('plan:' + tok)).first();
+    if (!r) return json({ ok: false, gone: true, error: 'Your gym has not sent a plan yet, or this link is old. Ask your gym for a new link.' }, 200, CORS);
+    let data = {}; try { data = JSON.parse(r.data); } catch {}
+    return json({ ok: true, gym: r.gym, name: r.name || '', data, at: r.updated_at }, 200, CORS);
   }
   return json({ ok: false, error: 'Unknown action' }, 200, CORS);
 }

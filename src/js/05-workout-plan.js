@@ -127,7 +127,7 @@
     h += '<button type="button" class="woaddbtn" data-exadd="1"><span>+</span>Add exercise'+(sel===todayDow()?' to today':' to '+esc(DAYN[sel]))+'</button>';
     h += '<div class="wosum"><small>This week</small><div class="wostats"><div><b>'+wp.active+'</b><span>days</span></div><div><b>'+Math.round(wp.min/60*10)/10+' h</b><span>training</span></div><div><b>'+fmt(Math.round(wp.kcal))+'</b><span>kcal</span></div></div></div>';
     h += '<p class="foot wofoot">'+esc(LOCN[o.loc])+' · '+esc(LVN[o.level])+'. Warm up for 5 minutes first and stop if anything hurts.</p>';
-    $('p-ex').innerHTML = h;
+    $('p-ex').innerHTML = '<div id="gp-ex">'+(typeof gpExHtml==='function'?gpExHtml():'')+'</div>'+h;
   }
   $('p-ex').addEventListener('click',function(ev){
     if(ev.target.closest('button[data-exadd]') && S){ var sd = (exSel===null ? todayDow() : exSel), pv = viewDow; viewDow = sd; openSheet('ex'); if(SH) SH.restore = pv; return; }

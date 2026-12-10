@@ -246,7 +246,8 @@ const SCHEMA = [
   "CREATE INDEX IF NOT EXISTS idx_gym_requests_code ON gym_requests(code, created_at)",
   "CREATE TABLE IF NOT EXISTS gym_pages ( slug TEXT PRIMARY KEY, code TEXT NOT NULL, data TEXT NOT NULL, pass_hash TEXT, pass_salt TEXT, tok_secret TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL )",
   "CREATE UNIQUE INDEX IF NOT EXISTS idx_gym_pages_code ON gym_pages(code)",
-  "CREATE TABLE IF NOT EXISTS gym_photos ( slug TEXT NOT NULL, k TEXT NOT NULL, type TEXT NOT NULL, data BLOB NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (slug, k) )"
+  "CREATE TABLE IF NOT EXISTS gym_photos ( slug TEXT NOT NULL, k TEXT NOT NULL, type TEXT NOT NULL, data BLOB NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (slug, k) )",
+  "CREATE TABLE IF NOT EXISTS gym_plans ( code TEXT NOT NULL, tok_hash TEXT NOT NULL, name TEXT, data TEXT NOT NULL, updated_at INTEGER NOT NULL, PRIMARY KEY (code, tok_hash) )"
 ];
 let schemaReady = null;
 export function ensureSchema(db) {

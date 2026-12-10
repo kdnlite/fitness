@@ -54,6 +54,7 @@
       ['cctv','CCTV cameras',(gCams(G.gym).length?gCams(G.gym).length+' camera'+(gCams(G.gym).length>1?'s':'')+' · watch live':'Add your camera links to watch them here'),'M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1'],
       ['site','Gym website',(G.gym.site?'kdnfitness.com/'+G.gym.site:'Your own page with plans, photos and a trial form'),'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
       ['join','Gym code and join requests',(G.gym.code?G.gym.code+(G.joinN?' · '+G.joinN+' waiting':''):'Let members and trainers join with a code'),'M4 7h16v10H4zM8 11h2M12 11h4M8 14h8'],
+      ['tlib','Exercises and diets','Assign workouts and diets to members','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12'],
       ['rep','Reports','Income, retention, busy hours, trainers','M4 20V10M10 20V4M16 20v-7M22 20H2'],
       ['cls','Class schedule','Batches, bookings, waitlist','M4 5h16v15H4zM4 9h16M8 3v4M16 3v4'],
       ['pt','Personal training','PT packages and sessions','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12'],
@@ -66,7 +67,7 @@
       ['kiosk','Self check-in kiosk','Members check in on a tablet','M7 3h10v18H7zM11 18h2']
     ];
   }
-  var ZGRP = [['Front desk',['cctv','att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['site','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
+  var ZGRP = [['Training',['tlib']],['Front desk',['cctv','att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['site','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
   function zMoreHtml(items){
     var by = {}, used = {}; items.forEach(function(x){ by[x[0]] = x; });
     var btn = function(x){ used[x[0]] = 1; return '<button type="button" class="gmk2" data-g="tab" data-t="'+x[0]+'"><span class="gmk"><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><i>›</i></button>'; };
@@ -470,7 +471,7 @@
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {tlib:tlHtml,cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';
@@ -481,6 +482,8 @@
   /* --- overlays, save and delete --- */
   function zOv(o){
     var pg = o.page;
+    if(pg==='tl-assign') return tlAssignHtml();
+    if(pg==='tl-plan') return tlPlanHtml(o.id);
     if(pg==='z-pay') return zPayHtml(o.id);
     if(pg==='z-cls') return zClsForm(o.id);
     if(pg==='z-sess') return zSessHtml(o.id,o.v);
@@ -545,6 +548,7 @@
   /* --- actions (all start with "x-z") --- */
   function zAct(a,b,id,v){
     if(jAct(a,b,id)) return true;
+    if(tlAct(a,b,id,v)) return true;
     if(sAct(a,b)) return true;
     if(a.indexOf('x-z')!==0) return false;
     var today = gK(gToday()), k, c, p;

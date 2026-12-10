@@ -185,7 +185,7 @@
     h += '<div class="golinks"><button type="button" data-go2="nut"><b>Full nutrients</b><small>Vitamins, minerals, carbs, fat, fibre</small><span aria-hidden="true">›</span></button></div>';
     h += dietSettingsHtml(d,r);
     h += '<p class="foot wofoot">Each day’s menu is built to land within a few percent of your calories and as close to your protein target as real food allows. Prices are rough and change by city and season.</p>';
-    $('p-diet').innerHTML = h;
+    $('p-diet').innerHTML = '<div id="gp-diet">'+(typeof gpDietHtml==='function'?gpDietHtml():'')+'</div>'+h;
     if(refocus){var el = $('p-diet').querySelector(refocus); if(el) el.focus({preventScroll:true}); refocus = null}
   }
   function refreshDiet(){

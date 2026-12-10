@@ -289,6 +289,7 @@
     h += '<div class="gtwo three"><div><label class="gl" for="xp-w">Weight (kg)</label><input class="gin" id="xp-w" type="number" step="0.1" inputmode="decimal" placeholder="'+(last&&last.w?last.w:'kg')+'"></div><div><label class="gl" for="xp-wa">Waist (in)</label><input class="gin" id="xp-wa" type="number" step="0.1" inputmode="decimal" placeholder="in"></div><div><label class="gl" for="xp-c">Chest (in)</label><input class="gin" id="xp-c" type="number" step="0.1" inputmode="decimal" placeholder="in"></div></div><button type="button" class="gbtn ghost wide" data-g="x-prog" data-id="'+e.id+'">Log today’s measurements</button></div>';
     h += zDetailExtra(e);
     h += '<button type="button" class="gbtn ghost wide" data-g="x-diet" data-id="'+e.id+'">Diet and workout plan</button>';
+    h += '<button type="button" class="gbtn ghost wide" data-g="x-tlmem" data-id="'+e.id+'">'+(e.tp?'Exercises and diet sent to app':'Send exercises and diet to their app')+'</button>';
     h += '<button type="button" class="gbtn gold wide" data-g="k-share-m" data-id="'+e.id+'">Share plan with member (QR)</button>';
     return h;
   }
