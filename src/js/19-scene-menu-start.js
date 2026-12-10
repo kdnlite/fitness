@@ -217,7 +217,7 @@
     renderFoods();
     heroKick();
     if(APPK==='gym'){ var lsb = document.querySelector('.lgsub'); if(lsb) lsb.innerHTML = 'Gym<br>Manager'; document.title = 'KDN Gym Manager'; try{ setPlan('gym'); }catch(e){} show('s-gym'); }
-    else { if(APPK==='fit'){ try{ if(planKey(payPlan)==='gym') setPlan('ind'); }catch(e){} } if(S) openHome(); }
+    else { if(APPK==='fit'){ try{ if(planKey(payPlan)==='gym') setPlan('ind'); }catch(e){} } if(APPK!=='fit' && typeof planOn==='function' && planOn('gym') && !/[?&](gp|go|join)=/.test(location.search) && !location.hash){ show('s-gym'); } else if(S) openHome(); }
     document.body.classList.toggle('onland', !$('s-landing').hidden);
   })();
 
