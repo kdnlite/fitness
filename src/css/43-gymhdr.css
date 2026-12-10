@@ -2,7 +2,7 @@
 .gtop{isolation:isolate}
 .gtop:not(.hasbg){background:radial-gradient(120% 140% at 50% -20%,#2a2010 0%,#120e07 55%,#070604 100%)}
 .ghfx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.ghfx i{position:absolute;border-radius:50%;filter:blur(38px);opacity:.55;mix-blend-mode:screen;will-change:transform}
+.ghfx i{position:absolute;border-radius:50%;filter:blur(38px);opacity:.55;will-change:transform}
 .ghfx .a1{width:70%;height:140%;left:-20%;top:-60%;background:radial-gradient(circle,rgba(233,192,90,.55),rgba(233,192,90,0) 65%);animation:gfxA 14s ease-in-out infinite alternate}
 .ghfx .a2{width:60%;height:120%;right:-18%;top:-30%;background:radial-gradient(circle,rgba(255,214,140,.38),rgba(255,214,140,0) 65%);animation:gfxB 18s ease-in-out infinite alternate}
 .ghfx .a3{width:55%;height:110%;left:25%;bottom:-75%;background:radial-gradient(circle,rgba(184,147,74,.45),rgba(184,147,74,0) 65%);animation:gfxC 22s ease-in-out infinite alternate}
@@ -21,9 +21,14 @@
 @keyframes gfxRule{to{background-position:-200% 0}}
 .gtop .gl-logo{box-shadow:0 0 0 3px rgba(233,192,90,.25),0 0 26px rgba(233,192,90,.35);animation:gfxGlow 4s ease-in-out infinite}
 @keyframes gfxGlow{50%{box-shadow:0 0 0 3px rgba(233,192,90,.45),0 0 38px rgba(233,192,90,.55)}}
-@media (prefers-reduced-motion:reduce){.ghfx *,.ghfx .dust::after,.gtop::after,.gtop .gl-logo{animation:none!important}}
 .ghfx i{opacity:.85;filter:blur(30px)}
 .ghfx .a1{background:radial-gradient(circle,rgba(240,196,92,.75),rgba(240,196,92,0) 62%)}
 .ghfx .a2{background:radial-gradient(circle,rgba(255,206,120,.6),rgba(255,206,120,0) 62%)}
 .ghfx .sw{background:linear-gradient(100deg,transparent 0%,rgba(255,236,190,.05) 30%,rgba(255,236,190,.28) 47%,rgba(255,255,255,.4) 50%,rgba(255,236,190,.28) 53%,transparent 70%)}
 .ghfx .dust{background-size:100% 100%;filter:drop-shadow(0 0 2px rgba(255,214,140,.9))}
+
+/* stronger on phones so the motion is clearly visible */
+body.gymmode .gtop .ghfx{z-index:1}
+body.gymmode .gtop .gshade{z-index:0}
+body.gymmode .gtop .ghfx i{opacity:.9}
+body.gymmode .gtop .ghfx .sw{width:45%}
