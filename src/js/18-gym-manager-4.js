@@ -478,8 +478,19 @@
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';
-    return h+'<div class="gcctv">'+gCamHtml(g)+'<p class="gcctv-note">Tap a camera to see it full screen. The CCTV switch on the PIN page decides whether the cameras or the cover photo show there.</p></div>';
+    setTimeout(zCctvFit,30);
+    return h+'<div class="gcctv">'+gCamHtml(g)+'<p class="gcctv-note">Tap a camera to see it full screen. Up to 12 cameras: add them in Gym profile.</p></div>';
   }
+  /* CCTV page: the camera wall fills the screen between the header and the bottom bar */
+  function zCctvFit(){
+    var w = document.querySelector('.gcctv .gcams'); if(!w) return;
+    var top = w.getBoundingClientRect().top + window.scrollY, nav = document.querySelector('.gnav'), nb = nav ? nav.getBoundingClientRect() : null;
+    var bottom = nb && nb.top>window.innerHeight*0.5 ? nb.top + window.scrollY : window.innerHeight + window.scrollY;
+    var hgt = Math.max(260, Math.round(bottom - top - 40));
+    w.style.height = hgt+'px';
+    w.classList.toggle('port', w.clientWidth < hgt);
+  }
+  window.addEventListener('resize',function(){ setTimeout(zCctvFit,60); });
   function zKioskEntry(){ gS.x.zk = {v:'',msg:'',ok:null,exit:false,pin:''}; gS.tab = 'att'; setTimeout(function(){ gS.ov = {type:'x',page:'z-kiosk',id:''}; gRender(); },0); return gAttHtml(); }
 
   /* --- overlays, save and delete --- */

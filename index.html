@@ -4923,6 +4923,26 @@ button.g6-card:active{transform:scale(.98)}
   .ghome .gstats .gst{background:linear-gradient(180deg,var(--k3top),var(--k3bot))!important;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--gline))!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 5px 0 var(--k3edge),0 12px 18px -8px var(--k3sh)!important;margin-bottom:5px}
   .ghome .gstats .gst:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 var(--k3edge),0 4px 8px -4px var(--k3sh)!important}
 }
+/* up to 12 cameras: the grid adapts to the count and fills the screen on the CCTV page */
+.gcams.m-grid.n7,.gcams.m-grid.n8,.gcams.m-grid.n9{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.gcams.m-grid.n10,.gcams.m-grid.n11,.gcams.m-grid.n12{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.gcctv .gcams{aspect-ratio:auto;min-height:260px}
+.gcctv .gcams.m-grid.n3 .gcam:first-child{grid-row:auto}
+.gcctv .gcams.m-grid.n5 .gcam,.gcctv .gcams.m-grid.n5 .gcam:nth-child(-n+2){grid-column:auto}
+.gcctv .gcams.m-grid.n2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.gcctv .gcams.m-grid.n3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}
+.gcctv .gcams.m-grid.n5,.gcctv .gcams.m-grid.n6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+/* tall screens (phones): stack so each camera gets more room */
+.gcctv .gcams.port.m-grid.n2{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.gcctv .gcams.port.m-grid.n3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+.gcctv .gcams.port.m-grid.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.gcctv .gcams.port.m-grid.n5,.gcctv .gcams.port.m-grid.n6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+.gcctv .gcams.port.m-grid.n7,.gcctv .gcams.port.m-grid.n8{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
+.gcctv .gcams.port.m-grid.n9{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.gcctv .gcams.port.m-grid.n10,.gcctv .gcams.port.m-grid.n11,.gcctv .gcams.port.m-grid.n12{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
+.gcctv .gcams.m-grid .gcam>video,.gcctv .gcams.m-grid .gcam>img{object-fit:cover}
+.gcctv-note{font-size:.76rem!important;opacity:.8}
+.gcams.max{height:auto!important}
 /* ===== Inputs: neutral, never blue. Fitness dark theme = bright text on charcoal, light theme = dark text on white.
    Gym screens follow the gym's own light/dark theme. ===== */
 input,select,textarea{caret-color:currentColor;-webkit-tap-highlight-color:transparent}
@@ -11318,7 +11338,7 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
   function gLockNow(){ gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.ov = null; document.body.classList.remove('noscroll'); gRender(); window.scrollTo(0,0); }
 
   /* --- live cameras as the cover (up to 6): grid, one camera, or rotating every 30 seconds --- */
-  var GCAMMAX = 6, GROT = 30000;
+  var GCAMMAX = 12, GROT = 30000;
   function gCams(g){ var l = Array.isArray(g && g.cams) ? g.cams.filter(function(c){ return c && c.u; }) : []; if(!l.length && g && g.cam) l = [{u:g.cam,n:''}]; return l.slice(0,GCAMMAX); }
   function gsV(id){ var e = document.getElementById(id); return e ? e.value.trim() : ''; }
   function gCamPref(g){ var v = null; try{ v = localStorage.getItem('kdn.gym.camon'); }catch(e){} return v==null ? g.cover==='cam' : v==='1'; }
@@ -11500,7 +11520,7 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
     var cov = gS.tmp.cover || g.cover || 'photo', cams = gCams(g);
     h += '<div class="gcovpick"><span class="gl">Cover on the PIN page and dashboard</span><div class="gseg" role="radiogroup"><button type="button" role="radio" aria-checked="'+(cov==='photo')+'" class="'+(cov==='photo'?'on':'')+'" data-g="cov" data-v="photo">Background photo</button><button type="button" role="radio" aria-checked="'+(cov==='cam')+'" class="'+(cov==='cam'?'on':'')+'" data-g="cov" data-v="cam"><i class="gcam-dot"></i>Live CCTV camera</button></div>';
     h += '<div class="gcamf"'+(cov==='cam'?'':' hidden')+'><span class="gl">Camera live links <small>(up to 6; show them all, one, or rotating every 30 seconds; tap to see full screen)</small></span>';
-    for(var ci=0;ci<GCAMMAX;ci++){ var cc = cams[ci]||{u:'',n:''}; h += '<div class="gcamrow"><span class="gcamno">'+(ci+1)+'</span><input class="gin gcam-n" id="gs-camn'+ci+'" maxlength="24" placeholder="'+['Entrance','Weights area','Cardio area','Reception','Locker room','Parking'][ci]+'" value="'+esc(cc.n||'')+'" autocomplete="off" aria-label="Camera '+(ci+1)+' name"><input class="gin gcam-u" id="gs-cam'+ci+'" type="url" inputmode="url" placeholder="'+(ci?'https://… (optional)':'https://… live link')+'" value="'+esc(cc.u||'')+'" autocomplete="off" spellcheck="false" aria-label="Camera '+(ci+1)+' link"></div>'; }
+    for(var ci=0;ci<GCAMMAX;ci++){ var cc = cams[ci]||{u:'',n:''}; h += '<div class="gcamrow"><span class="gcamno">'+(ci+1)+'</span><input class="gin gcam-n" id="gs-camn'+ci+'" maxlength="24" placeholder="'+['Entrance','Weights area','Cardio area','Reception','Locker room','Parking','Studio','Corridor','Office','Store room','Back exit','Terrace'][ci]+'" value="'+esc(cc.n||'')+'" autocomplete="off" aria-label="Camera '+(ci+1)+' name"><input class="gin gcam-u" id="gs-cam'+ci+'" type="url" inputmode="url" placeholder="'+(ci?'https://… (optional)':'https://… live link')+'" value="'+esc(cc.u||'')+'" autocomplete="off" spellcheck="false" aria-label="Camera '+(ci+1)+' link"></div>'; }
     h += '<p class="ghelp">Works with a link that starts with <b>https://</b>: a live stream ending in .m3u8, an MJPEG or snapshot link from your camera or DVR, a YouTube Live link, or the share link of your camera’s cloud viewer. A plain DVR address like <b>rtsp://</b> or <b>http://192.168…</b> cannot play in a browser. The link is saved only on this device. The camera is visible to anyone who can see this screen.</p><p class="gerr" id="gs-camerr" hidden></p></div></div>';
     h += '<label class="gl" for="gs-name">Gym name</label><input class="gin" id="gs-name" maxlength="50" placeholder="For example, Iron House Fitness" value="'+esc(g.name||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-addr">Address</label><textarea class="gin" id="gs-addr" rows="3" maxlength="200" placeholder="Street, area, city">'+esc(g.address||'')+'</textarea>';
@@ -13975,8 +13995,19 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';
-    return h+'<div class="gcctv">'+gCamHtml(g)+'<p class="gcctv-note">Tap a camera to see it full screen. The CCTV switch on the PIN page decides whether the cameras or the cover photo show there.</p></div>';
+    setTimeout(zCctvFit,30);
+    return h+'<div class="gcctv">'+gCamHtml(g)+'<p class="gcctv-note">Tap a camera to see it full screen. Up to 12 cameras: add them in Gym profile.</p></div>';
   }
+  /* CCTV page: the camera wall fills the screen between the header and the bottom bar */
+  function zCctvFit(){
+    var w = document.querySelector('.gcctv .gcams'); if(!w) return;
+    var top = w.getBoundingClientRect().top + window.scrollY, nav = document.querySelector('.gnav'), nb = nav ? nav.getBoundingClientRect() : null;
+    var bottom = nb && nb.top>window.innerHeight*0.5 ? nb.top + window.scrollY : window.innerHeight + window.scrollY;
+    var hgt = Math.max(260, Math.round(bottom - top - 40));
+    w.style.height = hgt+'px';
+    w.classList.toggle('port', w.clientWidth < hgt);
+  }
+  window.addEventListener('resize',function(){ setTimeout(zCctvFit,60); });
   function zKioskEntry(){ gS.x.zk = {v:'',msg:'',ok:null,exit:false,pin:''}; gS.tab = 'att'; setTimeout(function(){ gS.ov = {type:'x',page:'z-kiosk',id:''}; gRender(); },0); return gAttHtml(); }
 
   /* --- overlays, save and delete --- */

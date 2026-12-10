@@ -528,3 +528,23 @@ button.g6-card:active{transform:scale(.98)}
   .ghome .gstats .gst{background:linear-gradient(180deg,var(--k3top),var(--k3bot))!important;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--gline))!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 5px 0 var(--k3edge),0 12px 18px -8px var(--k3sh)!important;margin-bottom:5px}
   .ghome .gstats .gst:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 var(--k3edge),0 4px 8px -4px var(--k3sh)!important}
 }
+/* up to 12 cameras: the grid adapts to the count and fills the screen on the CCTV page */
+.gcams.m-grid.n7,.gcams.m-grid.n8,.gcams.m-grid.n9{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.gcams.m-grid.n10,.gcams.m-grid.n11,.gcams.m-grid.n12{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.gcctv .gcams{aspect-ratio:auto;min-height:260px}
+.gcctv .gcams.m-grid.n3 .gcam:first-child{grid-row:auto}
+.gcctv .gcams.m-grid.n5 .gcam,.gcctv .gcams.m-grid.n5 .gcam:nth-child(-n+2){grid-column:auto}
+.gcctv .gcams.m-grid.n2{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.gcctv .gcams.m-grid.n3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}
+.gcctv .gcams.m-grid.n5,.gcctv .gcams.m-grid.n6{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+/* tall screens (phones): stack so each camera gets more room */
+.gcctv .gcams.port.m-grid.n2{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.gcctv .gcams.port.m-grid.n3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+.gcctv .gcams.port.m-grid.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.gcctv .gcams.port.m-grid.n5,.gcctv .gcams.port.m-grid.n6{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+.gcctv .gcams.port.m-grid.n7,.gcctv .gcams.port.m-grid.n8{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
+.gcctv .gcams.port.m-grid.n9{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.gcctv .gcams.port.m-grid.n10,.gcctv .gcams.port.m-grid.n11,.gcctv .gcams.port.m-grid.n12{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
+.gcctv .gcams.m-grid .gcam>video,.gcctv .gcams.m-grid .gcam>img{object-fit:cover}
+.gcctv-note{font-size:.76rem!important;opacity:.8}
+.gcams.max{height:auto!important}
