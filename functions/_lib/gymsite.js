@@ -116,9 +116,10 @@ export function renderPage(page, code, origin, photos) {
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>' +
     '<style>' + CSS.replace(/#ACC/g, A) + '</style></head><body>';
   h += '<header class="top"><a class="brand" href="#top">' + (has(d.logo) ? '<img src="' + esc(img(d.logo)) + '" alt="">' : '<span class="mono">' + esc(d.name.charAt(0)) + '</span>') + '<b>' + esc(d.name) + '</b></a>' +
-    '<nav><a href="#plans">Plans</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></nav>' + (d.wa ? '<a class="b gold sm" href="https://wa.me/' + waNum(d.wa) + '" target="_blank" rel="noopener">' + ic('wa') + '<span>Chat</span></a>' : '') + '</header>';
-  h += '<main id="top"><section class="hero' + (has(d.cover) ? '' : ' plain') + '">' + (has(d.cover) ? '<img class="cov" src="' + esc(img(d.cover)) + '" alt="' + esc(d.name) + '" fetchpriority="high">' : '') +
+    '<nav><a href="#plans">Plans</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></nav><a class="kdnb" href="https://kdnfitness.com/gym" target="_blank" rel="noopener" aria-label="Powered by KDN Fitness"><img src="/assets/kdn-logo-240.webp" alt="KDN" width="120" height="42"></a>' + (d.wa ? '<a class="b gold sm" href="https://wa.me/' + waNum(d.wa) + '" target="_blank" rel="noopener">' + ic('wa') + '<span>Chat</span></a>' : '') + '</header>';
+  h += '<main id="top">' + (has(d.cover) ? '<div class="covw"><img class="cov" src="' + esc(img(d.cover)) + '" alt="' + esc(d.name) + '" fetchpriority="high"></div>' : '') + '<section class="hero plain' + (has(d.cover) ? ' after' : '') + '">' +
     '<div class="hin">' + (d.city ? '<span class="eye">' + ic('pin') + esc(d.city) + '</span>' : '') + '<h1>' + esc(d.name) + '</h1>' + (d.tagline ? '<p class="tag">' + esc(d.tagline) + '</p>' : '') +
+    ((d.address || d.phone) ? '<div class="hdet">' + (d.address ? '<span>' + ic('pin') + esc(d.address.replace(/\s*\n\s*/g, ', ')) + '</span>' : '') + (d.phone ? '<a href="tel:' + esc(tel(d.phone)) + '">' + ic('call') + esc(d.phone) + '</a>' : '') + '</div>' : '') +
     (cta.length ? '<div class="cta">' + cta.join('') + '</div>' : '') + '</div></section>';
   if (d.offer) h += '<div class="offer"><span>Offer</span>' + esc(d.offer) + '</div>';
   if (d.about) h += '<section class="sec rv"><h2>About us</h2><p class="about">' + nl(d.about) + '</p></section>';
@@ -165,6 +166,13 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08
 .hero{position:relative;min-height:min(86vh,720px);display:flex;align-items:flex-end;overflow:hidden}
 .hero.plain{min-height:auto;background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,#ACC 28%,transparent),transparent 60%),#0A0D14}
 .cov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 14s ease-out both}
+.covw{position:relative;overflow:hidden;aspect-ratio:16/9;max-height:62vh;width:100%;background:#05070C}
+.covw:after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,#0A0D14,transparent)}
+.hero.plain.after{background:#0A0D14}.hero.plain.after .hin{padding-top:6px}
+.hdet{display:flex;flex-direction:column;gap:8px;margin-top:16px;color:#C8CFDC;font-size:.98rem}
+.hdet span,.hdet a{display:flex;align-items:flex-start;gap:8px;text-decoration:none;color:inherit}.hdet svg{color:#ACC;margin-top:2px}
+.kdnb{display:flex;align-items:center;flex:0 0 auto;opacity:.95}.kdnb img{height:26px;width:auto}
+@media (max-width:380px){.kdnb img{height:20px}}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0A0D14 4%,rgba(10,13,20,.55) 45%,rgba(10,13,20,.15) 100%)}
 .hin{position:relative;z-index:1;width:100%;max-width:1100px;margin:0 auto;padding:140px 18px 46px;animation:up .8s cubic-bezier(.2,.8,.2,1) both}
