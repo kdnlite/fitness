@@ -29,8 +29,8 @@
     }).join('') + (pro ? '' : '<div class="flock"><b>Unlock all '+total+' '+esc(FT[sp].n)+' moves</b><span>Every martial arts style (Muay Thai, Karate, Boxing, MMA and more), Beginner to Advanced, with start and finish photos and step-by-step practice, comes with the Professional plan.</span><button type="button" class="flockb" data-fup>Upgrade to Professional</button></div>');
   }
   function fUp(){ if(typeof payWant!=='undefined') payWant = 'pro'; if(typeof setPlan==='function') setPlan('pro'); show('s-pay'); }
-  function fOpen(id){
-    var sp = fSp(), g = fG(), m = FT[sp].m.filter(function(x){ return x[0]===id; })[0]; if(!m) return;
+  function fOpen(id,spx){
+    var sp = spx || fSp(), g = fG(), m = FT[sp].m.filter(function(x){ return x[0]===id; })[0]; if(!m) return;
     if(!fPro()){ var free = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); }).slice(0,FFREE).map(function(x){ return x[0]; }); if(free.indexOf(id)<0){ fUp(); return; } }
     var side = /right|left/.test(m[3]);
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',m[2]);
@@ -74,44 +74,161 @@
     var S = [], learned = base.map(function(m){ return m[0]; }), ni = 0;
     for(var d=0; d<total; d++){
       var t = [], phase = d<learnSessions ? 'learn' : (d===total-1 ? 'test' : 'drill');
-      var wy = yog.length ? fpPick(yog,2,d) : [];
-      wy.forEach(function(id){ t.push(['y',id,'Warm-up: hold 30 seconds, breathe slowly']); });
-      if(!wy.length) t.push(['w','','Warm-up: 2 min jumping jacks, 2 min joint circles, 2 min light shadow movement']);
+      var wy = yog.length ? fpPick(yog,2,d) : [], grap = /bjj|wrestling/.test(o.sp);
+      t.push(['e','jacks','Warm-up: 2 minutes, light and easy',{m:2}]);
+      t.push(['e', grap ? 'joginplace' : 'shadowboxing', grap ? 'Warm-up: 2 minutes jogging on the spot' : 'Warm-up: 2 minutes light shadow moves',{m:2}]);
+      wy.forEach(function(id){ t.push(['y',id,'Warm-up stretch: hold 30 seconds, breathe slowly',{t:30}]); });
       if(phase==='learn'){
-        for(var k=0;k<perNew && ni<learn.length;k++,ni++){ var m = learn[ni]; t.push(['m',m[0],'New: 3 × 10 slow reps'+(/right|left/.test(m[3])?' each side':'')+', focus on form']); }
-        var rev = learned.slice(-6); fpPick(rev,2,d).forEach(function(id){ t.push(['m',id,'Review: 2 × 10 reps']); });
+        for(var k=0;k<perNew && ni<learn.length;k++,ni++){ var m = learn[ni]; t.push(['m',m[0],'New: 3 × 10 slow reps'+(/right|left/.test(m[3])?' each side':'')+', focus on form',{s:3,r:10}]); }
+        var rev = learned.slice(-6); fpPick(rev,2,d).forEach(function(id){ t.push(['m',id,'Review: 2 × 10 reps',{s:2,r:10}]); });
         for(var j=Math.max(0,ni-perNew); j<ni; j++) learned.push(learn[j][0]);
-        t.push(['r','',rounds+' rounds × 2 min: put today\'s moves together at an easy pace, 30 s rest']);
+        var cm = t.filter(function(x){ return x[0]==='m'; }).map(function(x){ return x[1]; });
+        t.push(['r',cm.join(','),rounds+' rounds × 2 minutes. In each round repeat today\'s moves one after another at an easy pace, then rest 30 seconds.',{n:rounds,m:2,rest:30}]);
       } else if(phase==='drill'){
-        fpPick(learned,4,d).forEach(function(id){ t.push(['m',id,'3 × 12 crisp reps']); });
-        t.push(['r','',(rounds+1)+' rounds × 2 min: free combinations of everything you know, 30 s rest']);
+        var dm = fpPick(learned,4,d); dm.forEach(function(id){ t.push(['m',id,'3 × 12 crisp reps',{s:3,r:12}]); });
+        t.push(['r',dm.join(','),(rounds+1)+' rounds × 2 minutes. Mix these moves into your own combinations, keep your guard up, rest 30 seconds between rounds.',{n:rounds+1,m:2,rest:30}]);
       } else {
-        fpPick(learned,6,d).forEach(function(id){ t.push(['m',id,'Show it: 1 × 10 perfect reps']); });
-        t.push(['r','','Test: 3 rounds × 3 min using all your moves. Well done, you finished this plan!']);
+        var tm = fpPick(learned,6,d); tm.forEach(function(id){ t.push(['m',id,'Show it: 1 × 10 perfect reps',{s:1,r:10}]); });
+        t.push(['r',tm.join(','),'Test: 3 rounds × 3 minutes using all your moves. Well done, you finished this plan!',{n:3,m:3,rest:45}]);
       }
-      if(con.length) fpPick(con,mins>=45?3:2,d).forEach(function(id){ t.push(['e',id,'3 × 12 reps (or 3 × 30 s)']); });
-      if(yog.length) fpPick(yog.filter(function(y){ return wy.indexOf(y)<0; }).concat(wy),2,d+5).forEach(function(id){ t.push(['y',id,'Cool-down: hold 30–45 seconds']); });
-      else t.push(['w','','Cool-down: 5 min easy stretching']);
+      if(con.length) fpPick(con,mins>=45?3:2,d).forEach(function(id){ t.push(['e',id,'Strength: 3 × 12 reps',{s:3,r:12}]); });
+      if(yog.length) fpPick(yog.filter(function(y){ return wy.indexOf(y)<0; }).concat(wy),2,d+5).forEach(function(id){ t.push(['y',id,'Cool-down: hold 45 seconds, breathe slowly',{t:45}]); });
+      else { t.push(['e','stretch','Cool-down: 4 minutes easy stretching',{m:4}]); t.push(['e','childspose','Cool-down: relax here for 45 seconds',{t:45}]); }
       S.push({ph:phase,t:t});
     }
     return {sp:o.sp, lv:o.lv, weeks:o.weeks, dpw:o.dpw, min:o.min, add:o.add, pick:o.pick, S:S, done:{}, start:Date.now()};
   }
   function fpCur(p){ for(var i=0;i<p.S.length;i++) if(!p.done[i]) return i; return p.S.length-1; }
-  function fpTaskHtml(t,g,sp,key){
-    var img = '', name = '', sub = esc(t[2]);
-    if(t[0]==='m'){ var m = FT[sp].m.filter(function(x){ return x[0]===t[1]; })[0]; name = m ? m[2] : t[1]; if(fHas(sp,t[1],g)) img = fSrc(sp,t[1],g,'end'); }
-    else if(t[0]==='y'){ var y = (typeof YOGA!=='undefined') ? YOGA.filter(function(x){ return x[0]===t[1]; })[0] : null; name = y ? y[1] : t[1]; if(typeof yHas==='function' && yHas(t[1],g)) img = ySrc(t[1],g,'end'); }
-    else if(t[0]==='e'){ var e = (typeof EXS!=='undefined') ? EXS[t[1]] : null; name = e ? e.n : t[1]; var ph = (typeof ephOf==='function') ? ephOf(t[1]) : null; if(ph) img = ph[1]; }
-    else { name = t[0]==='w' ? (/Cool/.test(t[2]) ? 'Cool-down' : 'Warm-up') : 'Rounds'; sub = esc(t[2].replace(/^(Warm-up|Cool-down): /,'')); }
-    var tag = {m:FT[sp].n, y:'Yoga', e:'Exercise', w:'', r:'Drill'}[t[0]];
-    return '<label class="fpt"><input type="checkbox" data-fpk="'+key+'"><span class="fpti">'+(img?'<img src="'+img+'" alt="" loading="lazy">':'<i>'+(t[0]==='r'?'⏱':'✦')+'</i>')+'</span><span class="fptx"><b>'+esc(name)+'</b>'+(tag?'<em>'+esc(tag)+'</em>':'')+'<small>'+sub+'</small></span></label>';
+  function fpMove(sp,id){ return FT[sp].m.filter(function(x){ return x[0]===id; })[0]; }
+  function fpInfo(t,g,sp){
+    var o = {name:t[1], pics:[], tag:'', how:[], sub:t[2]};
+    if(t[0]==='m'){ var m = fpMove(sp,t[1]); o.name = m ? m[2] : t[1]; o.tag = FT[sp].n; if(fHas(sp,t[1],g)) o.pics = [fSrc(sp,t[1],g,'start'),fSrc(sp,t[1],g,'end')]; if(m) o.how = ['Start: '+fCap(m[4])+'.','Do the move: '+fCap(m[3])+'.','Come back to the start the same way and keep your guard up.']; }
+    else if(t[0]==='y'){ var y = (typeof YOGA!=='undefined') ? YOGA.filter(function(x){ return x[0]===t[1]; })[0] : null; o.name = y ? y[1] : t[1]; o.tag = 'Yoga'; if(typeof yHas==='function'){ var yg = yHas(t[1],g) ? g : (yHas(t[1],g==='f'?'m':'f') ? (g==='f'?'m':'f') : ''); if(yg) o.pics = [ySrc(t[1],yg,'start'),ySrc(t[1],yg,'end')]; } if(y) o.how = ['Start: '+fCap(y[3])+'.','Move into the pose: '+fCap(y[4])+'.','Breathe slowly and hold, then come back the same way.']; }
+    else if(t[0]==='e'){ var e = (typeof EXS!=='undefined') ? EXS[t[1]] : null; o.name = e ? e.n : t[1]; o.tag = /^Warm/.test(t[2]) ? 'Warm-up' : /^Cool/.test(t[2]) ? 'Cool-down' : 'Exercise'; var ph = (typeof ephOf==='function') ? ephOf(t[1]) : null; if(ph) o.pics = [ph[0],ph[1]||ph[0]]; if(e && e.st) o.how = e.st.slice(); }
+    else if(t[0]==='r'){ var ids = t[1] ? t[1].split(',') : []; o.name = 'Rounds'; o.tag = 'Drill'; o.combo = ids.map(function(id){ var mm = fpMove(sp,id); return {id:id, n: mm ? mm[2] : id, p: fHas(sp,id,g) ? fSrc(sp,id,g,'end') : ''}; }); o.pics = o.combo.filter(function(c){ return c.p; }).map(function(c){ return c.p; }).slice(0,2); }
+    if(o.tag && t[2].indexOf(o.tag+':')===0) o.sub = t[2].slice(o.tag.length+1).trim();
+    return o;
   }
+  function fpTaskHtml(t,g,sp,key){
+    var o = fpInfo(t,g,sp), th;
+    if(t[0]==='r' && o.combo && o.combo.length) th = '<span class="fpti fpcombo">'+o.combo.slice(0,4).map(function(c){ return c.p ? '<img src="'+c.p+'" alt="" loading="lazy">' : '<i>✦</i>'; }).join('')+'</span>';
+    else th = '<span class="fpti">'+(o.pics.length?'<img src="'+o.pics[o.pics.length-1]+'" alt="" loading="lazy">':'<i>'+(t[0]==='r'?'⏱':'✦')+'</i>')+'</span>';
+    var sub = t[0]==='r' && o.combo && o.combo.length ? esc(t[2])+'<span class="fpcl">'+o.combo.map(function(c){ return esc(c.n); }).join(' → ')+'</span>' : esc(t[2]);
+    return '<div class="fpt"><label class="fpck"><input type="checkbox" data-fpk="'+key+'" aria-label="Done"></label><button type="button" class="fpto" data-fpo="'+key+'">'+th+'<span class="fptx"><b>'+esc(o.name)+'</b>'+(o.tag?'<em>'+esc(o.tag)+'</em>':'')+'<small>'+sub+'</small></span><span class="fpgo2" aria-hidden="true">›</span></button></div>';
+  }
+  function fpDetail(p,idx,ti){
+    var g = fG(), t = p.S[idx].t[ti], o = fpInfo(t,g,p.sp);
+    if(t[0]==='m' && fHas(p.sp,t[1],g)){ fOpen(t[1],p.sp); return; }
+    if(t[0]==='y' && typeof yOpen==='function' && o.pics.length){ yOpen(t[1]); return; }
+    var h = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>';
+    if(t[0]==='r'){
+      h += '<div class="fprh"><h3>'+esc(o.name)+'</h3><p class="ysk">'+esc(t[2])+'</p></div><div class="fprg">'+(o.combo||[]).map(function(c,i){ return '<button type="button" class="fprm" data-fpmv="'+c.id+'" data-fpsp="'+p.sp+'"><span>'+(c.p?'<img src="'+c.p+'" alt="" loading="lazy">':'')+'</span><b>'+(i+1)+'. '+esc(c.n)+'</b></button>'; }).join('')+'</div>'
+        +'<ol class="ysteps"><li><b>Set a timer</b> for '+(t[3]?t[3].m:2)+' minutes (or tap Start guided training).</li><li><b>Repeat the moves above in order</b>, one after another, at a steady pace. Keep your guard up between moves.</li><li><b>Rest '+(t[3]?t[3].rest:30)+' seconds</b>, then start the next round.</li><li>Breathe out on every strike and stay light on your feet.</li></ol>';
+    } else {
+      h += (o.pics.length ? '<div class="yplay"><img src="'+o.pics[0]+'" alt="Start position"><img class="yend" src="'+o.pics[1]+'" alt="Finish position"><i class="ytag">Start → Finish</i></div>' : '')
+        +'<h3>'+esc(o.name)+'</h3><p class="ysk">'+esc(o.tag)+' · '+esc(o.sub)+'</p>'
+        +(o.pics.length ? '<div class="ypair"><figure><img src="'+o.pics[0]+'" alt="" loading="lazy"><figcaption>Start</figcaption></figure><figure><img src="'+o.pics[1]+'" alt="" loading="lazy"><figcaption>Finish</figcaption></figure></div>' : '')
+        +(o.how.length ? '<ol class="ysteps">'+o.how.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol>' : '');
+    }
+    h += '</div>';
+    var ov = document.createElement('div'); ov.className = 'yov fpd'; ov.innerHTML = h; document.body.appendChild(ov);
+    ov.addEventListener('click',function(e){ if(e.target===ov || e.target.closest('[data-yx]')){ ov.classList.add('out'); setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); },180); } });
+  }
+  /* ---- guided training: one item at a time with set, hold and round timers and rest ---- */
+  var FG = null;
+  function fgItems(p,idx){
+    var g = fG();
+    return p.S[idx].t.map(function(t,i){
+      var sp = t[3] || {}, o = fpInfo(t,g,p.sp), it = {i:i, t:t, o:o};
+      if(t[0]==='r'){ it.k = 'round'; it.sets = sp.n||3; it.sec = (sp.m||2)*60; it.rest = sp.rest||30; }
+      else if(sp.s){ it.k = 'reps'; it.sets = sp.s; it.reps = sp.r||10; it.rest = t[0]==='m' ? 30 : 45; }
+      else if(sp.t){ it.k = 'hold'; it.sets = 1; it.sec = sp.t; it.rest = 15; }
+      else { it.k = 'time'; it.sets = 1; it.sec = (sp.m||2)*60; it.rest = 20; }
+      return it;
+    });
+  }
+  function fgOpen(idx){
+    var p = fpGet(); if(!p) return;
+    var old = document.querySelector('.yov.fpo'); if(old && old.parentNode) old.parentNode.removeChild(old);
+    FG = {p:p, idx:idx, items:fgItems(p,idx), i:0, set:1, ph:'ready', end:0, left:0, paused:false, start:Date.now(), alt:0};
+    var el = $('gw'); el.hidden = false; document.documentElement.classList.add('hlock'); requestAnimationFrame(function(){ el.classList.add('open'); });
+    if(typeof gwWake==='function') gwWake(true);
+    clearInterval(fgOpen.t); fgOpen.t = setInterval(fgTick,250);
+    clearInterval(fgOpen.p); fgOpen.p = setInterval(function(){ if(!FG) return; FG.alt = 1-FG.alt; var f = $('gw-fig'); if(f) f.classList.toggle('alt',!!FG.alt); },1400);
+    fgRender();
+  }
+  function fgClose(){ clearInterval(fgOpen.t); clearInterval(fgOpen.p); if(typeof gwWake==='function') gwWake(false); var el = $('gw'); el.classList.remove('open'); document.documentElement.classList.remove('hlock'); setTimeout(function(){ if(!el.classList.contains('open')){ el.hidden = true; el.innerHTML = ''; } },300); FG = null; }
+  function fgTarget(it){ return it.k==='reps' ? it.reps+' reps'+(it.t[0]==='m' && /right|left/.test((fpMove(FG.p.sp,it.t[1])||['','','',''])[3]) ? ' each side' : '') : it.k==='round' ? (it.sec/60)+' min round' : mmss(it.sec); }
+  function fgRender(){
+    if(!FG) return;
+    var it = FG.items[FG.i], tot = FG.items.reduce(function(a,x){ return a+x.sets; },0), dn = FG.items.slice(0,FG.i).reduce(function(a,x){ return a+x.sets; },0)+FG.set-1;
+    var h = '<div class="gw-top"><button type="button" class="gw-x" data-fg="quit" aria-label="Leave">×</button><div class="gw-pr"><small>'+esc(FT[FG.p.sp].n)+' · Day '+(FG.idx+1)+' · '+(FG.i+1)+' of '+FG.items.length+'</small><span class="gw-bar"><i style="width:'+Math.round(dn/tot*100)+'%"></i></span></div><span class="gw-clock" id="gw-clock">'+mmss((Date.now()-FG.start)/1000)+'</span></div>';
+    if(FG.ph==='done'){
+      h = '<div class="gw-done"><div class="gw-tro">🏆</div><small>Training complete</small><h2>Day '+(FG.idx+1)+' done!</h2><p class="gw-tip">'+Math.round((Date.now()-FG.start)/60000)+' minutes of '+esc(FT[FG.p.sp].n)+'. Great work, see you next session.</p><button type="button" class="gw-go" data-fg="close">Finish</button></div>';
+      $('gw').innerHTML = h; return;
+    }
+    if(FG.ph==='rest'){
+      var nx = FG.items[FG.nextI];
+      h += '<div class="gw-rest"><small>Rest</small><div class="gw-rr"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle id="gw-ring" cx="60" cy="60" r="54" pathLength="100" style="stroke-dashoffset:'+(100-100*Math.max(0,FG.left)/(FG.restTot||1)).toFixed(1)+'"/></svg><b id="gw-t">'+mmss(FG.left)+'</b></div><div class="gw-rb"><button type="button" class="gw-chip" data-fg="r-15">−15 s</button><button type="button" class="gw-chip" data-fg="r+15">+15 s</button></div>'
+        +'<div class="gw-next"><small>Up next</small><b>'+esc(nx.o.name)+'</b><span>'+(nx.sets>1?(nx.k==='round'?'Round ':'Set ')+FG.nextSet+' of '+nx.sets+' · ':'')+fgTarget(nx)+'</span></div><p class="gw-tip">Breathe slowly. Shake out your arms and legs.</p></div>'
+        +'<div class="gw-foot"><button type="button" class="gw-go" data-fg="skip">Skip rest</button></div>';
+      $('gw').innerHTML = h; return;
+    }
+    var o = it.o;
+    if(it.k==='round' && o.combo && o.combo.length) h += '<div class="gw-fig fgcombo" id="gw-fig">'+o.combo.slice(0,6).map(function(c){ return '<figure>'+(c.p?'<img src="'+c.p+'" alt="">':'')+'<figcaption>'+esc(c.n)+'</figcaption></figure>'; }).join('')+'</div>';
+    else if(o.pics.length) h += '<div class="gw-fig" id="gw-fig"><img src="'+o.pics[0]+'" alt="Start position"><img src="'+o.pics[1]+'" alt="Finish position" class="b"></div>';
+    h += '<div class="gw-mid"><h2>'+esc(o.name)+'</h2><p class="gw-mu">'+esc(o.tag)+' · '+esc(o.sub)+'</p>';
+    h += '<div class="gw-set"><span>'+(it.k==='round'?'Round':'Set')+' <b>'+FG.set+'</b> of '+it.sets+'</span><span class="gw-tg">'+fgTarget(it)+'</span></div>';
+    if(FG.ph==='timer') h += '<div class="gw-timer"><b id="gw-t">'+mmss(FG.left)+'</b><small>'+(FG.paused?'Paused':it.k==='hold'?'Hold':'Keep going')+'</small></div>';
+    if(it.k==='round' && o.combo) h += '<p class="gw-last">'+o.combo.map(function(c){ return esc(c.n); }).join(' → ')+'</p>';
+    if(o.how && o.how.length) h += '<details class="gw-how"><summary>How to do it</summary><ol>'+o.how.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol></details>';
+    h += '</div><div class="gw-foot">';
+    if(it.k==='reps') h += '<button type="button" class="gw-go" data-fg="done">Set done ✓</button>';
+    else if(FG.ph==='timer') h += '<button type="button" class="gw-ghost" data-fg="pause">'+(FG.paused?'Resume':'Pause')+'</button><button type="button" class="gw-go" data-fg="done">Done</button>';
+    else h += '<button type="button" class="gw-go" data-fg="start">Start '+(it.k==='round'?(it.sec/60)+' min round':mmss(it.sec))+'</button>';
+    h += '<button type="button" class="gw-skipx" data-fg="skipex">Skip this one</button></div>';
+    $('gw').innerHTML = h;
+    var f = $('gw-fig'); if(f) f.classList.toggle('alt',!!FG.alt);
+  }
+  function fgTick(){
+    if(!FG) return; var c = $('gw-clock'); if(c) c.textContent = mmss((Date.now()-FG.start)/1000);
+    if((FG.ph==='rest' || FG.ph==='timer') && !FG.paused){
+      var left = (FG.end-Date.now())/1000, prev = Math.ceil(FG.left); FG.left = left;
+      var t = $('gw-t'); if(t) t.textContent = mmss(left);
+      var rg = $('gw-ring'); if(rg && FG.ph==='rest') rg.style.strokeDashoffset = (100-100*Math.max(0,left)/(FG.restTot||1)).toFixed(1);
+      var nowS = Math.ceil(left); if(nowS!==prev && nowS<=3 && nowS>0 && typeof snd==='function'){ snd('rep'); if(typeof buzz==='function') buzz(); }
+      if(left<=0){ if(FG.ph==='rest'){ if(typeof snd==='function') snd('ok'); FG.ph = 'ready'; fgRender(); } else fgDone(); }
+    }
+  }
+  function fgDone(){ if(typeof snd==='function') snd('ok'); if(typeof buzz==='function') buzz('ok'); fgAdvance(true); }
+  function fgAdvance(rest){
+    var it = FG.items[FG.i], restSec = it.rest;
+    if(FG.set<it.sets){ FG.set++; FG.nextI = FG.i; FG.nextSet = FG.set; }
+    else if(FG.i<FG.items.length-1){ FG.i++; FG.set = 1; FG.nextI = FG.i; FG.nextSet = 1; }
+    else { var p = fpGet(); if(p){ p.done[FG.idx] = 1; fpSet(p); } FG.ph = 'done'; if(typeof snd==='function') snd('win'); if(typeof kConfetti==='function') setTimeout(function(){ kConfetti($('gw')); },200); fgRender(); fRender(); return; }
+    if(rest && restSec>0){ FG.ph = 'rest'; FG.paused = false; FG.left = restSec; FG.restTot = restSec; FG.end = Date.now()+restSec*1000; }
+    else FG.ph = 'ready';
+    fgRender();
+  }
+  $('gw').addEventListener('click',function(ev){
+    if(!FG) return; var b = ev.target.closest('[data-fg]'); if(!b) return; ev.stopPropagation();
+    var a = b.getAttribute('data-fg'), it = FG.items[FG.i];
+    if(a==='quit'){ if(FG.ph==='done' || confirm('Leave today\'s training? Your progress for this session will not be saved.')) fgClose(); return; }
+    if(a==='close'){ fgClose(); fpOpenToday(Math.min(FG ? FG.idx+1 : 0, 999)); return; }
+    if(a==='done'){ fgDone(); return; }
+    if(a==='start'){ FG.ph = 'timer'; FG.paused = false; FG.left = it.sec; FG.end = Date.now()+it.sec*1000; fgRender(); return; }
+    if(a==='pause'){ if(FG.paused){ FG.paused = false; FG.end = Date.now()+FG.left*1000; } else FG.paused = true; fgRender(); return; }
+    if(a==='skip'){ FG.ph = 'ready'; fgRender(); return; }
+    if(a==='r-15' || a==='r+15'){ FG.end += (a==='r+15'?15:-15)*1000; FG.left = (FG.end-Date.now())/1000; if(FG.left<=0){ FG.ph = 'ready'; fgRender(); } return; }
+    if(a==='skipex'){ FG.set = it.sets; fgAdvance(false); return; }
+  },true);
   function fpTodayHtml(p,idx){
     var g = fG(), s = p.S[idx], dn = Object.keys(p.done).length, pc = Math.round(dn*100/p.S.length);
     var ck = {}; try{ ck = JSON.parse(localStorage.getItem('kdn.fpck')||'{}'); }catch(e){}
     var ph = {learn:'Learn', drill:'Drill', test:'Test day'}[s.ph];
     return '<div class="fpbar"><span style="width:'+pc+'%"></span></div>'
       +'<div class="fpday"><button type="button" class="fpnav" data-fpday="'+(idx-1)+'" '+(idx<=0?'disabled':'')+' aria-label="Previous day">‹</button><div><b>Day '+(idx+1)+' of '+p.S.length+'</b><small>'+esc(FT[p.sp].n)+' · '+FLV[p.lv]+' · '+ph+(p.done[idx]?' · done ✓':'')+'</small></div><button type="button" class="fpnav" data-fpday="'+(idx+1)+'" '+(idx>=p.S.length-1?'disabled':'')+' aria-label="Next day">›</button></div>'
+      +'<button type="button" class="fpgs" data-fpguide="'+idx+'"><span aria-hidden="true">▶</span><span><b>Start guided training</b><small>One step at a time with set, round and rest timers</small></span></button>'
       +'<div class="fptasks">'+s.t.map(function(t,i){ return fpTaskHtml(t,g,p.sp,idx+'-'+i); }).join('')+'</div>'
       +(p.done[idx] ? '<p class="fpok">Day '+(idx+1)+' is complete. Great work!</p>' : '<button type="button" class="flockb fpdone" data-fpdone="'+idx+'">Mark day '+(idx+1)+' complete</button>')
       +'<p class="ynote">Train '+p.dpw+' days a week (for example '+({3:'Mon, Wed, Fri',4:'Mon, Tue, Thu, Sat',5:'Mon to Fri',6:'Mon to Sat'}[p.dpw])+') and rest on the other days. About '+p.min+' minutes a session.</p>';
@@ -171,6 +288,9 @@
     var t = e.target.closest ? e.target : null; if(!t) return;
     if(t.closest('[data-fpnew]')){ if(!fPro()) return fUp(); fpOpenBuilder(); return; }
     if(t.closest('[data-fptoday]')){ if(!fPro()) return fUp(); fpOpenToday(); return; }
+    var gd = t.closest('[data-fpguide]'); if(gd){ fgOpen(parseInt(gd.getAttribute('data-fpguide'),10)); return; }
+    var fo = t.closest('[data-fpo]'); if(fo){ var pp = fpGet(); if(pp){ var kk = fo.getAttribute('data-fpo').split('-'); fpDetail(pp,parseInt(kk[0],10),parseInt(kk[1],10)); } return; }
+    var mv = t.closest('[data-fpmv]'); if(mv){ fOpen(mv.getAttribute('data-fpmv'),mv.getAttribute('data-fpsp')); return; }
     var dy = t.closest('[data-fpday]'); if(dy && !dy.disabled){ fpOpenToday(parseInt(dy.getAttribute('data-fpday'),10)); return; }
     var dn = t.closest('[data-fpdone]'); if(dn){ var p = fpGet(); if(p){ var i = parseInt(dn.getAttribute('data-fpdone'),10); p.done[i] = 1; fpSet(p); toast(i+1>=p.S.length ? 'Plan complete. Amazing work!' : 'Day '+(i+1)+' done. See you next session!'); fpOpenToday(Math.min(i+1,p.S.length-1)); fRender(); } return; }
     var ch = t.closest('[data-fpv]'); if(ch && FB){ var f = ch.parentNode.getAttribute('data-fpf'), v = ch.getAttribute('data-fpv');

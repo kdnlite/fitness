@@ -46,15 +46,17 @@
     var sb = hmSubTxt();
 
     /* hero */
-    var h = '<div class="hx-hero"><div class="hx-glow"></div><div class="hx-ht"><div><small>'+greet+'</small><h2>'+esc(d.name)+'</h2><p>'+esc(goalLine(d))+'</p></div><button type="button" class="hx-av" data-av="open" aria-label="Change your photo">'+avHtml()+'<i class="hx-avcam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></i></button></div>';
-    h += '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?'KDN Premium':'KDN Free')+'</div></div>';
+    var isPro = sb.on && typeof licPlan==='function' && licPlan()==='pro';
+    var h = '<div class="hx-hero'+(isPro?' pro':'')+'"><div class="hx-glow"></div>'+(isPro?'<div class="hx-shine" aria-hidden="true"></div>':'')+'<div class="hx-ht"><div><small>'+greet+(isPro?' · <span class="hx-pp">Pro+ member</span>':'')+'</small><h2>'+esc(d.name)+'</h2><p>'+esc(goalLine(d))+'</p></div><button type="button" class="hx-av" data-av="open" aria-label="Change your photo">'+avHtml()+'<i class="hx-avcam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></i></button></div>';
+    h += isPro ? '<div class="hx-badge pro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div></div>' : '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?'KDN Premium':'KDN Free')+'</div></div>';
 
     /* subscription timer */
-    h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+'" data-hm="sub"><span class="hx-subl"><small>With KDN for</small><b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span></span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
+    h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' pro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<em class="hx-ppt">Pro+</em> Your Professional plan · with KDN for':'With KDN for')+'</small><b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span></span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
 
     if(typeof eHomeCard==='function') h += eHomeCard();
     /* main tiles */
     if(typeof kBadgeHtml==='function') h += kBadgeHtml();
+    if(isPro) h += '<button type="button" class="hx-protile" data-hm="fight"><span class="hx-prico" aria-hidden="true">♛</span><span><b>Pro+ training</b><small>Martial arts plans · Muay Thai, Boxing, MMA, Karate and more</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
     h += '<div class="hx-grid">';
     h += '<button type="button" class="hx-tile gold" data-hm="plan">'+hmIco('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')+'<b>My plan</b><small>Today’s diet, workout and tracker</small></button>';
     h += '<button type="button" class="hx-tile navy" data-hm="ai">'+hmIco('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')+'<b>KDN AI</b><small>Ask anything · Hindi & English</small></button>';

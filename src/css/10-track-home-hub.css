@@ -208,3 +208,26 @@ button.hm-card:active{transform:scale(.98)}
 .tddbody{padding:14px;display:flex;flex-direction:column;gap:12px;animation:rise .25s ease both}
 .tddsub{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9A7A36;margin-top:4px}
 
+
+/* ===== Pro+ (Professional plan) home ===== */
+.hx-hero.pro{background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.28) 0%,rgba(233,207,156,0) 55%),linear-gradient(155deg,#1a1408 0%,#0B1220 45%,#05080F 100%);box-shadow:0 0 0 1.5px rgba(233,207,156,.55),0 26px 56px rgba(7,12,23,.45)}
+.hx-hero.pro::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#F6E3B4,#9A7A36 40%,#F6E3B4 70%,#C9A762);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.hx-shine{position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 40%,rgba(246,227,180,.16) 48%,rgba(246,227,180,.05) 52%,transparent 60%);animation:hxShine 6s ease-in-out infinite;pointer-events:none}
+@keyframes hxShine{0%{transform:translateX(-30%)}55%,100%{transform:translateX(30%)}}
+.hx-pp{color:#F1DCAE;font-weight:800;letter-spacing:.04em}
+.hx-badge.pro{background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A);color:#1B1406;box-shadow:0 4px 14px rgba(201,167,98,.45),inset 0 1px 0 rgba(255,255,255,.6);padding:8px 16px}
+.hx-badge.pro span{font-size:1rem}
+.hx-sub.pro{border:1.5px solid #C9A762;background:linear-gradient(160deg,#0F1729 0%,#0B1220 60%,#1a1408 100%);color:#fff;box-shadow:0 14px 32px rgba(11,18,32,.35),0 0 0 4px rgba(201,167,98,.12)}
+.hx-sub.pro .hx-subl small{color:#E9CF9C}
+.hx-sub.pro .hx-subl b{color:#fff;background:linear-gradient(90deg,#FFF1C9,#E9CF9C,#C9A762);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hx-sub.pro .hx-subl>span{color:#C9D1DF}
+.hx-sub.pro .hx-subbar{background:rgba(233,207,156,.18)}
+.hx-ppt{font-style:normal;display:inline-block;margin-right:6px;padding:1px 8px;border-radius:99px;background:linear-gradient(140deg,#F6E3B4,#C9A762);color:#1B1406;font-weight:800;letter-spacing:.06em}
+.hx-protile{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;padding:16px 18px;text-align:left;font:inherit;cursor:pointer;border:1.5px solid #C9A762;border-radius:24px;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);color:#fff;box-shadow:0 8px 0 rgba(154,122,54,.55),0 18px 30px -16px rgba(0,0,0,.5);transition:transform .14s ease}
+.hx-protile:active{transform:translateY(3px);box-shadow:0 4px 0 rgba(154,122,54,.55)}
+.hx-prico{flex:none;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:linear-gradient(140deg,#FFF1C9,#C9A762);color:#1B1406;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.hx-protile>span:nth-child(2){flex:1;min-width:0}
+.hx-protile b{display:block;font:800 1.1rem var(--font-display);color:#F1DCAE}
+.hx-protile small{display:block;font-size:.84rem;color:#C9D1DF;margin-top:2px}
+@media (prefers-reduced-motion:reduce){.hx-shine{animation:none}}
+html.dk .hx-sub.pro{background:linear-gradient(160deg,#0F1729 0%,#0B1220 60%,#1a1408 100%);border:1.5px solid #C9A762}
