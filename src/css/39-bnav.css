@@ -14,3 +14,13 @@ html.dk .bnav button{color:#C9D1DF}
 html.dk .bnav button.on{background:linear-gradient(180deg,rgba(233,207,156,.22),rgba(233,207,156,.08));color:#F2D58A}
 html.dk .bnav button.on svg{stroke:#F2D58A}
 @media (prefers-reduced-motion:reduce){.bnav button.pop svg,.bnav button.pop::after{animation:none}}
+/* "Here is your plan" hero in the same navy-and-gold style as the Pro+ home card */
+#s-result .planhero.lux,.planhero.lux{background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.28) 0%,rgba(233,207,156,0) 55%),linear-gradient(155deg,#1a1408 0%,#0B1220 45%,#05080F 100%);border-radius:30px;box-shadow:0 0 0 1.5px rgba(233,207,156,.55),0 26px 56px rgba(7,12,23,.4);border:0}
+.planhero.lux::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#F6E3B4,#9A7A36 40%,#F6E3B4 70%,#C9A762);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:1}
+.planhero.lux>.ph-t,.planhero.lux>.ph-art,.planhero.lux>:not(.hx-glow):not(.hx-shine){position:relative;z-index:2}
+.planhero.lux .ph-t small{color:#E9CF9C;opacity:1;letter-spacing:.14em}
+.planhero.lux h2{color:#fff}
+.planhero.lux .ph-art{border:2px solid rgba(233,207,156,.75);box-shadow:0 0 0 3px rgba(233,207,156,.15),0 10px 22px rgba(0,0,0,.35)}
+.planhero.lux .hx-badge{margin-top:14px}
+.planhero.lux:not(.luxpro) .hx-shine{display:none}
+.planhero.lux .hx-badge{white-space:nowrap;font-size:.8rem;padding:7px 14px}

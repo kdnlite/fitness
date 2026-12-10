@@ -8,6 +8,8 @@
   function yCap(s){ s = String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); }
   function yRender(){
     var g = yG(), grid = $('yogagrid'); if(!grid) return;
+    var yh = $('yogahero'); if(yh && typeof yHeroHtml==='function') yh.innerHTML = yHeroHtml();
+    var yp = $('yogaplan'); if(yp && typeof ypCardHtml==='function') yp.innerHTML = ypCardHtml();
     Array.prototype.forEach.call(document.querySelectorAll('#yogatabs [data-yg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-yg')===g); });
     var list = YOGA.filter(function(y){ return yHas(y[0],g); });
     $('yogacount').textContent = list.length+' of '+YOGA.length+' poses ready · more coming soon';

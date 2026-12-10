@@ -5,8 +5,22 @@
   function fSports(){ return Object.keys(FT).filter(function(s){ return FPH[s] && Object.keys(FPH[s]).length; }); }
   function fSp(){ var l = fSports(); if(FS.sp && l.indexOf(FS.sp)>=0) return FS.sp; return l[0] || 'muaythai'; }
   function fG(){ if(FS.g) return FS.g; var g = (typeof fg==='function') ? fg() : 'm'; return g==='f' ? 'f' : 'm'; }
-  function fHas(sp,id,g){ return !!(FPH[sp] && FPH[sp][id] && FPH[sp][id][g]); }
-  function fSrc(sp,id,g,ph){ return 'assets/fight/'+sp+'/'+id+'-'+g+'-'+ph+'.webp'; }
+  function fRes(sp,id){ id = String(id); var k = id.indexOf(':'); return k>0 ? [id.slice(0,k), id.slice(k+1)] : [sp,id]; }
+  function fHas(sp,id,g){ var r = fRes(sp,id); return !!(FPH[r[0]] && FPH[r[0]][r[1]] && FPH[r[0]][r[1]][g]); }
+  function fSrc(sp,id,g,ph){ var r = fRes(sp,id); return 'assets/fight/'+r[0]+'/'+r[1]+'-'+g+'-'+ph+'.webp'; }
+  function fSpN(sp,id){ var r = fRes(sp,id); return FT[r[0]] ? FT[r[0]].n : ''; }
+  /* Mix plan: a few moves from each striking style, level by level (moves with photos first) */
+  var FMIX = ['muaythai','kickboxing','boxing','mma','karate'];
+  (function(){
+    var out = [], seen = {};
+    ['b','i','a'].forEach(function(lv){
+      var per = FMIX.map(function(sp){ if(!FT[sp]) return []; var L = FT[sp].m.filter(function(m){ var k = m[2].toLowerCase().replace(/\(.*\)/,'').trim(); if(seen[k] || (/stance|guard/i.test(m[2]) && sp!=='boxing')) return false; return m[1]===lv; }); L.sort(function(a,b){ return (fHas(sp,b[0],'m')+fHas(sp,b[0],'f'))-(fHas(sp,a[0],'m')+fHas(sp,a[0],'f')); }); L = L.filter(function(m){ var k = m[2].toLowerCase().replace(/\(.*\)/,'').trim(); if(seen[k]) return false; seen[k] = 1; return true; }); return L.slice(0,3).map(function(m){ return [sp+':'+m[0], m[1], m[2], m[3], m[4]]; }); });
+      for(var i=0;i<3;i++) per.forEach(function(L){ if(L[i]) out.push(L[i]); });
+    });
+    FT.mix = {n:'Mix', d:'A bit of everything: the best moves from Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan.', m:out, virt:1};
+    FT.yoga = {n:'Yoga', d:'', m:[], virt:1};
+  })();
+  function fReal(){ return Object.keys(FT).filter(function(s){ return !FT[s].virt; }); }
   function fPro(){ return typeof licensed==='function' && licensed() && typeof licPlan==='function' && licPlan()==='pro'; }
   var FFREE = 2;
   function fCap(s){ s = String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); }
@@ -17,6 +31,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#fighttabs [data-fg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-fg')===g); });
     $('fightlead').textContent = FT[sp].d;
     var pc = $('fightplan'); if(pc) pc.innerHTML = fpCardHtml();
+    var fh = $('fighthero'); if(fh) fh.innerHTML = fHeroHtml();
     var all = FT[sp].m, list = all.filter(function(m){ return fHas(sp,m[0],g); }), pro = fPro(), total = list.length;
     if(!pro) list = list.slice(0,FFREE);
     $('fightcount').textContent = pro ? total+' of '+all.length+' moves ready · more coming soon' : 'Free preview: '+list.length+' of '+total+' moves · all moves come with the Professional plan';
@@ -29,13 +44,13 @@
   }
   function fUp(){ if(typeof payWant!=='undefined') payWant = 'pro'; if(typeof setPlan==='function') setPlan('pro'); show('s-pay'); }
   function fOpen(id,spx){
-    var sp = spx || fSp(), g = fG(), m = FT[sp].m.filter(function(x){ return x[0]===id; })[0]; if(!m) return;
+    var sp = spx || fSp(), g = fG(), m = (FT[sp]||{m:[]}).m.filter(function(x){ return x[0]===id; })[0]; if(!m) return;
     if(!fPro()){ var free = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); }).slice(0,FFREE).map(function(x){ return x[0]; }); if(free.indexOf(id)<0){ fUp(); return; } }
     var side = /right|left/.test(m[3]);
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',m[2]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'
       +'<div class="yplay"><img src="'+fSrc(sp,id,g,'start')+'" alt="Start position"><img class="yend" src="'+fSrc(sp,id,g,'end')+'" alt="Finish position"><i class="ytag">Start → Move</i></div>'
-      +'<h3>'+esc(m[2])+'</h3><p class="ysk">'+esc(FT[sp].n)+' · '+FLV[m[1]]+'</p>'
+      +'<h3>'+esc(m[2])+'</h3><p class="ysk">'+esc(fSpN(sp,id))+' · '+FLV[m[1]]+'</p>'
       +'<div class="ypair"><figure><img src="'+fSrc(sp,id,g,'start')+'" alt="" loading="lazy"><figcaption>Start</figcaption></figure><figure><img src="'+fSrc(sp,id,g,'end')+'" alt="" loading="lazy"><figcaption>Finish</figcaption></figure></div>'
       +'<ol class="ysteps"><li><b>Start:</b> '+esc(fCap(m[4]))+'.</li><li><b>Do the move:</b> '+esc(fCap(m[3]))+'.</li><li><b>Come back</b> to the start the same way, slowly, and keep your guard up.</li><li><b>Practise:</b> 10 slow reps for good form, then 3 rounds of 1 minute at a steady pace with 30 seconds of rest.'+(side?' Repeat on the other side.':'')+'</li></ol>'
       +'<p class="ynote">Warm up first and train on a mat with space around you. Strike the air or a bag, never a person without a coach. Stop if anything hurts.</p></div>';
@@ -52,8 +67,12 @@
   /* ---------- Martial arts training planner (Professional plan): pick a style, level, length, days and add-ons; get a day-by-day plan ---------- */
   var FPKEY = 'kdn.fplan.v1';
   var FPYOGA = ['tadasana','adhomukha','bhujangasana','balasana','marjaryasana','bitilasana','virabhadrasana2','trikonasana','paschimottanasana','baddhakonasana','setubandhasana','suptamatsyendrasana','malasana','sukhasana'];
-  function fpGet(){ try{ return JSON.parse(localStorage.getItem(FPKEY)||'null'); }catch(e){ return null; } }
-  function fpSet(p){ try{ if(p) localStorage.setItem(FPKEY,JSON.stringify(p)); else localStorage.removeItem(FPKEY); }catch(e){} }
+  var FPCTX = 'f';
+  function fpKey(c){ return (c||FPCTX)==='y' ? 'kdn.yplan.v1' : FPKEY; }
+  function fpCkKey(){ return FPCTX==='y' ? 'kdn.ypck' : fpCkKey(); }
+  function fpGet(c){ try{ var p = JSON.parse(localStorage.getItem(fpKey(c))||'null'); return p && FT[p.sp] ? p : null; }catch(e){ return null; } }
+  function fpSet(p){ try{ if(p) localStorage.setItem(fpKey(),JSON.stringify(p)); else localStorage.removeItem(fpKey()); }catch(e){} }
+  function fpRefresh(){ fRender(); if(typeof yRender==='function') yRender(); }
   var FPW = {b:[4,6,8], i:[6,8,12], a:[8,12,16]};
   var FPREC = {b:6, i:8, a:12};
   function fpYogaList(){ return (typeof YOGA!=='undefined') ? YOGA.filter(function(y){ return typeof YPH!=='undefined' && YPH[y[0]]; }) : []; }
@@ -101,18 +120,19 @@
   function fpMove(sp,id){ return FT[sp].m.filter(function(x){ return x[0]===id; })[0]; }
   function fpInfo(t,g,sp){
     var o = {name:t[1], pics:[], tag:'', how:[], sub:t[2]};
-    if(t[0]==='m'){ var m = fpMove(sp,t[1]); o.name = m ? m[2] : t[1]; o.tag = FT[sp].n; if(fHas(sp,t[1],g)) o.pics = [fSrc(sp,t[1],g,'start'),fSrc(sp,t[1],g,'end')]; if(m) o.how = ['Start: '+fCap(m[4])+'.','Do the move: '+fCap(m[3])+'.','Come back to the start the same way and keep your guard up.']; }
-    else if(t[0]==='y'){ var y = (typeof YOGA!=='undefined') ? YOGA.filter(function(x){ return x[0]===t[1]; })[0] : null; o.name = y ? y[1] : t[1]; o.tag = 'Yoga'; if(typeof yHas==='function'){ var yg = yHas(t[1],g) ? g : (yHas(t[1],g==='f'?'m':'f') ? (g==='f'?'m':'f') : ''); if(yg) o.pics = [ySrc(t[1],yg,'start'),ySrc(t[1],yg,'end')]; } if(y) o.how = ['Start: '+fCap(y[3])+'.','Move into the pose: '+fCap(y[4])+'.','Breathe slowly and hold, then come back the same way.']; }
+    if(t[0]==='m'){ var m = fpMove(sp,t[1]); o.name = m ? m[2] : t[1]; o.tag = fSpN(sp,t[1]); if(fHas(sp,t[1],g)) o.pics = [fSrc(sp,t[1],g,'start'),fSrc(sp,t[1],g,'end')]; if(m) o.how = ['Start: '+fCap(m[4])+'.','Do the move: '+fCap(m[3])+'.','Come back to the start the same way and keep your guard up.']; }
+    else if(t[0]==='y'){ var y = (typeof YOGA!=='undefined') ? YOGA.filter(function(x){ return x[0]===t[1]; })[0] : null; o.name = y ? y[1].replace(/ \(Surya Namaskar step \d+\)/,'') : t[1]; o.tag = 'Yoga'; if(typeof yHas==='function'){ var yg = yHas(t[1],g) ? g : (yHas(t[1],g==='f'?'m':'f') ? (g==='f'?'m':'f') : ''); if(yg) o.pics = [ySrc(t[1],yg,'start'),ySrc(t[1],yg,'end')]; } if(y) o.how = ['Start: '+fCap(y[3])+'.','Move into the pose: '+fCap(y[4])+'.','Breathe slowly and hold, then come back the same way.']; }
     else if(t[0]==='e'){ var e = (typeof EXS!=='undefined') ? EXS[t[1]] : null; o.name = e ? e.n : t[1]; o.tag = /^Warm/.test(t[2]) ? 'Warm-up' : /^Cool/.test(t[2]) ? 'Cool-down' : 'Exercise'; var ph = (typeof ephOf==='function') ? ephOf(t[1]) : null; if(ph) o.pics = [ph[0],ph[1]||ph[0]]; if(e && e.st) o.how = e.st.slice(); }
+    else if(t[0]==='f'){ var fl = t[1].split(','); o.name = 'Surya Namaskar (Sun Salutation)'; o.tag = 'Yoga flow'; o.combo = fl.map(function(id){ var y = YOGA.filter(function(x){ return x[0]===id; })[0], yg = yHas(id,g) ? g : (g==='f'?'m':'f'); return {id:id, n: y ? y[1].replace(/ \(Surya Namaskar step \d+\)/,'') : id, p: yHas(id,yg) ? ySrc(id,yg,'end') : '', y:1}; }); o.pics = o.combo.filter(function(c){ return c.p; }).map(function(c){ return c.p; }).slice(0,2); o.how = ['Stand tall at the front of your mat.','Flow through the poses in order, one breath for each pose.','Then come back the same way to standing. That is one round.','Move slowly and smoothly; never jump or force a stretch.']; }
     else if(t[0]==='r'){ var ids = t[1] ? t[1].split(',') : []; o.name = 'Rounds'; o.tag = 'Drill'; o.combo = ids.map(function(id){ var mm = fpMove(sp,id); return {id:id, n: mm ? mm[2] : id, p: fHas(sp,id,g) ? fSrc(sp,id,g,'end') : ''}; }); o.pics = o.combo.filter(function(c){ return c.p; }).map(function(c){ return c.p; }).slice(0,2); }
     if(o.tag && t[2].indexOf(o.tag+':')===0) o.sub = t[2].slice(o.tag.length+1).trim();
     return o;
   }
   function fpTaskHtml(t,g,sp,key){
     var o = fpInfo(t,g,sp), th;
-    if(t[0]==='r' && o.combo && o.combo.length) th = '<span class="fpti fpcombo">'+o.combo.slice(0,4).map(function(c){ return c.p ? '<img src="'+c.p+'" alt="" loading="lazy">' : '<i>✦</i>'; }).join('')+'</span>';
+    if((t[0]==='r'||t[0]==='f') && o.combo && o.combo.length) th = '<span class="fpti fpcombo">'+o.combo.slice(0,4).map(function(c){ return c.p ? '<img src="'+c.p+'" alt="" loading="lazy">' : '<i>✦</i>'; }).join('')+'</span>';
     else th = '<span class="fpti">'+(o.pics.length?'<img src="'+o.pics[o.pics.length-1]+'" alt="" loading="lazy">':'<i>'+(t[0]==='r'?'⏱':'✦')+'</i>')+'</span>';
-    var sub = t[0]==='r' && o.combo && o.combo.length ? esc(t[2])+'<span class="fpcl">'+o.combo.map(function(c){ return esc(c.n); }).join(' → ')+'</span>' : esc(t[2]);
+    var sub = (t[0]==='r'||t[0]==='f') && o.combo && o.combo.length ? esc(t[2])+'<span class="fpcl">'+o.combo.map(function(c){ return esc(c.n); }).join(' → ')+'</span>' : esc(t[2]);
     return '<div class="fpt"><label class="fpck"><input type="checkbox" data-fpk="'+key+'" aria-label="Done"></label><button type="button" class="fpto" data-fpo="'+key+'">'+th+'<span class="fptx"><b>'+esc(o.name)+'</b>'+(o.tag?'<em>'+esc(o.tag)+'</em>':'')+'<small>'+sub+'</small></span><span class="fpgo2" aria-hidden="true">›</span></button></div>';
   }
   function fpDetail(p,idx,ti){
@@ -120,7 +140,9 @@
     if(t[0]==='m' && fHas(p.sp,t[1],g)){ fOpen(t[1],p.sp); return; }
     if(t[0]==='y' && typeof yOpen==='function' && o.pics.length){ yOpen(t[1]); return; }
     var h = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>';
-    if(t[0]==='r'){
+    if(t[0]==='f'){
+      h += '<div class="fprh"><h3>'+esc(o.name)+'</h3><p class="ysk">'+esc(t[2])+'</p></div><div class="fprg">'+(o.combo||[]).map(function(c,i){ return '<button type="button" class="fprm" data-yoga="'+c.id+'"><span>'+(c.p?'<img src="'+c.p+'" alt="" loading="lazy">':'')+'</span><b>'+(i+1)+'. '+esc(c.n)+'</b></button>'; }).join('')+'</div><ol class="ysteps">'+o.how.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'<li>Rest '+(t[3]?t[3].rest:20)+' seconds between rounds.</li></ol>';
+    } else if(t[0]==='r'){
       h += '<div class="fprh"><h3>'+esc(o.name)+'</h3><p class="ysk">'+esc(t[2])+'</p></div><div class="fprg">'+(o.combo||[]).map(function(c,i){ return '<button type="button" class="fprm" data-fpmv="'+c.id+'" data-fpsp="'+p.sp+'"><span>'+(c.p?'<img src="'+c.p+'" alt="" loading="lazy">':'')+'</span><b>'+(i+1)+'. '+esc(c.n)+'</b></button>'; }).join('')+'</div>'
         +'<ol class="ysteps"><li><b>Set a timer</b> for '+(t[3]?t[3].m:2)+' minutes (or tap Start guided training).</li><li><b>Repeat the moves above in order</b>, one after another, at a steady pace. Keep your guard up between moves.</li><li><b>Rest '+(t[3]?t[3].rest:30)+' seconds</b>, then start the next round.</li><li>Breathe out on every strike and stay light on your feet.</li></ol>';
     } else {
@@ -139,7 +161,7 @@
     var g = fG();
     return p.S[idx].t.map(function(t,i){
       var sp = t[3] || {}, o = fpInfo(t,g,p.sp), it = {i:i, t:t, o:o};
-      if(t[0]==='r'){ it.k = 'round'; it.sets = sp.n||3; it.sec = (sp.m||2)*60; it.rest = sp.rest||30; }
+      if(t[0]==='r' || t[0]==='f'){ it.k = 'round'; it.sets = sp.n||3; it.sec = (sp.m||2)*60; it.rest = sp.rest||30; }
       else if(sp.s){ it.k = 'reps'; it.sets = sp.s; it.reps = sp.r||10; it.rest = t[0]==='m' ? 30 : 45; }
       else if(sp.t){ it.k = 'hold'; it.sets = 1; it.sec = sp.t; it.rest = 15; }
       else { it.k = 'time'; it.sets = 1; it.sec = (sp.m||2)*60; it.rest = 20; }
@@ -204,7 +226,7 @@
     var it = FG.items[FG.i], restSec = it.rest;
     if(FG.set<it.sets){ FG.set++; FG.nextI = FG.i; FG.nextSet = FG.set; }
     else if(FG.i<FG.items.length-1){ FG.i++; FG.set = 1; FG.nextI = FG.i; FG.nextSet = 1; }
-    else { var p = fpGet(); if(p){ p.done[FG.idx] = 1; fpSet(p); } FG.ph = 'done'; if(typeof snd==='function') snd('win'); if(typeof kConfetti==='function') setTimeout(function(){ kConfetti($('gw')); },200); fgRender(); fRender(); return; }
+    else { var p = fpGet(); if(p){ p.done[FG.idx] = 1; fpSet(p); } FG.ph = 'done'; if(typeof snd==='function') snd('win'); if(typeof kConfetti==='function') setTimeout(function(){ kConfetti($('gw')); },200); fgRender(); fpRefresh(); return; }
     if(rest && restSec>0){ FG.ph = 'rest'; FG.paused = false; FG.left = restSec; FG.restTot = restSec; FG.end = Date.now()+restSec*1000; }
     else FG.ph = 'ready';
     fgRender();
@@ -223,21 +245,21 @@
   },true);
   function fpTodayHtml(p,idx){
     var g = fG(), s = p.S[idx], dn = Object.keys(p.done).length, pc = Math.round(dn*100/p.S.length);
-    var ck = {}; try{ ck = JSON.parse(localStorage.getItem('kdn.fpck')||'{}'); }catch(e){}
-    var ph = {learn:'Learn', drill:'Drill', test:'Test day'}[s.ph];
+    var ck = {}; try{ ck = JSON.parse(localStorage.getItem(fpCkKey())||'{}'); }catch(e){}
+    var ph = {learn:'Learn', drill:'Drill', test:'Test day', found:'Foundation', build:'Build', flow:'Deep practice'}[s.ph];
     return '<div class="fpbar"><span style="width:'+pc+'%"></span></div>'
-      +'<div class="fpday"><button type="button" class="fpnav" data-fpday="'+(idx-1)+'" '+(idx<=0?'disabled':'')+' aria-label="Previous day">‹</button><div><b>Day '+(idx+1)+' of '+p.S.length+'</b><small>'+esc(FT[p.sp].n)+' · '+FLV[p.lv]+' · '+ph+(p.done[idx]?' · done ✓':'')+'</small></div><button type="button" class="fpnav" data-fpday="'+(idx+1)+'" '+(idx>=p.S.length-1?'disabled':'')+' aria-label="Next day">›</button></div>'
-      +'<button type="button" class="fpgs" data-fpguide="'+idx+'"><span aria-hidden="true">▶</span><span><b>Start guided training</b><small>One step at a time with set, round and rest timers</small></span></button>'
+      +'<div class="fpday"><button type="button" class="fpnav" data-fpday="'+(idx-1)+'" '+(idx<=0?'disabled':'')+' aria-label="Previous day">‹</button><div><b>Day '+(idx+1)+' of '+p.S.length+'</b><small>'+esc(p.sp==='yoga' && YGOAL[p.goal] ? 'Yoga · '+YGOAL[p.goal].n : p.sp==='mix' ? 'Mix plan' : FT[p.sp].n)+' · '+FLV[p.lv]+' · '+ph+(p.done[idx]?' · done ✓':'')+'</small></div><button type="button" class="fpnav" data-fpday="'+(idx+1)+'" '+(idx>=p.S.length-1?'disabled':'')+' aria-label="Next day">›</button></div>'
+      +'<button type="button" class="fpgs" data-fpguide="'+idx+'"><span aria-hidden="true">▶</span><span><b>Start guided '+(p.sp==='yoga'?'yoga':'training')+'</b><small>One step at a time with '+(p.sp==='yoga'?'hold':'set, round')+' and rest timers</small></span></button>'
       +'<div class="fptasks">'+s.t.map(function(t,i){ return fpTaskHtml(t,g,p.sp,idx+'-'+i); }).join('')+'</div>'
       +(p.done[idx] ? '<p class="fpok">Day '+(idx+1)+' is complete. Great work!</p>' : '<button type="button" class="flockb fpdone" data-fpdone="'+idx+'">Mark day '+(idx+1)+' complete</button>')
-      +'<p class="ynote">Train '+p.dpw+' days a week (for example '+({3:'Mon, Wed, Fri',4:'Mon, Tue, Thu, Sat',5:'Mon to Fri',6:'Mon to Sat'}[p.dpw])+') and rest on the other days. About '+p.min+' minutes a session.</p>';
+      +'<p class="ynote">Train '+p.dpw+' days a week (for example '+({3:'Mon, Wed, Fri',4:'Mon, Tue, Thu, Sat',5:'Mon to Fri',6:'Mon to Sat',7:'every day'}[p.dpw])+')'+(p.dpw<7?' and rest on the other days':'')+'. About '+p.min+' minutes a session.</p>';
   }
   function fpCardHtml(){
     if(!fPro()) return '';
-    var p = fpGet();
-    if(!p || !FT[p.sp]) return '<div class="fpcard"><div><b>Your training plan</b><span>Pick a style and level, choose how many weeks and days, add yoga or gym exercises if you like, and get a clear plan for every day.</span></div><button type="button" class="flockb" data-fpnew>Create my plan</button></div>';
+    var p = fpGet('f'), mixCard = '<button type="button" class="fpopt mix" data-fpnew data-ctx="f" data-mix="1"><span class="fpoi" aria-hidden="true">✦</span><span><b>Mix plan</b><small>A bit of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan. Learn the best moves of each style, then put them together in mixed rounds.</small></span><span class="fpoa" aria-hidden="true">›</span></button>';
+    if(!p) return '<div class="fpchoose"><h3>Make your training plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="f"><span class="fpoi" aria-hidden="true">🥊</span><span><b>One style plan</b><small>Pick one style (Muay Thai, Boxing, Karate, Jiu-Jitsu and more), your level, weeks and days, and get a clear plan for every day.</small></span><span class="fpoa" aria-hidden="true">›</span></button>'+mixCard+'</div>';
     var i = fpCur(p), dn = Object.keys(p.done).length;
-    return '<div class="fpcard on"><div><b>'+esc(FT[p.sp].n)+' · '+FLV[p.lv]+' · '+p.weeks+' weeks</b><span>Day '+(i+1)+' of '+p.S.length+' · '+dn+' done</span><div class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></div></div><div class="fpbtns"><button type="button" class="flockb" data-fptoday>Open today</button><button type="button" class="fpghost" data-fpnew>New plan</button></div></div>';
+    return '<div class="fpcard on"><div><small class="fpk">Your plan</small><b>'+esc(p.sp==='mix'?'Mix plan':FT[p.sp].n)+' · '+FLV[p.lv]+' · '+p.weeks+' weeks</b><span>Day '+(i+1)+' of '+p.S.length+' · '+dn+' done</span><div class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></div></div><div class="fpbtns"><button type="button" class="flockb" data-fptoday data-ctx="f">Open today</button><button type="button" class="fpghost" data-fpnew data-ctx="f">New plan</button><button type="button" class="fpghost" data-fpnew data-ctx="f" data-mix="1">✦ Mix plan</button></div></div>';
   }
   var FB = null;
   function fpChips(name,opts,val,multi){ return '<div class="cbs fpchips" data-fpf="'+name+'">'+opts.map(function(o){ var on = multi ? val.indexOf(o[0])>=0 : String(val)===String(o[0]); return '<button type="button" class="cb'+(on?' on':'')+'" data-fpv="'+o[0]+'" aria-pressed="'+on+'">'+esc(o[1])+'</button>'; }).join('')+'</div>'; }
@@ -248,11 +270,12 @@
     return '<div class="fppick" data-fpp="'+kind+'"><small>Tap to choose specific ones, or leave empty and we pick a good mix for you.</small><div class="fppg">'+items.map(function(it){ var on = sel.indexOf(it[0])>=0; return '<button type="button" class="fppi'+(on?' on':'')+'" data-fppi="'+it[0]+'">'+(it[2]?'<img src="'+it[2]+'" alt="" loading="lazy">':'')+'<span>'+esc(it[1])+'</span></button>'; }).join('')+'</div></div>';
   }
   function fpBuilderHtml(){
-    var o = FB, sps = Object.keys(FT), w = FPW[o.lv];
+    if(FB.ctx==='y') return ypBuilderHtml();
+    var o = FB, sps = ['mix'].concat(fReal()), w = FPW[o.lv];
     if(w.indexOf(o.weeks)<0) o.weeks = FPREC[o.lv];
     var nLearn = FT[o.sp].m.filter(function(m){ return m[1]===o.lv; }).length;
     return '<div class="ysh fpb"><button type="button" class="yx" data-yx aria-label="Close">×</button><h3>Build your training plan</h3><p class="ysk">Professional plan</p>'
-      +'<div class="fpq"><b>1. Style</b>'+fpChips('sp',sps.map(function(s){ return [s,FT[s].n]; }),o.sp)+'</div>'
+      +'<div class="fpq"><b>1. Style</b>'+fpChips('sp',sps.map(function(s){ return [s, s==='mix'?'✦ Mix (5 styles)':FT[s].n]; }),o.sp)+(o.sp==='mix'?'<small>Mix plan: the best moves from Muay Thai, Kickboxing, Boxing, MMA and Karate. You learn a few from each style, then combine them in mixed rounds.</small>':'')+'</div>'
       +'<div class="fpq"><b>2. Your level</b>'+fpChips('lv',[['b','Beginner'],['i','Intermediate'],['a','Advanced']],o.lv)+'<small>'+(o.lv==='b'?'Start from zero and learn the basics.':o.lv==='i'?'You know the basics and want the next set of moves.':'You are comfortable and want the hardest moves.')+' '+nLearn+' new '+FLV[o.lv].toLowerCase()+' moves to learn.</small></div>'
       +'<div class="fpq"><b>3. How long</b>'+fpChips('weeks',w.map(function(x){ return [x, x+' weeks'+(x===FPREC[o.lv]?' (recommended)':'')]; }),o.weeks)+'<small>Most people learn the '+FLV[o.lv].toLowerCase()+' '+esc(FT[o.sp].n)+' moves in about '+FPREC[o.lv]+' weeks of regular practice.</small></div>'
       +'<div class="fpq"><b>4. Days a week</b>'+fpChips('dpw',[[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']],o.dpw)+'</div>'
@@ -262,10 +285,11 @@
       +'<div class="fpsum">'+o.weeks*o.dpw+' training days · '+o.min+' min each</div>'
       +'<button type="button" class="flockb fpgo" data-fpgo>Create my plan</button></div>';
   }
-  function fpOpenBuilder(){
-    var p = fpGet();
-    FB = {sp:fSp(), lv:'b', weeks:6, dpw:3, min:45, add:{yoga:false,home:false,dumb:false,gym:false}, pick:{yoga:[],home:[],dumb:[],gym:[]}};
-    if(p && FT[p.sp]){ FB.sp = p.sp; FB.lv = p.lv; FB.weeks = p.weeks; FB.dpw = p.dpw; FB.min = p.min; FB.add = p.add; FB.pick = p.pick; }
+  function fpOpenBuilder(mix){
+    FPCTX = 'f'; var p = fpGet('f');
+    FB = {ctx:'f', sp:fSp(), lv:'b', weeks:6, dpw:3, min:45, add:{yoga:false,home:false,dumb:false,gym:false}, pick:{yoga:[],home:[],dumb:[],gym:[]}};
+    if(p){ FB.sp = p.sp; FB.lv = p.lv; FB.weeks = p.weeks; FB.dpw = p.dpw; FB.min = p.min; FB.add = p.add; FB.pick = p.pick; }
+    if(mix) FB.sp = 'mix';
     fpSheet(fpBuilderHtml(),'fpb-o');
   }
   function fpSheet(html,cls){
@@ -279,23 +303,113 @@
   function fpOpenToday(idx){
     var p = fpGet(); if(!p) return fpOpenBuilder();
     if(idx==null) idx = fpCur(p);
-    var o = fpSheet('<div class="ysh fpb"><button type="button" class="yx" data-yx aria-label="Close">×</button><h3>Today\'s training</h3>'+fpTodayHtml(p,idx)+'</div>','fpt-o');
-    var ck = {}; try{ ck = JSON.parse(localStorage.getItem('kdn.fpck')||'{}'); }catch(e){}
+    var o = fpSheet('<div class="ysh fpb"><button type="button" class="yx" data-yx aria-label="Close">×</button><h3>'+(p.sp==='yoga'?'Today\'s yoga':'Today\'s training')+'</h3>'+fpTodayHtml(p,idx)+'</div>','fpt-o');
+    var ck = {}; try{ ck = JSON.parse(localStorage.getItem(fpCkKey())||'{}'); }catch(e){}
     Array.prototype.forEach.call(o.querySelectorAll('[data-fpk]'),function(c){ c.checked = !!ck[c.getAttribute('data-fpk')]; });
   }
   document.addEventListener('click',function(e){
     var t = e.target.closest ? e.target : null; if(!t) return;
-    if(t.closest('[data-fpnew]')){ if(!fPro()) return fUp(); fpOpenBuilder(); return; }
-    if(t.closest('[data-fptoday]')){ if(!fPro()) return fUp(); fpOpenToday(); return; }
+    var nb = t.closest('[data-fpnew]'); if(nb){ FPCTX = nb.getAttribute('data-ctx')||'f'; if(FPCTX==='y'){ if(!ypOk()) return ypUp(); ypOpenBuilder(); return; } if(!fPro()) return fUp(); fpOpenBuilder(nb.hasAttribute('data-mix')); return; }
+    var tb = t.closest('[data-fptoday]'); if(tb){ FPCTX = tb.getAttribute('data-ctx')||'f'; if(FPCTX==='y'){ if(!ypOk()) return ypUp(); } else if(!fPro()) return fUp(); fpOpenToday(); return; }
     var gd = t.closest('[data-fpguide]'); if(gd){ fgOpen(parseInt(gd.getAttribute('data-fpguide'),10)); return; }
     var fo = t.closest('[data-fpo]'); if(fo){ var pp = fpGet(); if(pp){ var kk = fo.getAttribute('data-fpo').split('-'); fpDetail(pp,parseInt(kk[0],10),parseInt(kk[1],10)); } return; }
     var mv = t.closest('[data-fpmv]'); if(mv){ fOpen(mv.getAttribute('data-fpmv'),mv.getAttribute('data-fpsp')); return; }
     var dy = t.closest('[data-fpday]'); if(dy && !dy.disabled){ fpOpenToday(parseInt(dy.getAttribute('data-fpday'),10)); return; }
-    var dn = t.closest('[data-fpdone]'); if(dn){ var p = fpGet(); if(p){ var i = parseInt(dn.getAttribute('data-fpdone'),10); p.done[i] = 1; fpSet(p); toast(i+1>=p.S.length ? 'Plan complete. Amazing work!' : 'Day '+(i+1)+' done. See you next session!'); fpOpenToday(Math.min(i+1,p.S.length-1)); fRender(); } return; }
+    var dn = t.closest('[data-fpdone]'); if(dn){ var p = fpGet(); if(p){ var i = parseInt(dn.getAttribute('data-fpdone'),10); p.done[i] = 1; fpSet(p); toast(i+1>=p.S.length ? 'Plan complete. Amazing work!' : 'Day '+(i+1)+' done. See you next session!'); fpOpenToday(Math.min(i+1,p.S.length-1)); fpRefresh(); } return; }
     var ch = t.closest('[data-fpv]'); if(ch && FB){ var f = ch.parentNode.getAttribute('data-fpf'), v = ch.getAttribute('data-fpv');
-      if(f==='add'){ FB.add[v] = !FB.add[v]; } else if(f==='sp' || f==='lv'){ FB[f] = v; FB.weeks = FPREC[FB.lv]; } else { FB[f] = parseInt(v,10); }
+      if(f==='add'){ FB.add[v] = !FB.add[v]; } else if(f==='goal'){ FB.goal = v; } else if(f==='sp' || f==='lv'){ FB[f] = v; FB.weeks = (FB.ctx==='y' ? YREC : FPREC)[FB.lv]; } else { FB[f] = parseInt(v,10); }
       fpRefreshBuilder(); return; }
     var pi = t.closest('[data-fppi]'); if(pi && FB){ var kind = pi.closest('[data-fpp]').getAttribute('data-fpp'), id = pi.getAttribute('data-fppi'), L = FB.pick[kind], k = L.indexOf(id); if(k>=0) L.splice(k,1); else L.push(id); pi.classList.toggle('on',k<0); return; }
-    if(t.closest('[data-fpgo]') && FB){ fpSet(fpBuild(FB)); try{ localStorage.removeItem('kdn.fpck'); }catch(e){} FS.sp = FB.sp; fRender(); fpOpenToday(0); toast('Your '+FT[FB.sp].n+' plan is ready'); return; }
+    if(t.closest('[data-fpgo]') && FB){ FPCTX = FB.ctx; fpSet(FB.ctx==='y' ? ypBuild(FB) : fpBuild(FB)); try{ localStorage.removeItem(fpCkKey()); }catch(e){} if(FB.ctx==='f' && FB.sp!=='mix') FS.sp = FB.sp; fpRefresh(); fpOpenToday(0); toast(FB.ctx==='y' ? 'Your yoga plan is ready' : 'Your '+(FB.sp==='mix'?'Mix':FT[FB.sp].n)+' plan is ready'); return; }
   });
-  document.addEventListener('change',function(e){ var c = e.target; if(!c.getAttribute || !c.getAttribute('data-fpk')) return; var ck = {}; try{ ck = JSON.parse(localStorage.getItem('kdn.fpck')||'{}'); }catch(x){} ck[c.getAttribute('data-fpk')] = c.checked ? 1 : 0; try{ localStorage.setItem('kdn.fpck',JSON.stringify(ck)); }catch(x){} });
+  document.addEventListener('change',function(e){ var c = e.target; if(!c.getAttribute || !c.getAttribute('data-fpk')) return; var ck = {}; try{ ck = JSON.parse(localStorage.getItem(fpCkKey())||'{}'); }catch(x){} ck[c.getAttribute('data-fpk')] = c.checked ? 1 : 0; try{ localStorage.setItem(fpCkKey(),JSON.stringify(ck)); }catch(x){} });
+
+  /* ---------- Yoga planner: goal, level, weeks, days and time; daily poses with holds, Surya Namaskar rounds and optional exercises ---------- */
+  var YGOAL = {
+    flex:{n:'Flexibility', i:'🤸', d:'Loosen hamstrings, hips and back step by step.', l:['padahastasana','trikonasana','prasarita','paschimottanasana','janusirsasana','baddhakonasana','upavisthakonasana','gomukhasana','malasana','parsvakonasana','bhujangasana','dhanurasana']},
+    calm:{n:'Stress relief and sleep', i:'🌙', d:'Slow, calming poses and breathing to relax body and mind.', l:['sukhasana','vajrasana','baddhakonasana','paschimottanasana','janusirsasana','malasana','dandasana','tadasana','upavisthakonasana','pranamasana','padmasana','gomukhasana']},
+    strong:{n:'Strength and balance', i:'💪', d:'Standing and balancing poses that build legs, core and focus.', l:['utkatasana','virabhadrasana1','virabhadrasana2','vrikshasana','parsvakonasana','trikonasana','garudasana','virabhadrasana3','ardhachandrasana','ashtanganamaskara','urdhvamukha','malasana','dhanurasana']},
+    burn:{n:'Weight loss', i:'🔥', d:'More Sun Salutations and active standing poses to burn calories.', l:['utkatasana','virabhadrasana1','virabhadrasana2','trikonasana','parsvakonasana','malasana','prasarita','vrikshasana','bhujangasana','urdhvamukha','garudasana','virabhadrasana3']},
+    back:{n:'Back and posture', i:'🧍', d:'Gentle backbends and long-spine poses for desk workers.', l:['tadasana','bhujangasana','vajrasana','dandasana','gomukhasana','malasana','trikonasana','virabhadrasana2','urdhvamukha','baddhakonasana','paschimottanasana','dhanurasana']}
+  };
+  var YHARD = ['padmasana','virabhadrasana3','ardhachandrasana','dhanurasana','garudasana','urdhvamukha'];
+  var YSUN = ['pranamasana','hastauttanasana','padahastasana','ashwasanchalanasana','ashtanganamaskara','bhujangasana'];
+  var YW = {b:[2,4,6], i:[4,6,8], a:[4,8,12]}, YREC = {b:4, i:6, a:8};
+  function ypOk(){ return typeof licensed==='function' && licensed(); }
+  function ypUp(){ show('s-pay'); }
+  function ypHasAny(id){ return typeof YPH!=='undefined' && !!YPH[id]; }
+  function ypSide(id){ var y = YOGA.filter(function(x){ return x[0]===id; })[0]; return !!(y && /right|left/.test(y[4])); }
+  function ypIdx(id){ for(var i=0;i<YOGA.length;i++) if(YOGA[i][0]===id) return i; return 999; }
+  function ypBuild(o){
+    var goal = YGOAL[o.goal] || YGOAL.flex, lv = o.lv;
+    var pool = (o.pick.yoga.length ? o.pick.yoga : goal.l).filter(function(id){ return ypHasAny(id) && (lv!=='b' || YHARD.indexOf(id)<0) && (lv==='a' || id!=='padmasana'); });
+    if(pool.length<6) YOGA.forEach(function(y){ if(pool.length<8 && ypHasAny(y[0]) && YHARD.indexOf(y[0])<0 && pool.indexOf(y[0])<0 && YSUN.indexOf(y[0])<0) pool.push(y[0]); });
+    var total = o.weeks*o.dpw, nPose = {15:4,30:6,45:8,60:10}[o.min]||6, base = {b:20,i:30,a:45}[lv];
+    var sun = YSUN.filter(ypHasAny), sunR = {15:2,30:3,45:4,60:5}[o.min]||3;
+    var con = [];
+    if(o.add.home) con = con.concat(o.pick.home.length ? o.pick.home : fpPick(fpExList(0),8,1));
+    if(o.add.dumb) con = con.concat(o.pick.dumb.length ? o.pick.dumb : fpPick(fpExList(1),6,2));
+    if(o.add.gym) con = con.concat(o.pick.gym.length ? o.pick.gym : fpPick(fpExList(2),6,3));
+    var S = [];
+    for(var d=0; d<total; d++){
+      var f = d/total, ph = f<1/3 ? 'found' : f<2/3 ? 'build' : 'flow', step = ph==='found' ? 0 : ph==='build' ? 1 : 2;
+      var hold = base+step*10, t = [];
+      var avail = pool.slice(0, Math.min(pool.length, Math.max(nPose, Math.ceil(pool.length*(0.55+0.45*Math.min(1,f*1.6))))));
+      if(o.goal==='burn'){ t.push(['e','jacks','Warm-up: 2 minutes, light and easy',{m:2}]); t.push(['e','highknees','Warm-up: 1 minute, easy pace',{m:1}]); }
+      else if(o.goal==='calm'){ t.push(['y','sukhasana','Warm-up: sit tall and breathe slowly for 1 minute',{t:60}]); t.push(['y','tadasana','Stand tall and breathe for 30 seconds',{t:30}]); }
+      else { t.push(['e','jacks','Warm-up: 1 minute, light and easy',{m:1}]); t.push(['y','tadasana','Warm-up: stand tall and breathe for 30 seconds',{t:30}]); t.push(['y','hastauttanasana','Warm-up: reach up and lengthen for 20 seconds',{t:20}]); }
+      if(sun.length>=4 && (o.goal!=='calm' || o.min>=30)){
+        var r = (o.goal==='calm' || o.goal==='back') ? 2 : sunR+(step>0?1:0)+(o.goal==='burn'?1:0);
+        t.push(['f',sun.join(','),r+' slow rounds. Flow through the poses below, one breath each, then come back the same way to standing.',{n:r,m:1,rest:20}]);
+      }
+      var st = (d*Math.max(1,Math.floor(nPose/2)))%avail.length, today = [];
+      for(var k=0; today.length<Math.min(nPose,avail.length) && k<avail.length; k++){ var id = avail[(st+k)%avail.length]; if(today.indexOf(id)<0 && t.every(function(x){ return x[1]!==id; })) today.push(id); }
+      today.sort(function(a,b){ return ypIdx(a)-ypIdx(b); });
+      today.forEach(function(id){ var sd = ypSide(id); t.push(['y',id,'Hold '+hold+' seconds'+(sd?' on each side':'')+', breathe slowly',{t: sd ? hold*2 : hold}]); });
+      if(con.length && (o.dpw<=3 || d%2===1)) fpPick(con,o.min>=45?3:2,d).forEach(function(id){ t.push(['e',id,'Strength: 3 × 12 reps',{s:3,r:12}]); });
+      if(o.goal==='burn') t.push(['e', d%2 ? 'highknees' : 'jacks','Cardio finisher: 1 minute, fast',{m:1}]);
+      t.push(['e','childspose','Cool-down: relax in Child\'s Pose for 1 minute',{t:60}]);
+      if(o.goal==='calm' || o.min>=30) t.push(['y','sukhasana','Finish: sit tall, close your eyes and take 10 slow breaths',{t:60}]);
+      S.push({ph:ph,t:t});
+    }
+    return {ctx:'y', sp:'yoga', goal:o.goal, lv:lv, weeks:o.weeks, dpw:o.dpw, min:o.min, add:o.add, pick:o.pick, S:S, done:{}, start:Date.now()};
+  }
+  function ypBuilderHtml(){
+    var o = FB, w = YW[o.lv];
+    if(w.indexOf(o.weeks)<0) o.weeks = YREC[o.lv];
+    var gk = Object.keys(YGOAL);
+    return '<div class="ysh fpb"><button type="button" class="yx" data-yx aria-label="Close">×</button><h3>Build your yoga plan</h3><p class="ysk">Poses, holds and Sun Salutations for every day</p>'
+      +'<div class="fpq"><b>1. Your goal</b><div class="ypgoals" data-fpf="goal">'+gk.map(function(k){ var on = o.goal===k; return '<button type="button" class="ypg'+(on?' on':'')+'" data-fpv="'+k+'" aria-pressed="'+on+'"><i aria-hidden="true">'+YGOAL[k].i+'</i><b>'+esc(YGOAL[k].n)+'</b><small>'+esc(YGOAL[k].d)+'</small></button>'; }).join('')+'</div></div>'
+      +'<div class="fpq"><b>2. Your level</b>'+fpChips('lv',[['b','Beginner'],['i','Intermediate'],['a','Advanced']],o.lv)+'<small>'+(o.lv==='b'?'New to yoga: easier poses and shorter holds.':o.lv==='i'?'You practise sometimes: longer holds and more poses.':'Regular practice: the hardest balances and the longest holds.')+'</small></div>'
+      +'<div class="fpq"><b>3. How long</b>'+fpChips('weeks',w.map(function(x){ return [x, x+' weeks'+(x===YREC[o.lv]?' (recommended)':'')]; }),o.weeks)+'</div>'
+      +'<div class="fpq"><b>4. Days a week</b>'+fpChips('dpw',[[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days'],[7,'Every day']],o.dpw)+'</div>'
+      +'<div class="fpq"><b>5. Time per session</b>'+fpChips('min',[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'60 min']],o.min)+'</div>'
+      +'<div class="fpq"><b>6. Add exercises (optional)</b>'+fpChips('add',[['home','Home exercises'],['dumb','Dumbbell exercises'],['gym','Gym exercises']],Object.keys(o.add).filter(function(k){ return o.add[k]; }),true)
+      +['home','dumb','gym'].filter(function(k){ return o.add[k]; }).map(function(k){ return '<div class="fpsub"><b>'+({home:'Home exercises',dumb:'Dumbbell exercises',gym:'Gym exercises'}[k])+'</b>'+fpPickList(k)+'</div>'; }).join('')+'</div>'
+      +'<div class="fpq"><b>7. Choose your poses (optional)</b>'+fpPickList('yoga')+'</div>'
+      +'<div class="fpsum">'+o.weeks*o.dpw+' yoga days · '+o.min+' min each · '+esc(YGOAL[o.goal].n)+'</div>'
+      +'<button type="button" class="flockb fpgo" data-fpgo>Create my yoga plan</button></div>';
+  }
+  function ypOpenBuilder(){
+    FPCTX = 'y'; var p = fpGet('y');
+    FB = {ctx:'y', goal:'flex', lv:'b', weeks:4, dpw:5, min:30, add:{home:false,dumb:false,gym:false}, pick:{yoga:[],home:[],dumb:[],gym:[]}};
+    if(p){ FB.goal = p.goal; FB.lv = p.lv; FB.weeks = p.weeks; FB.dpw = p.dpw; FB.min = p.min; FB.add = p.add; FB.pick = p.pick; }
+    fpSheet(fpBuilderHtml(),'fpb-o');
+  }
+  function ypCardHtml(){
+    var p = fpGet('y');
+    if(!p) return '<div class="fpchoose yp"><h3>Your yoga plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="y"><span class="fpoi" aria-hidden="true">🧘</span><span><b>Create my yoga plan</b><small>Pick your goal (flexibility, stress relief, strength, weight loss or back care), level, weeks and days. Get exactly which poses, Sun Salutations and exercises to do each day, with timers.</small></span><span class="fpoa" aria-hidden="true">›</span></button></div>';
+    var i = fpCur(p), dn = Object.keys(p.done).length, g = YGOAL[p.goal] || YGOAL.flex;
+    return '<div class="fpcard on yp"><div><small class="fpk">Your yoga plan</small><b>'+esc(g.n)+' · '+FLV[p.lv]+' · '+p.weeks+' weeks</b><span>Day '+(i+1)+' of '+p.S.length+' · '+dn+' done · '+p.min+' min a day</span><div class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></div></div><div class="fpbtns"><button type="button" class="flockb" data-fptoday data-ctx="y">Open today</button><button type="button" class="fpghost" data-fpnew data-ctx="y">New plan</button></div></div>';
+  }
+  /* page heroes for the martial arts and yoga pages */
+  function fHeroHtml(){
+    var g = fG(), pics = [], ss = fSports();
+    for(var i=0;i<ss.length && pics.length<3;i++){ var sp = ss[i], m = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); })[1] || FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); })[0]; if(m && ['muaythai','boxing','karate','kickboxing','taekwondo'].indexOf(sp)>=0) pics.push(fSrc(sp,m[0],g,'end')); }
+    var nm = fReal().reduce(function(a,s){ return a+FT[s].m.length; },0);
+    return '<div class="lxhero"><div class="lxpics">'+pics.map(function(p){ return '<img src="'+p+'" alt="" loading="lazy">'; }).join('')+'</div><div class="lxt"><small>'+(fPro()?'Pro+ · Professional plan':'KDN Martial arts')+'</small><h2>Martial arts at home</h2><p>Learn real technique from our KDN coaches, step by step, from your first stance to advanced combinations.</p><div class="lxchips"><span>'+fReal().length+' styles</span><span>'+nm+' moves</span><span>Beginner → Advanced</span></div></div></div>';
+  }
+  function yHeroHtml(){
+    var g = yG(), ids = ['vrikshasana','virabhadrasana2','trikonasana'].filter(function(id){ return yHas(id,g); });
+    return '<div class="lxhero yh"><div class="lxpics">'+ids.map(function(id){ return '<img src="'+ySrc(id,g,'end')+'" alt="" loading="lazy">'; }).join('')+'</div><div class="lxt"><small>KDN Yoga</small><h2>Yoga</h2><p>Classic asanas shown by our KDN models. Tap a pose to see how to get into it, or make a plan for every day.</p><div class="lxchips"><span>'+YOGA.filter(function(y){ return YPH[y[0]]; }).length+' poses</span><span>Sun Salutation</span><span>Daily plan</span></div></div></div>';
+  }
