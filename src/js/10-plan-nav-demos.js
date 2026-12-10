@@ -48,7 +48,8 @@
     $('bnav').hidden = !on;
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
-    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : '';
+    var bp = $('bn-pro'); if(bp) bp.hidden = !(typeof fPro==='function' && fPro());
+    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : curScreen==='s-fight' ? 'pro' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){
       var a = b.getAttribute('data-nav')===key;
       b.classList.toggle('on',a); if(a) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -58,6 +59,7 @@
     var b = ev.target.closest('button[data-nav]'); if(!b || !S) return;
     var k = b.getAttribute('data-nav');
     if(k==='home'){ applyProfile(true); show('s-home'); return; }
+    if(k==='pro'){ if(typeof fRender==='function') fRender(); show('s-fight'); window.scrollTo(0,0); return; }
     show('s-result'); setTab(k); window.scrollTo(0,0);
   });
 

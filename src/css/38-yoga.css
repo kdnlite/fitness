@@ -37,6 +37,48 @@ html.dk .ysh{background:#0B1220}
 .flock span{font-size:.92rem;line-height:1.5;opacity:.9}
 .flockb{margin-top:4px;border:0;border-radius:999px;padding:11px 20px;font:800 .95rem var(--font-body);color:#0B1220;background:linear-gradient(180deg,#F1DCAE,#C9A45E);box-shadow:0 4px 0 #8f6f33;cursor:pointer}
 .flockb:active{transform:translateY(2px);box-shadow:0 2px 0 #8f6f33}
+.fpcard{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 14px;padding:18px 20px;border-radius:22px;background:linear-gradient(135deg,#0B1220,#1b2740);color:#fff;border:1px solid rgba(233,207,156,.35);box-shadow:0 6px 0 rgba(184,147,74,.45),0 18px 30px -18px rgba(0,0,0,.45)}
+.fpcard>div:first-child{flex:1 1 260px;display:flex;flex-direction:column;gap:4px}
+.fpcard b{font:800 1.1rem var(--font-display);color:#E9CF9C}
+.fpcard span{font-size:.9rem;opacity:.9;line-height:1.45}
+.fpbtns{display:flex;gap:8px;flex-wrap:wrap}
+.fpghost{border:1.5px solid rgba(233,207,156,.6);background:none;color:#E9CF9C;border-radius:999px;padding:10px 16px;font:700 .9rem var(--font-body);cursor:pointer}
+.fpbar{height:8px;border-radius:99px;background:rgba(184,147,74,.2);overflow:hidden;margin-top:6px}
+.fpbar span{display:block;height:100%;background:linear-gradient(90deg,#C9A45E,#F1DCAE);border-radius:99px}
+.fpb{padding:0 0 calc(22px + env(safe-area-inset-bottom))}
+.fpb>h3{margin-top:22px}
+.fpq{margin:16px 18px 0}
+.fpq>b,.fpsub>b{display:block;font:800 1rem var(--font-display);margin-bottom:8px}
+.fpq small,.fppick small{display:block;color:var(--muted);font-size:.85rem;margin-top:6px}
+.fpchips{display:flex;flex-wrap:wrap;gap:8px}
+.fpsub{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:16px}
+.fppg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px;max-height:260px;overflow-y:auto}
+.fppi{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:4px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface,#fff);cursor:pointer;font:600 .78rem var(--font-body);color:var(--fg);text-align:left}
+.fppi img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.fppi.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.fpsum{margin:18px 18px 0;font:700 .95rem var(--font-body);color:var(--muted)}
+.fpgo,.fpdone{margin:12px 18px 0}
+.fpday{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 18px 0}
+.fpday>div{text-align:center}
+.fpday b{display:block;font:800 1.15rem var(--font-display)}
+.fpday small{color:var(--muted)}
+.fpnav{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface,#fff);font-size:1.4rem;line-height:1;cursor:pointer;color:var(--fg)}
+.fpnav:disabled{opacity:.3;cursor:default}
+.fpb>.fpbar{margin:14px 18px 0}
+.fptasks{display:flex;flex-direction:column;gap:10px;margin:14px 18px 0}
+.fpt{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--surface,#fff);cursor:pointer}
+.fpt input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.fpti{flex:none;width:84px;aspect-ratio:3/2;border-radius:10px;overflow:hidden;background:#e9eef4;display:flex;align-items:center;justify-content:center}
+.fpti img{width:100%;height:100%;object-fit:cover}
+.fpti i{font-style:normal;font-size:1.4rem;color:#B8934A}
+.fptx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fptx b{font:800 .98rem var(--font-display)}
+.fptx em{font-style:normal;font-size:.72rem;font-weight:700;color:#B8934A;text-transform:uppercase;letter-spacing:.04em}
+.fptx small{color:var(--muted);font-size:.85rem;line-height:1.4}
+.fpt:has(input:checked){opacity:.6}
+.fpt:has(input:checked) b{text-decoration:line-through}
+.fpok{margin:14px 18px 0;font-weight:700;color:#2e7d4f}
+html.dk .fpt,html.dk .fppi,html.dk .fpnav{background:#131C30;border-color:rgba(233,207,156,.18)}
 /* ===== Home photo picker ===== */
 button.hx-av{position:relative;padding:0;border:0;cursor:pointer;display:block}
 .hx-avimg{width:100%;height:100%;object-fit:cover;display:block}

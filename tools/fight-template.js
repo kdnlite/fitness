@@ -16,6 +16,7 @@
     if(bar) bar.innerHTML = fSports().map(function(s){ return '<button class="tab" role="tab" type="button" data-fs="'+s+'" aria-selected="'+(s===sp)+'">'+esc(FT[s].n)+'</button>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#fighttabs [data-fg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-fg')===g); });
     $('fightlead').textContent = FT[sp].d;
+    var pc = $('fightplan'); if(pc) pc.innerHTML = fpCardHtml();
     var all = FT[sp].m, list = all.filter(function(m){ return fHas(sp,m[0],g); }), pro = fPro(), total = list.length;
     if(!pro) list = list.slice(0,FFREE);
     $('fightcount').textContent = pro ? total+' of '+all.length+' moves ready · more coming soon' : 'Free preview: '+list.length+' of '+total+' moves · all moves come with the Professional plan';
@@ -48,3 +49,133 @@
     if(e.target.closest && e.target.closest('[data-fup]')){ fUp(); return; }
     var c = e.target.closest && e.target.closest('[data-fight]'); if(c){ fOpen(c.getAttribute('data-fight')); }
   });
+  /* ---------- Martial arts training planner (Professional plan): pick a style, level, length, days and add-ons; get a day-by-day plan ---------- */
+  var FPKEY = 'kdn.fplan.v1';
+  var FPYOGA = ['tadasana','adhomukha','bhujangasana','balasana','marjaryasana','bitilasana','virabhadrasana2','trikonasana','paschimottanasana','baddhakonasana','setubandhasana','suptamatsyendrasana','malasana','sukhasana'];
+  function fpGet(){ try{ return JSON.parse(localStorage.getItem(FPKEY)||'null'); }catch(e){ return null; } }
+  function fpSet(p){ try{ if(p) localStorage.setItem(FPKEY,JSON.stringify(p)); else localStorage.removeItem(FPKEY); }catch(e){} }
+  var FPW = {b:[4,6,8], i:[6,8,12], a:[8,12,16]};
+  var FPREC = {b:6, i:8, a:12};
+  function fpYogaList(){ return (typeof YOGA!=='undefined') ? YOGA.filter(function(y){ return typeof YPH!=='undefined' && YPH[y[0]]; }) : []; }
+  function fpExList(eq){ if(typeof EXS==='undefined') return []; return Object.keys(EXS).filter(function(id){ var e = EXS[id]; return e && e.v && (eq===2 ? e.eq===2 : e.eq===eq); }).sort(function(a,b){ var pa = (typeof EXPH!=='undefined' && EXPH[a]) ? 0 : 1, pb = (typeof EXPH!=='undefined' && EXPH[b]) ? 0 : 1; return pa-pb || (EXS[a].n<EXS[b].n?-1:1); }); }
+  function fpPick(list,n,seed){ var out = [], L = list.slice(); if(!L.length) return out; for(var i=0;i<n;i++){ out.push(L[(seed*7+i*3)%L.length]); } return out.filter(function(v,i,a){ return a.indexOf(v)===i; }); }
+  function fpBuild(o){
+    var M = FT[o.sp].m, order = {b:0,i:1,a:2}, lvN = order[o.lv];
+    var learn = M.filter(function(m){ return order[m[1]]===lvN; }), base = M.filter(function(m){ return order[m[1]]<lvN; });
+    if(!learn.length) learn = M.slice();
+    var total = o.weeks*o.dpw, learnSessions = Math.max(1, Math.min(Math.round(total*0.7), Math.ceil(learn.length/2)+Math.round(total*0.25))), perNew = Math.max(1, Math.ceil(learn.length/learnSessions));
+    var mins = o.min, rounds = mins>=60 ? 5 : mins>=45 ? 4 : 3;
+    var yog = o.add.yoga ? (o.pick.yoga.length ? o.pick.yoga : fpYogaList().map(function(y){ return y[0]; }).filter(function(id){ return FPYOGA.indexOf(id)>=0; })) : [];
+    var con = [];
+    if(o.add.home) con = con.concat(o.pick.home.length ? o.pick.home : fpPick(fpExList(0),8,1));
+    if(o.add.dumb) con = con.concat(o.pick.dumb.length ? o.pick.dumb : fpPick(fpExList(1),6,2));
+    if(o.add.gym) con = con.concat(o.pick.gym.length ? o.pick.gym : fpPick(fpExList(2),6,3));
+    var S = [], learned = base.map(function(m){ return m[0]; }), ni = 0;
+    for(var d=0; d<total; d++){
+      var t = [], phase = d<learnSessions ? 'learn' : (d===total-1 ? 'test' : 'drill');
+      var wy = yog.length ? fpPick(yog,2,d) : [];
+      wy.forEach(function(id){ t.push(['y',id,'Warm-up: hold 30 seconds, breathe slowly']); });
+      if(!wy.length) t.push(['w','','Warm-up: 2 min jumping jacks, 2 min joint circles, 2 min light shadow movement']);
+      if(phase==='learn'){
+        for(var k=0;k<perNew && ni<learn.length;k++,ni++){ var m = learn[ni]; t.push(['m',m[0],'New: 3 × 10 slow reps'+(/right|left/.test(m[3])?' each side':'')+', focus on form']); }
+        var rev = learned.slice(-6); fpPick(rev,2,d).forEach(function(id){ t.push(['m',id,'Review: 2 × 10 reps']); });
+        for(var j=Math.max(0,ni-perNew); j<ni; j++) learned.push(learn[j][0]);
+        t.push(['r','',rounds+' rounds × 2 min: put today\'s moves together at an easy pace, 30 s rest']);
+      } else if(phase==='drill'){
+        fpPick(learned,4,d).forEach(function(id){ t.push(['m',id,'3 × 12 crisp reps']); });
+        t.push(['r','',(rounds+1)+' rounds × 2 min: free combinations of everything you know, 30 s rest']);
+      } else {
+        fpPick(learned,6,d).forEach(function(id){ t.push(['m',id,'Show it: 1 × 10 perfect reps']); });
+        t.push(['r','','Test: 3 rounds × 3 min using all your moves. Well done, you finished this plan!']);
+      }
+      if(con.length) fpPick(con,mins>=45?3:2,d).forEach(function(id){ t.push(['e',id,'3 × 12 reps (or 3 × 30 s)']); });
+      if(yog.length) fpPick(yog.filter(function(y){ return wy.indexOf(y)<0; }).concat(wy),2,d+5).forEach(function(id){ t.push(['y',id,'Cool-down: hold 30–45 seconds']); });
+      else t.push(['w','','Cool-down: 5 min easy stretching']);
+      S.push({ph:phase,t:t});
+    }
+    return {sp:o.sp, lv:o.lv, weeks:o.weeks, dpw:o.dpw, min:o.min, add:o.add, pick:o.pick, S:S, done:{}, start:Date.now()};
+  }
+  function fpCur(p){ for(var i=0;i<p.S.length;i++) if(!p.done[i]) return i; return p.S.length-1; }
+  function fpTaskHtml(t,g,sp,key){
+    var img = '', name = '', sub = esc(t[2]);
+    if(t[0]==='m'){ var m = FT[sp].m.filter(function(x){ return x[0]===t[1]; })[0]; name = m ? m[2] : t[1]; if(fHas(sp,t[1],g)) img = fSrc(sp,t[1],g,'end'); }
+    else if(t[0]==='y'){ var y = (typeof YOGA!=='undefined') ? YOGA.filter(function(x){ return x[0]===t[1]; })[0] : null; name = y ? y[1] : t[1]; if(typeof yHas==='function' && yHas(t[1],g)) img = ySrc(t[1],g,'end'); }
+    else if(t[0]==='e'){ var e = (typeof EXS!=='undefined') ? EXS[t[1]] : null; name = e ? e.n : t[1]; var ph = (typeof ephOf==='function') ? ephOf(t[1]) : null; if(ph) img = ph[1]; }
+    else { name = t[0]==='w' ? (/Cool/.test(t[2]) ? 'Cool-down' : 'Warm-up') : 'Rounds'; sub = esc(t[2].replace(/^(Warm-up|Cool-down): /,'')); }
+    var tag = {m:FT[sp].n, y:'Yoga', e:'Exercise', w:'', r:'Drill'}[t[0]];
+    return '<label class="fpt"><input type="checkbox" data-fpk="'+key+'"><span class="fpti">'+(img?'<img src="'+img+'" alt="" loading="lazy">':'<i>'+(t[0]==='r'?'⏱':'✦')+'</i>')+'</span><span class="fptx"><b>'+esc(name)+'</b>'+(tag?'<em>'+esc(tag)+'</em>':'')+'<small>'+sub+'</small></span></label>';
+  }
+  function fpTodayHtml(p,idx){
+    var g = fG(), s = p.S[idx], dn = Object.keys(p.done).length, pc = Math.round(dn*100/p.S.length);
+    var ck = {}; try{ ck = JSON.parse(localStorage.getItem('kdn.fpck')||'{}'); }catch(e){}
+    var ph = {learn:'Learn', drill:'Drill', test:'Test day'}[s.ph];
+    return '<div class="fpbar"><span style="width:'+pc+'%"></span></div>'
+      +'<div class="fpday"><button type="button" class="fpnav" data-fpday="'+(idx-1)+'" '+(idx<=0?'disabled':'')+' aria-label="Previous day">‹</button><div><b>Day '+(idx+1)+' of '+p.S.length+'</b><small>'+esc(FT[p.sp].n)+' · '+FLV[p.lv]+' · '+ph+(p.done[idx]?' · done ✓':'')+'</small></div><button type="button" class="fpnav" data-fpday="'+(idx+1)+'" '+(idx>=p.S.length-1?'disabled':'')+' aria-label="Next day">›</button></div>'
+      +'<div class="fptasks">'+s.t.map(function(t,i){ return fpTaskHtml(t,g,p.sp,idx+'-'+i); }).join('')+'</div>'
+      +(p.done[idx] ? '<p class="fpok">Day '+(idx+1)+' is complete. Great work!</p>' : '<button type="button" class="flockb fpdone" data-fpdone="'+idx+'">Mark day '+(idx+1)+' complete</button>')
+      +'<p class="ynote">Train '+p.dpw+' days a week (for example '+({3:'Mon, Wed, Fri',4:'Mon, Tue, Thu, Sat',5:'Mon to Fri',6:'Mon to Sat'}[p.dpw])+') and rest on the other days. About '+p.min+' minutes a session.</p>';
+  }
+  function fpCardHtml(){
+    if(!fPro()) return '';
+    var p = fpGet();
+    if(!p || !FT[p.sp]) return '<div class="fpcard"><div><b>Your training plan</b><span>Pick a style and level, choose how many weeks and days, add yoga or gym exercises if you like, and get a clear plan for every day.</span></div><button type="button" class="flockb" data-fpnew>Create my plan</button></div>';
+    var i = fpCur(p), dn = Object.keys(p.done).length;
+    return '<div class="fpcard on"><div><b>'+esc(FT[p.sp].n)+' · '+FLV[p.lv]+' · '+p.weeks+' weeks</b><span>Day '+(i+1)+' of '+p.S.length+' · '+dn+' done</span><div class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></div></div><div class="fpbtns"><button type="button" class="flockb" data-fptoday>Open today</button><button type="button" class="fpghost" data-fpnew>New plan</button></div></div>';
+  }
+  var FB = null;
+  function fpChips(name,opts,val,multi){ return '<div class="cbs fpchips" data-fpf="'+name+'">'+opts.map(function(o){ var on = multi ? val.indexOf(o[0])>=0 : String(val)===String(o[0]); return '<button type="button" class="cb'+(on?' on':'')+'" data-fpv="'+o[0]+'" aria-pressed="'+on+'">'+esc(o[1])+'</button>'; }).join('')+'</div>'; }
+  function fpPickList(kind){
+    var g = fG(), items, sel = FB.pick[kind];
+    if(kind==='yoga') items = fpYogaList().map(function(y){ return [y[0], y[1], ySrc(y[0],yHas(y[0],g)?g:(g==='f'?'m':'f'),'end')]; });
+    else items = fpExList(kind==='home'?0:kind==='dumb'?1:2).slice(0,60).map(function(id){ var ph = (typeof ephOf==='function') ? ephOf(id) : null; return [id, EXS[id].n, ph?ph[1]:'']; });
+    return '<div class="fppick" data-fpp="'+kind+'"><small>Tap to choose specific ones, or leave empty and we pick a good mix for you.</small><div class="fppg">'+items.map(function(it){ var on = sel.indexOf(it[0])>=0; return '<button type="button" class="fppi'+(on?' on':'')+'" data-fppi="'+it[0]+'">'+(it[2]?'<img src="'+it[2]+'" alt="" loading="lazy">':'')+'<span>'+esc(it[1])+'</span></button>'; }).join('')+'</div></div>';
+  }
+  function fpBuilderHtml(){
+    var o = FB, sps = Object.keys(FT), w = FPW[o.lv];
+    if(w.indexOf(o.weeks)<0) o.weeks = FPREC[o.lv];
+    var nLearn = FT[o.sp].m.filter(function(m){ return m[1]===o.lv; }).length;
+    return '<div class="ysh fpb"><button type="button" class="yx" data-yx aria-label="Close">×</button><h3>Build your training plan</h3><p class="ysk">Professional plan</p>'
+      +'<div class="fpq"><b>1. Style</b>'+fpChips('sp',sps.map(function(s){ return [s,FT[s].n]; }),o.sp)+'</div>'
+      +'<div class="fpq"><b>2. Your level</b>'+fpChips('lv',[['b','Beginner'],['i','Intermediate'],['a','Advanced']],o.lv)+'<small>'+(o.lv==='b'?'Start from zero and learn the basics.':o.lv==='i'?'You know the basics and want the next set of moves.':'You are comfortable and want the hardest moves.')+' '+nLearn+' new '+FLV[o.lv].toLowerCase()+' moves to learn.</small></div>'
+      +'<div class="fpq"><b>3. How long</b>'+fpChips('weeks',w.map(function(x){ return [x, x+' weeks'+(x===FPREC[o.lv]?' (recommended)':'')]; }),o.weeks)+'<small>Most people learn the '+FLV[o.lv].toLowerCase()+' '+esc(FT[o.sp].n)+' moves in about '+FPREC[o.lv]+' weeks of regular practice.</small></div>'
+      +'<div class="fpq"><b>4. Days a week</b>'+fpChips('dpw',[[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']],o.dpw)+'</div>'
+      +'<div class="fpq"><b>5. Time per session</b>'+fpChips('min',[[30,'30 min'],[45,'45 min'],[60,'60 min']],o.min)+'</div>'
+      +'<div class="fpq"><b>6. Add to your plan (optional)</b>'+fpChips('add',[['yoga','Yoga'],['home','Home exercises'],['dumb','Dumbbell exercises'],['gym','Gym exercises']],Object.keys(o.add).filter(function(k){ return o.add[k]; }),true)
+      +['yoga','home','dumb','gym'].filter(function(k){ return o.add[k]; }).map(function(k){ return '<div class="fpsub"><b>'+({yoga:'Yoga poses',home:'Home exercises',dumb:'Dumbbell exercises',gym:'Gym exercises'}[k])+'</b>'+fpPickList(k)+'</div>'; }).join('')+'</div>'
+      +'<div class="fpsum">'+o.weeks*o.dpw+' training days · '+o.min+' min each</div>'
+      +'<button type="button" class="flockb fpgo" data-fpgo>Create my plan</button></div>';
+  }
+  function fpOpenBuilder(){
+    var p = fpGet();
+    FB = {sp:fSp(), lv:'b', weeks:6, dpw:3, min:45, add:{yoga:false,home:false,dumb:false,gym:false}, pick:{yoga:[],home:[],dumb:[],gym:[]}};
+    if(p && FT[p.sp]){ FB.sp = p.sp; FB.lv = p.lv; FB.weeks = p.weeks; FB.dpw = p.dpw; FB.min = p.min; FB.add = p.add; FB.pick = p.pick; }
+    fpSheet(fpBuilderHtml(),'fpb-o');
+  }
+  function fpSheet(html,cls){
+    var old = document.querySelector('.yov.fpo'); if(old) old.parentNode.removeChild(old);
+    var o = document.createElement('div'); o.className = 'yov fpo '+(cls||''); o.setAttribute('role','dialog'); o.innerHTML = html;
+    document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
+    o.addEventListener('click',function(e){ if(e.target===o || e.target.closest('[data-yx]')){ o.classList.add('out'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },180); } });
+    return o;
+  }
+  function fpRefreshBuilder(){ var o = document.querySelector('.yov.fpo'); if(!o) return; var y = o.querySelector('.ysh') ? o.querySelector('.ysh').scrollTop : 0; o.innerHTML = fpBuilderHtml(); o.querySelector('.ysh').scrollTop = y; }
+  function fpOpenToday(idx){
+    var p = fpGet(); if(!p) return fpOpenBuilder();
+    if(idx==null) idx = fpCur(p);
+    var o = fpSheet('<div class="ysh fpb"><button type="button" class="yx" data-yx aria-label="Close">×</button><h3>Today\'s training</h3>'+fpTodayHtml(p,idx)+'</div>','fpt-o');
+    var ck = {}; try{ ck = JSON.parse(localStorage.getItem('kdn.fpck')||'{}'); }catch(e){}
+    Array.prototype.forEach.call(o.querySelectorAll('[data-fpk]'),function(c){ c.checked = !!ck[c.getAttribute('data-fpk')]; });
+  }
+  document.addEventListener('click',function(e){
+    var t = e.target.closest ? e.target : null; if(!t) return;
+    if(t.closest('[data-fpnew]')){ if(!fPro()) return fUp(); fpOpenBuilder(); return; }
+    if(t.closest('[data-fptoday]')){ if(!fPro()) return fUp(); fpOpenToday(); return; }
+    var dy = t.closest('[data-fpday]'); if(dy && !dy.disabled){ fpOpenToday(parseInt(dy.getAttribute('data-fpday'),10)); return; }
+    var dn = t.closest('[data-fpdone]'); if(dn){ var p = fpGet(); if(p){ var i = parseInt(dn.getAttribute('data-fpdone'),10); p.done[i] = 1; fpSet(p); toast(i+1>=p.S.length ? 'Plan complete. Amazing work!' : 'Day '+(i+1)+' done. See you next session!'); fpOpenToday(Math.min(i+1,p.S.length-1)); fRender(); } return; }
+    var ch = t.closest('[data-fpv]'); if(ch && FB){ var f = ch.parentNode.getAttribute('data-fpf'), v = ch.getAttribute('data-fpv');
+      if(f==='add'){ FB.add[v] = !FB.add[v]; } else if(f==='sp' || f==='lv'){ FB[f] = v; FB.weeks = FPREC[FB.lv]; } else { FB[f] = parseInt(v,10); }
+      fpRefreshBuilder(); return; }
+    var pi = t.closest('[data-fppi]'); if(pi && FB){ var kind = pi.closest('[data-fpp]').getAttribute('data-fpp'), id = pi.getAttribute('data-fppi'), L = FB.pick[kind], k = L.indexOf(id); if(k>=0) L.splice(k,1); else L.push(id); pi.classList.toggle('on',k<0); return; }
+    if(t.closest('[data-fpgo]') && FB){ fpSet(fpBuild(FB)); try{ localStorage.removeItem('kdn.fpck'); }catch(e){} FS.sp = FB.sp; fRender(); fpOpenToday(0); toast('Your '+FT[FB.sp].n+' plan is ready'); return; }
+  });
+  document.addEventListener('change',function(e){ var c = e.target; if(!c.getAttribute || !c.getAttribute('data-fpk')) return; var ck = {}; try{ ck = JSON.parse(localStorage.getItem('kdn.fpck')||'{}'); }catch(x){} ck[c.getAttribute('data-fpk')] = c.checked ? 1 : 0; try{ localStorage.setItem('kdn.fpck',JSON.stringify(ck)); }catch(x){} });
