@@ -5678,6 +5678,29 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
 #gymroot .gprof-h .gl-logo{width:64px;height:64px;min-width:64px;font-size:1.6rem;margin:0}
 #gymroot .gprof-i{align-items:flex-start}
 #gymroot .gprof-h{justify-content:flex-start;text-align:left}
+/* PIN page refinements: smaller KDN logo, KDN Gym Manager, slim CCTV + time row, compact contact lines */
+.glk6 .g6-kdn{width:auto!important;height:auto!important;max-width:118px!important;max-height:42px!important}
+.glk6 .g6-sub{font-size:.58rem!important;letter-spacing:.32em!important;margin-top:4px}
+.glk6 .g6-sub i{width:22px!important}
+.g7-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 4px 4px;padding:0 6px}
+.g7-row.one{justify-content:center}
+.g7-cctv{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:99px;border:1px solid rgba(233,192,90,.45);background:rgba(0,0,0,.35);color:#F1DCAE;font:700 .72rem var(--font-body);letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.g7-cctv span{color:#FF5A4E;font-size:.64rem;letter-spacing:.14em}
+.g7-cctv b{font-weight:800}
+.g7-live{width:7px;height:7px;border-radius:50%;background:#FF3B30;box-shadow:0 0 0 3px rgba(255,59,48,.22);animation:g7blink 1.6s infinite}
+@keyframes g7blink{50%{opacity:.35}}
+.g7-cctv .g7-ci{width:16px;height:16px;fill:none;stroke:#E9C05A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g7-time{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;color:#F5E9CF;text-align:right}
+.g7-row.one .g7-time{align-items:center;text-align:center}
+.g7-time b{font:300 1.35rem var(--font-display);letter-spacing:.04em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFF6DE,#E9C05A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.g7-time small{margin-top:3px;font:600 .62rem var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:#B9A57A}
+.g7-contact{display:flex;flex-direction:column;align-items:center;gap:4px;margin:10px auto 4px;max-width:92%;text-align:center}
+.g7-l1{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;color:#F1DCAE;font:600 .82rem var(--font-body)}
+.g7-l1 span{display:inline-flex;align-items:center;gap:6px}
+.g7-l1 i{font-style:normal;color:#8E7A50}
+.g7-l2{display:flex;align-items:center;gap:5px;max-width:100%;color:#B9A57A;font:500 .7rem var(--font-body)}
+.g7-l2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g7-contact svg{flex:none;width:13px;height:13px;fill:none;stroke:#E9C05A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -11536,7 +11559,7 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
     h += '<p class="gerr" id="gs-err" role="alert" hidden></p><div class="grow"><button type="button" class="gbtn gold wide" data-g="setup-save">'+(edit?'Save changes':'Save and continue')+'</button>'+(edit?'<button type="button" class="gbtn ghost" data-g="setup-cancel">Cancel</button>':'')+'</div></div></div>';
     return h;
   }
-  /* ---- PIN page (v6): KDN · GYM MANAGEMENT header, info button, CCTV and time cards, big gym photo over the cover photo band ---- */
+  /* ---- PIN page (v6): KDN · GYM MANAGER header, info button, CCTV and time cards, big gym photo over the cover photo band ---- */
   var G6I = {
     info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 11v6M12 7.5v.5',
     cam:'M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1',
@@ -11586,13 +11609,13 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
     var dTxt = d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
     var h = '<div class="glogin lock v6'+(g.bg?'':' nobg')+'"'+gBg(g.bg)+'><div class="glk6">';
     h += '<header class="g6-top"><button type="button" class="g6-ib" data-g="ginfo" aria-haspopup="dialog" aria-label="About this gym">'+g6('info')+'</button>';
-    h += '<div class="g6-brand"><img class="g6-kdn" src="assets/kdn-logo-900.webp" srcset="assets/kdn-logo-900.webp 900w, assets/kdn-logo-hd.webp 1781w" sizes="200px" alt="KDN" width="900" height="316" decoding="async"><span class="g6-sub"><i></i>GYM MANAGEMENT<i></i></span></div><span class="g6-ib g6-sp" aria-hidden="true"></span></header>';
-    h += '<div class="g6-cards'+(cams?'':' one')+'">';
-    if(cams) h += '<button type="button" class="g6-card g6-cctv" data-g="cctv" aria-haspopup="dialog" aria-label="Open CCTV cameras">'+g6('cam','g6-ci')+'<span class="g6-ct"><b>CCTV <i class="glk-cctv-dot"></i></b><small>Live</small></span>'+g6('chev','g6-chev')+'</button>';
-    h += '<div class="g6-card g6-time">'+g6('clock','g6-ci')+'<span class="g6-ct"><b id="glk-time">'+gClockTxt(d)+'</b><small id="glk-date" data-s="1">'+dTxt+'</small></span></div></div>';
+    h += '<div class="g6-brand"><img class="g6-kdn" src="assets/kdn-logo-900.webp" srcset="assets/kdn-logo-900.webp 900w, assets/kdn-logo-hd.webp 1781w" sizes="200px" alt="KDN" width="900" height="316" decoding="async"><span class="g6-sub"><i></i>GYM MANAGER<i></i></span></div><span class="g6-ib g6-sp" aria-hidden="true"></span></header>';
+    h += '<div class="g7-row'+(cams?'':' one')+'">';
+    if(cams) h += '<button type="button" class="g7-cctv" data-g="cctv" aria-haspopup="dialog" aria-label="Open CCTV cameras"><i class="g7-live" aria-hidden="true"></i><span>LIVE</span>'+g6('cam','g7-ci')+'<b>CCTV</b></button>';
+    h += '<div class="g7-time"><b id="glk-time">'+gClockTxt(d)+'</b><small id="glk-date" data-s="1">'+dTxt+'</small></div></div>';
     h += '<div class="g6-hero"><div class="g6-band" aria-hidden="true"></div><div class="g6-ring">'+(g.logo?'<img src="'+g.logo+'" alt="'+esc(g.name)+'" decoding="async">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'</div></div>';
     h += '<h1 class="g6-name">'+esc(g.name)+'</h1><span class="g6-pill">'+esc(g.tag||'Gym & Fitness')+'</span>';
-    if(g.phone || g.address) h += '<div class="g6-chips">'+(g.phone?'<div class="g6-chip">'+g6('phone')+'<span>'+esc(g.phone)+'</span></div>':'')+(g.phone&&g.address?'<i class="g6-div" aria-hidden="true"></i>':'')+(g.address?'<div class="g6-chip">'+g6('pin')+'<span>'+esc(g.address)+'</span></div>':'')+'</div>';
+    if(g.phone || g.email || g.address) h += '<div class="g7-contact">'+((g.phone||g.email)?'<div class="g7-l1">'+(g.phone?'<span>'+g6('phone')+esc(g.phone)+'</span>':'')+(g.phone&&g.email?'<i aria-hidden="true">·</i>':'')+(g.email?'<span>'+esc(g.email)+'</span>':'')+'</div>':'')+(g.address?'<div class="g7-l2">'+g6('pin')+'<span>'+esc(g.address)+'</span></div>':'')+'</div>';
     if(gS.reset){
       h += '<div class="gcard dark glk-card"><h3>Forgot your PIN?</h3><p>A forgotten PIN cannot be recovered. You can erase this gym’s saved data on this device and set up again. This cannot be undone.</p><label class="gl" for="gr-in">Type DELETE to confirm</label><input class="gin" id="gr-in" autocomplete="off" autocapitalize="characters"><div class="grow"><button type="button" class="gbtn danger" data-g="reset-yes">Erase everything</button><button type="button" class="gbtn ghost" data-g="reset-no">Back</button></div></div>';
     } else {
