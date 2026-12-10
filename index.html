@@ -5708,6 +5708,24 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
 .g7-clock b{font:300 1.45rem 'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFF6DE,#E9C05A);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .g7-clock i{width:5px;height:5px;border-radius:50%;background:#C9A24B;align-self:center}
 .g7-clock small{font:600 .7rem var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:#B9A57A}
+/* v7.1: gym title, CCTV + clock row, white cloud strip for contact */
+.g7-name{position:relative;margin-top:clamp(10px,2vh,18px)!important;padding:0 18px}
+.g7-name span{display:inline-block;background:linear-gradient(180deg,#FFF8E6 0%,#F6E3B4 45%,#D9B05E 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 10px rgba(0,0,0,.7)) drop-shadow(0 0 18px rgba(233,192,90,.25));letter-spacing:.06em}
+.g7-name::before,.g7-name::after{content:"";position:absolute;top:50%;width:22px;height:1.5px;background:linear-gradient(90deg,transparent,#E9C05A)}
+.g7-name::before{left:-8px}
+.g7-name::after{right:-8px;transform:scaleX(-1)}
+.g7-mid{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin-top:10px;max-width:100%}
+.g7-mid .g7-clock{margin:0;flex-direction:column;align-items:flex-start;gap:2px}
+.g7-mid.one .g7-clock{align-items:center}
+.g7-mid .g7-clock b{font-size:1.25rem}
+.g7-mid .g7-clock small{font-size:.6rem}
+.g7-mid .g7-cctv{padding:8px 12px 8px 12px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.35));box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.g7-chev{width:14px;height:14px;fill:none;stroke:#E9C05A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-left:-2px}
+.g7-contact{margin:clamp(10px,2vh,16px) auto 0!important;width:min(100%,420px);max-width:100%!important;padding:10px 18px 11px;border-radius:999px;background:radial-gradient(120% 140% at 50% 0%,#FFFFFF 0%,#F7F3EA 60%,#EDE5D3 100%);box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.06),0 0 30px rgba(255,255,255,.12)}
+.g7-l1{color:#111!important;font-weight:700!important}
+.g7-l1 i{color:#9A7A36!important}
+.g7-l2{color:#3B3B3B!important}
+.g7-contact svg{stroke:#9A7A36!important}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -11617,9 +11635,9 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
     var h = '<div class="glogin lock v6'+(g.bg?'':' nobg')+'"'+gBg(g.bg)+'><div class="glk6 g7">';
     h += '<header class="g6-top g7-top"><span class="g6-ib g6-sp" aria-hidden="true"></span>';
     h += '<div class="g6-brand"><img class="g6-kdn" src="assets/kdn-logo-900.webp" srcset="assets/kdn-logo-900.webp 900w, assets/kdn-logo-hd.webp 1781w" sizes="200px" alt="KDN" width="900" height="316" decoding="async"><span class="g6-sub"><i></i>GYM MANAGER<i></i></span></div><span class="g6-ib g6-sp" aria-hidden="true"></span></header>';
-    if(cams) h += '<div class="g7-row"><button type="button" class="g7-cctv" data-g="cctv" aria-haspopup="dialog" aria-label="Open CCTV cameras"><i class="g7-live" aria-hidden="true"></i><span>LIVE</span>'+g6('cam','g7-ci')+'<b>CCTV</b></button></div>';
+
     h += '<div class="g6-hero"><div class="g6-band" aria-hidden="true"></div><div class="g6-ring">'+(g.logo?'<img src="'+g.logo+'" alt="'+esc(g.name)+'" decoding="async">':'<span>'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'</div></div>';
-    h += '<h1 class="g6-name">'+esc(g.name)+'</h1><div class="g7-clock"><b id="glk-time">'+gClockTxt(d)+'</b><i aria-hidden="true"></i><small id="glk-date" data-s="1">'+dTxt+'</small></div>';
+    h += '<h1 class="g6-name g7-name"><span>'+esc(g.name)+'</span></h1><div class="g7-mid'+(cams?'':' one')+'">'+(cams?'<button type="button" class="g7-cctv" data-g="cctv" aria-haspopup="dialog" aria-label="Open CCTV cameras"><i class="g7-live" aria-hidden="true"></i><span>LIVE</span>'+g6('cam','g7-ci')+'<b>CCTV</b>'+g6('chev','g7-chev')+'</button>':'')+'<div class="g7-clock"><b id="glk-time">'+gClockTxt(d)+'</b><small id="glk-date" data-s="1">'+dTxt+'</small></div></div>';
     if(g.phone || g.email || g.address) h += '<div class="g7-contact">'+((g.phone||g.email)?'<div class="g7-l1">'+(g.phone?'<span>'+g6('phone')+esc(g.phone)+'</span>':'')+(g.phone&&g.email?'<i aria-hidden="true">·</i>':'')+(g.email?'<span>'+esc(g.email)+'</span>':'')+'</div>':'')+(g.address?'<div class="g7-l2">'+g6('pin')+'<span>'+esc(g.address)+'</span></div>':'')+'</div>';
     if(gS.reset){
       h += '<div class="gcard dark glk-card"><h3>Forgot your PIN?</h3><p>A forgotten PIN cannot be recovered. You can erase this gym’s saved data on this device and set up again. This cannot be undone.</p><label class="gl" for="gr-in">Type DELETE to confirm</label><input class="gin" id="gr-in" autocomplete="off" autocapitalize="characters"><div class="grow"><button type="button" class="gbtn danger" data-g="reset-yes">Erase everything</button><button type="button" class="gbtn ghost" data-g="reset-no">Back</button></div></div>';
