@@ -34,8 +34,8 @@
     var pc = $('fightplan'); if(pc) pc.innerHTML = fpCardHtml();
     var fh = $('fighthero'); if(fh) fh.innerHTML = fHeroHtml();
     var all = FT[sp].m, list = all.filter(function(m){ return fHas(sp,m[0],g); }), pro = fPro(), total = list.length;
-    if(!pro) list = list.slice(0,FFREE);
-    $('fightcount').textContent = pro ? total+' of '+all.length+' moves ready · more coming soon' : 'Free preview: '+list.length+' of '+total+' moves · all moves come with the Professional plan';
+    if(!pro) list = sp===fSports()[0] ? list.slice(0,FFREE) : [];
+    $('fightcount').textContent = pro ? total+' of '+all.length+' moves ready · more coming soon' : 'Free preview: '+list.length+' moves · all '+fReal().reduce(function(a,x){ return a+FT[x].m.length; },0)+' moves in '+fReal().length+' styles come with the Professional plan';
     var lv = '';
     grid.innerHTML = list.map(function(m){
       var h = '';
@@ -46,7 +46,7 @@
   function fUp(){ if(typeof payWant!=='undefined') payWant = 'pro'; if(typeof setPlan==='function') setPlan('pro'); show('s-pay'); }
   function fOpen(id,spx){
     var sp = spx || fSp(), g = fG(), m = (FT[sp]||{m:[]}).m.filter(function(x){ return x[0]===id; })[0]; if(!m) return;
-    if(!fPro()){ var free = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); }).slice(0,FFREE).map(function(x){ return x[0]; }); if(free.indexOf(id)<0){ fUp(); return; } }
+    if(!fPro()){ if(sp!==fSports()[0]){ fUp(); return; } var free = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); }).slice(0,FFREE).map(function(x){ return x[0]; }); if(free.indexOf(id)<0){ fUp(); return; } }
     var side = /right|left/.test(m[3]);
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',m[2]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'

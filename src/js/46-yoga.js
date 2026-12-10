@@ -13,13 +13,17 @@
     var mb = $('medbox'); if(mb && typeof medHtml==='function') mb.innerHTML = medHtml();
     Array.prototype.forEach.call(document.querySelectorAll('#yogatabs [data-yg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-yg')===g); });
     var list = YOGA.filter(function(y){ return yHas(y[0],g); });
-    $('yogacount').textContent = list.length+' of '+YOGA.length+' poses ready · more coming soon';
+    var ypro = typeof fPro==='function' ? fPro() : true, ytot = list.length;
+    if(!ypro) list = list.slice(0,2);
+    $('yogacount').textContent = ypro ? ytot+' of '+YOGA.length+' poses ready · more coming soon' : 'Free preview: 2 of '+ytot+' poses · all poses come with the Professional plan';
     grid.innerHTML = list.map(function(y){
       return '<button type="button" class="ycard" data-yoga="'+y[0]+'"><span class="yimg"><img src="'+ySrc(y[0],g,'start')+'" alt="" loading="lazy" decoding="async"><img class="yend" src="'+ySrc(y[0],g,'end')+'" alt="'+esc(y[1])+'" loading="lazy" decoding="async"></span><span class="ytxt"><b>'+esc(y[1])+'</b><small>'+esc(y[2])+'</small></span></button>';
-    }).join('');
+    }).join('') + (ypro ? '' : '<div class="flock"><b>Unlock all '+ytot+' yoga poses</b><span>Every pose with start and finish photos and steps, Sun Salutation, a yoga plan for your goal, and meditation and breathing sessions, come with the Professional plan.</span><button type="button" class="flockb" data-fup>Upgrade to Professional</button></div>');
   }
+  function yFree(){ var g = yG(); return YOGA.filter(function(y){ return yHas(y[0],g); }).slice(0,2).map(function(y){ return y[0]; }); }
   function yOpen(id){
     var y = YOGA.filter(function(x){ return x[0]===id; })[0]; if(!y) return; var g = yG();
+    if(typeof fPro==='function' && !fPro() && yFree().indexOf(id)<0){ fUp(); return; }
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',y[1]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'
       +'<div class="yplay"><img src="'+ySrc(id,g,'start')+'" alt="Start position"><img class="yend" src="'+ySrc(id,g,'end')+'" alt="Final position"><i class="ytag">Start → Pose</i></div>'
