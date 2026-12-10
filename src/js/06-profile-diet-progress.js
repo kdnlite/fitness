@@ -350,7 +350,7 @@
     var phFirst = function(L){ return L.filter(function(x){return DPH[x.id]}).concat(L.filter(function(x){return !DPH[x.id]})); };
     var list = phFirst(DISHES.filter(function(x){return x.cat===foodCat && libOk(x)}));
     if(foodDiet==='mix'){ var nv = list.filter(function(x){ return x.d==='n'; }), vg = list.filter(function(x){ return x.d!=='n'; }), mx = []; for(var mi=0; mi<Math.max(nv.length,vg.length); mi++){ if(nv[mi]) mx.push(nv[mi]); if(vg[mi]) mx.push(vg[mi]); } list = mx; }
-    $('foodcount').textContent = list.length+' '+CATN[foodCat].toLowerCase()+' dishes · '+({vegan:'vegan only (no dairy, egg or meat)',veg:'vegetarian only (no egg, chicken or fish)',nonveg:'non-veg only (egg, chicken and fish)',mix:'mix of veg and non-veg'}[foodDiet]);
+    $('foodcount').textContent = list.length+' '+CATN[foodCat].toLowerCase()+' dishes · '+({vegan:'vegan only (no dairy, egg or meat)',veg:'vegetarian only (no egg, chicken or fish)',nonveg:'non-veg only (egg, chicken, mutton and fish)',mix:'mix of veg and non-veg'}[foodDiet]);
     var kp = !licensed(), shownN = kp ? 4 : foodN; $('foodgrid').innerHTML = list.slice(0,shownN).map(dishCard).join('') + (kp && list.length>shownN ? kPrevCard('You are seeing '+shownN+' of '+DISHES.length+' dishes.','Subscribe to a plan or apply your coupon to open all '+DISHES.length+' recipes with nutrition and a daily meal plan set for your body.') : list.length>shownN ? '<button type="button" class="btn ghost more" id="food-more">Show '+Math.min(60,list.length-shownN)+' more ('+(list.length-shownN)+' left)</button>' : '');
   }
   var foodN = 60;
