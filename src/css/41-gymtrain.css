@@ -37,3 +37,11 @@
 .gpnote{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(201,167,98,.14);font-size:.9rem}
 .gpmeal{margin:12px 0 6px;font:800 .95rem var(--font-display)}
 html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
+.gseg.tlseg{display:flex;overflow-x:auto;scrollbar-width:none}
+.gseg.tlseg::-webkit-scrollbar{display:none}
+.gseg.tlseg button{flex:1 0 auto;padding-left:14px;padding-right:14px;white-space:nowrap}
+.gpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gpit{display:flex;flex-direction:column;gap:3px;padding:0 0 10px;text-align:left;font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface,#fff);color:var(--fg)}
+.gpit img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+.gpit b{padding:0 10px;font-size:.9rem}
+.gpit small{padding:0 10px;font-size:.76rem;color:var(--muted)}

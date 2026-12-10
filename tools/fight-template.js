@@ -45,7 +45,7 @@
   function fUp(){ if(typeof payWant!=='undefined') payWant = 'pro'; if(typeof setPlan==='function') setPlan('pro'); show('s-pay'); }
   function fOpen(id,spx){
     var sp = spx || fSp(), g = fG(), m = (FT[sp]||{m:[]}).m.filter(function(x){ return x[0]===id; })[0]; if(!m) return;
-    if(!fPro()){ if(sp!==fSports()[0]){ fUp(); return; } var free = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); }).slice(0,FFREE).map(function(x){ return x[0]; }); if(free.indexOf(id)<0){ fUp(); return; } }
+    if(!fPro() && !(typeof gpHas==='function' && gpHas('ma',sp,id))){ if(sp!==fSports()[0]){ fUp(); return; } var free = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); }).slice(0,FFREE).map(function(x){ return x[0]; }); if(free.indexOf(id)<0){ fUp(); return; } }
     var side = /right|left/.test(m[3]);
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',m[2]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'

@@ -23,7 +23,7 @@
   function yFree(){ var g = yG(); return YOGA.filter(function(y){ return yHas(y[0],g); }).slice(0,2).map(function(y){ return y[0]; }); }
   function yOpen(id){
     var y = YOGA.filter(function(x){ return x[0]===id; })[0]; if(!y) return; var g = yG();
-    if(typeof fPro==='function' && !fPro() && yFree().indexOf(id)<0){ fUp(); return; }
+    if(typeof fPro==='function' && !fPro() && yFree().indexOf(id)<0 && !(typeof gpHas==='function' && gpHas('yo',id))){ fUp(); return; }
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',y[1]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'
       +'<div class="yplay"><img src="'+ySrc(id,g,'start')+'" alt="Start position"><img class="yend" src="'+ySrc(id,g,'end')+'" alt="Final position"><i class="ytag">Start → Pose</i></div>'
