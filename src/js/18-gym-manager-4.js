@@ -474,7 +474,7 @@
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';

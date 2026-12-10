@@ -5638,6 +5638,26 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
 .gpit img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .gpit b{padding:0 10px;font-size:.9rem}
 .gpit small{padding:0 10px;font-size:.76rem;color:var(--muted)}
+/* Gym side menu: bold dark labels, gold icon tiles, gold bar on the open section */
+#gymroot .gdw-i{position:relative;color:var(--gtext);font:700 .96rem var(--font-body);padding:9px 10px;gap:12px}
+#gymroot .gdw-i svg{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;background:linear-gradient(140deg,rgba(255,241,201,.9),rgba(233,207,156,.55));color:#9A7A36;stroke-width:2.2;box-shadow:inset 0 0 0 1px rgba(201,167,98,.35)}
+#gymroot .gdw-i.on{background:linear-gradient(90deg,rgba(233,207,156,.35),rgba(233,207,156,.08));color:var(--gtext);font-weight:800}
+#gymroot .gdw-i.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#F1DCAE,#B8934A)}
+#gymroot .gdw-i.on svg{background:linear-gradient(140deg,#FFF1C9,#C9A762);color:#1B1406;box-shadow:0 4px 10px rgba(201,167,98,.4)}
+#gymroot .gdw-i:hover:not(.on){background:rgba(233,207,156,.12)}
+#gymroot .gdw-s h5{color:#9A7A36;letter-spacing:.14em}
+#gymroot .gdw-i.glogout svg{background:rgba(232,106,92,.12);color:#E86A5C}
+/* Profile tab */
+.gprof{margin:4px 0 16px;padding:18px;border-radius:24px;background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.25),rgba(233,207,156,0) 55%),linear-gradient(155deg,#1a1408 0%,#0B1220 50%,#05080F 100%);color:#fff;box-shadow:0 0 0 1.5px rgba(233,207,156,.5),0 20px 40px rgba(7,12,23,.35)}
+.gprof-h{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.gprof-h b{display:block;font:800 1.3rem var(--font-display);color:#F1DCAE}
+.gprof-h small{color:#C9D1DF}
+.gprof-i{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;color:#E8ECF4;font-size:.9rem}
+.gprof-i span{display:flex;align-items:center;gap:8px}
+.gprof-i svg{width:18px;height:18px;fill:none;stroke:#E9CF9C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gymroot .gprof-h .gl-logo{width:64px;height:64px;min-width:64px;font-size:1.6rem;margin:0}
+#gymroot .gprof-i{align-items:flex-start}
+#gymroot .gprof-h{justify-content:flex-start;text-align:left}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -11593,8 +11613,8 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
   }
   function gStat(n,l,cls){ return '<div class="gst '+(cls||'')+'"><b>'+n+'</b><span>'+l+'</span></div>'; }
   function gRemCount(){ return gReminders().length + gRemExtra().length; }
-  var GNAV = [['home','Home','M4 11l8-7 8 7v9H4zM10 20v-5h4v5'],['members','Members','M5 20c0-3 3-5 7-5s7 2 7 5M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8'],['trainers','Staff','M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12'],['money','Money','M4 6h16v12H4zM4 10h16M8 15h3'],['more','More','M5 12h.01M12 12h.01M19 12h.01']];
-  function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='more') return ['home','members','trainers','employees','money','bills'].indexOf(k)<0; return k===t; }
+  var GNAV = [['home','Home','M4 11l8-7 8 7v9H4zM10 20v-5h4v5'],['members','Members','M5 20c0-3 3-5 7-5s7 2 7 5M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8'],['trainers','Staff','M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12'],['money','Money','M4 6h16v12H4zM4 10h16M8 15h3'],['profile','Profile','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6']];
+  function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='profile') return k==='profile'; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
     var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>':'<div class="gshade"></div>')+'<div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div>'+gHdInfo(g)+'<div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
@@ -13951,7 +13971,7 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';
@@ -14499,6 +14519,18 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
     document.addEventListener('visibilitychange',function(){ if(!document.hidden) gpLoad(false); });
   })();
   function tlTabFn(seg){ return function(){ var st = tlSt(); if(st.lastTab!==gS.tab){ st.seg = seg; st.q = ''; st.n = 40; st.lastTab = gS.tab; } return tlHtml(); }; }
+
+  /* Profile tab (bottom bar): the gym's profile, edit button, account. More fields will be added here later. */
+  function gProfHtml(){
+    var g = G.gym, tn = typeof gymTierName==='function' ? gymTierName() : 'Gym', mx = gMax();
+    var h = '<div class="gprof"><div class="gprof-h">'+(g.logo?'<img class="gl-logo" src="'+g.logo+'" alt="">':'<span class="gl-logo ph">'+esc((g.name||'G').charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name||'Your gym')+'</b>'+(g.tag?'<small>'+esc(g.tag)+'</small>':'')+'</div></div>';
+    h += '<div class="gprof-i">'+(g.phone?'<span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'+esc(g.phone)+'</span>':'')+(g.email?'<span><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>'+esc(g.email)+'</span>':'')+(g.address?'<span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg>'+esc(g.address)+'</span>':'')+'</div>';
+    h += '<button type="button" class="gbtn gold wide" data-g="edit-gym">Edit profile</button></div>';
+    var row = function(attr,ic,t,s){ return '<button type="button" class="gmk2" '+attr+'><span class="gmk"><svg viewBox="0 0 24 24"><path d="'+ic+'"/></svg></span><span><b>'+t+'</b><small>'+s+'</small></span><i>›</i></button>'; };
+    h += '<div class="zgrp"><h4>Gym</h4>'+row('data-g="tab" data-t="more"','M4 7h16M4 12h16M4 17h10','All sections','Front desk, growth, training and setup')+row('data-g="tab" data-t="settings"','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z','Settings','PIN, theme, reminders')+row('data-g="tab" data-t="backup"','M12 4v11M7 11l5 5 5-5M5 20h14','Backup and export','Keep a copy of your gym data')+'</div>';
+    h += '<div class="zgrp"><h4>Account</h4><div class="gplanc"><div><b>'+esc(tn)+'</b><small>'+G.members.length.toLocaleString('en-IN')+(mx<100000?' of '+mx.toLocaleString('en-IN'):'')+' members</small></div></div>'+row('data-g="logout"','M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3','Log out','Your gym data stays safe on this device')+'</div>';
+    return h;
+  }
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */
   var HERO_BG = (function(){
     var s = '<defs><linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FF"/><stop offset="1" stop-color="#DCE7FB"/></linearGradient></defs>';

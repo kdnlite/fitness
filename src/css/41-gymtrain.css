@@ -45,3 +45,23 @@ html.dk .gpcard{background:linear-gradient(160deg,#1A2440,#121A2C)}
 .gpit img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .gpit b{padding:0 10px;font-size:.9rem}
 .gpit small{padding:0 10px;font-size:.76rem;color:var(--muted)}
+/* Gym side menu: bold dark labels, gold icon tiles, gold bar on the open section */
+#gymroot .gdw-i{position:relative;color:var(--gtext);font:700 .96rem var(--font-body);padding:9px 10px;gap:12px}
+#gymroot .gdw-i svg{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;background:linear-gradient(140deg,rgba(255,241,201,.9),rgba(233,207,156,.55));color:#9A7A36;stroke-width:2.2;box-shadow:inset 0 0 0 1px rgba(201,167,98,.35)}
+#gymroot .gdw-i.on{background:linear-gradient(90deg,rgba(233,207,156,.35),rgba(233,207,156,.08));color:var(--gtext);font-weight:800}
+#gymroot .gdw-i.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#F1DCAE,#B8934A)}
+#gymroot .gdw-i.on svg{background:linear-gradient(140deg,#FFF1C9,#C9A762);color:#1B1406;box-shadow:0 4px 10px rgba(201,167,98,.4)}
+#gymroot .gdw-i:hover:not(.on){background:rgba(233,207,156,.12)}
+#gymroot .gdw-s h5{color:#9A7A36;letter-spacing:.14em}
+#gymroot .gdw-i.glogout svg{background:rgba(232,106,92,.12);color:#E86A5C}
+/* Profile tab */
+.gprof{margin:4px 0 16px;padding:18px;border-radius:24px;background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.25),rgba(233,207,156,0) 55%),linear-gradient(155deg,#1a1408 0%,#0B1220 50%,#05080F 100%);color:#fff;box-shadow:0 0 0 1.5px rgba(233,207,156,.5),0 20px 40px rgba(7,12,23,.35)}
+.gprof-h{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.gprof-h b{display:block;font:800 1.3rem var(--font-display);color:#F1DCAE}
+.gprof-h small{color:#C9D1DF}
+.gprof-i{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;color:#E8ECF4;font-size:.9rem}
+.gprof-i span{display:flex;align-items:center;gap:8px}
+.gprof-i svg{width:18px;height:18px;fill:none;stroke:#E9CF9C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gymroot .gprof-h .gl-logo{width:64px;height:64px;min-width:64px;font-size:1.6rem;margin:0}
+#gymroot .gprof-i{align-items:flex-start}
+#gymroot .gprof-h{justify-content:flex-start;text-align:left}

@@ -212,3 +212,15 @@
     document.addEventListener('visibilitychange',function(){ if(!document.hidden) gpLoad(false); });
   })();
   function tlTabFn(seg){ return function(){ var st = tlSt(); if(st.lastTab!==gS.tab){ st.seg = seg; st.q = ''; st.n = 40; st.lastTab = gS.tab; } return tlHtml(); }; }
+
+  /* Profile tab (bottom bar): the gym's profile, edit button, account. More fields will be added here later. */
+  function gProfHtml(){
+    var g = G.gym, tn = typeof gymTierName==='function' ? gymTierName() : 'Gym', mx = gMax();
+    var h = '<div class="gprof"><div class="gprof-h">'+(g.logo?'<img class="gl-logo" src="'+g.logo+'" alt="">':'<span class="gl-logo ph">'+esc((g.name||'G').charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name||'Your gym')+'</b>'+(g.tag?'<small>'+esc(g.tag)+'</small>':'')+'</div></div>';
+    h += '<div class="gprof-i">'+(g.phone?'<span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'+esc(g.phone)+'</span>':'')+(g.email?'<span><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>'+esc(g.email)+'</span>':'')+(g.address?'<span><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg>'+esc(g.address)+'</span>':'')+'</div>';
+    h += '<button type="button" class="gbtn gold wide" data-g="edit-gym">Edit profile</button></div>';
+    var row = function(attr,ic,t,s){ return '<button type="button" class="gmk2" '+attr+'><span class="gmk"><svg viewBox="0 0 24 24"><path d="'+ic+'"/></svg></span><span><b>'+t+'</b><small>'+s+'</small></span><i>›</i></button>'; };
+    h += '<div class="zgrp"><h4>Gym</h4>'+row('data-g="tab" data-t="more"','M4 7h16M4 12h16M4 17h10','All sections','Front desk, growth, training and setup')+row('data-g="tab" data-t="settings"','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z','Settings','PIN, theme, reminders')+row('data-g="tab" data-t="backup"','M12 4v11M7 11l5 5 5-5M5 20h14','Backup and export','Keep a copy of your gym data')+'</div>';
+    h += '<div class="zgrp"><h4>Account</h4><div class="gplanc"><div><b>'+esc(tn)+'</b><small>'+G.members.length.toLocaleString('en-IN')+(mx<100000?' of '+mx.toLocaleString('en-IN'):'')+' members</small></div></div>'+row('data-g="logout"','M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3','Log out','Your gym data stays safe on this device')+'</div>';
+    return h;
+  }
