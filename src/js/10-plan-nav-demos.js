@@ -57,6 +57,7 @@
   }
   $('bnav').addEventListener('click',function(ev){
     var b = ev.target.closest('button[data-nav]'); if(!b || !S) return;
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(function(){ b.classList.remove('pop'); },520);
     var k = b.getAttribute('data-nav');
     if(k==='home'){ applyProfile(true); show('s-home'); return; }
     if(k==='pro'){ if(typeof fRender==='function') fRender(); show('s-fight'); window.scrollTo(0,0); return; }
