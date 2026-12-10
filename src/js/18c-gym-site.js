@@ -45,12 +45,28 @@
     var link = sUrl(false), msg = 'See '+G.gym.name+' online: '+link;
     h += '<div class="gcard dark scard"><small class="jlbl">Your website is live</small><a class="sbig" href="'+link+'" target="_blank" rel="noopener">kdnfitness.com/<b>'+esc(SST.slug)+'</b></a>';
     h += '<div class="jqr">'+(typeof qrMake==='function' && qrMake(link,'M')?qrSvg(link,{label:'QR code for '+G.gym.name+' website'}):'')+'</div>';
-    h += '<div class="gtwo"><a class="gbtn gold" href="'+sUrl(true)+'" target="_blank" rel="noopener">Edit website</a><a class="gbtn ghost" href="'+link+'" target="_blank" rel="noopener">Open website</a></div>';
+    h += '<button type="button" class="gbtn gold wide sadm" data-g="x-sadmin"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>Your web page admin</button>';
+    h += '<div class="gtwo"><a class="gbtn ghost" href="'+sUrl(true)+'" target="_blank" rel="noopener">Edit in browser</a><a class="gbtn ghost" href="'+link+'" target="_blank" rel="noopener">Open website</a></div>';
     h += '<div class="gtwo"><a class="gbtn ghost" href="'+gWa('',msg)+'" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="gbtn ghost" data-g="x-scopy">Copy link</button></div>';
-    h += '<p class="ghint">To edit, open kdnfitness.com/'+esc(SST.slug)+'admin on any phone or computer and log in with your editor password.</p></div>';
-    h += '<div class="gcard dark"><details class="jedit"><summary>Set a new editor password</summary>'+sPassFields()+'<button type="button" class="gbtn ghost wide" data-g="x-spass">Save new password</button><p class="ghint">Anyone logged in to the editor is signed out.</p></details>';
+    h += '<p class="ghint">Tap <b>Your web page admin</b> to edit your page right here, no password needed. On a computer, open kdnfitness.com/'+esc(SST.slug)+'admin and log in with your editor password.</p></div>';
+    h += '<div class="gcard dark"><h4>Web page admin</h4><button type="button" class="gbtn gold wide sadm" data-g="x-sadmin"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>Your web page admin</button><details class="jedit"><summary>Set a new editor password</summary>'+sPassFields()+'<button type="button" class="gbtn ghost wide" data-g="x-spass">Save new password</button><p class="ghint">Anyone logged in to the editor is signed out.</p></details>';
     h += '<details class="jedit"><summary>Change website address</summary><div class="surl"><span>kdnfitness.com/</span><input class="gin" id="s-slug" maxlength="30" value="'+esc(SST.slug)+'" autocapitalize="none" spellcheck="false" aria-label="Website name"></div><button type="button" class="gbtn ghost wide" data-g="x-sren">Save new address</button><p class="ghint">The old address stops working. Update links you have shared.</p></details></div>';
     return h;
+  }
+  function sAdmin(b){
+    var native = !!window.Capacitor || !/^https?:$/.test(location.protocol) || location.host.replace(/^www\./,'')!=='kdnfitness.com';
+    var w = native ? window.open('about:blank','_blank') : null;
+    if(b) b.disabled = true;
+    sPost({a:'apptoken',code:G.gym.code,key:jKey()}).then(function(r){
+      if(b) b.disabled = false;
+      if(!r.ok){ if(w) w.close(); toast(r.error||'Could not open the editor.'); return; }
+      var url = (native?'https://kdnfitness.com':'')+'/'+r.slug+'admin#t='+r.token;
+      if(native){ if(w) w.location.href = url; else window.open(url,'_blank'); return; }
+      var o = document.createElement('div'); o.className = 'sadmov';
+      o.innerHTML = '<div class="sadmbar"><b>Your web page admin</b><a class="sadmop" href="/'+r.slug+'" target="_blank" rel="noopener">View page</a><button type="button" class="sadmx" aria-label="Close">Done</button></div><iframe title="Web page admin" src="'+url+'"></iframe>';
+      document.body.appendChild(o); document.body.classList.add('sadmon');
+      o.querySelector('.sadmx').onclick = function(){ o.remove(); document.body.classList.remove('sadmon'); };
+    }).catch(function(){ if(b) b.disabled = false; if(w) w.close(); toast('No internet. Connect and try again.'); });
   }
   function sPw(){
     var a = $('s-pw'), b = $('s-pw2'), p = a ? a.value : '';
@@ -59,8 +75,9 @@
     return p;
   }
   function sAct(a,b){
-    if(a.indexOf('x-s')!==0 || ['x-screate','x-spass','x-sren','x-scopy'].indexOf(a)<0) return false;
+    if(a.indexOf('x-s')!==0 || ['x-screate','x-spass','x-sren','x-scopy','x-sadmin'].indexOf(a)<0) return false;
     if(a==='x-scopy'){ kCopy(sUrl(false)); return true; }
+    if(a==='x-sadmin'){ sAdmin(b); return true; }
     var slug = $('s-slug') ? String($('s-slug').value).toLowerCase().trim().replace(/[^a-z0-9-]/g,'') : SST.slug, pw = null;
     if(a==='x-screate' || a==='x-spass'){ pw = sPw(); if(!pw) return true; }
     if((a==='x-screate' || a==='x-sren') && (slug.length < 3)){ toast('Use at least 3 letters or numbers.'); return true; }

@@ -1,0 +1,9 @@
+.gbtn.sadm{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}
+.gbtn.sadm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sadmov{position:fixed;inset:0;z-index:9999;background:#0A0D14;display:flex;flex-direction:column}
+.sadmbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;background:#0b0b0d;border-bottom:1px solid rgba(233,192,90,.35)}
+.sadmbar b{flex:1;color:#E9C05A;font-size:1rem}
+.sadmop{color:#d8d2c2;font-size:.88rem;text-decoration:none;padding:8px 10px}
+.sadmx{background:#E9C05A;color:#111;border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.92rem}
+.sadmov iframe{flex:1;width:100%;border:0;background:#0A0D14}
+body.sadmon{overflow:hidden}

@@ -132,6 +132,7 @@ $('lf').addEventListener('submit',function(e){e.preventDefault();var m=$('lm');m
     if(r.ok){tok=r.token;try{localStorage.setItem(TK,tok);}catch(e){}showEdit(r);}else{m.textContent=r.error||'Could not log in.';m.className='msg err';}
   }).catch(function(){$('lb').disabled=false;m.textContent='No internet. Try again.';m.className='msg err';});});
 try{tok=localStorage.getItem(TK)||'';}catch(e){}
+(function(){var m=/[#&]t=([0-9]+\.[0-9a-f]{64})/.exec(location.hash);if(m){tok=m[1];try{localStorage.setItem(TK,tok);}catch(e){}try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}})();
 if(tok)post({a:'load'}).then(function(r){if(r.ok)showEdit(r);else{tok='';try{localStorage.removeItem(TK);}catch(e){}$('lp').focus();}}).catch(function(){});
 else setTimeout(function(){$('lp').focus();},300);
 

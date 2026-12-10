@@ -54,11 +54,16 @@ export async function onRequestPost({ request, env }) {
   try { b = await request.json(); } catch {}
   const db = env.DB, t = now(), a = b.a;
 
-  if (a === 'info' || a === 'create' || a === 'setpass') {
+  if (a === 'info' || a === 'apptoken' || a === 'create' || a === 'setpass') {
     const code = cleanCode(b.code), g = await owner(db, code, String(b.key || ''));
     if (!g) return json({ ok: false, error: 'Create your gym code first, then try again.' }, 200, CORS);
     const cur = await db.prepare('SELECT slug FROM gym_pages WHERE code=?').bind(code).first();
     if (a === 'info') return json({ ok: true, slug: cur ? cur.slug : null }, 200, CORS);
+    if (a === 'apptoken') {
+      if (!cur) return json({ ok: false, error: 'Create your website first.' }, 200, CORS);
+      const pg = await db.prepare('SELECT slug, tok_secret FROM gym_pages WHERE slug=?').bind(cur.slug).first();
+      return json({ ok: true, slug: pg.slug, token: await makeToken(pg) }, 200, CORS);
+    }
     if (a === 'setpass') {
       if (!cur) return json({ ok: false, error: 'Create your website first.' }, 200, CORS);
       const pe = passErr(b.password); if (pe) return json({ ok: false, error: pe }, 200, CORS);

@@ -115,8 +115,9 @@ export function renderPage(page, code, origin, photos) {
     '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">' +
     '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>' +
     '<style>' + CSS.replace(/#ACC/g, A) + '</style></head><body>';
-  h += '<header class="top"><a class="brand" href="#top">' + (has(d.logo) ? '<img src="' + esc(img(d.logo)) + '" alt="">' : '<span class="mono">' + esc(d.name.charAt(0)) + '</span>') + '<b>' + esc(d.name) + '</b></a>' +
-    '<nav><a href="#plans">Plans</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></nav><a class="kdnb" href="https://kdnfitness.com/gym" target="_blank" rel="noopener" aria-label="Powered by KDN Fitness"><img src="/assets/kdn-logo-240.webp" alt="KDN" width="120" height="42"></a>' + (d.wa ? '<a class="b gold sm" href="https://wa.me/' + waNum(d.wa) + '" target="_blank" rel="noopener">' + ic('wa') + '<span>Chat</span></a>' : '') + '</header>';
+  h += '<header class="top"><a class="kdnb" href="https://kdnfitness.com/gym" target="_blank" rel="noopener" aria-label="Powered by KDN Fitness"><img src="/assets/kdn-logo-240.webp" alt="KDN" width="120" height="42"></a>' +
+    '<a class="brand" href="#top"><b>' + esc(d.name) + '</b>' + (d.city ? '<small>' + esc(d.city) + '</small>' : '') + '</a>' +
+    '<a class="glogo" href="#top" aria-label="' + esc(d.name) + '">' + (has(d.logo) ? '<img src="' + esc(img(d.logo)) + '" alt="">' : '<span class="mono">' + esc(d.name.charAt(0)) + '</span>') + '</a></header>';
   h += '<main id="top">' + (has(d.cover) ? '<div class="covw"><img class="cov" src="' + esc(img(d.cover)) + '" alt="' + esc(d.name) + '" fetchpriority="high"></div>' : '') + '<section class="hero plain' + (has(d.cover) ? ' after' : '') + '">' +
     '<div class="hin">' + (d.city ? '<span class="eye">' + ic('pin') + esc(d.city) + '</span>' : '') + '<h1>' + esc(d.name) + '</h1>' + (d.tagline ? '<p class="tag">' + esc(d.tagline) + '</p>' : '') +
     ((d.address || d.phone) ? '<div class="hdet">' + (d.address ? '<span>' + ic('pin') + esc(d.address.replace(/\s*\n\s*/g, ', ')) + '</span>' : '') + (d.phone ? '<a href="tel:' + esc(tel(d.phone)) + '">' + ic('call') + esc(d.phone) + '</a>' : '') + '</div>' : '') +
@@ -151,12 +152,15 @@ body{margin:0;background:#0A0D14;color:#E8ECF4;font:400 16px/1.6 "DM Sans",syste
 a{color:inherit}img{display:block;max-width:100%}
 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px max(18px,calc((100% - 1100px)/2));background:rgba(10,13,20,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:1;min-width:0}
+.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px max(18px,calc((100% - 1100px)/2));background:rgba(10,13,20,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.brand{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;min-width:0;max-width:56vw}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#ACC 30%,#FFF1C9 50%,#ACC 70%,transparent);opacity:.8}
+.brand small{font:700 .62rem "DM Sans",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ACC;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.glogo{justify-self:end;display:block;text-decoration:none}.glogo img,.glogo .mono{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #ACC,0 0 16px color-mix(in srgb,#ACC 45%,transparent)}
 .brand img,.mono{width:38px;height:38px;border-radius:11px;object-fit:cover}
 .mono{display:grid;place-items:center;background:#ACC;color:#0A0D14;font:800 1.1rem "Bricolage Grotesque",sans-serif}
 .mono.big{width:100%;aspect-ratio:1;height:auto;border-radius:18px;font-size:2.6rem}
-.brand b{font:700 1.05rem "Bricolage Grotesque",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{font:800 clamp(1.1rem,4.6vw,1.45rem) "Bricolage Grotesque",sans-serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;background:linear-gradient(180deg,#fff 0%,#FFF1C9 45%,#ACC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top nav{display:flex;gap:4px}.top nav a{text-decoration:none;color:#AEB6C6;padding:8px 12px;border-radius:10px;font-size:.92rem}.top nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
 @media (max-width:680px){.top nav{display:none}}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font:700 .98rem "DM Sans",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,filter .2s,background .2s}
@@ -171,8 +175,8 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08
 .hero.plain.after{background:#0A0D14}.hero.plain.after .hin{padding-top:6px}
 .hdet{display:flex;flex-direction:column;gap:8px;margin-top:16px;color:#C8CFDC;font-size:.98rem}
 .hdet span,.hdet a{display:flex;align-items:flex-start;gap:8px;text-decoration:none;color:inherit}.hdet svg{color:#ACC;margin-top:2px}
-.kdnb{display:flex;align-items:center;flex:0 0 auto;opacity:.95}.kdnb img{height:26px;width:auto}
-@media (max-width:380px){.kdnb img{height:20px}}
+.kdnb{display:flex;align-items:center;justify-self:start;opacity:.95}.kdnb img{height:24px;width:auto}
+@media (max-width:380px){.kdnb img{height:18px}.glogo img,.glogo .mono{width:36px;height:36px}}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:none}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0A0D14 4%,rgba(10,13,20,.55) 45%,rgba(10,13,20,.15) 100%)}
 .hin{position:relative;z-index:1;width:100%;max-width:1100px;margin:0 auto;padding:140px 18px 46px;animation:up .8s cubic-bezier(.2,.8,.2,1) both}

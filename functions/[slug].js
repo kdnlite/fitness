@@ -20,7 +20,7 @@ export async function onRequestGet(ctx) {
   const url = new URL(request.url);
   if (raw !== (isAdmin ? slug + 'admin' : slug)) return Response.redirect(url.origin + '/' + slug + (isAdmin ? 'admin' : '') + url.search, 301);
   if (isAdmin) {
-    return new Response(ADMIN.replace(/__SLUG__/g, slug), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-frame-options': 'DENY', 'referrer-policy': 'same-origin' } });
+    return new Response(ADMIN.replace(/__SLUG__/g, slug), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex', 'x-frame-options': 'SAMEORIGIN', 'content-security-policy': "frame-ancestors 'self'", 'referrer-policy': 'same-origin' } });
   }
   const r = await env.DB.prepare('SELECT k, updated_at FROM gym_photos WHERE slug=?').bind(slug).all();
   const photos = new Map((r.results || []).map((x) => [x.k, x.updated_at]));
