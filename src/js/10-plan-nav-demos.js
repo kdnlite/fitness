@@ -42,14 +42,14 @@
     clearTimeout(toastT); toastT = setTimeout(function(){t.hidden = true},3200);
   }
   /* ---------- Bottom navigation (phone app style) ---------- */
-  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-fight','s-about','s-health'];
+  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-fight','s-pro','s-about','s-health'];
   function syncNav(){
     var on = !!S && NAVSCREENS.indexOf(curScreen)>=0;
     $('bnav').hidden = !on;
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
     var bp = $('bn-pro'); if(bp) bp.hidden = !(typeof fPro==='function' && fPro());
-    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : curScreen==='s-fight' ? 'pro' : '';
+    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){
       var a = b.getAttribute('data-nav')===key;
       b.classList.toggle('on',a); if(a) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -60,7 +60,7 @@
     b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(function(){ b.classList.remove('pop'); },520);
     var k = b.getAttribute('data-nav');
     if(k==='home'){ applyProfile(true); show('s-home'); return; }
-    if(k==='pro'){ if(typeof fRender==='function') fRender(); show('s-fight'); window.scrollTo(0,0); return; }
+    if(k==='pro'){ if(typeof proRender==='function') proRender(); show('s-pro'); window.scrollTo(0,0); return; }
     show('s-result'); setTab(k); window.scrollTo(0,0);
   });
 

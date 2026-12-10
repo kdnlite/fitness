@@ -142,7 +142,7 @@
   var KLOCK = ['plan','ai','steps','sub','sound','about','edit','family','trainer'];
   var GYMONLY_HIDE = ['home','plan','ai','steps','library','foods','yoga','fight','health','family','edit','logout'];
   /* screens that belong to the personal app (Individual and Family plans) */
-  var PERSONAL = ['s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-fight','s-ai','s-family','s-health'];
+  var PERSONAL = ['s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-fight','s-pro','s-ai','s-family','s-health'];
   function kMenuSync(){
     var on = licensed(), lp = licPlan();
     $('m-fam').hidden = !(on && lp==='fam');

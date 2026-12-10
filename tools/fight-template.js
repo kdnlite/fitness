@@ -255,9 +255,8 @@
       +'<p class="ynote">Train '+p.dpw+' days a week (for example '+({3:'Mon, Wed, Fri',4:'Mon, Tue, Thu, Sat',5:'Mon to Fri',6:'Mon to Sat',7:'every day'}[p.dpw])+')'+(p.dpw<7?' and rest on the other days':'')+'. About '+p.min+' minutes a session.</p>';
   }
   function fpCardHtml(){
-    if(!fPro()) return '';
-    var p = fpGet('f'), mixCard = '<button type="button" class="fpopt mix" data-fpnew data-ctx="f" data-mix="1"><span class="fpoi" aria-hidden="true">✦</span><span><b>Mix plan</b><small>A bit of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan. Learn the best moves of each style, then put them together in mixed rounds.</small></span><span class="fpoa" aria-hidden="true">›</span></button>';
-    if(!p) return '<div class="fpchoose"><h3>Make your training plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="f"><span class="fpoi" aria-hidden="true">🥊</span><span><b>One style plan</b><small>Pick one style (Muay Thai, Boxing, Karate, Jiu-Jitsu and more), your level, weeks and days, and get a clear plan for every day.</small></span><span class="fpoa" aria-hidden="true">›</span></button>'+mixCard+'</div>';
+    var p = fPro() ? fpGet('f') : null, mixCard = '<button type="button" class="fpopt mix" data-fpnew data-ctx="f" data-mix="1"><span class="fpoi" aria-hidden="true">✦</span><span><b>Mix plan</b><small>A bit of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan. Learn the best moves of each style, then put them together in mixed rounds.</small></span><span class="fpoa" aria-hidden="true">›</span></button>';
+    if(!p){ var ch = '<div class="fpchoose"><h3>Make your training plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="f"><span class="fpoi" aria-hidden="true">🥊</span><span><b>One style plan</b><small>Pick one style (Muay Thai, Boxing, Karate, Jiu-Jitsu and more), your level, weeks and days, and get a clear plan for every day.</small></span><span class="fpoa" aria-hidden="true">›</span></button>'+mixCard+'</div>'; return fPro() ? ch : proLock(ch); }
     var i = fpCur(p), dn = Object.keys(p.done).length;
     return '<div class="fpcard on"><div><small class="fpk">Your plan</small><b>'+esc(p.sp==='mix'?'Mix plan':FT[p.sp].n)+' · '+FLV[p.lv]+' · '+p.weeks+' weeks</b><span>Day '+(i+1)+' of '+p.S.length+' · '+dn+' done</span><div class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></div></div><div class="fpbtns"><button type="button" class="flockb" data-fptoday data-ctx="f">Open today</button><button type="button" class="fpghost" data-fpnew data-ctx="f">New plan</button><button type="button" class="fpghost" data-fpnew data-ctx="f" data-mix="1">✦ Mix plan</button></div></div>';
   }
@@ -335,8 +334,9 @@
   var YHARD = ['padmasana','virabhadrasana3','ardhachandrasana','dhanurasana','garudasana','urdhvamukha'];
   var YSUN = ['pranamasana','hastauttanasana','padahastasana','ashwasanchalanasana','ashtanganamaskara','bhujangasana'];
   var YW = {b:[2,4,6], i:[4,6,8], a:[4,8,12]}, YREC = {b:4, i:6, a:8};
-  function ypOk(){ return typeof licensed==='function' && licensed(); }
-  function ypUp(){ show('s-pay'); }
+  function ypOk(){ return fPro(); }
+  function ypUp(){ fUp(); }
+  function proLock(html){ return '<div class="pxlock" data-fup role="button" tabindex="0" aria-label="This feature is for Pro plans. Tap to upgrade">'+html+'<span class="pxlk"><i aria-hidden="true">🔒</i>This feature is for Pro plans</span></div>'; }
   function ypHasAny(id){ return typeof YPH!=='undefined' && !!YPH[id]; }
   function ypSide(id){ var y = YOGA.filter(function(x){ return x[0]===id; })[0]; return !!(y && /right|left/.test(y[4])); }
   function ypIdx(id){ for(var i=0;i<YOGA.length;i++) if(YOGA[i][0]===id) return i; return 999; }
@@ -397,8 +397,8 @@
     fpSheet(fpBuilderHtml(),'fpb-o');
   }
   function ypCardHtml(){
-    var p = fpGet('y');
-    if(!p) return '<div class="fpchoose yp"><h3>Your yoga plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="y"><span class="fpoi" aria-hidden="true">🧘</span><span><b>Create my yoga plan</b><small>Pick your goal (flexibility, stress relief, strength, weight loss or back care), level, weeks and days. Get exactly which poses, Sun Salutations and exercises to do each day, with timers.</small></span><span class="fpoa" aria-hidden="true">›</span></button></div>';
+    var p = fPro() ? fpGet('y') : null;
+    if(!p) return (fPro() ? function(x){ return x; } : proLock)('<div class="fpchoose yp"><h3>Your yoga plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="y"><span class="fpoi" aria-hidden="true">🧘</span><span><b>Create my yoga plan</b><small>Pick your goal (flexibility, stress relief, strength, weight loss or back care), level, weeks and days. Get exactly which poses, Sun Salutations and exercises to do each day, with timers.</small></span><span class="fpoa" aria-hidden="true">›</span></button></div>');
     var i = fpCur(p), dn = Object.keys(p.done).length, g = YGOAL[p.goal] || YGOAL.flex;
     return '<div class="fpcard on yp"><div><small class="fpk">Your yoga plan</small><b>'+esc(g.n)+' · '+FLV[p.lv]+' · '+p.weeks+' weeks</b><span>Day '+(i+1)+' of '+p.S.length+' · '+dn+' done · '+p.min+' min a day</span><div class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></div></div><div class="fpbtns"><button type="button" class="flockb" data-fptoday data-ctx="y">Open today</button><button type="button" class="fpghost" data-fpnew data-ctx="y">New plan</button></div></div>';
   }

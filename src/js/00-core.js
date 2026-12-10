@@ -5,11 +5,11 @@
   /* Medicines and medical records are on the website only. Google Play treats them as "Medical" apps,
      which need an organization developer account, so the Android app keeps just the period tracker. */
   var HMED = !NATIVE;
-  var screens = ['s-landing','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-fight','s-about','s-health'];
+  var screens = ['s-landing','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-fight','s-pro','s-about','s-health'];
   var curScreen = 's-landing';
   var planDone = false;
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share'];
-  var KPREV = ['s-library','s-foods','s-yoga','s-fight','s-gym'];
+  var KPREV = ['s-library','s-foods','s-yoga','s-fight','s-pro','s-gym'];
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
   var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
   if(APPK==='desk') APPK = '';   /* KDN Fitness for Windows shows the full website */

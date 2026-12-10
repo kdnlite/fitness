@@ -5501,6 +5501,95 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
 .planhero.lux .hx-badge{margin-top:14px}
 .planhero.lux:not(.luxpro) .hx-shine{display:none}
 .planhero.lux .hx-badge{white-space:nowrap;font-size:.8rem;padding:7px 14px}
+/* ===== Pro+ hub, locked Pro features, meditation, plan-question extras ===== */
+.pxlock{position:relative;cursor:pointer;border-radius:24px;margin-bottom:16px}
+.pxlock>*:not(.pxlk){opacity:.42;filter:grayscale(.5);pointer-events:none;user-select:none}
+.pxlk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 18px;border-radius:99px;background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A);color:#1B1406;font:800 .9rem var(--font-body);box-shadow:0 8px 22px rgba(11,18,32,.3),inset 0 1px 0 rgba(255,255,255,.6);z-index:3}
+.pxlk i{font-style:normal}
+.prhero{position:relative;overflow:hidden;border-radius:30px;padding:24px 20px;margin-bottom:16px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.3) 0%,rgba(233,207,156,0) 55%),linear-gradient(155deg,#1a1408 0%,#0B1220 45%,#05080F 100%);box-shadow:0 0 0 1.5px rgba(233,207,156,.55),0 24px 50px rgba(7,12,23,.4)}
+.prhero>*{position:relative}
+.prhero small{font:700 10.5px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#E9CF9C}
+.prhero h2{margin:6px 0 8px;font-size:clamp(2rem,8vw,2.6rem);background:linear-gradient(90deg,#FFF1C9,#E9CF9C,#C9A762);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.prhero p{margin:0;color:#C9D1DF;line-height:1.5}
+.prgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.prbox{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;font:inherit;cursor:pointer;border:1.5px solid #E7D7B0;border-radius:24px;background:linear-gradient(160deg,#FFFDF7,#F7EED9);color:var(--fg);box-shadow:0 8px 0 rgba(201,167,98,.4),0 18px 30px -18px rgba(0,0,0,.4);transition:transform .14s ease}
+.prbox:active{transform:translateY(3px);box-shadow:0 4px 0 rgba(201,167,98,.4)}
+.prbox.dk{border-color:#C9A762;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);color:#fff;box-shadow:0 8px 0 rgba(154,122,54,.6),0 18px 30px -16px rgba(0,0,0,.5)}
+.primg{display:block;aspect-ratio:1/1;background:#0B1220;overflow:hidden}
+.primg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.prbox:hover .primg img{transform:scale(1.05)}
+.prtx{display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}
+.prtx small{font:700 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#9A7A36}
+.prbox.dk .prtx small{color:#E9CF9C}
+.prtx b{font:800 1.12rem var(--font-display);line-height:1.15}
+.prbox.dk .prtx b{color:#F1DCAE}
+.prtx em{font-style:normal;font-size:.8rem;line-height:1.35;color:var(--muted)}
+.prbox.dk .prtx em{color:#C9D1DF}
+.prgo{font-style:normal;margin-top:6px;align-self:flex-start;padding:6px 12px;border-radius:99px;font:800 .8rem var(--font-body);background:linear-gradient(140deg,#FFF1C9,#C9A762);color:#1B1406}
+.prdet{border-radius:24px;padding:18px 18px 16px;margin-bottom:14px;border:1.5px solid #E7D7B0;background:linear-gradient(160deg,#FFFDF7,#F7EED9)}
+.prdet.dk{border-color:#C9A762;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);color:#fff}
+.prdet h3{margin:0 0 10px;font:800 1.15rem var(--font-display)}
+.prdet.dk h3{color:#F1DCAE}
+.prdet ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.prdet li{position:relative;padding-left:24px;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.prdet.dk li{color:#C9D1DF}
+.prdet li::before{content:"✦";position:absolute;left:0;top:0;color:#B8934A}
+.prdet li b{display:block;color:var(--fg);font-size:.95rem}
+.prdet.dk li b{color:#fff}
+.prpl{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:14px;padding:12px 14px;text-align:left;font:inherit;cursor:pointer;border:1px solid rgba(201,167,98,.5);border-radius:16px;background:rgba(233,207,156,.14);color:inherit}
+.prpl b{display:block;font-size:.95rem}
+.prpl small{display:block;font-size:.8rem;opacity:.8}
+.prpl .fpbar{display:block;margin:0}
+html.dk .prbox:not(.dk),html.dk .prdet:not(.dk){background:linear-gradient(160deg,#1A2440,#121A2C);border-color:rgba(233,207,156,.25)}
+/* meditation */
+.medsec{margin:4px 0 18px}
+.medsec h3{margin:0 0 4px;font:800 1.15rem var(--font-display)}
+.medgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.medc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;text-align:left;font:inherit;cursor:pointer;border:1.5px solid #E7D7B0;border-radius:18px;background:linear-gradient(160deg,#FFFDF7,#F4ECDA);color:var(--fg)}
+.medc i{font-style:normal;font-size:1.5rem}
+.medc b{font:800 .95rem var(--font-display)}
+.medc small{font-size:.78rem;line-height:1.35;color:var(--muted)}
+.medc em{font-style:normal;margin-top:4px;padding:3px 10px;border-radius:99px;font:700 .75rem var(--font-body);background:#0B1220;color:#E9CF9C}
+html.dk .medc{background:#131C30;border-color:rgba(233,207,156,.2)}
+.medov{position:fixed;inset:0;z-index:2147481000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;color:#fff;background:radial-gradient(80% 60% at 50% 40%,#1b2a4a 0%,#0B1220 60%,#05080F 100%);animation:medIn .3s ease}
+.medov.out{opacity:0;transition:opacity .2s}
+@keyframes medIn{from{opacity:0}to{opacity:1}}
+.medx{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:1.4rem;cursor:pointer}
+.medk{font:700 11px var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#E9CF9C}
+.medwrap{position:relative;width:min(78vw,320px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.medring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(246,227,180,.55),rgba(201,167,98,.25) 55%,rgba(201,167,98,0) 72%);box-shadow:0 0 60px rgba(233,207,156,.35),inset 0 0 0 2px rgba(233,207,156,.5);transform:scale(.55);transition:transform 4s ease-in-out}
+.medring.big{transform:scale(1)}
+.medring.small{transform:scale(.55)}
+.medring.done{transform:scale(.8);background:radial-gradient(circle,rgba(125,220,170,.5),rgba(125,220,170,0) 70%)}
+.medc2{position:relative;text-align:center;max-width:70%;display:flex;flex-direction:column;gap:6px}
+.medc2 b{font:800 1.25rem var(--font-display);line-height:1.25}
+.medc2 span{font:700 1.6rem var(--font-mono);color:#E9CF9C}
+.medt{font:600 .95rem var(--font-mono);color:#C9D1DF}
+.medbtns{display:flex;gap:12px;width:min(100%,360px)}
+.medbtns button{flex:1}
+.medn{margin:0;font-size:.8rem;color:#8B96AB;text-align:center}
+/* plan question extras */
+.pxwrap{margin-top:18px;padding:16px;border-radius:24px;background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.22),rgba(233,207,156,0) 55%),linear-gradient(160deg,#FFFDF7,#F4ECDA);border:1.5px solid #E7D7B0}
+.pxh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.pxcrown{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;background:linear-gradient(140deg,#FFF1C9,#C9A762);color:#1B1406}
+.pxh b{display:block;font:800 1.05rem var(--font-display)}
+.pxh small{display:block;font-size:.82rem;color:var(--muted);line-height:1.4}
+.pxcard{padding:12px;border-radius:18px;background:#fff;border:1px solid #EFE6D3;margin-top:10px}
+.pxcard.dk{background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);border-color:#C9A762;color:#fff}
+.pxt{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.pxt img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex:none;background:#0B1220}
+.pxt b{display:block;font:800 1rem var(--font-display)}
+.pxcard.dk .pxt b{color:#F1DCAE}
+.pxt small{display:block;font-size:.82rem;opacity:.8}
+.pxchips{flex-wrap:wrap}
+.pxcard.dk .cb{background:rgba(255,255,255,.06);color:#E8ECF4;border-color:rgba(233,207,156,.3)}
+.pxcard.dk .cb.on{background:linear-gradient(140deg,#FFF1C9,#C9A762);color:#1B1406}
+.pxl{margin:12px 0 6px;font-weight:700;font-size:.9rem}
+.pxcard .hint{margin:8px 0 0}
+.pxcard.dk .hint{color:#C9D1DF}
+html.dk .pxwrap{background:linear-gradient(160deg,#1A2440,#121A2C);border-color:rgba(233,207,156,.25)}
+html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
+.prhero>.hx-glow,.prhero>.hx-shine{position:absolute}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -5965,6 +6054,7 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
           <label class="opt"><input type="radio" name="days" value="5"><span>5 days<em>Mon, Tue, Wed, Fri, Sat</em></span></label>
           <label class="opt"><input type="radio" name="days" value="6"><span>6 days<em>Monday to Saturday</em></span></label>
         </div>
+        <div id="pxbox"></div>
       </fieldset>
       <div class="step" data-step="11" hidden>
         <div class="q" id="timeq">How fast do you want to get there?</div>
@@ -6060,6 +6150,7 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
   <section class="screen" id="s-yoga" hidden>
     <div id="yogahero"></div>
     <div id="yogaplan"></div>
+    <div id="medbox"></div>
     <div class="tabs" role="tablist" id="yogatabs">
       <button class="tab" role="tab" data-yg="f" aria-selected="false" type="button">Women</button>
       <button class="tab" role="tab" data-yg="m" aria-selected="true" type="button">Men</button>
@@ -6067,6 +6158,10 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
     <p class="hint" id="yogacount"></p>
     <div class="ygrid" id="yogagrid"></div>
     <p class="foot">Yoga is for general fitness and is not medical treatment. Go slowly and never force a stretch.</p>
+  </section>
+
+  <section class="screen" id="s-pro" hidden>
+    <div id="prohub"></div>
   </section>
 
   <section class="screen" id="s-fight" hidden>
@@ -6129,11 +6224,11 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
   /* Medicines and medical records are on the website only. Google Play treats them as "Medical" apps,
      which need an organization developer account, so the Android app keeps just the period tracker. */
   var HMED = !NATIVE;
-  var screens = ['s-landing','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-fight','s-about','s-health'];
+  var screens = ['s-landing','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-fight','s-pro','s-about','s-health'];
   var curScreen = 's-landing';
   var planDone = false;
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share'];
-  var KPREV = ['s-library','s-foods','s-yoga','s-fight','s-gym'];
+  var KPREV = ['s-library','s-foods','s-yoga','s-fight','s-pro','s-gym'];
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
   var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
   if(APPK==='desk') APPK = '';   /* KDN Fitness for Windows shows the full website */
@@ -8909,6 +9004,7 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
     if(prev && (prev.diet!==S.diet || prev.goal!==S.goal || prev.budget!==S.budget)){ S.dsel = {}; }
     if(changed){ S.startDate = todayKey(); S.startWeight = S.weight; S.kcalAdj = 0; S.adjFrom = S.startDate; S.wlog = S.wlog || {}; S.wlog[S.startDate] = S.weight; }
     var ok = lsSet(S);
+    if(typeof pxApply==='function') pxApply(S);
     userKg = S.weight;
     openHome();
     syncAuth();
@@ -10129,14 +10225,14 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
     clearTimeout(toastT); toastT = setTimeout(function(){t.hidden = true},3200);
   }
   /* ---------- Bottom navigation (phone app style) ---------- */
-  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-fight','s-about','s-health'];
+  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-fight','s-pro','s-about','s-health'];
   function syncNav(){
     var on = !!S && NAVSCREENS.indexOf(curScreen)>=0;
     $('bnav').hidden = !on;
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
     var bp = $('bn-pro'); if(bp) bp.hidden = !(typeof fPro==='function' && fPro());
-    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : curScreen==='s-fight' ? 'pro' : '';
+    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){
       var a = b.getAttribute('data-nav')===key;
       b.classList.toggle('on',a); if(a) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -10147,7 +10243,7 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
     b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(function(){ b.classList.remove('pop'); },520);
     var k = b.getAttribute('data-nav');
     if(k==='home'){ applyProfile(true); show('s-home'); return; }
-    if(k==='pro'){ if(typeof fRender==='function') fRender(); show('s-fight'); window.scrollTo(0,0); return; }
+    if(k==='pro'){ if(typeof proRender==='function') proRender(); show('s-pro'); window.scrollTo(0,0); return; }
     show('s-result'); setTab(k); window.scrollTo(0,0);
   });
 
@@ -14235,7 +14331,7 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
   var KLOCK = ['plan','ai','steps','sub','sound','about','edit','family','trainer'];
   var GYMONLY_HIDE = ['home','plan','ai','steps','library','foods','yoga','fight','health','family','edit','logout'];
   /* screens that belong to the personal app (Individual and Family plans) */
-  var PERSONAL = ['s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-fight','s-ai','s-family','s-health'];
+  var PERSONAL = ['s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-fight','s-pro','s-ai','s-family','s-health'];
   function kMenuSync(){
     var on = licensed(), lp = licPlan();
     $('m-fam').hidden = !(on && lp==='fam');
@@ -17453,6 +17549,7 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
     var g = yG(), grid = $('yogagrid'); if(!grid) return;
     var yh = $('yogahero'); if(yh && typeof yHeroHtml==='function') yh.innerHTML = yHeroHtml();
     var yp = $('yogaplan'); if(yp && typeof ypCardHtml==='function') yp.innerHTML = ypCardHtml();
+    var mb = $('medbox'); if(mb && typeof medHtml==='function') mb.innerHTML = medHtml();
     Array.prototype.forEach.call(document.querySelectorAll('#yogatabs [data-yg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-yg')===g); });
     var list = YOGA.filter(function(y){ return yHas(y[0],g); });
     $('yogacount').textContent = list.length+' of '+YOGA.length+' poses ready · more coming soon';
@@ -17780,9 +17877,8 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
       +'<p class="ynote">Train '+p.dpw+' days a week (for example '+({3:'Mon, Wed, Fri',4:'Mon, Tue, Thu, Sat',5:'Mon to Fri',6:'Mon to Sat',7:'every day'}[p.dpw])+')'+(p.dpw<7?' and rest on the other days':'')+'. About '+p.min+' minutes a session.</p>';
   }
   function fpCardHtml(){
-    if(!fPro()) return '';
-    var p = fpGet('f'), mixCard = '<button type="button" class="fpopt mix" data-fpnew data-ctx="f" data-mix="1"><span class="fpoi" aria-hidden="true">✦</span><span><b>Mix plan</b><small>A bit of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan. Learn the best moves of each style, then put them together in mixed rounds.</small></span><span class="fpoa" aria-hidden="true">›</span></button>';
-    if(!p) return '<div class="fpchoose"><h3>Make your training plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="f"><span class="fpoi" aria-hidden="true">🥊</span><span><b>One style plan</b><small>Pick one style (Muay Thai, Boxing, Karate, Jiu-Jitsu and more), your level, weeks and days, and get a clear plan for every day.</small></span><span class="fpoa" aria-hidden="true">›</span></button>'+mixCard+'</div>';
+    var p = fPro() ? fpGet('f') : null, mixCard = '<button type="button" class="fpopt mix" data-fpnew data-ctx="f" data-mix="1"><span class="fpoi" aria-hidden="true">✦</span><span><b>Mix plan</b><small>A bit of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan. Learn the best moves of each style, then put them together in mixed rounds.</small></span><span class="fpoa" aria-hidden="true">›</span></button>';
+    if(!p){ var ch = '<div class="fpchoose"><h3>Make your training plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="f"><span class="fpoi" aria-hidden="true">🥊</span><span><b>One style plan</b><small>Pick one style (Muay Thai, Boxing, Karate, Jiu-Jitsu and more), your level, weeks and days, and get a clear plan for every day.</small></span><span class="fpoa" aria-hidden="true">›</span></button>'+mixCard+'</div>'; return fPro() ? ch : proLock(ch); }
     var i = fpCur(p), dn = Object.keys(p.done).length;
     return '<div class="fpcard on"><div><small class="fpk">Your plan</small><b>'+esc(p.sp==='mix'?'Mix plan':FT[p.sp].n)+' · '+FLV[p.lv]+' · '+p.weeks+' weeks</b><span>Day '+(i+1)+' of '+p.S.length+' · '+dn+' done</span><div class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></div></div><div class="fpbtns"><button type="button" class="flockb" data-fptoday data-ctx="f">Open today</button><button type="button" class="fpghost" data-fpnew data-ctx="f">New plan</button><button type="button" class="fpghost" data-fpnew data-ctx="f" data-mix="1">✦ Mix plan</button></div></div>';
   }
@@ -17860,8 +17956,9 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
   var YHARD = ['padmasana','virabhadrasana3','ardhachandrasana','dhanurasana','garudasana','urdhvamukha'];
   var YSUN = ['pranamasana','hastauttanasana','padahastasana','ashwasanchalanasana','ashtanganamaskara','bhujangasana'];
   var YW = {b:[2,4,6], i:[4,6,8], a:[4,8,12]}, YREC = {b:4, i:6, a:8};
-  function ypOk(){ return typeof licensed==='function' && licensed(); }
-  function ypUp(){ show('s-pay'); }
+  function ypOk(){ return fPro(); }
+  function ypUp(){ fUp(); }
+  function proLock(html){ return '<div class="pxlock" data-fup role="button" tabindex="0" aria-label="This feature is for Pro plans. Tap to upgrade">'+html+'<span class="pxlk"><i aria-hidden="true">🔒</i>This feature is for Pro plans</span></div>'; }
   function ypHasAny(id){ return typeof YPH!=='undefined' && !!YPH[id]; }
   function ypSide(id){ var y = YOGA.filter(function(x){ return x[0]===id; })[0]; return !!(y && /right|left/.test(y[4])); }
   function ypIdx(id){ for(var i=0;i<YOGA.length;i++) if(YOGA[i][0]===id) return i; return 999; }
@@ -17922,8 +18019,8 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
     fpSheet(fpBuilderHtml(),'fpb-o');
   }
   function ypCardHtml(){
-    var p = fpGet('y');
-    if(!p) return '<div class="fpchoose yp"><h3>Your yoga plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="y"><span class="fpoi" aria-hidden="true">🧘</span><span><b>Create my yoga plan</b><small>Pick your goal (flexibility, stress relief, strength, weight loss or back care), level, weeks and days. Get exactly which poses, Sun Salutations and exercises to do each day, with timers.</small></span><span class="fpoa" aria-hidden="true">›</span></button></div>';
+    var p = fPro() ? fpGet('y') : null;
+    if(!p) return (fPro() ? function(x){ return x; } : proLock)('<div class="fpchoose yp"><h3>Your yoga plan</h3><button type="button" class="fpopt" data-fpnew data-ctx="y"><span class="fpoi" aria-hidden="true">🧘</span><span><b>Create my yoga plan</b><small>Pick your goal (flexibility, stress relief, strength, weight loss or back care), level, weeks and days. Get exactly which poses, Sun Salutations and exercises to do each day, with timers.</small></span><span class="fpoa" aria-hidden="true">›</span></button></div>');
     var i = fpCur(p), dn = Object.keys(p.done).length, g = YGOAL[p.goal] || YGOAL.flex;
     return '<div class="fpcard on yp"><div><small class="fpk">Your yoga plan</small><b>'+esc(g.n)+' · '+FLV[p.lv]+' · '+p.weeks+' weeks</b><span>Day '+(i+1)+' of '+p.S.length+' · '+dn+' done · '+p.min+' min a day</span><div class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></div></div><div class="fpbtns"><button type="button" class="flockb" data-fptoday data-ctx="y">Open today</button><button type="button" class="fpghost" data-fpnew data-ctx="y">New plan</button></div></div>';
   }
@@ -17937,6 +18034,144 @@ html.dk .bnav button.on svg{stroke:#F2D58A}
   function yHeroHtml(){
     var g = yG(), ids = ['vrikshasana','virabhadrasana2','trikonasana'].filter(function(id){ return yHas(id,g); });
     return '<div class="lxhero yh"><div class="lxpics">'+ids.map(function(id){ return '<img src="'+ySrc(id,g,'end')+'" alt="" loading="lazy">'; }).join('')+'</div><div class="lxt"><small>KDN Yoga</small><h2>Yoga</h2><p>Classic asanas shown by our KDN models. Tap a pose to see how to get into it, or make a plan for every day.</p><div class="lxchips"><span>'+YOGA.filter(function(y){ return YPH[y[0]]; }).length+' poses</span><span>Sun Salutation</span><span>Daily plan</span></div></div></div>';
+  }
+  /* ---------- Pro+ hub (bottom bar), meditation sessions, and yoga / martial arts choices in the plan questions ---------- */
+  function proPicY(){ var g = yG(); var id = ['virabhadrasana2','vrikshasana','trikonasana'].filter(function(x){ return yHas(x,g) || yHas(x,g==='f'?'m':'f'); })[0]; if(!id) return ''; return ySrc(id, yHas(id,g) ? g : (g==='f'?'m':'f'), 'end'); }
+  function proPicF(){ var g = fG(), ss = ['muaythai','boxing','kickboxing','karate'].filter(function(s){ return FT[s]; }); for(var i=0;i<ss.length;i++){ var sp = ss[i], m = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); })[2]; if(m) return fSrc(sp,m[0],g,'end'); } return ''; }
+  function proPlanLine(c){
+    var p = fpGet(c); if(!p) return '';
+    var i = fpCur(p), dn = Object.keys(p.done).length, nm = c==='y' ? (YGOAL[p.goal]||YGOAL.flex).n+' yoga' : (p.sp==='mix' ? 'Mix plan' : FT[p.sp].n);
+    return '<button type="button" class="prpl" data-fptoday data-ctx="'+c+'"><span><b>'+esc(nm)+' · Day '+(i+1)+' of '+p.S.length+'</b><small>'+dn+' done · tap to open today</small></span><i class="fpbar"><span style="width:'+Math.round(dn*100/p.S.length)+'%"></span></i></button>';
+  }
+  function proRender(){
+    var el = $('prohub'); if(!el) return;
+    var nm = (S && S.name) ? esc(S.name) : '', hr = new Date().getHours(), greet = hr<12 ? 'Good morning' : hr<17 ? 'Good afternoon' : 'Good evening';
+    var nf = fReal().length, nmv = fReal().reduce(function(a,s){ return a+FT[s].m.length; },0), ny = YOGA.filter(function(y){ return YPH[y[0]]; }).length;
+    var h = '<div class="prhero"><div class="hx-glow" aria-hidden="true"></div><div class="hx-shine" aria-hidden="true"></div><small>'+greet+(nm?', '+nm:'')+'</small><h2><span aria-hidden="true">♛</span> Pro+</h2><p>Everything extra in your Professional plan: yoga with meditation, and martial arts with day-by-day plans and guided training.</p></div>';
+    h += '<div class="prgrid">'
+      +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing and meditation sessions</em><i class="prgo">Open ›</i></span></button>'
+      +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
+      +'</div>';
+    h += '<div class="prdet"><h3>Yoga + Meditation</h3><ul>'
+      +'<li><b>Yoga plan for your goal</b>Flexibility, stress relief, strength, weight loss or back care. Choose weeks, days and time, and get the exact poses for every day.</li>'
+      +'<li><b>Sun Salutation rounds</b>Surya Namaskar with photos of every step and a round timer.</li>'
+      +'<li><b>Meditation and breathing</b>Calm breathing, box breathing, 4-7-8 for sleep, Anulom Vilom, Bhramari and silent meditation, with a guided breathing circle.</li>'
+      +'<li><b>Guided mode</b>One pose at a time with hold and rest timers.</li></ul>'+proPlanLine('y')+'</div>';
+    h += '<div class="prdet dk"><h3>Martial Arts</h3><ul>'
+      +'<li><b>'+nf+' styles</b>Muay Thai, Kickboxing, Boxing, MMA, Karate, Taekwondo, Jiu-Jitsu, Kung Fu, Krav Maga, Wrestling and Capoeira, Beginner to Advanced.</li>'
+      +'<li><b>Mix plan</b>The best moves of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan.</li>'
+      +'<li><b>Start and finish photos</b>Every move shown step by step by our KDN models.</li>'
+      +'<li><b>Guided training</b>Warm-up, moves, timed rounds and rest, then cool-down.</li></ul>'+proPlanLine('f')+'</div>';
+    el.innerHTML = h;
+  }
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-pro]'); if(!b) return;
+    var w = b.getAttribute('data-pro');
+    if(w==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
+    else { fRender(); show('s-fight'); }
+    window.scrollTo(0,0);
+  });
+
+  /* ---- Meditation and breathing (Professional plan) ---- */
+  var MED = [
+    {id:'calm', i:'🌿', n:'Calm breathing', d:'Slow, even breaths to settle a busy mind.', min:5, pat:[['Breathe in',4,1],['Breathe out',6,0]]},
+    {id:'box', i:'⬜', n:'Box breathing', d:'In, hold, out, hold. Used to stay calm under pressure.', min:5, pat:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,0],['Hold',4,0]]},
+    {id:'sleep', i:'🌙', n:'4-7-8 for sleep', d:'A long out-breath that helps you fall asleep.', min:4, pat:[['Breathe in through the nose',4,1],['Hold',7,1],['Breathe out through the mouth',8,0]]},
+    {id:'anulom', i:'👃', n:'Anulom Vilom', d:'Alternate nostril breathing to balance and calm.', min:5, pat:[['Close the right nostril, breathe in through the left',4,1],['Close the left, breathe out through the right',6,0],['Breathe in through the right',4,1],['Close the right, breathe out through the left',6,0]]},
+    {id:'bhramari', i:'🐝', n:'Bhramari (humming bee)', d:'Hum softly as you breathe out. Quietens the mind fast.', min:3, pat:[['Breathe in deeply',4,1],['Hum “mmm” as you breathe out',8,0]]},
+    {id:'still', i:'🕯️', n:'Silent meditation', d:'Sit still and watch your breath. A soft chime every minute.', min:10, pat:null}
+  ];
+  function medHtml(){
+    var pro = fPro();
+    var h = '<div class="medsec"><h3>Meditation and breathing</h3><p class="hint">Sit tall in a quiet place, close your eyes and follow the circle.</p><div class="medgrid">'
+      +MED.map(function(m){ return '<button type="button" class="medc" data-med="'+m.id+'"><i aria-hidden="true">'+m.i+'</i><b>'+esc(m.n)+'</b><small>'+esc(m.d)+'</small><em>'+m.min+' min</em></button>'; }).join('')+'</div></div>';
+    return pro ? h : proLock(h);
+  }
+  var MP = null;
+  function medOpen(id){
+    var m = MED.filter(function(x){ return x.id===id; })[0]; if(!m) return;
+    if(!fPro()){ fUp(); return; }
+    MP = {m:m, total:m.min*60, left:m.min*60, pi:0, pleft:m.pat ? m.pat[0][1] : 60, paused:false, last:Date.now()};
+    var o = document.createElement('div'); o.className = 'medov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',m.n);
+    o.innerHTML = '<button type="button" class="medx" data-medx aria-label="Close">×</button><small class="medk">'+esc(m.n)+'</small><div class="medwrap"><div class="medring" id="medring"></div><div class="medc2"><b id="medph">Get ready</b><span id="meds"></span></div></div><div class="medt" id="medt">'+mmss(MP.left)+' left</div><div class="medbtns"><button type="button" class="gw-ghost" data-medp>Pause</button><button type="button" class="gw-go" data-medx>End</button></div><p class="medn">Breathe gently, never strain. Stop if you feel dizzy.</p>';
+    document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
+    if(typeof gwWake==='function') gwWake(true);
+    medPhase(true);
+    clearInterval(medOpen.t); medOpen.t = setInterval(medTick,250);
+    o.addEventListener('click',function(e){
+      if(e.target.closest('[data-medx]')){ medClose(); return; }
+      var pb = e.target.closest('[data-medp]'); if(pb && MP){ MP.paused = !MP.paused; MP.last = Date.now(); pb.textContent = MP.paused ? 'Resume' : 'Pause'; var r = $('medring'); if(r) r.classList.toggle('paused',MP.paused); }
+    });
+  }
+  function medPhase(first){
+    if(!MP) return; var r = $('medring'), ph = $('medph');
+    if(!MP.m.pat){ if(ph) ph.textContent = first ? 'Close your eyes' : 'Stay with your breath'; if(r){ r.style.transitionDuration = '4s'; r.className = 'medring big'; } return; }
+    var p = MP.m.pat[MP.pi];
+    if(ph) ph.textContent = p[0];
+    if(r){ r.style.transitionDuration = p[1]+'s'; if(/^Hold/.test(p[0])) return; r.className = 'medring '+(p[2] ? 'big' : 'small'); }
+  }
+  function medTick(){
+    if(!MP || MP.paused) return;
+    var now = Date.now(), dt = (now-MP.last)/1000; MP.last = now;
+    MP.left -= dt; MP.pleft -= dt;
+    var t = $('medt'); if(t) t.textContent = mmss(Math.max(0,MP.left))+' left';
+    var sEl = $('meds'); if(sEl) sEl.textContent = MP.m.pat ? Math.max(1,Math.ceil(MP.pleft)) : '';
+    if(MP.pleft<=0){
+      if(MP.m.pat){ MP.pi = (MP.pi+1)%MP.m.pat.length; MP.pleft = MP.m.pat[MP.pi][1]; }
+      else { MP.pleft = 60; if(typeof snd==='function') snd('rep'); }
+      medPhase(false);
+    }
+    if(MP.left<=0){
+      clearInterval(medOpen.t); if(typeof snd==='function') snd('win');
+      var ph = $('medph'); if(ph) ph.textContent = 'Well done';
+      if(sEl) sEl.textContent = MP.m.min+' minutes of calm';
+      var r = $('medring'); if(r) r.className = 'medring done';
+      MP = null;
+    }
+  }
+  function medClose(){ clearInterval(medOpen.t); MP = null; if(typeof gwWake==='function') gwWake(false); var o = document.querySelector('.medov'); document.documentElement.classList.remove('gai-lock'); if(o){ o.classList.add('out'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },200); } }
+  document.addEventListener('click',function(e){ var c = e.target.closest && e.target.closest('[data-med]'); if(c) medOpen(c.getAttribute('data-med')); });
+
+  /* ---- Yoga and martial arts in the plan questions (shown to everyone, usable on the Professional plan) ---- */
+  var PXKEY = 'kdn.px.v1';
+  function pxGet(){ try{ var o = JSON.parse(localStorage.getItem(PXKEY)||'null'); if(o) return o; }catch(e){} return {yoga:0, fight:0, sp:'mix'}; }
+  function pxSave(o){ try{ localStorage.setItem(PXKEY,JSON.stringify(o)); }catch(e){} }
+  function pxRender(){
+    var el = $('pxbox'); if(!el) return;
+    var o = pxGet(), pro = fPro(), sps = ['mix'].concat(fReal());
+    var ch = function(name,opts,val){ return '<div class="cbs pxchips" data-pxf="'+name+'">'+opts.map(function(x){ var on = String(val)===String(x[0]); return '<button type="button" class="cb'+(on?' on':'')+'" data-pxv="'+x[0]+'" aria-pressed="'+on+'">'+esc(x[1])+'</button>'; }).join('')+'</div>'; };
+    var h = '<div class="pxwrap"><div class="pxh"><span class="pxcrown" aria-hidden="true">♛</span><div><b>Add yoga and martial arts</b><small>Pro+ · Professional plan. Optional: they go next to your workout and help with weight loss too.</small></div></div>'
+      +'<div class="pxcard"><div class="pxt"><img src="'+proPicY()+'" alt="" loading="lazy"><div><b>Yoga + Meditation</b><small>How many days a week will you do yoga?</small></div></div>'
+      +ch('yoga',[[0,'No yoga'],[2,'2 days'],[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days'],[7,'Every day']],o.yoga)
+      +(o.yoga ? '<p class="hint">Yoga can be on the same days as your workout, for example yoga in the morning and the workout in the evening.</p>' : '')+'</div>'
+      +'<div class="pxcard dk"><div class="pxt"><img src="'+proPicF()+'" alt="" loading="lazy"><div><b>Martial arts</b><small>How many days a week will you train martial arts?</small></div></div>'
+      +ch('fight',[[0,'None'],[2,'2 days'],[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']],o.fight)
+      +(o.fight ? '<p class="pxl">Which style?</p>'+ch('sp',sps.map(function(s){ return [s, s==='mix' ? '✦ Mix (5 styles)' : FT[s].n]; }),o.sp)+(o.sp==='mix'?'<p class="hint">A bit of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan.</p>':'') : '')+'</div>'
+      +'</div>';
+    el.innerHTML = pro ? h : proLock(h);
+  }
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('#pxbox [data-pxv]'); if(!b) return;
+    e.preventDefault(); if(!fPro()){ fUp(); return; }
+    var f = b.parentNode.getAttribute('data-pxf'), v = b.getAttribute('data-pxv'), o = pxGet();
+    o[f] = f==='sp' ? v : parseInt(v,10); pxSave(o); pxRender();
+  });
+  (function(){ var st = document.querySelector('#f [data-step="10"]'); if(!st || !window.MutationObserver) return; new MutationObserver(function(){ if(!st.hidden) pxRender(); }).observe(st,{attributes:true,attributeFilter:['hidden']}); pxRender(); })();
+  function pxApply(d){
+    if(!fPro()) return;
+    var o = pxGet(), lv = {beginner:'b', mid:'i', adv:'a'}[d.level] || 'b', applied = {};
+    try{ applied = JSON.parse(localStorage.getItem('kdn.px.applied')||'{}'); }catch(e){}
+    var none = {home:false,dumb:false,gym:false}, pick = {yoga:[],home:[],dumb:[],gym:[]}, keep = FPCTX;
+    if(o.yoga){
+      var goal = d.goal==='lose' ? 'burn' : d.goal==='gain' ? 'strong' : 'flex', sy = [o.yoga,goal,lv].join('|');
+      if(applied.y!==sy || !fpGet('y')){ FPCTX = 'y'; fpSet(ypBuild({goal:goal, lv:lv, weeks:YREC[lv], dpw:o.yoga, min:30, add:none, pick:pick})); applied.y = sy; }
+    }
+    if(o.fight && FT[o.sp]){
+      var sf = [o.fight,o.sp,lv].join('|');
+      if(applied.f!==sf || !fpGet('f')){ FPCTX = 'f'; fpSet(fpBuild({sp:o.sp, lv:lv, weeks:FPREC[lv], dpw:Math.min(6,o.fight), min:45, add:{yoga:false,home:false,dumb:false,gym:false}, pick:pick})); applied.f = sf; }
+    }
+    FPCTX = keep;
+    try{ localStorage.setItem('kdn.px.applied',JSON.stringify(applied)); }catch(e){}
   }
   /* ==== KDN NATIVE APP START ====
      Runs only inside the Android app (Capacitor). On the website NATIVE is false and nothing here runs. */

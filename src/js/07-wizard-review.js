@@ -273,6 +273,7 @@
     if(prev && (prev.diet!==S.diet || prev.goal!==S.goal || prev.budget!==S.budget)){ S.dsel = {}; }
     if(changed){ S.startDate = todayKey(); S.startWeight = S.weight; S.kcalAdj = 0; S.adjFrom = S.startDate; S.wlog = S.wlog || {}; S.wlog[S.startDate] = S.weight; }
     var ok = lsSet(S);
+    if(typeof pxApply==='function') pxApply(S);
     userKg = S.weight;
     openHome();
     syncAuth();
