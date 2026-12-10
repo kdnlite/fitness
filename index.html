@@ -5590,6 +5590,7 @@ html.dk .medc{background:#131C30;border-color:rgba(233,207,156,.2)}
 html.dk .pxwrap{background:linear-gradient(160deg,#1A2440,#121A2C);border-color:rgba(233,207,156,.25)}
 html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
 .prhero>.hx-glow,.prhero>.hx-shine{position:absolute}
+#rvpx .pxwrap{margin-top:14px}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -8933,7 +8934,8 @@ html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
     return '<div class="rv" data-k="'+k+'"><div class="rk">'+lab+'</div><div class="rvv">'+esc(showVal(D,k))+er+'</div><button type="button" class="rvedit" data-act="edit" data-k="'+k+'" aria-label="Edit '+esc(lab)+'">Edit</button></div>';
   }
   function renderReview(){
-    $('rvlist').innerHTML = KEYS.map(rowHtml).join('');
+    $('rvlist').innerHTML = KEYS.map(rowHtml).join('')+'<div id="rvpx"></div>';
+    if(typeof pxRender==='function') pxRender();
     if(editing){var ed = $('rvlist').querySelector('input'); if(ed) ed.focus({preventScroll:true})}
   }
   function setReviewMode(saved){
@@ -18137,7 +18139,9 @@ html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
   function pxGet(){ try{ var o = JSON.parse(localStorage.getItem(PXKEY)||'null'); if(o) return o; }catch(e){} return {yoga:0, fight:0, sp:'mix'}; }
   function pxSave(o){ try{ localStorage.setItem(PXKEY,JSON.stringify(o)); }catch(e){} }
   function pxRender(){
-    var el = $('pxbox'); if(!el) return;
+    var html = pxHtml(); ['pxbox','rvpx'].forEach(function(id){ var el = $(id); if(el) el.innerHTML = html; });
+  }
+  function pxHtml(){
     var o = pxGet(), pro = fPro(), sps = ['mix'].concat(fReal());
     var ch = function(name,opts,val){ return '<div class="cbs pxchips" data-pxf="'+name+'">'+opts.map(function(x){ var on = String(val)===String(x[0]); return '<button type="button" class="cb'+(on?' on':'')+'" data-pxv="'+x[0]+'" aria-pressed="'+on+'">'+esc(x[1])+'</button>'; }).join('')+'</div>'; };
     var h = '<div class="pxwrap"><div class="pxh"><span class="pxcrown" aria-hidden="true">♛</span><div><b>Add yoga and martial arts</b><small>Pro+ · Professional plan. Optional: they go next to your workout and help with weight loss too.</small></div></div>'
@@ -18148,10 +18152,10 @@ html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
       +ch('fight',[[0,'None'],[2,'2 days'],[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']],o.fight)
       +(o.fight ? '<p class="pxl">Which style?</p>'+ch('sp',sps.map(function(s){ return [s, s==='mix' ? '✦ Mix (5 styles)' : FT[s].n]; }),o.sp)+(o.sp==='mix'?'<p class="hint">A bit of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan.</p>':'') : '')+'</div>'
       +'</div>';
-    el.innerHTML = pro ? h : proLock(h);
+    return pro ? h : proLock(h);
   }
   document.addEventListener('click',function(e){
-    var b = e.target.closest && e.target.closest('#pxbox [data-pxv]'); if(!b) return;
+    var b = e.target.closest && e.target.closest('#pxbox [data-pxv], #rvpx [data-pxv]'); if(!b) return;
     e.preventDefault(); if(!fPro()){ fUp(); return; }
     var f = b.parentNode.getAttribute('data-pxf'), v = b.getAttribute('data-pxv'), o = pxGet();
     o[f] = f==='sp' ? v : parseInt(v,10); pxSave(o); pxRender();
@@ -18173,6 +18177,13 @@ html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
     FPCTX = keep;
     try{ localStorage.setItem('kdn.px.applied',JSON.stringify(applied)); }catch(e){}
   }
+
+  /* height: after the feet digit, jump straight to the inches box */
+  document.addEventListener('input',function(e){
+    var t = e.target; if(!t || (t.id!=='hft' && t.id!=='ed-hft')) return;
+    var v = String(t.value||'');
+    if(/^[3-8]$/.test(v)){ var nx = $(t.id==='hft' ? 'hin' : 'ed-hin'); if(nx){ nx.focus(); try{ nx.select(); }catch(x){} } }
+  });
   /* ==== KDN NATIVE APP START ====
      Runs only inside the Android app (Capacitor). On the website NATIVE is false and nothing here runs. */
   var NP = NATIVE ? (window.Capacitor.Plugins || {}) : {};

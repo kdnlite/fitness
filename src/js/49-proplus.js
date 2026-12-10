@@ -100,7 +100,9 @@
   function pxGet(){ try{ var o = JSON.parse(localStorage.getItem(PXKEY)||'null'); if(o) return o; }catch(e){} return {yoga:0, fight:0, sp:'mix'}; }
   function pxSave(o){ try{ localStorage.setItem(PXKEY,JSON.stringify(o)); }catch(e){} }
   function pxRender(){
-    var el = $('pxbox'); if(!el) return;
+    var html = pxHtml(); ['pxbox','rvpx'].forEach(function(id){ var el = $(id); if(el) el.innerHTML = html; });
+  }
+  function pxHtml(){
     var o = pxGet(), pro = fPro(), sps = ['mix'].concat(fReal());
     var ch = function(name,opts,val){ return '<div class="cbs pxchips" data-pxf="'+name+'">'+opts.map(function(x){ var on = String(val)===String(x[0]); return '<button type="button" class="cb'+(on?' on':'')+'" data-pxv="'+x[0]+'" aria-pressed="'+on+'">'+esc(x[1])+'</button>'; }).join('')+'</div>'; };
     var h = '<div class="pxwrap"><div class="pxh"><span class="pxcrown" aria-hidden="true">♛</span><div><b>Add yoga and martial arts</b><small>Pro+ · Professional plan. Optional: they go next to your workout and help with weight loss too.</small></div></div>'
@@ -111,10 +113,10 @@
       +ch('fight',[[0,'None'],[2,'2 days'],[3,'3 days'],[4,'4 days'],[5,'5 days'],[6,'6 days']],o.fight)
       +(o.fight ? '<p class="pxl">Which style?</p>'+ch('sp',sps.map(function(s){ return [s, s==='mix' ? '✦ Mix (5 styles)' : FT[s].n]; }),o.sp)+(o.sp==='mix'?'<p class="hint">A bit of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan.</p>':'') : '')+'</div>'
       +'</div>';
-    el.innerHTML = pro ? h : proLock(h);
+    return pro ? h : proLock(h);
   }
   document.addEventListener('click',function(e){
-    var b = e.target.closest && e.target.closest('#pxbox [data-pxv]'); if(!b) return;
+    var b = e.target.closest && e.target.closest('#pxbox [data-pxv], #rvpx [data-pxv]'); if(!b) return;
     e.preventDefault(); if(!fPro()){ fUp(); return; }
     var f = b.parentNode.getAttribute('data-pxf'), v = b.getAttribute('data-pxv'), o = pxGet();
     o[f] = f==='sp' ? v : parseInt(v,10); pxSave(o); pxRender();
@@ -136,3 +138,10 @@
     FPCTX = keep;
     try{ localStorage.setItem('kdn.px.applied',JSON.stringify(applied)); }catch(e){}
   }
+
+  /* height: after the feet digit, jump straight to the inches box */
+  document.addEventListener('input',function(e){
+    var t = e.target; if(!t || (t.id!=='hft' && t.id!=='ed-hft')) return;
+    var v = String(t.value||'');
+    if(/^[3-8]$/.test(v)){ var nx = $(t.id==='hft' ? 'hin' : 'ed-hin'); if(nx){ nx.focus(); try{ nx.select(); }catch(x){} } }
+  });

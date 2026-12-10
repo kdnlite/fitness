@@ -202,7 +202,8 @@
     return '<div class="rv" data-k="'+k+'"><div class="rk">'+lab+'</div><div class="rvv">'+esc(showVal(D,k))+er+'</div><button type="button" class="rvedit" data-act="edit" data-k="'+k+'" aria-label="Edit '+esc(lab)+'">Edit</button></div>';
   }
   function renderReview(){
-    $('rvlist').innerHTML = KEYS.map(rowHtml).join('');
+    $('rvlist').innerHTML = KEYS.map(rowHtml).join('')+'<div id="rvpx"></div>';
+    if(typeof pxRender==='function') pxRender();
     if(editing){var ed = $('rvlist').querySelector('input'); if(ed) ed.focus({preventScroll:true})}
   }
   function setReviewMode(saved){

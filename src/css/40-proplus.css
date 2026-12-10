@@ -87,3 +87,4 @@ html.dk .medc{background:#131C30;border-color:rgba(233,207,156,.2)}
 html.dk .pxwrap{background:linear-gradient(160deg,#1A2440,#121A2C);border-color:rgba(233,207,156,.25)}
 html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
 .prhero>.hx-glow,.prhero>.hx-shine{position:absolute}
+#rvpx .pxwrap{margin-top:14px}
