@@ -29,6 +29,9 @@
 @media (prefers-reduced-motion:reduce){.yimg .yend,.yplay .yend{animation:none;opacity:1}}
 html.dk .ycard{background:#131C30;border-color:rgba(233,207,156,.18)}
 html.dk .ysh{background:#0B1220}
+/* martial arts page reuses the yoga cards */
+#fightsports{flex-wrap:wrap;margin-bottom:8px}
+.flv{grid-column:1/-1;margin:10px 0 -4px;font:800 1rem var(--font-display);color:var(--gold,#B8934A);letter-spacing:.02em}
 /* ===== Home photo picker ===== */
 button.hx-av{position:relative;padding:0;border:0;cursor:pointer;display:block}
 .hx-avimg{width:100%;height:100%;object-fit:cover;display:block}
