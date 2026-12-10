@@ -5261,6 +5261,11 @@ html.dk .ysh{background:#0B1220}
 /* martial arts page reuses the yoga cards */
 #fightsports{flex-wrap:wrap;margin-bottom:8px}
 .flv{grid-column:1/-1;margin:10px 0 -4px;font:800 1rem var(--font-display);color:var(--gold,#B8934A);letter-spacing:.02em}
+.flock{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:20px 22px;border-radius:22px;background:linear-gradient(135deg,#0B1220,#1b2740);color:#fff;border:1px solid rgba(233,207,156,.35);box-shadow:0 6px 0 rgba(184,147,74,.45),0 18px 30px -18px rgba(0,0,0,.45)}
+.flock b{font:800 1.15rem var(--font-display);color:#E9CF9C}
+.flock span{font-size:.92rem;line-height:1.5;opacity:.9}
+.flockb{margin-top:4px;border:0;border-radius:999px;padding:11px 20px;font:800 .95rem var(--font-body);color:#0B1220;background:linear-gradient(180deg,#F1DCAE,#C9A45E);box-shadow:0 4px 0 #8f6f33;cursor:pointer}
+.flockb:active{transform:translateY(2px);box-shadow:0 2px 0 #8f6f33}
 /* ===== Home photo picker ===== */
 button.hx-av{position:relative;padding:0;border:0;cursor:pointer;display:block}
 .hx-avimg{width:100%;height:100%;object-fit:cover;display:block}
@@ -5373,7 +5378,7 @@ html.dk #s-result .btn:not(.ghost):active{transform:translateY(3px);box-shadow:0
         <button type="button" data-go="steps"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="M8 21l3-6-2-2 2-4 4 2 2 3M11 9l-3 1"/></svg><span><b>Step tracker</b><small>Steps, km, calories, 30 days</small></span></button>
         <button type="button" data-go="library"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><span><b>Exercise library</b><small>1,100+ exercises sorted by muscle</small></span></button>
         <button type="button" data-go="yoga"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6M5 9l7 2 7-2M12 13l-4 7M12 13l4 7"/></svg><span><b>Yoga</b><small>Asanas with start and final pose</small></span></button>
-        <button type="button" data-go="fight"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a2 2 0 0 1 4 0v4M11 9a2 2 0 0 1 4 0v2M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 4 0"/></svg><span><b>Martial arts</b><small>Muay Thai, Karate, Boxing, MMA</small></span></button>
+        <button type="button" data-go="fight"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a2 2 0 0 1 4 0v4M11 9a2 2 0 0 1 4 0v2M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 4 0"/></svg><span><b>Martial arts</b><small>Muay Thai, Karate, Boxing, MMA · Professional</small></span></button>
         <button type="button" data-go="foods"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-3-7-2-7 3 0 5 3 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 7c0-2 1-3 3-4"/></svg><span><b>Food guide</b><small>Nutrients in every food</small></span></button>
         <button type="button" data-go="health" id="m-hlt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span><b>My health</b><small>Medicines, reports and period tracker</small></span></button>
         <button type="button" data-go="family" id="m-fam" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg><span><b>Family</b><small>Track your family members</small></span></button>
@@ -17369,6 +17374,8 @@ html.dk #s-result .btn:not(.ghost):active{transform:translateY(3px);box-shadow:0
   function fG(){ if(FS.g) return FS.g; var g = (typeof fg==='function') ? fg() : 'm'; return g==='f' ? 'f' : 'm'; }
   function fHas(sp,id,g){ return !!(FPH[sp] && FPH[sp][id] && FPH[sp][id][g]); }
   function fSrc(sp,id,g,ph){ return 'assets/fight/'+sp+'/'+id+'-'+g+'-'+ph+'.webp'; }
+  function fPro(){ return typeof licensed==='function' && licensed() && typeof licPlan==='function' && licPlan()==='pro'; }
+  var FFREE = 2;
   function fCap(s){ s = String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); }
   function fRender(){
     var sp = fSp(), g = fG(), grid = $('fightgrid'); if(!grid) return;
@@ -17376,17 +17383,20 @@ html.dk #s-result .btn:not(.ghost):active{transform:translateY(3px);box-shadow:0
     if(bar) bar.innerHTML = fSports().map(function(s){ return '<button class="tab" role="tab" type="button" data-fs="'+s+'" aria-selected="'+(s===sp)+'">'+esc(FT[s].n)+'</button>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#fighttabs [data-fg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-fg')===g); });
     $('fightlead').textContent = FT[sp].d;
-    var all = FT[sp].m, list = all.filter(function(m){ return fHas(sp,m[0],g); });
-    $('fightcount').textContent = list.length+' of '+all.length+' moves ready · more coming soon';
+    var all = FT[sp].m, list = all.filter(function(m){ return fHas(sp,m[0],g); }), pro = fPro(), total = list.length;
+    if(!pro) list = list.slice(0,FFREE);
+    $('fightcount').textContent = pro ? total+' of '+all.length+' moves ready · more coming soon' : 'Free preview: '+list.length+' of '+total+' moves · all moves come with the Professional plan';
     var lv = '';
     grid.innerHTML = list.map(function(m){
       var h = '';
       if(m[1]!==lv){ lv = m[1]; h = '<h3 class="flv">'+FLV[lv]+'</h3>'; }
       return h+'<button type="button" class="ycard" data-fight="'+m[0]+'"><span class="yimg"><img src="'+fSrc(sp,m[0],g,'start')+'" alt="" loading="lazy" decoding="async"><img class="yend" src="'+fSrc(sp,m[0],g,'end')+'" alt="'+esc(m[2])+'" loading="lazy" decoding="async"></span><span class="ytxt"><b>'+esc(m[2])+'</b><small>'+FLV[m[1]]+'</small></span></button>';
-    }).join('');
+    }).join('') + (pro ? '' : '<div class="flock"><b>Unlock all '+total+' '+esc(FT[sp].n)+' moves</b><span>Every martial arts style (Muay Thai, Karate, Boxing, MMA and more), Beginner to Advanced, with start and finish photos and step-by-step practice, comes with the Professional plan.</span><button type="button" class="flockb" data-fup>Upgrade to Professional</button></div>');
   }
+  function fUp(){ if(typeof payWant!=='undefined') payWant = 'pro'; if(typeof setPlan==='function') setPlan('pro'); show('s-pay'); }
   function fOpen(id){
     var sp = fSp(), g = fG(), m = FT[sp].m.filter(function(x){ return x[0]===id; })[0]; if(!m) return;
+    if(!fPro()){ var free = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); }).slice(0,FFREE).map(function(x){ return x[0]; }); if(free.indexOf(id)<0){ fUp(); return; } }
     var side = /right|left/.test(m[3]);
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',m[2]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'
@@ -17402,6 +17412,7 @@ html.dk #s-result .btn:not(.ghost):active{transform:translateY(3px);box-shadow:0
   document.addEventListener('click',function(e){
     var s = e.target.closest && e.target.closest('#fightsports [data-fs]'); if(s){ FS.sp = s.getAttribute('data-fs'); fRender(); return; }
     var t = e.target.closest && e.target.closest('#fighttabs [data-fg]'); if(t){ FS.g = t.getAttribute('data-fg'); fRender(); return; }
+    if(e.target.closest && e.target.closest('[data-fup]')){ fUp(); return; }
     var c = e.target.closest && e.target.closest('[data-fight]'); if(c){ fOpen(c.getAttribute('data-fight')); }
   });
   /* ==== KDN NATIVE APP START ====

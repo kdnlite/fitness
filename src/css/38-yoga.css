@@ -32,6 +32,11 @@ html.dk .ysh{background:#0B1220}
 /* martial arts page reuses the yoga cards */
 #fightsports{flex-wrap:wrap;margin-bottom:8px}
 .flv{grid-column:1/-1;margin:10px 0 -4px;font:800 1rem var(--font-display);color:var(--gold,#B8934A);letter-spacing:.02em}
+.flock{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:20px 22px;border-radius:22px;background:linear-gradient(135deg,#0B1220,#1b2740);color:#fff;border:1px solid rgba(233,207,156,.35);box-shadow:0 6px 0 rgba(184,147,74,.45),0 18px 30px -18px rgba(0,0,0,.45)}
+.flock b{font:800 1.15rem var(--font-display);color:#E9CF9C}
+.flock span{font-size:.92rem;line-height:1.5;opacity:.9}
+.flockb{margin-top:4px;border:0;border-radius:999px;padding:11px 20px;font:800 .95rem var(--font-body);color:#0B1220;background:linear-gradient(180deg,#F1DCAE,#C9A45E);box-shadow:0 4px 0 #8f6f33;cursor:pointer}
+.flockb:active{transform:translateY(2px);box-shadow:0 2px 0 #8f6f33}
 /* ===== Home photo picker ===== */
 button.hx-av{position:relative;padding:0;border:0;cursor:pointer;display:block}
 .hx-avimg{width:100%;height:100%;object-fit:cover;display:block}

@@ -8,6 +8,8 @@
   function fG(){ if(FS.g) return FS.g; var g = (typeof fg==='function') ? fg() : 'm'; return g==='f' ? 'f' : 'm'; }
   function fHas(sp,id,g){ return !!(FPH[sp] && FPH[sp][id] && FPH[sp][id][g]); }
   function fSrc(sp,id,g,ph){ return 'assets/fight/'+sp+'/'+id+'-'+g+'-'+ph+'.webp'; }
+  function fPro(){ return typeof licensed==='function' && licensed() && typeof licPlan==='function' && licPlan()==='pro'; }
+  var FFREE = 2;
   function fCap(s){ s = String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); }
   function fRender(){
     var sp = fSp(), g = fG(), grid = $('fightgrid'); if(!grid) return;
@@ -15,17 +17,20 @@
     if(bar) bar.innerHTML = fSports().map(function(s){ return '<button class="tab" role="tab" type="button" data-fs="'+s+'" aria-selected="'+(s===sp)+'">'+esc(FT[s].n)+'</button>'; }).join('');
     Array.prototype.forEach.call(document.querySelectorAll('#fighttabs [data-fg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-fg')===g); });
     $('fightlead').textContent = FT[sp].d;
-    var all = FT[sp].m, list = all.filter(function(m){ return fHas(sp,m[0],g); });
-    $('fightcount').textContent = list.length+' of '+all.length+' moves ready · more coming soon';
+    var all = FT[sp].m, list = all.filter(function(m){ return fHas(sp,m[0],g); }), pro = fPro(), total = list.length;
+    if(!pro) list = list.slice(0,FFREE);
+    $('fightcount').textContent = pro ? total+' of '+all.length+' moves ready · more coming soon' : 'Free preview: '+list.length+' of '+total+' moves · all moves come with the Professional plan';
     var lv = '';
     grid.innerHTML = list.map(function(m){
       var h = '';
       if(m[1]!==lv){ lv = m[1]; h = '<h3 class="flv">'+FLV[lv]+'</h3>'; }
       return h+'<button type="button" class="ycard" data-fight="'+m[0]+'"><span class="yimg"><img src="'+fSrc(sp,m[0],g,'start')+'" alt="" loading="lazy" decoding="async"><img class="yend" src="'+fSrc(sp,m[0],g,'end')+'" alt="'+esc(m[2])+'" loading="lazy" decoding="async"></span><span class="ytxt"><b>'+esc(m[2])+'</b><small>'+FLV[m[1]]+'</small></span></button>';
-    }).join('');
+    }).join('') + (pro ? '' : '<div class="flock"><b>Unlock all '+total+' '+esc(FT[sp].n)+' moves</b><span>Every martial arts style (Muay Thai, Karate, Boxing, MMA and more), Beginner to Advanced, with start and finish photos and step-by-step practice, comes with the Professional plan.</span><button type="button" class="flockb" data-fup>Upgrade to Professional</button></div>');
   }
+  function fUp(){ if(typeof payWant!=='undefined') payWant = 'pro'; if(typeof setPlan==='function') setPlan('pro'); show('s-pay'); }
   function fOpen(id){
     var sp = fSp(), g = fG(), m = FT[sp].m.filter(function(x){ return x[0]===id; })[0]; if(!m) return;
+    if(!fPro()){ var free = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); }).slice(0,FFREE).map(function(x){ return x[0]; }); if(free.indexOf(id)<0){ fUp(); return; } }
     var side = /right|left/.test(m[3]);
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',m[2]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'
@@ -41,5 +46,6 @@
   document.addEventListener('click',function(e){
     var s = e.target.closest && e.target.closest('#fightsports [data-fs]'); if(s){ FS.sp = s.getAttribute('data-fs'); fRender(); return; }
     var t = e.target.closest && e.target.closest('#fighttabs [data-fg]'); if(t){ FS.g = t.getAttribute('data-fg'); fRender(); return; }
+    if(e.target.closest && e.target.closest('[data-fup]')){ fUp(); return; }
     var c = e.target.closest && e.target.closest('[data-fight]'); if(c){ fOpen(c.getAttribute('data-fight')); }
   });
