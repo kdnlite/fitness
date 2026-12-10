@@ -6140,7 +6140,8 @@ html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
     <div class="tabs" role="tablist" id="foodtabs">
       <button class="tab" role="tab" data-diet="vegan" aria-selected="false" type="button">Vegan</button>
       <button class="tab" role="tab" data-diet="veg" aria-selected="true" type="button">Vegetarian</button>
-      <button class="tab" role="tab" data-diet="nonveg" aria-selected="false" type="button">Non-vegetarian</button>
+      <button class="tab" role="tab" data-diet="nonveg" aria-selected="false" type="button">Non-veg</button>
+      <button class="tab" role="tab" data-diet="mix" aria-selected="false" type="button">Mix</button>
     </div>
     <div class="cbs" id="foodcats"><button type="button" class="cb on" data-cat="b" aria-pressed="true">Breakfast</button><button type="button" class="cb" data-cat="l" aria-pressed="false">Lunch</button><button type="button" class="cb" data-cat="d" aria-pressed="false">Dinner</button><button type="button" class="cb" data-cat="s" aria-pressed="false">Snacks</button></div>
     <p class="hint" id="foodcount"></p>
@@ -8574,9 +8575,11 @@ html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
   function renderFoods(){
     Array.prototype.forEach.call($('foodtabs').querySelectorAll('.tab'),function(b){b.setAttribute('aria-selected', b.getAttribute('data-diet')===foodDiet)});
     Array.prototype.forEach.call($('foodcats').querySelectorAll('.cb'),function(b){var on = b.getAttribute('data-cat')===foodCat; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on)});
-    var list = DISHES.filter(function(x){return x.cat===foodCat && dietOk(x,foodDiet)});
-    list = list.filter(function(x){return DPH[x.id]}).concat(list.filter(function(x){return !DPH[x.id]}));
-    $('foodcount').textContent = list.length+' '+CATN[foodCat].toLowerCase()+' dishes for '+({vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian'}[foodDiet])+' eaters'+(foodDiet==='nonveg' ? ' (every dish, including egg, chicken and fish)' : foodDiet==='veg' ? ' (including vegan dishes)' : '');
+    var libOk = function(x){ return foodDiet==='vegan' ? x.d==='v' : foodDiet==='veg' ? x.d!=='n' : foodDiet==='nonveg' ? x.d==='n' : true; };
+    var phFirst = function(L){ return L.filter(function(x){return DPH[x.id]}).concat(L.filter(function(x){return !DPH[x.id]})); };
+    var list = phFirst(DISHES.filter(function(x){return x.cat===foodCat && libOk(x)}));
+    if(foodDiet==='mix'){ var nv = list.filter(function(x){ return x.d==='n'; }), vg = list.filter(function(x){ return x.d!=='n'; }), mx = []; for(var mi=0; mi<Math.max(nv.length,vg.length); mi++){ if(nv[mi]) mx.push(nv[mi]); if(vg[mi]) mx.push(vg[mi]); } list = mx; }
+    $('foodcount').textContent = list.length+' '+CATN[foodCat].toLowerCase()+' dishes · '+({vegan:'vegan only (no dairy, egg or meat)',veg:'vegetarian only (no egg, chicken or fish)',nonveg:'non-veg only (egg, chicken and fish)',mix:'mix of veg and non-veg'}[foodDiet]);
     var kp = !licensed(), shownN = kp ? 4 : foodN; $('foodgrid').innerHTML = list.slice(0,shownN).map(dishCard).join('') + (kp && list.length>shownN ? kPrevCard('You are seeing '+shownN+' of '+DISHES.length+' dishes.','Subscribe to a plan or apply your coupon to open all '+DISHES.length+' recipes with nutrition and a daily meal plan set for your body.') : list.length>shownN ? '<button type="button" class="btn ghost more" id="food-more">Show '+Math.min(60,list.length-shownN)+' more ('+(list.length-shownN)+' left)</button>' : '');
   }
   var foodN = 60;
@@ -10217,7 +10220,7 @@ html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
     closeLogout();
     sensorStop(); lsDel(); try{ localStorage.removeItem('kdn.gym.v1'); }catch(e){} if(typeof hClearAll==='function') hClearAll(); if(typeof pClearAll==='function') pClearAll(); S = null; curR = null; viewDow = null; userKg = null; figG = null; D = null; f.reset(); amtGoal = null; tKey = null;
     $('home').innerHTML = '';
-    syncAuth(); renderWelcome(); renderLibrary(); setFoodDiet('veg');
+    syncAuth(); renderWelcome(); renderLibrary(); setFoodDiet((typeof S!=='undefined' && S && S.diet) ? S.diet : 'veg');
     if(typeof kLogout==='function') kLogout('fit'); else go('home');
     toast('Logged out. Enter your coupon code to log in again.');
   });
