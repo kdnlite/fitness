@@ -1,0 +1,35 @@
+/* Body journey */
+.bjcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:12px 0;padding:16px 18px;border-radius:20px;border:1px solid rgba(201,167,98,.45);background:linear-gradient(135deg,#101828,#1d2b45);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(11,18,32,.18)}
+.bjcard .bjci{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e9cf9c,#b8934a);color:#101828}
+.bjcard small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e9cf9c}
+.bjcard b{display:block;font-size:17px;margin:2px 0}
+.bjcard em{font-style:normal;font-size:13px;opacity:.8}
+.bjcard>i{margin-left:auto;font-style:normal;font-size:22px;color:#e9cf9c}
+.bjsh{max-width:620px}
+.bjhead small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b8934a}
+.bjhead h3{margin:4px 0 6px}
+.bjhead p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
+.bjstage{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2a3b5c 0%,#101828 70%);height:min(56vh,440px)}
+#bjcv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.bjtag{position:absolute;left:14px;top:12px;color:#fff}
+.bjtag b{display:block;font-size:26px;line-height:1}
+.bjtag small{font-size:12px;color:#e9cf9c}
+.bjsl{margin:14px 2px 4px}
+.bjsl input{width:100%;accent-color:#b8934a}
+.bjsll{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.bjq{margin:8px 0}
+.bjcheck{margin:14px 0;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface,#fff)}
+.bjcheck p{margin:6px 0;font-size:14px;line-height:1.45}
+.bjmsg{padding:8px 10px;border-radius:10px}
+.bjmsg.ok{background:rgba(46,125,50,.1);color:#1b5e20}
+.bjmsg.warn{background:rgba(230,145,58,.13);color:#8a4b0f}
+.bjin{display:flex;gap:8px;margin-top:8px}
+.bjin input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.bjsave{padding:10px 18px;border-radius:12px;border:0;background:#101828;color:#fff;font-weight:600;cursor:pointer}
+.bjerr{color:#c62828;font-size:13px;margin:4px 0 0}
+.bjtbl table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.bjtbl th,.bjtbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.bjtbl tr.now td{background:rgba(201,167,98,.15);font-weight:600}
+html.dk .bjcheck{background:rgba(255,255,255,.04)}
+html.dk .bjmsg.ok{color:#a5d6a7}
+html.dk .bjmsg.warn{color:#ffcc80}

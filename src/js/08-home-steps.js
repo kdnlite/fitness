@@ -57,6 +57,7 @@
     /* main tiles */
     if(typeof kBadgeHtml==='function') h += kBadgeHtml();
     if(isPro) h += '<button type="button" class="hx-protile" data-hm="fight"><span class="hx-prico" aria-hidden="true">♛</span><span><b>Pro+ training</b><small>Martial arts plans · Muay Thai, Boxing, MMA, Karate and more</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
+    if(isPro && typeof bjCardHtml==='function') h += bjCardHtml();
     h += '<div class="hx-grid">';
     h += '<button type="button" class="hx-tile gold" data-hm="plan">'+hmIco('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')+'<b>My plan</b><small>Today’s diet, workout and tracker</small></button>';
     h += '<button type="button" class="hx-tile navy" data-hm="ai">'+hmIco('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')+'<b>KDN AI</b><small>Ask anything · Hindi & English</small></button>';

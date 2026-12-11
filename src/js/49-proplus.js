@@ -15,6 +15,7 @@
       +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing and meditation sessions</em><i class="prgo">Open ›</i></span></button>'
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
       +'</div>';
+    if(typeof bjCardHtml==='function') h += bjCardHtml();
     h += '<div class="prdet"><h3>Yoga + Meditation</h3><ul>'
       +'<li><b>Yoga plan for your goal</b>Flexibility, stress relief, strength, weight loss or back care. Choose weeks, days and time, and get the exact poses for every day.</li>'
       +'<li><b>Sun Salutation rounds</b>Surya Namaskar with photos of every step and a round timer.</li>'

@@ -5934,6 +5934,41 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
   body:not(.onland) .bnav button{max-width:140px;font-size:12.5px}
   body:not(.onland):not(.gymmode) .ygrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 }
+/* Body journey */
+.bjcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:12px 0;padding:16px 18px;border-radius:20px;border:1px solid rgba(201,167,98,.45);background:linear-gradient(135deg,#101828,#1d2b45);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(11,18,32,.18)}
+.bjcard .bjci{flex:0 0 48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e9cf9c,#b8934a);color:#101828}
+.bjcard small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e9cf9c}
+.bjcard b{display:block;font-size:17px;margin:2px 0}
+.bjcard em{font-style:normal;font-size:13px;opacity:.8}
+.bjcard>i{margin-left:auto;font-style:normal;font-size:22px;color:#e9cf9c}
+.bjsh{max-width:620px}
+.bjhead small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b8934a}
+.bjhead h3{margin:4px 0 6px}
+.bjhead p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
+.bjstage{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2a3b5c 0%,#101828 70%);height:min(56vh,440px)}
+#bjcv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.bjtag{position:absolute;left:14px;top:12px;color:#fff}
+.bjtag b{display:block;font-size:26px;line-height:1}
+.bjtag small{font-size:12px;color:#e9cf9c}
+.bjsl{margin:14px 2px 4px}
+.bjsl input{width:100%;accent-color:#b8934a}
+.bjsll{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.bjq{margin:8px 0}
+.bjcheck{margin:14px 0;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface,#fff)}
+.bjcheck p{margin:6px 0;font-size:14px;line-height:1.45}
+.bjmsg{padding:8px 10px;border-radius:10px}
+.bjmsg.ok{background:rgba(46,125,50,.1);color:#1b5e20}
+.bjmsg.warn{background:rgba(230,145,58,.13);color:#8a4b0f}
+.bjin{display:flex;gap:8px;margin-top:8px}
+.bjin input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.bjsave{padding:10px 18px;border-radius:12px;border:0;background:#101828;color:#fff;font-weight:600;cursor:pointer}
+.bjerr{color:#c62828;font-size:13px;margin:4px 0 0}
+.bjtbl table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+.bjtbl th,.bjtbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.bjtbl tr.now td{background:rgba(201,167,98,.15);font-weight:600}
+html.dk .bjcheck{background:rgba(255,255,255,.04)}
+html.dk .bjmsg.ok{color:#a5d6a7}
+html.dk .bjmsg.warn{color:#ffcc80}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -9602,6 +9637,7 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
     /* main tiles */
     if(typeof kBadgeHtml==='function') h += kBadgeHtml();
     if(isPro) h += '<button type="button" class="hx-protile" data-hm="fight"><span class="hx-prico" aria-hidden="true">♛</span><span><b>Pro+ training</b><small>Martial arts plans · Muay Thai, Boxing, MMA, Karate and more</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
+    if(isPro && typeof bjCardHtml==='function') h += bjCardHtml();
     h += '<div class="hx-grid">';
     h += '<button type="button" class="hx-tile gold" data-hm="plan">'+hmIco('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')+'<b>My plan</b><small>Today’s diet, workout and tracker</small></button>';
     h += '<button type="button" class="hx-tile navy" data-hm="ai">'+hmIco('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')+'<b>KDN AI</b><small>Ask anything · Hindi & English</small></button>';
@@ -19473,6 +19509,7 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
       +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing and meditation sessions</em><i class="prgo">Open ›</i></span></button>'
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
       +'</div>';
+    if(typeof bjCardHtml==='function') h += bjCardHtml();
     h += '<div class="prdet"><h3>Yoga + Meditation</h3><ul>'
       +'<li><b>Yoga plan for your goal</b>Flexibility, stress relief, strength, weight loss or back care. Choose weeks, days and time, and get the exact poses for every day.</li>'
       +'<li><b>Sun Salutation rounds</b>Surya Namaskar with photos of every step and a round timer.</li>'
@@ -19616,6 +19653,143 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
     var v = String(t.value||'');
     if(/^[3-8]$/.test(v)){ var nx = $(t.id==='hft' ? 'hin' : 'ed-hin'); if(nx){ nx.focus(); try{ nx.select(); }catch(x){} } }
   });
+  /* ---------- Body journey (Professional): a 3D figure built from your height, weight and gender that changes week by week with your plan, plus weekly check-ins ----------
+     Drawn with a small WebGL ray marcher (no library). The shape is an estimate from BMI, not a scan. */
+  var BJ = {wk:null, rot:0.35, drag:null, raf:0, gl:null, prog:null, cv:null, u:{}, t0:0, cur:null, aim:null};
+  function bjOk(){ return typeof fPro==='function' && fPro(); }
+  function bjData(){
+    if(typeof S==='undefined' || !S || typeof calc!=='function') return null;
+    var r = calc(S), sw = S.startWeight>0 ? S.startWeight : S.weight, wks = r.weeks>0 ? r.weeks : 0;
+    var start = S.startDate || todayKey(), el = Math.max(0,(dayNum(todayKey())-dayNum(start))/7);
+    var list = wEntries(), last = list.length ? list[list.length-1] : null;
+    return {r:r, sw:sw, tw:r.tw, wks:wks, start:start, nowWk:Math.min(wks||0, el), last:last, h:S.height||170, g:S.gender==='female'?1:0};
+  }
+  function bjAt(d,w){ if(!(d.wks>0)) return d.sw; return d.sw + (d.tw-d.sw)*Math.min(1,Math.max(0,w/d.wks)); }
+  /* body fat look from BMI: 0 = very lean, 1 = heavy */
+  function bjFat(kg,h){ var b = kg/Math.pow(h/100,2); return Math.max(0,Math.min(1,(b-18.5)/14)); }
+  function bjWkDate(d,w){ var t = new Date(d.start+'T12:00:00'); t.setDate(t.getDate()+Math.round(w*7)); return t.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+
+  var BJ_VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  var BJ_FS = [
+    'precision mediump float;uniform vec2 R;uniform float A,F,G;',
+    'float sm(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}',
+    'float cap(vec3 p,vec3 a,vec3 b,float r){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-r;}',
+    'float ell(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}',
+    'float body(vec3 p){vec3 q=vec3(abs(p.x),p.y,p.z);float f=F,g=G;',
+    ' float d=ell(p-vec3(0.,.83,0.),vec3(.088,.112,.1));',
+    ' d=sm(d,cap(p,vec3(0.,.64,0.),vec3(0.,.74,0.),.042+.02*f),.03);',
+    ' d=sm(d,ell(p-vec3(0.,.46,0.),vec3(.18+.05*f-.025*g,.15,.1+.05*f)),.06);',
+    ' d=sm(d,ell(p-vec3(0.,.24,.01+.045*f),vec3(.145+.075*f-.015*g,.16,.09+.075*f)),.07);',
+    ' d=sm(d,ell(p-vec3(0.,.04,-.005),vec3(.16+.06*f+.045*g,.13,.1+.05*f+.015*g)),.06);',
+    ' d=sm(d,cap(q,vec3(.05,.57,0.),vec3(.2-.02*g,.56,0.),.055+.012*f),.05);',
+    ' if(g>.5)d=sm(d,length(q-vec3(.072,.43,.085+.02*f))-(.055+.02*f),.04);',
+    ' d=sm(d,cap(q,vec3(.215-.02*g,.55,0.),vec3(.27,.27,-.01),.044+.028*f-.006*g),.04);',
+    ' d=sm(d,cap(q,vec3(.27,.27,-.01),vec3(.3,.0,.03),.035+.016*f-.005*g),.03);',
+    ' d=sm(d,ell(q-vec3(.305,-.06,.035),vec3(.03,.055,.018)),.02);',
+    ' d=sm(d,cap(q,vec3(.085+.01*g,.0,0.),vec3(.095,-.47,.01),.072+.05*f+.012*g),.05);',
+    ' d=sm(d,cap(q,vec3(.095,-.47,.01),vec3(.1,-.9,-.01),.05+.022*f),.04);',
+    ' d=sm(d,ell(q-vec3(.1,-.955,.04),vec3(.042,.03,.095)),.03);',
+    ' if(g>.5)d=sm(d,length(p-vec3(0.,.86,-.11))-.045,.02);',
+    ' return d;}',
+    'float arm(vec3 p){vec3 q=vec3(abs(p.x),p.y,p.z);float f=F,g=G;float d=cap(q,vec3(.215-.02*g,.55,0.),vec3(.27,.27,-.01),.044+.028*f-.006*g);d=min(d,cap(q,vec3(.27,.27,-.01),vec3(.3,.0,.03),.035+.016*f-.005*g));d=min(d,ell(q-vec3(.305,-.06,.035),vec3(.03,.055,.018)));return d;}',
+    'vec3 nrm(vec3 p){vec2 e=vec2(.002,0.);return normalize(vec3(body(p+e.xyy)-body(p-e.xyy),body(p+e.yxy)-body(p-e.yxy),body(p+e.yyx)-body(p-e.yyx)));}',
+    'void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;float c=cos(A),s=sin(A);',
+    ' vec3 ro=vec3(3.5*s,-.06,3.5*c),fw=normalize(vec3(0.,-.07,0.)-ro),rt=normalize(cross(fw,vec3(0.,1.,0.))),up=cross(rt,fw);',
+    ' vec3 rd=normalize(fw*1.75+uv.x*rt+uv.y*up);float t=1.8,h=1.;vec3 p;',
+    ' for(int i=0;i<80;i++){p=ro+rd*t;h=body(p);if(h<.0015||t>5.)break;t+=h*.9;}',
+    ' if(h>.01){gl_FragColor=vec4(0.);return;}',
+    ' vec3 n=nrm(p),L=normalize(vec3(.6,.8,.7));float dif=max(dot(n,L),0.),rim=pow(1.-max(dot(n,-rd),0.),2.5),amb=.38+.25*n.y;',
+    ' vec3 col=vec3(.86,.64,.48);',
+    ' float sx=smoothstep(.0,.02,arm(p)-.004);col=mix(col,vec3(.07,.08,.11),sx*smoothstep(-.31,-.29,p.y)*(1.-smoothstep(.12,.14,p.y)));',
+    ' if(G>.5)col=mix(col,vec3(.07,.08,.11),sx*smoothstep(.32,.34,p.y)*(1.-smoothstep(.5,.52,p.y)));',
+    ' if(p.y<-.9)col=vec3(.95);',
+    ' if((p.y>.86&&p.z<.07)||(p.y>.78&&p.z<-.04&&p.y<.95))col=vec3(.12,.09,.07);',
+    ' if(G>.5&&p.y>.7&&p.y<.86&&p.z<-.03)col=vec3(.12,.09,.07);',
+    ' vec3 o=col*(amb+dif*.75)+rim*vec3(.85,.7,.4)*.55;',
+    ' gl_FragColor=vec4(pow(o,vec3(.95)),1.);}'
+  ].join('\n');
+
+  function bjGL(cv){
+    var gl = cv.getContext('webgl',{alpha:true,premultipliedAlpha:false,antialias:true}); if(!gl) return null;
+    function sh(t,src){ var s = gl.createShader(t); gl.shaderSource(s,src); gl.compileShader(s); return gl.getShaderParameter(s,gl.COMPILE_STATUS) ? s : null; }
+    var v = sh(gl.VERTEX_SHADER,BJ_VS), f = sh(gl.FRAGMENT_SHADER,BJ_FS); if(!v||!f) return null;
+    var pr = gl.createProgram(); gl.attachShader(pr,v); gl.attachShader(pr,f); gl.linkProgram(pr); if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return null;
+    gl.useProgram(pr); var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    BJ.u = {R:gl.getUniformLocation(pr,'R'), A:gl.getUniformLocation(pr,'A'), F:gl.getUniformLocation(pr,'F'), G:gl.getUniformLocation(pr,'G')};
+    return gl;
+  }
+  function bjDraw(){
+    var gl = BJ.gl, cv = BJ.cv; if(!gl || !cv || !cv.isConnected){ BJ.raf = 0; return; }
+    if(BJ.aim!=null){ BJ.cur = BJ.cur==null ? BJ.aim : BJ.cur + (BJ.aim-BJ.cur)*0.12; }
+    if(!BJ.drag) BJ.rot += 0.006;
+    gl.viewport(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(BJ.u.R,cv.width,cv.height); gl.uniform1f(BJ.u.A,BJ.rot); gl.uniform1f(BJ.u.F,BJ.cur||0); gl.uniform1f(BJ.u.G,BJ.g||0);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    BJ.raf = requestAnimationFrame(bjDraw);
+  }
+  function bjMount(cv){
+    BJ.cv = cv; var dpr = Math.min(2,window.devicePixelRatio||1), w = cv.clientWidth||300, h = cv.clientHeight||420;
+    cv.width = Math.round(w*dpr); cv.height = Math.round(h*dpr);
+    BJ.gl = bjGL(cv);
+    if(!BJ.gl){ cv.outerHTML = '<p class="hint">Your phone could not draw the 3D figure. The weekly targets below still work.</p>'; return; }
+    var x0 = 0;
+    cv.addEventListener('pointerdown',function(e){ BJ.drag = true; x0 = e.clientX; cv.setPointerCapture && cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove',function(e){ if(!BJ.drag) return; BJ.rot += (e.clientX-x0)*0.012; x0 = e.clientX; });
+    cv.addEventListener('pointerup',function(){ BJ.drag = null; }); cv.addEventListener('pointercancel',function(){ BJ.drag = null; });
+    if(!BJ.raf) BJ.raf = requestAnimationFrame(bjDraw);
+  }
+
+  function bjHtml(){
+    var d = bjData(); if(!d) return '<p class="hint">Make your plan first to see your body journey.</p>';
+    var w = BJ.wk==null ? Math.round(d.nowWk) : BJ.wk, kg = bjAt(d,w), lose = d.tw<d.sw;
+    var h = '<div class="bjhead"><small>Pro+ · Body journey</small><h3>Your body, week by week</h3><p>A 3D figure from your height, weight and plan. Slide through the weeks to see how you should look '+(lose?'as the weight comes off':'as you build up')+'. Drag the figure to turn it.</p></div>';
+    h += '<div class="bjstage"><canvas id="bjcv" aria-label="3D body figure"></canvas><div class="bjtag"><b>'+(Math.round(kg*10)/10)+' kg</b><small>'+(w===0?'Start':(d.wks&&w>=d.wks?'Goal':'Week '+w))+' · '+bjWkDate(d,w)+'</small></div></div>';
+    if(d.wks>0){
+      h += '<div class="bjsl"><input type="range" id="bjwk" min="0" max="'+d.wks+'" step="1" value="'+w+'" aria-label="Week"><div class="bjsll"><span>Start '+(Math.round(d.sw*10)/10)+' kg</span><span>Goal '+(Math.round(d.tw*10)/10)+' kg</span></div></div>';
+      h += '<div class="cbs bjq"><button type="button" class="cb" data-bjw="0">Start</button><button type="button" class="cb" data-bjw="'+Math.round(d.nowWk)+'">This week</button>'+(d.last?'<button type="button" class="cb" data-bjw="me">My real weight</button>':'')+'<button type="button" class="cb" data-bjw="'+d.wks+'">Goal</button></div>';
+    }
+    /* check-in */
+    var exp = bjAt(d,d.nowWk), diff = d.last ? d.last.kg - exp : 0;
+    h += '<div class="bjcheck"><b>Weekly check-in</b><p>Weigh yourself once a week, in the morning before breakfast. Expected now: <b>'+(Math.round(exp*10)/10)+' kg</b>'+(d.last?' · your last: <b>'+d.last.kg+' kg</b> ('+d.last.k+')':'')+'.</p>'
+      +(d.last ? '<p class="bjmsg '+(Math.abs(diff)<0.6?'ok':((lose?diff<0:diff>0)?'ok':'warn'))+'">'+(Math.abs(diff)<0.6 ? 'You are right on track. Keep going.' : (lose?diff<0:diff>0) ? 'You are ahead of plan by '+(Math.round(Math.abs(diff)*10)/10)+' kg. Great work, keep protein high.' : 'You are '+(Math.round(Math.abs(diff)*10)/10)+' kg behind plan. Stick to your calories this week and add a 20-minute walk a day. Your Progress page can adjust your calories once you have two weeks of weigh-ins.')+'</p>' : '')
+      +'<div class="bjin"><input type="number" id="bjkg" inputmode="decimal" step="0.1" min="20" max="300" placeholder="Today’s weight (kg)"><button type="button" class="bjsave" data-bjsave>Save</button></div><p class="bjerr" id="bjerr"></p></div>';
+    if(d.wks>0){
+      var rows = '', step = d.wks>16 ? 2 : 1;
+      for(var i=step;i<=d.wks;i+=step){ var e = bjAt(d,i), prev = bjAt(d,i-step); rows += '<tr'+(i===Math.ceil(d.nowWk)?' class="now"':'')+'><td>Week '+i+'</td><td>'+bjWkDate(d,i)+'</td><td>'+(Math.round(e*10)/10)+' kg</td><td>'+(e<prev?'−':'+')+(Math.round(Math.abs(e-prev)*10)/10)+' kg</td></tr>'; }
+      h += '<div class="bjtbl"><b>Your weekly targets</b><table><thead><tr><th>Week</th><th>By</th><th>Weight</th><th>Change</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    }
+    h += '<p class="ynote">The figure is an estimate from your BMI and plan, on average. Where your body changes first (belly, face, arms) is different for everyone. A body scan from your photos is coming soon.</p>';
+    return h;
+  }
+  function bjSet(d,w,kg){ BJ.wk = w; BJ.aim = bjFat(kg!=null?kg:bjAt(d,w), d.h); BJ.g = d.g;
+    var t = document.querySelector('.bjtag'); if(t) t.innerHTML = '<b>'+(Math.round((kg!=null?kg:bjAt(d,w))*10)/10)+' kg</b><small>'+(kg!=null?'Your real weight':(w===0?'Start':(d.wks&&w>=d.wks?'Goal':'Week '+w)))+' · '+(kg!=null&&d.last?d.last.k:bjWkDate(d,w))+'</small>';
+    var sl = $('bjwk'); if(sl && w!=null) sl.value = w; }
+  function bjOpen(){
+    if(!bjOk()){ if(typeof fUp==='function') fUp(); return; }
+    var d = bjData(); var o = document.createElement('div'); o.className = 'yov bjov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Body journey');
+    o.innerHTML = '<div class="ysh bjsh"><button type="button" class="yx" data-yx aria-label="Close">×</button><div id="bjbody">'+bjHtml()+'</div></div>';
+    document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
+    function wire(){ var cv = $('bjcv'); if(cv && d){ BJ.cur = null; var w = BJ.wk==null ? Math.round(d.nowWk) : BJ.wk; bjSet(d,w); bjMount(cv); } }
+    wire();
+    var shut = function(){ cancelAnimationFrame(BJ.raf); BJ.raf = 0; BJ.gl = null; o.classList.add('out'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },180); };
+    o.addEventListener('click',function(e){
+      if(e.target===o || e.target.closest('[data-yx]')){ shut(); return; }
+      var q = e.target.closest('[data-bjw]'); if(q && d){ var v = q.getAttribute('data-bjw'); if(v==='me' && d.last) bjSet(d,null,d.last.kg); else bjSet(d,+v); return; }
+      if(e.target.closest('[data-bjsave]')){
+        var kg = parseFloat(($('bjkg')||{}).value), err = addWeight(todayKey(),kg);
+        if(err){ $('bjerr').textContent = err; return; }
+        if(typeof toast==='function') toast('Weight saved.');
+        cancelAnimationFrame(BJ.raf); BJ.raf = 0; d = bjData(); $('bjbody').innerHTML = bjHtml(); wire(); if(d.last) bjSet(d,null,d.last.kg);
+      }
+    });
+    o.addEventListener('input',function(e){ if(e.target.id==='bjwk' && d) bjSet(d,+e.target.value); });
+  }
+  function bjCardHtml(){
+    if(!bjOk()) return '';
+    return '<button type="button" class="bjcard" data-bjopen><span class="bjci" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="4.5" r="2"/><path d="M8 9.5c1-1.2 2.4-1.8 4-1.8s3 .6 4 1.8M9.5 9v5.5l-1 6.5M14.5 9v5.5l1 6.5M9.5 14.5h5"/></svg></span><span><small>Pro+</small><b>Body journey</b><em>See your 3D body week by week and check in</em></span><i>›</i></button>';
+  }
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('[data-bjopen]')) bjOpen(); });
   /* ==== KDN NATIVE APP START ====
      Runs only inside the Android app (Capacitor). On the website NATIVE is false and nothing here runs. */
   var NP = NATIVE ? (window.Capacitor.Plugins || {}) : {};
