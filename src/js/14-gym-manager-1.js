@@ -29,7 +29,7 @@
   function gLoad(cb){
     gOpen(function(){
       if(!GDB.db){ cb(GDB.mem||null); return; }
-      try{ var r = GDB.db.transaction('kv').objectStore('kv').get('data'); r.onsuccess = function(){ cb(r.result||GDB.mem||null); }; r.onerror = function(){ cb(GDB.mem||null); }; }
+      try{ var r = GDB.db.transaction('kv').objectStore('kv').get(yBrKey()); r.onsuccess = function(){ cb(r.result||GDB.mem||null); }; r.onerror = function(){ cb(GDB.mem||null); }; }
       catch(e){ cb(GDB.mem||null); }
     });
   }
@@ -39,9 +39,9 @@
     if(!G) return;
     GDB.mem = G;
     if(!GDB.db) return;
-    try{ GDB.db.transaction('kv','readwrite').objectStore('kv').put(G,'data'); }catch(e){}
+    try{ GDB.db.transaction('kv','readwrite').objectStore('kv').put(G,yBrKey()); }catch(e){}
   }
-  function gWipe(){ G = null; GDB.mem = null; if(GDB.db){ try{ GDB.db.transaction('kv','readwrite').objectStore('kv').delete('data'); }catch(e){} } }
+  function gWipe(){ G = null; GDB.mem = null; if(GDB.db){ try{ GDB.db.transaction('kv','readwrite').objectStore('kv').delete(yBrKey()); }catch(e){} } }
   function gFH(s){ var h = 2166136261; for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h,16777619)>>>0; } return 'f'+h.toString(16); }
   function gHash(pin,salt,useFallback,cb){
     var s = salt+':'+pin;
@@ -461,11 +461,11 @@
     var mi = function(t){ var x = more[t]; return x ? it(t,x[1],x[3]) : ''; };
     var h = '<div class="gdw" id="gdw" aria-hidden="true"><div class="gdw-bg" data-g="drawer"></div><aside class="gdw-p" role="dialog" aria-label="Menu">';
     h += '<div class="gdw-h">'+(g.logo?'<img class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name)+'</b><small>Gym manager</small></div><button type="button" class="giconb sm" data-g="drawer" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
-    h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+it('join',g.code?'Gym code and join requests':'Get your gym code','M4 7h16v10H4zM8 11h2M12 11h4',(g.code&&G.joinN)||'')+'</div>';
+    h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+mi('yq')+it('join',g.code?'Gym code and join requests':'Get your gym code','M4 7h16v10H4zM8 11h2M12 11h4',(g.code&&G.joinN)||'')+'</div>';
     h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('cctv')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
-    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('site')+mi('gads')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
+    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('yfees')+mi('yref')+mi('yrev')+mi('ypost')+mi('site')+mi('gads')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
     h += '<div class="gdw-s"><h5>Training</h5>'+it('tlex','Exercises','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('tldi','Diets','M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9')+it('tlyo','Yoga','M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 10l8 2 8-2M12 12v4l-4 6M12 16l4 6')+it('tlma','MMA and martial arts','M7 11V6a2 2 0 0 1 4 0v4M11 9V5a2 2 0 0 1 4 0v6M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-3a2 2 0 0 1 3-1.7')+'</div>';
-    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
+    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('ybr')+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
     return h+'</aside></div>';
   }
   function gDrawer(open){
@@ -515,7 +515,7 @@
     if(!rem.length && !ex.length) return h+'<div class="gempty"><b>Nothing due</b><span>You will see a member’s fee here '+GREM+' days before the date it is due.</span></div>';
     h += rem.map(function(x){
       var e = x.e, isM = x.k==='members', what = isM ? 'Fee' : 'Salary';
-      var msg = 'Hello '+e.name+', your '+G.gym.name+' membership fee of '+gMoney(x.amt)+' is due on '+gFmt(e.next)+'. Please pay at the earliest. Thank you.';
+      var msg = 'Hello '+e.name+', your '+G.gym.name+' membership fee of '+gMoney(x.amt)+' is due on '+gFmt(e.next)+'. Please pay at the earliest.'+(isM?yPayTxt(x.amt,e):'')+' Thank you.';
       return '<div class="grem '+x.d.cls+'"><div class="grh">'+gAvatar(e,'sm')+'<div class="gn"><b>'+esc(e.name)+'</b><small>'+(isM?'Member no. '+e.no+' · '+gPlanName(e.plan):esc(e.role||GKIND[x.k].one)+' · '+GKIND[x.k].one)+'</small></div><div class="gr"><b>'+gMoney(x.amt)+'</b><i class="gchip '+x.d.cls+'">'+x.d.txt+'</i></div></div><p class="gdt">'+what+' date: <b>'+gFmt(e.next)+'</b></p><div class="gra">'+(e.mobile?'<a class="gbtn ghost sm" href="tel:'+gTel(e.mobile)+'">Call</a>':'')+(isM && e.mobile?'<a class="gbtn ghost sm" href="'+gWa(e.mobile,msg)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'<button type="button" class="gbtn gold sm" data-g="paid" data-k="'+x.k+'" data-id="'+e.id+'">Mark '+(isM?'fee received':'salary paid')+'</button></div></div>';
     }).join('');
     return h+gRemExtraHtml(ex);

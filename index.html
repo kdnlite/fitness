@@ -5898,6 +5898,23 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
 .gapay{display:flex;flex-direction:column;gap:6px;margin:14px 0 0;padding:14px;border-radius:14px;background:rgba(233,192,90,.12);border:1px solid rgba(233,192,90,.4)}
 .gapay span{font-size:.84rem;opacity:.85;line-height:1.45}
 .gaalt{text-align:center;margin:14px 0 4px;font-size:.84rem}
+/* growth tools */
+.ysend{display:inline-flex;align-items:center;justify-content:center;min-width:140px;text-decoration:none}
+.ymsg{white-space:pre-line;overflow-wrap:anywhere;font-size:.84rem;opacity:.85;background:rgba(0,0,0,.04);border-radius:10px;padding:8px 10px}
+html.dk .ymsg{background:rgba(255,255,255,.05)}
+.yprog b{display:block;margin-bottom:8px}.yprog .zbr-t{margin-bottom:12px}
+.ytip{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px 14px;border-radius:12px;border:1px dashed #E9C05A;background:rgba(233,192,90,.1);color:inherit;font:700 .86rem var(--font-body);cursor:pointer}
+.yrow{align-items:center;gap:10px}.yrow .ysend,.yrow .gbtn{min-width:0;padding:8px 12px;font-size:.8rem}
+.yqrbox{display:flex;justify-content:center;padding:14px;background:#fff;border-radius:16px;margin:8px auto 12px;max-width:260px}.yqrbox svg{width:100%;height:auto}
+.ydq{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:.88rem}
+html.dk .ydq{border-color:rgba(255,255,255,.08)}
+.ydyn{display:flex;gap:18px}.ydyn label{display:flex;align-items:center;gap:6px;font-weight:700}
+.ydok{display:flex;align-items:center;gap:8px;font-weight:800;margin:6px 0 10px}
+.ysigw{position:relative;border:1.5px dashed #c9b27a;border-radius:14px;background:#fff;overflow:hidden;touch-action:none}
+.ysigw canvas{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-action:none;cursor:crosshair}
+.ysigold{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.ypost{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:12px}
+.ywide{width:100%;margin-top:12px}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -11447,7 +11464,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
   function gLoad(cb){
     gOpen(function(){
       if(!GDB.db){ cb(GDB.mem||null); return; }
-      try{ var r = GDB.db.transaction('kv').objectStore('kv').get('data'); r.onsuccess = function(){ cb(r.result||GDB.mem||null); }; r.onerror = function(){ cb(GDB.mem||null); }; }
+      try{ var r = GDB.db.transaction('kv').objectStore('kv').get(yBrKey()); r.onsuccess = function(){ cb(r.result||GDB.mem||null); }; r.onerror = function(){ cb(GDB.mem||null); }; }
       catch(e){ cb(GDB.mem||null); }
     });
   }
@@ -11457,9 +11474,9 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     if(!G) return;
     GDB.mem = G;
     if(!GDB.db) return;
-    try{ GDB.db.transaction('kv','readwrite').objectStore('kv').put(G,'data'); }catch(e){}
+    try{ GDB.db.transaction('kv','readwrite').objectStore('kv').put(G,yBrKey()); }catch(e){}
   }
-  function gWipe(){ G = null; GDB.mem = null; if(GDB.db){ try{ GDB.db.transaction('kv','readwrite').objectStore('kv').delete('data'); }catch(e){} } }
+  function gWipe(){ G = null; GDB.mem = null; if(GDB.db){ try{ GDB.db.transaction('kv','readwrite').objectStore('kv').delete(yBrKey()); }catch(e){} } }
   function gFH(s){ var h = 2166136261; for(var i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h,16777619)>>>0; } return 'f'+h.toString(16); }
   function gHash(pin,salt,useFallback,cb){
     var s = salt+':'+pin;
@@ -11879,11 +11896,11 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     var mi = function(t){ var x = more[t]; return x ? it(t,x[1],x[3]) : ''; };
     var h = '<div class="gdw" id="gdw" aria-hidden="true"><div class="gdw-bg" data-g="drawer"></div><aside class="gdw-p" role="dialog" aria-label="Menu">';
     h += '<div class="gdw-h">'+(g.logo?'<img class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name)+'</b><small>Gym manager</small></div><button type="button" class="giconb sm" data-g="drawer" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
-    h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+it('join',g.code?'Gym code and join requests':'Get your gym code','M4 7h16v10H4zM8 11h2M12 11h4',(g.code&&G.joinN)||'')+'</div>';
+    h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+mi('yq')+it('join',g.code?'Gym code and join requests':'Get your gym code','M4 7h16v10H4zM8 11h2M12 11h4',(g.code&&G.joinN)||'')+'</div>';
     h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('cctv')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
-    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('site')+mi('gads')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
+    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('yfees')+mi('yref')+mi('yrev')+mi('ypost')+mi('site')+mi('gads')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
     h += '<div class="gdw-s"><h5>Training</h5>'+it('tlex','Exercises','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('tldi','Diets','M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9')+it('tlyo','Yoga','M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 10l8 2 8-2M12 12v4l-4 6M12 16l4 6')+it('tlma','MMA and martial arts','M7 11V6a2 2 0 0 1 4 0v4M11 9V5a2 2 0 0 1 4 0v6M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-3a2 2 0 0 1 3-1.7')+'</div>';
-    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
+    h += '<div class="gdw-s"><h5>Setup</h5>'+mi('ybr')+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
     return h+'</aside></div>';
   }
   function gDrawer(open){
@@ -11933,7 +11950,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     if(!rem.length && !ex.length) return h+'<div class="gempty"><b>Nothing due</b><span>You will see a member’s fee here '+GREM+' days before the date it is due.</span></div>';
     h += rem.map(function(x){
       var e = x.e, isM = x.k==='members', what = isM ? 'Fee' : 'Salary';
-      var msg = 'Hello '+e.name+', your '+G.gym.name+' membership fee of '+gMoney(x.amt)+' is due on '+gFmt(e.next)+'. Please pay at the earliest. Thank you.';
+      var msg = 'Hello '+e.name+', your '+G.gym.name+' membership fee of '+gMoney(x.amt)+' is due on '+gFmt(e.next)+'. Please pay at the earliest.'+(isM?yPayTxt(x.amt,e):'')+' Thank you.';
       return '<div class="grem '+x.d.cls+'"><div class="grh">'+gAvatar(e,'sm')+'<div class="gn"><b>'+esc(e.name)+'</b><small>'+(isM?'Member no. '+e.no+' · '+gPlanName(e.plan):esc(e.role||GKIND[x.k].one)+' · '+GKIND[x.k].one)+'</small></div><div class="gr"><b>'+gMoney(x.amt)+'</b><i class="gchip '+x.d.cls+'">'+x.d.txt+'</i></div></div><p class="gdt">'+what+' date: <b>'+gFmt(e.next)+'</b></p><div class="gra">'+(e.mobile?'<a class="gbtn ghost sm" href="tel:'+gTel(e.mobile)+'">Call</a>':'')+(isM && e.mobile?'<a class="gbtn ghost sm" href="'+gWa(e.mobile,msg)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'<button type="button" class="gbtn gold sm" data-g="paid" data-k="'+x.k+'" data-id="'+e.id+'">Mark '+(isM?'fee received':'salary paid')+'</button></div></div>';
     }).join('');
     return h+gRemExtraHtml(ex);
@@ -12756,6 +12773,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     h += '<button type="button" class="gbtn ghost wide" data-g="x-diet" data-id="'+e.id+'">Diet and workout plan</button>';
     h += '<button type="button" class="gbtn ghost wide" data-g="x-tlmem" data-id="'+e.id+'">'+(e.tp?'Exercises and diet sent to app':'Send exercises and diet to their app')+'</button>';
     h += '<button type="button" class="gbtn gold wide" data-g="k-share-m" data-id="'+e.id+'">Share plan with member (QR)</button>';
+    h += yDetail(e);
     return h;
   }
 
@@ -13743,7 +13761,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
   var ZMSG = {
     holiday:'Hello {name}, {gym} will be closed on [date] for [reason]. We open again on [date]. See you soon!',
     offer:'Hello {name}! {gym} has a special offer: [offer details]. Valid till [date]. Reply to this message to know more.',
-    fee:'Hello {name}, a reminder from {gym}: your membership fee is due on {due}. Please pay at the front desk or by UPI. Thank you!',
+    fee:'Hello {name}, a reminder from {gym}: your membership fee is due on {due}. Please pay at the front desk or by UPI.{pay} Thank you!',
     miss:'Hello {name}, we have not seen you at {gym} for a while. Your progress matters to us. Come in this week and we will help you get back on track!',
     event:'Hello {name}! Join us at {gym} for [event name] on [date] at [time]. Bring a friend!'
   };
@@ -13778,7 +13796,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     if(d<t) d = new Date(t.getFullYear()+1,+md.slice(5,7)-1,+md.slice(8,10),12); return gDiff(d,t);
   }
   function zFill(t,m,extra){
-    return t.replace(/\{name\}/g,(m&&m.name||'').split(' ')[0]).replace(/\{gym\}/g,G.gym.name).replace(/\{due\}/g,m&&gOk(m.next)?gFmt(m.next):'').replace(/\{no\}/g,m?m.no:'')+(extra||'');
+    return t.replace(/\{name\}/g,(m&&m.name||'').split(' ')[0]).replace(/\{gym\}/g,G.gym.name).replace(/\{due\}/g,m&&gOk(m.next)?gFmt(m.next):'').replace(/\{no\}/g,m?m.no:'').replace(/\{pay\}/g,m&&typeof yPayTxt==='function'?yPayTxt(m.fee||0,m):'')+(extra||'');
   }
   function zBarRow(label,val,max,txt,cls){ var w = max>0 ? Math.max(2,Math.round(val/max*100)) : 0; return '<div class="zbr"><div class="zbr-h"><span>'+label+'</span><b>'+txt+'</b></div><div class="zbr-t"><i class="'+(cls||'')+'" style="width:'+w+'%"></i></div></div>'; }
   function zLast(){ var vm = gVisitMap(); return vm; }
@@ -13789,6 +13807,12 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     return [
       ['cctv','CCTV cameras',(gCams(G.gym).length?gCams(G.gym).length+' camera'+(gCams(G.gym).length>1?'s':'')+' · watch live':'Add your camera links to watch them here'),'M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1'],
       ['site','Gym website',(G.gym.site?'kdnfitness.com/'+G.gym.site:'Your own page with plans, photos and a trial form'),'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
+      ['yq','Today\u2019s messages','Fees, birthdays, follow-ups: send one by one','M4 6h16v10H8l-4 4zM8 10h8M8 13h5'],
+      ['yfees','Online fees (UPI)',(G.y&&G.y.upi?G.y.upi:'Pay link in every fee reminder'),'M4 6h16v12H4zM4 10h16M8 15h3'],
+      ['yref','Referrals','Members bring friends, both get rewards','M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5'],
+      ['yrev','Google reviews','Ask happy members in one tap','M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z'],
+      ['ypost','Post maker','Instagram and WhatsApp posts with your logo','M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4'],
+      ['ybr','Branches','Run more than one gym from this app','M3 21V9l9-6 9 6v12M9 21v-6h6v6'],
       ['gads','Google Ads','Run your own ad on Google, step by step','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5M8 11h6M11 8v6'],
       ['join','Gym code and join requests',(G.gym.code?G.gym.code+(G.joinN?' · '+G.joinN+' waiting':''):'Let members and trainers join with a code'),'M4 7h16v10H4zM8 11h2M12 11h4M8 14h8'],
       ['tlex','Exercises','Every exercise with female and male photos, assign to members','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12'],
@@ -13807,7 +13831,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
       ['kiosk','Self check-in kiosk','Members check in on a tablet','M7 3h10v18H7zM11 18h2']
     ];
   }
-  var ZGRP = [['Training',['tlex','tldi','tlyo','tlma']],['Front desk',['cctv','att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['site','gads','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
+  var ZGRP = [['Training',['tlex','tldi','tlyo','tlma']],['Front desk',['cctv','att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['yq','yfees','yref','yrev','ypost','site','gads','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['ybr','equip','settings','backup']]];
   function zMoreHtml(items){
     var by = {}, used = {}; items.forEach(function(x){ by[x[0]] = x; });
     var btn = function(x){ used[x[0]] = 1; return '<button type="button" class="gmk2" data-g="tab" data-t="'+x[0]+'"><span class="gmk"><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><i>›</i></button>'; };
@@ -14211,7 +14235,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,gads:zAdsHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,gads:zAdsHtml,yq:yQueueHtml,yfees:yFeesHtml,yref:yRefHtml,yrev:yRevHtml,ypost:yPostHtml,ybr:yBrHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';
@@ -14236,6 +14260,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     if(pg==='tl-assign') return tlAssignHtml();
     if(pg==='tl-plan') return tlPlanHtml(o.id);
     if(pg==='z-pay') return zPayHtml(o.id);
+    if(pg==='y-decl') return yDeclHtml(o.id);
     if(pg==='z-cls') return zClsForm(o.id);
     if(pg==='z-sess') return zSessHtml(o.id,o.v);
     if(pg==='z-pt') return zPtForm(o.id,o.mid);
@@ -14246,6 +14271,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     return null;
   }
   function zSave(pg,id){
+    if(pg==='y-decl'){ var ye = yDeclSave(id); if(ye){ var e9 = $('xf-err'); if(e9){ e9.textContent = ye; e9.hidden = false; } } return true; }
     if(pg.indexOf('z-')!==0) return false;
     var err = '', v = function(i){ var el = $(i); return el ? el.value.trim() : ''; }, today = gK(gToday());
     if(pg==='z-pay'){ err = zPaySave(id); if(err){ var e0 = $('xf-err'); e0.textContent = err; e0.hidden = false; } return true; }
@@ -14301,6 +14327,7 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     if(jAct(a,b,id)) return true;
     if(tlAct(a,b,id,v)) return true;
     if(sAct(a,b)) return true;
+    if(yAct(a,b)) return true;
     if(adAct(a,b)) return true;
     if(a.indexOf('x-z')!==0) return false;
     var today = gK(gToday()), k, c, p;
@@ -15086,6 +15113,258 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
     var t = e.target; if(!t || t.id!=='ga-img' || !t.files) return;
     adReadForm(); GA.imgs = GA.imgs || [];
     Promise.all(Array.prototype.slice.call(t.files,0,4-GA.imgs.length).map(gaImg)).then(function(list){ list.forEach(function(x){ if(x) GA.imgs.push(x); }); gSave(); gRender(); });
+  });
+  /* ---------- Gym manager, growth tools: UPI fees, today's messages, referrals, Google reviews,
+     joining + health form with signature, progress report, post maker, branches ----------
+     Data lives under G.y (older backups still load). */
+  function yMig(){
+    if(!G.y || typeof G.y!=='object') G.y = {};
+    var y = G.y;
+    if(typeof y.upi!=='string') y.upi = ''; if(typeof y.payee!=='string') y.payee = '';
+    if(typeof y.review!=='string') y.review = ''; if(!(y.refDays>=0)) y.refDays = 15;
+    if(!y.sent || typeof y.sent!=='object') y.sent = {};
+    return y;
+  }
+  function yDays(s){ return gOk(s) ? gDiff(gToday(),gD(s)) : null; }
+  function yFirst(m){ return (m.name||'').split(' ')[0]; }
+  function yWaBtn(m,txt,key,label){
+    if(!m.mobile) return '<span class="ghint">No mobile number</span>';
+    var sent = key && G.y.sent[key]===gK(gToday());
+    return '<a class="gbtn '+(sent?'ghost':'gold')+' ysend" href="'+gWa(m.mobile,txt)+'" target="_blank" rel="noopener" data-g="x-ysent" data-v="'+esc(key||'')+'">'+(sent?'Sent ✓':(label||'Send on WhatsApp'))+'</a>';
+  }
+
+  /* --- UPI fees --- */
+  function yUpiUrl(amt,note){
+    var y = yMig(); if(!y.upi) return '';
+    return 'upi://pay?pa='+encodeURIComponent(y.upi)+'&pn='+encodeURIComponent(y.payee||G.gym.name||'Gym')+(amt>0?'&am='+Math.round(amt):'')+'&cu=INR&tn='+encodeURIComponent((note||'Gym fee').slice(0,40));
+  }
+  function yPayLink(amt,note){
+    var y = yMig(); if(!y.upi) return '';
+    return 'https://kdnfitness.com/pay.html?pa='+encodeURIComponent(y.upi)+'&pn='+encodeURIComponent(y.payee||G.gym.name||'Gym')+(amt>0?'&am='+Math.round(amt):'')+'&tn='+encodeURIComponent((note||'Gym fee').slice(0,40));
+  }
+  function yPayTxt(amt,m){ var l = yPayLink(amt,(m&&m.no?'Member '+m.no+' fee':'Gym fee')); return l ? ' Pay by UPI (Google Pay, PhonePe, Paytm): '+l : ''; }
+  function yFeesHtml(){
+    var y = yMig(), h = gSub('Online fees')+'<div class="ghead2"><h3>Online fees by UPI</h3><p>Add your UPI ID once. Every fee reminder then carries a pay link: the member taps it, their UPI app opens with your name and the amount filled in, and the money comes straight to your bank. No fee for KDN or anyone.</p></div>';
+    h += '<div class="gcard dark"><label class="gl" for="y-upi">Your UPI ID</label><input class="gin" id="y-upi" autocapitalize="off" autocomplete="off" placeholder="yourname@okhdfcbank" value="'+esc(y.upi)+'">';
+    h += '<label class="gl" for="y-payee">Name shown to members</label><input class="gin" id="y-payee" maxlength="40" placeholder="'+esc(G.gym.name||'')+'" value="'+esc(y.payee)+'">';
+    h += '<button type="button" class="gbtn gold wide" data-g="x-yupi">Save UPI ID</button></div>';
+    if(y.upi){
+      var amt = gS.yAmt||0, url = yUpiUrl(amt,'Gym fee');
+      h += '<div class="gcard dark yqr"><h4>Desk QR</h4><p class="ghint">Members scan this with any UPI app.'+(amt?' Amount: '+gMoney(amt)+'.':'')+'</p><div class="yqrbox">'+(typeof qrSvg==='function'?qrSvg(url,{}):'')+'</div>';
+      h += '<label class="gl" for="y-amt">Amount on the QR (optional)</label><div class="gtwo"><input class="gin" id="y-amt" type="number" inputmode="numeric" placeholder="₹" value="'+(amt||'')+'"><button type="button" class="gbtn ghost" data-g="x-yamt">Update QR</button></div>';
+      h += '<a class="gbtn ghost wide" href="'+esc(yPayLink(amt,'Gym fee'))+'" target="_blank" rel="noopener">Open the pay page members see</a></div>';
+      h += '<div class="gcard dark"><h4>After a member pays</h4><p class="ghint">Check the money in your bank or UPI app, then open the member and tap <b>Receive fee + make bill</b>. Fee reminders and Today’s messages already include the pay link.</p></div>';
+    }
+    return h;
+  }
+
+  /* --- Today's messages --- */
+  function yLastVisit(m){
+    var keys = Object.keys(G.att||{}).sort().reverse();
+    for(var i=0;i<keys.length && i<120;i++){ if((G.att[keys[i]]||[]).some(function(x){ return (Array.isArray(x)?x[0]:(x.id||x))===m.id; })) return keys[i]; }
+    return '';
+  }
+  function yQueue(){
+    var y = yMig(), out = [], today = gToday(), tk = gK(today);
+    G.members.forEach(function(m){
+      if(m.freeze || !m.mobile) return;
+      var nm = yFirst(m);
+      if(m.fee>0 && gOk(m.next)){
+        var dd = gDiff(gD(m.next),today);
+        if(dd<=3) out.push({k:'fee:'+m.id+':'+m.next, m:m, kind:dd<0?'Fee overdue':'Fee due', cls:dd<0?'late':'soon', why:dd<0?(-dd)+' day'+(dd===-1?'':'s')+' late':(dd===0?'Due today':'Due in '+dd+' day'+(dd===1?'':'s')),
+          txt:'Hello '+nm+', your '+G.gym.name+' fee of '+gMoney(m.fee)+(dd<0?' was due on ':' is due on ')+gFmt(m.next)+'.'+yPayTxt(m.fee,m)+' Thank you!'});
+      }
+      if(m.dob && m.dob.slice(5)===tk.slice(5)) out.push({k:'bday:'+m.id+':'+tk.slice(0,4), m:m, kind:'Birthday', cls:'ok', why:'Today', txt:'Happy birthday '+nm+'! 🎉 Everyone at '+G.gym.name+' wishes you a great year ahead. Your workout today is on us: come celebrate!'});
+      var lv = yLastVisit(m), away = lv ? gDiff(today,gD(lv)) : null, joined = yDays(m.join||m.start);
+      if(away!==null && away>=10 && away<=60 && !(m.fee>0 && gOk(m.next) && gDiff(gD(m.next),today)<0)) out.push({k:'miss:'+m.id+':'+lv, m:m, kind:'Not coming', cls:'soon', why:'Last came '+away+' days ago', txt:'Hello '+nm+', we miss you at '+G.gym.name+'! It has been '+away+' days. Come in this week and your trainer will help you get back on track. 💪'});
+      if(y.review && joined!==null && joined>=21 && joined<=120 && !m.revAsk) out.push({k:'rev:'+m.id, m:m, kind:'Ask for a Google review', cls:'ok', why:'Member for '+joined+' days', txt:'Hello '+nm+', thank you for training with '+G.gym.name+'! If you like the gym, could you leave us a quick Google review? It takes 30 seconds and helps us a lot: '+y.review});
+    });
+    var ord = {'Fee overdue':0,'Fee due':1,'Birthday':2,'Not coming':3,'Ask for a Google review':4};
+    out.sort(function(a,b){ return ord[a.kind]-ord[b.kind]; });
+    return out;
+  }
+  function yQueueHtml(){
+    var y = yMig(), q = yQueue(), tk = gK(gToday()), left = q.filter(function(x){ return y.sent[x.k]!==tk; });
+    var h = gSub("Today's messages")+'<div class="ghead2"><h3>Today’s messages</h3><p>KDN lists everyone who needs a message today: fees, birthdays, members who stopped coming and review requests. Tap Send: WhatsApp opens with the message ready. Come back and tap the next one.</p></div>';
+    if(!y.upi) h += '<button type="button" class="ytip" data-g="tab" data-t="yfees">Add your UPI ID so fee messages carry a pay link →</button>';
+    if(!q.length) return h+'<div class="gempty"><b>All done for today</b><span>No fee, birthday or follow-up message is due.</span></div>';
+    h += '<div class="gcard dark yprog"><b>'+(q.length-left.length)+' of '+q.length+' sent</b><div class="zbr-t"><i style="width:'+Math.round((q.length-left.length)*100/q.length)+'%"></i></div>'+(left.length?'<a class="gbtn gold wide" href="'+gWa(left[0].m.mobile,left[0].txt)+'" target="_blank" rel="noopener" data-g="x-ysent" data-v="'+esc(left[0].k)+'">Send next: '+esc(left[0].m.name)+'</a>':'')+'</div>';
+    h += q.map(function(x){ return '<div class="grem '+x.cls+'"><div class="grh">'+gAvatar(x.m,'sm')+'<div class="gn"><b>'+esc(x.m.name)+'</b><small>'+esc(x.kind)+' · '+esc(x.why)+'</small></div></div><p class="gdt ymsg">'+esc(x.txt)+'</p><div class="gbills">'+yWaBtn(x.m,x.txt,x.k)+'</div></div>'; }).join('');
+    return h;
+  }
+
+  /* --- Referrals --- */
+  function yRefHtml(){
+    var y = yMig(), h = gSub('Referrals')+'<div class="ghead2"><h3>Member referrals</h3><p>Members bring friends; both get a reward. When a new member joins through someone, open the new member and pick who referred them. Then tap Give reward.</p></div>';
+    h += '<div class="gcard dark"><label class="gl" for="y-refd">Reward for the member who refers (free days added to their membership)</label><div class="gtwo"><input class="gin" id="y-refd" type="number" inputmode="numeric" value="'+y.refDays+'"><button type="button" class="gbtn ghost" data-g="x-yrefd">Save</button></div></div>';
+    var by = {}; G.members.forEach(function(m){ if(m.ref){ (by[m.ref] = by[m.ref]||[]).push(m); } });
+    var top = Object.keys(by).map(function(id){ return [gFind('members',id),by[id]]; }).filter(function(x){ return x[0]; }).sort(function(a,b){ return b[1].length-a[1].length; });
+    h += '<div class="gcard dark"><h4>Top referrers</h4>'+(top.length?top.map(function(x){ var due = x[1].filter(function(n){ return !n.refR; }).length; return '<button type="button" class="grow2 plain" data-g="open" data-k="members" data-id="'+x[0].id+'">'+gAvatar(x[0],'sm')+'<span class="gn"><b>'+esc(x[0].name)+'</b><small>'+x[1].length+' friend'+(x[1].length===1?'':'s')+' joined'+(due?' · '+due+' reward'+(due===1?'':'s')+' to give':'')+'</small></span></button>'; }).join(''):'<p class="ghint">No referrals yet. Send the invite below to your members.</p>')+'</div>';
+    var link = G.gym.site ? 'https://kdnfitness.com/'+G.gym.site : (G.gym.code ? 'https://kdnfitness.com/join?c='+encodeURIComponent(G.gym.code) : '');
+    var act = G.members.filter(function(m){ return m.mobile && !m.freeze; }).slice(0,60);
+    h += '<div class="gcard dark"><h4>Invite members to refer friends</h4><p class="ghint">Each message tells the member about the reward and gives a link their friend can use.</p>'+act.map(function(m){
+      var t = 'Hello '+yFirst(m)+'! Bring a friend to '+G.gym.name+': when they join, you get '+y.refDays+' free days. Ask them to mention your name ('+m.name+') at the desk.'+(link?' Our page: '+link:'');
+      return '<div class="gdr yrow"><span>'+esc(m.name)+'</span>'+yWaBtn(m,t,'refinv:'+m.id+':'+gK(gToday()).slice(0,7),'Send invite')+'</div>'; }).join('')+'</div>';
+    return h;
+  }
+
+  /* --- Google reviews --- */
+  function yRevHtml(){
+    var y = yMig(), h = gSub('Google reviews')+'<div class="ghead2"><h3>Google reviews</h3><p>More good reviews push your gym up on Google Maps. Paste your review link once, then ask happy members with one tap.</p></div>';
+    h += '<div class="gcard dark"><label class="gl" for="y-rev">Your Google review link</label><input class="gin" id="y-rev" autocapitalize="off" placeholder="https://g.page/r/..." value="'+esc(y.review)+'"><button type="button" class="gbtn gold wide" data-g="x-yrev">Save link</button><p class="ghint">Where to find it: open Google Maps or Google Business Profile → your gym → <b>Ask for reviews</b> (or Share review form) → Copy link.</p></div>';
+    if(!y.review) return h;
+    var list = G.members.filter(function(m){ return m.mobile && !m.freeze; });
+    var asked = list.filter(function(m){ return m.revAsk; }).length;
+    h += '<div class="gcard dark"><div class="grh"><h4>Ask members</h4><span class="ghint">'+asked+' asked</span></div>'+list.slice(0,80).map(function(m){
+      var t = 'Hello '+yFirst(m)+', thank you for training with '+G.gym.name+'! Could you leave us a quick Google review? It takes 30 seconds and helps us a lot: '+y.review;
+      return '<div class="gdr yrow"><span>'+esc(m.name)+(m.revAsk?' <small class="ghint">asked '+gFmt(m.revAsk)+'</small>':'')+'</span>'+yWaBtn(m,t,'rev:'+m.id,m.revAsk?'Ask again':'Ask')+'</div>'; }).join('')+'</div>';
+    return h;
+  }
+
+  /* --- member detail additions --- */
+  function yDetail(e){
+    var y = yMig(), h = '';
+    var d = e.decl;
+    h += '<button type="button" class="gbtn '+(d?'ghost':'gold')+' wide" data-g="x-open" data-p="y-decl" data-id="'+e.id+'">'+(d?'Joining and health form ✓ signed '+gFmt(d.at):'Joining and health form (sign on phone)')+'</button>';
+    var pr = typeof gProgData==='function' ? gProgData(e) : [];
+    if(pr.length>=1 && e.mobile){
+      var a = pr[0], b = pr[pr.length-1], parts = [];
+      if(a.w && b.w) parts.push('Weight: '+a.w+' → '+b.w+' kg ('+(b.w-a.w>0?'+':'')+(Math.round((b.w-a.w)*10)/10)+')');
+      if(a.wa && b.wa) parts.push('Waist: '+a.wa+' → '+b.wa+' in');
+      if(a.c && b.c) parts.push('Chest: '+a.c+' → '+b.c+' in');
+      var t = 'Hello '+yFirst(e)+'! Your progress at '+G.gym.name+' ('+gFmt(a.d)+' to '+gFmt(b.d)+'):\n'+(parts.join('\n')||'Keep going, we will measure again next month!')+'\nGreat work, keep it up! 💪';
+      h += '<a class="gbtn ghost wide" href="'+gWa(e.mobile,t)+'" target="_blank" rel="noopener">Send progress report on WhatsApp</a>';
+    }
+    var opts = [['','No one']].concat(G.members.filter(function(m){ return m.id!==e.id; }).map(function(m){ return [m.id,m.name+' (No. '+m.no+')']; }));
+    h += '<div class="gcard dark"><h4>Referred by</h4>'+gSel('Who brought this member?','y-ref-'+e.id,opts,e.ref||'')+'<button type="button" class="gbtn ghost wide" data-g="x-yref" data-id="'+e.id+'">Save</button>';
+    if(e.ref){ var r = gFind('members',e.ref); if(r) h += e.refR ? '<p class="ghint">Reward given to '+esc(r.name)+'.</p>' : '<button type="button" class="gbtn gold wide" data-g="x-yreward" data-id="'+e.id+'">Give '+esc(r.name)+' '+y.refDays+' free days</button>'; }
+    h += '</div>';
+    if(y.review && e.mobile){ var t2 = 'Hello '+yFirst(e)+', thank you for training with '+G.gym.name+'! Could you leave us a quick Google review? It helps us a lot: '+y.review; h += yWaBtn(e,t2,'rev:'+e.id,e.revAsk?'Ask for a Google review again':'Ask for a Google review'); }
+    return h;
+  }
+
+  /* --- joining and health form with signature --- */
+  var YPARQ = ['Has a doctor ever said you have a heart condition?','Do you feel chest pain during physical activity?','Have you felt chest pain at rest in the last month?','Do you lose balance from dizziness or ever lose consciousness?','Do you have a bone, joint or back problem that exercise could make worse?','Are you taking medicine for blood pressure or a heart condition?','Do you know any other reason you should not exercise (pregnancy, recent surgery, diabetes)?'];
+  function yDeclHtml(id){
+    var m = gFind('members',id); if(!m) return '';
+    var d = m.decl || {}, a = d.ans || [];
+    var h = gXHead('Joining and health form')+'<div class="govb"><div class="gprof">'+gAvatar(m,'xl')+'<h2>'+esc(m.name)+'</h2><p>No. '+m.no+'</p></div>';
+    h += '<div class="gcard dark"><h4>Health questions</h4><p class="ghint">Hand the phone to the member. Answer honestly; a “Yes” means check with a doctor before hard training.</p>'+YPARQ.map(function(q,i){ return '<div class="ydq"><span>'+(i+1)+'. '+esc(q)+'</span><div class="ydyn"><label><input type="radio" name="yd'+i+'" value="n"'+(a[i]!=='y'?' checked':'')+'> No</label><label><input type="radio" name="yd'+i+'" value="y"'+(a[i]==='y'?' checked':'')+'> Yes</label></div></div>'; }).join('');
+    h += '<label class="gl" for="yd-note">Illness, injury or allergy (if any)</label><textarea class="gin" id="yd-note" rows="2" maxlength="300">'+esc(d.note||'')+'</textarea></div>';
+    h += '<div class="gcard dark"><h4>Emergency contact</h4>'+gFld('Name','yd-ecn',d.ecn||'','text','maxlength="60"')+gFld('Mobile','yd-ecm',d.ecm||'','tel','maxlength="15" inputmode="tel"')+'</div>';
+    h += '<div class="gcard dark"><h4>Agreement</h4><p class="ghint">I confirm the answers above are true. I will follow the gym rules and the trainer’s guidance, tell the staff about any health change, and I understand that exercise has some risk. Fees once paid follow the gym’s refund rules.</p><label class="ydok"><input type="checkbox" id="yd-ok"'+(d.at?' checked':'')+'> I agree</label>';
+    h += '<label class="gl">Signature <small>(sign with your finger)</small></label><div class="ysigw">'+(d.sig?'<img src="'+d.sig+'" alt="Signature" class="ysigold">':'')+'<canvas id="y-sig" width="600" height="200"></canvas></div><button type="button" class="glink" data-g="x-ysigclr">Clear signature</button></div>';
+    h += '<p class="gerr" id="xf-err" hidden></p><button type="button" class="gbtn gold wide" data-g="x-save" data-p="y-decl" data-id="'+id+'">Save signed form</button>';
+    if(d.at) h += '<button type="button" class="gbtn ghost wide" data-g="x-ydeclprint" data-id="'+id+'">Print or save as PDF</button>';
+    return h+'</div>';
+  }
+  var YSIG = {drawn:false};
+  function ySigInit(){
+    var c = document.getElementById('y-sig'); if(!c || c._y) return; c._y = 1; YSIG.drawn = false;
+    var x = c.getContext('2d'); x.lineWidth = 3.2; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#111';
+    var dn = false, pt = function(e){ var r = c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]; };
+    c.addEventListener('pointerdown',function(e){ dn = true; c.setPointerCapture(e.pointerId); var p = pt(e); x.beginPath(); x.moveTo(p[0],p[1]); e.preventDefault(); });
+    c.addEventListener('pointermove',function(e){ if(!dn) return; var p = pt(e); x.lineTo(p[0],p[1]); x.stroke(); YSIG.drawn = true; var o = document.querySelector('.ysigold'); if(o) o.remove(); e.preventDefault(); });
+    var up = function(){ dn = false; }; c.addEventListener('pointerup',up); c.addEventListener('pointercancel',up);
+  }
+  setInterval(function(){ if(document.getElementById('y-sig')) ySigInit(); },400);
+  function yDeclSave(id){
+    var m = gFind('members',id); if(!m) return 'Member not found.';
+    var ans = YPARQ.map(function(q,i){ var r = document.querySelector('input[name="yd'+i+'"]:checked'); return r ? r.value : 'n'; });
+    if(!document.getElementById('yd-ok').checked) return 'Tick “I agree” first.';
+    var c = document.getElementById('y-sig'), sig = YSIG.drawn && c ? c.toDataURL('image/png') : (m.decl && m.decl.sig) || '';
+    if(!sig) return 'Please sign in the box.';
+    m.decl = {at:gK(gToday()), ans:ans, note:(document.getElementById('yd-note').value||'').trim().slice(0,300), ecn:(document.getElementById('yd-ecn').value||'').trim().slice(0,60), ecm:(document.getElementById('yd-ecm').value||'').trim().slice(0,15), sig:sig};
+    gSave(); gS.ov = {type:'detail',k:'members',id:id}; gRender(); toast(ans.indexOf('y')>=0 ? 'Saved. A “Yes” answer: ask for a doctor’s note before hard training.' : 'Form signed and saved.');
+    return '';
+  }
+  function yDeclPrint(id){
+    var m = gFind('members',id); if(!m || !m.decl) return; var d = m.decl;
+    var w = window.open('','_blank'); if(!w) return;
+    w.document.write('<!doctype html><meta charset="utf-8"><title>'+esc(m.name)+' · joining form</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:720px;margin:30px auto;padding:0 20px;color:#111}h1{font-size:20px}td{padding:4px 8px;border-bottom:1px solid #ddd;vertical-align:top}img{max-width:300px;border-bottom:1px solid #111}</style><h1>'+esc(G.gym.name)+' · Joining and health form</h1><p><b>'+esc(m.name)+'</b> · Member no. '+m.no+(m.mobile?' · '+esc(m.mobile):'')+'<br>Signed on '+gFmt(d.at)+'</p><table>'+YPARQ.map(function(q,i){ return '<tr><td>'+(i+1)+'. '+esc(q)+'</td><td><b>'+(d.ans[i]==='y'?'Yes':'No')+'</b></td></tr>'; }).join('')+'</table><p><b>Notes:</b> '+esc(d.note||'None')+'</p><p><b>Emergency contact:</b> '+esc(d.ecn||'')+' '+esc(d.ecm||'')+'</p><p>I confirm the answers are true, will follow the gym rules and the trainer’s guidance, and understand that exercise has some risk.</p><p><img src="'+d.sig+'" alt="Signature"><br>Signature</p><script>setTimeout(function(){print()},400)<\/script>');
+    w.document.close();
+  }
+
+  /* --- post maker (Instagram / WhatsApp status images) --- */
+  var YPT = {kind:'offer', t1:'', t2:'', theme:'gold', img:null};
+  var YPK = [['offer','Offer'],['join','Join now'],['fest','Festival wish'],['tip','Fitness tip'],['holiday','Holiday notice'],['transform','Transformation']];
+  var YPD = {offer:['FLAT 20% OFF','On 3, 6 and 12 month plans · This week only'],join:['START TODAY','Expert trainers · Modern machines · Free trial'],fest:['HAPPY DIWALI','Wishing you health and strength'],tip:['DRINK 3 LITRES','Water every day helps fat loss and recovery'],holiday:['GYM CLOSED','On Sunday for maintenance · Open again Monday 6 AM'],transform:['10 KG DOWN','In 12 weeks with our coaches · You can too']};
+  var YTH = {gold:['#0b0b0d','#1c160a','#E9C05A','#fff'],red:['#1a0505','#5c0f0f','#ff5a4e','#fff'],blue:['#04102a','#0d2a66','#4fa3ff','#fff'],light:['#fbf7ee','#efe3c6','#8a6414','#16130c']};
+  function yPostDraw(){
+    var c = document.getElementById('y-post'); if(!c) return; var x = c.getContext('2d'), W = 1080, H = 1080, th = YTH[YPT.theme]||YTH.gold;
+    var d = YPD[YPT.kind], t1 = (YPT.t1||d[0]).toUpperCase(), t2 = YPT.t2||d[1];
+    var g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,th[0]); g.addColorStop(1,th[1]); x.fillStyle = g; x.fillRect(0,0,W,H);
+    var draw = function(){
+      if(YPT.img){ var im = YPT.img, r = Math.max(W/im.width,H/im.height), w = im.width*r, h = im.height*r; x.globalAlpha = .55; x.drawImage(im,(W-w)/2,(H-h)/2,w,h); x.globalAlpha = 1; var sh = x.createLinearGradient(0,H*.25,0,H); sh.addColorStop(0,'rgba(0,0,0,0)'); sh.addColorStop(1,YPT.theme==='light'?'rgba(251,247,238,.95)':'rgba(0,0,0,.88)'); x.fillStyle = sh; x.fillRect(0,0,W,H); }
+      x.strokeStyle = th[2]; x.lineWidth = 6; x.strokeRect(40,40,W-80,H-80);
+      x.fillStyle = th[2]; x.font = '800 40px system-ui,sans-serif'; x.textAlign = 'center'; x.fillText((G.gym.name||'').toUpperCase(),W/2,140);
+      var fs = 150; x.font = '900 '+fs+'px system-ui,sans-serif'; var words = t1.split(' '), lines = [], cur = '';
+      words.forEach(function(wd){ var tt = cur?cur+' '+wd:wd; if(x.measureText(tt).width>W-200 && cur){ lines.push(cur); cur = wd; } else cur = tt; }); if(cur) lines.push(cur);
+      while(lines.length>3 || lines.some(function(l){ return x.measureText(l).width>W-160; })){ fs -= 10; x.font = '900 '+fs+'px system-ui,sans-serif'; if(fs<70) break; }
+      x.fillStyle = th[3]; var y0 = H/2-(lines.length-1)*fs*0.55; lines.forEach(function(l,i){ x.fillText(l,W/2,y0+i*fs*1.05); });
+      x.fillStyle = th[2]; x.fillRect(W/2-90,y0+lines.length*fs*1.05-fs*0.55,180,8);
+      x.fillStyle = th[3]; x.font = '500 44px system-ui,sans-serif'; var sub = t2, sy = y0+lines.length*fs*1.05+40, sw = sub.split(' '), sl = [], sc = '';
+      sw.forEach(function(wd){ var tt = sc?sc+' '+wd:wd; if(x.measureText(tt).width>W-220 && sc){ sl.push(sc); sc = wd; } else sc = tt; }); if(sc) sl.push(sc);
+      sl.slice(0,3).forEach(function(l,i){ x.fillText(l,W/2,sy+i*58); });
+      x.fillStyle = th[2]; x.font = '700 38px system-ui,sans-serif'; x.fillText([G.gym.phone,G.gym.site?'kdnfitness.com/'+G.gym.site:''].filter(Boolean).join('  ·  '),W/2,H-100);
+    };
+    if(G.gym.logo){ var lg = new Image(); lg.onload = function(){ draw(); x.save(); x.beginPath(); x.arc(W/2,250-30,60,0,7); x.clip(); x.drawImage(lg,W/2-60,160,120,120); x.restore(); }; lg.onerror = draw; lg.src = G.gym.logo; } else draw();
+  }
+  function yPostHtml(){
+    var h = gSub('Post maker')+'<div class="ghead2"><h3>Post maker</h3><p>Make a square post for Instagram, Facebook or WhatsApp status with your gym name, logo and phone. Pick a type, change the words, add a photo, download.</p></div>';
+    h += '<div class="gcard dark"><div class="adchips">'+YPK.map(function(k){ return '<button type="button" class="'+(YPT.kind===k[0]?'on':'')+'" data-g="x-ypk" data-v="'+k[0]+'">'+k[1]+'</button>'; }).join('')+'</div>';
+    h += '<label class="gl" for="y-pt1">Big text</label><input class="gin" id="y-pt1" maxlength="40" placeholder="'+esc(YPD[YPT.kind][0])+'" value="'+esc(YPT.t1)+'">';
+    h += '<label class="gl" for="y-pt2">Small text</label><input class="gin" id="y-pt2" maxlength="90" placeholder="'+esc(YPD[YPT.kind][1])+'" value="'+esc(YPT.t2)+'">';
+    h += '<h5 class="adh">Colour</h5><div class="adchips">'+[['gold','Black and gold'],['red','Red'],['blue','Blue'],['light','Light']].map(function(k){ return '<button type="button" class="'+(YPT.theme===k[0]?'on':'')+'" data-g="x-ypth" data-v="'+k[0]+'">'+k[1]+'</button>'; }).join('')+'</div>';
+    h += '<label class="gaimg-add ywide"><input type="file" id="y-pimg" accept="image/*" hidden>'+(YPT.img?'Change photo':'+ Add a photo (optional)')+'</label><button type="button" class="gbtn ghost wide" data-g="x-ypup">Update preview</button></div>';
+    h += '<div class="gcard dark"><canvas id="y-post" width="1080" height="1080" class="ypost"></canvas><button type="button" class="gbtn gold wide" data-g="x-ypdl">Download post</button></div>';
+    setTimeout(yPostDraw,30);
+    return h;
+  }
+
+  /* --- branches --- */
+  function yBrList(){ try{ return JSON.parse(localStorage.getItem('kdn.gym.branches')||'[]'); }catch(e){ return []; } }
+  function yBrCur(){ try{ return localStorage.getItem('kdn.gym.branch')||''; }catch(e){ return ''; } }
+  function yBrKey(){ var b = yBrCur(); return b ? 'data:'+b : 'data'; }
+  function yBrHtml(){
+    var list = yBrList(), cur = yBrCur();
+    var h = gSub('Branches')+'<div class="ghead2"><h3>Branches</h3><p>Run more than one gym from this app. Each branch has its own members, fees, staff and PIN. Switch any time.</p></div>';
+    var main = {id:'', name:(cur==='' ? G.gym.name : (yBrMainName()||'Main gym'))};
+    h += '<div class="gcard dark">'+[main].concat(list).map(function(b){ var on = b.id===cur; return '<div class="gdr yrow"><span><b>'+esc(b.name||'Branch')+'</b>'+(on?' <i class="gchip ok">Open now</i>':'')+'</span>'+(on?'':'<button type="button" class="gbtn ghost" data-g="x-ybr" data-v="'+esc(b.id)+'">Switch</button>')+'</div>'; }).join('')+'</div>';
+    h += '<div class="gcard dark"><label class="gl" for="y-brn">New branch name</label><input class="gin" id="y-brn" maxlength="40" placeholder="'+esc((G.gym.name||'Gym')+' · Sector 9')+'"><button type="button" class="gbtn gold wide" data-g="x-ybrnew">Add branch and set it up</button></div>';
+    return h;
+  }
+  function yBrMainName(){ try{ return localStorage.getItem('kdn.gym.mainname')||''; }catch(e){ return ''; } }
+  function yBrSwitch(id){
+    try{ if(yBrCur()==='') localStorage.setItem('kdn.gym.mainname',G.gym.name||''); }catch(e){}
+    var list = yBrList(); list.forEach(function(b){ if(b.id===yBrCur()) b.name = G.gym.name||b.name; }); try{ localStorage.setItem('kdn.gym.branches',JSON.stringify(list)); }catch(e){}
+    gFlush(); setTimeout(function(){ try{ localStorage.setItem('kdn.gym.branch',id); }catch(e){} G = null; GDB.mem = null; gymEnter(); },150);
+  }
+
+  /* --- actions --- */
+  function yAct(a,b){
+    if(a.indexOf('x-y')!==0) return false;
+    var y = yMig(), v = b && b.getAttribute('data-v'), id = b && b.getAttribute('data-id'), val = function(i){ var e = document.getElementById(i); return e ? e.value.trim() : ''; };
+    if(a==='x-ysent'){ if(v){ y.sent[v] = gK(gToday()); var p = v.split(':'); if(p[0]==='rev'){ var m = gFind('members',p[1]); if(m) m.revAsk = gK(gToday()); } gSave(); setTimeout(gRender,600); } return false; }
+    if(a==='x-yupi'){ var u = val('y-upi').replace(/\s+/g,''); if(u && !/^[\w.\-]{2,64}@[a-zA-Z][\w]{1,64}$/.test(u)){ toast('That UPI ID does not look right. It looks like name@bank.'); return true; } y.upi = u; y.payee = val('y-payee').slice(0,40); gSave(); gRender(); toast(u?'UPI ID saved. Fee messages now carry a pay link.':'UPI ID removed.'); return true; }
+    if(a==='x-yamt'){ gS.yAmt = Math.max(0,Math.round(+val('y-amt')||0)); gRender(); return true; }
+    if(a==='x-yrefd'){ y.refDays = Math.max(0,Math.min(90,Math.round(+val('y-refd')||0))); gSave(); toast('Saved.'); gRender(); return true; }
+    if(a==='x-yrev'){ var r = val('y-rev'); if(r && !/^https:\/\//.test(r)){ toast('Paste the full link starting with https://'); return true; } y.review = r; gSave(); gRender(); toast('Review link saved.'); return true; }
+    if(a==='x-yref'){ var m2 = gFind('members',id); if(m2){ var nv = val('y-ref-'+id); if(nv!==(m2.ref||'')){ m2.ref = nv; m2.refR = false; } gSave(); gRender(); toast('Saved.'); } return true; }
+    if(a==='x-yreward'){ var m3 = gFind('members',id), r3 = m3 && gFind('members',m3.ref); if(m3 && r3){ if(gOk(r3.next)){ var dt = gD(r3.next); dt.setDate(dt.getDate()+y.refDays); r3.next = gK(dt); } m3.refR = true; gSave(); gRender(); toast(r3.name+' gets '+y.refDays+' free days'+(gOk(r3.next)?': next fee date is now '+gFmt(r3.next):'')+'.'); } return true; }
+    if(a==='x-ysigclr'){ var c = document.getElementById('y-sig'); if(c){ c.getContext('2d').clearRect(0,0,c.width,c.height); YSIG.drawn = false; } var o = document.querySelector('.ysigold'); if(o) o.remove(); var mm = gFind('members',(gS.ov||{}).id); if(mm && mm.decl) mm.decl.sig = ''; return true; }
+    if(a==='x-ydeclprint'){ yDeclPrint(id); return true; }
+    if(a==='x-ypk'){ YPT.t1 = val('y-pt1'); YPT.t2 = val('y-pt2'); if(YPT.kind!==v){ YPT.t1 = ''; YPT.t2 = ''; } YPT.kind = v; gRender(); return true; }
+    if(a==='x-ypth'){ YPT.t1 = val('y-pt1'); YPT.t2 = val('y-pt2'); YPT.theme = v; gRender(); return true; }
+    if(a==='x-ypup'){ YPT.t1 = val('y-pt1'); YPT.t2 = val('y-pt2'); yPostDraw(); return true; }
+    if(a==='x-ypdl'){ YPT.t1 = val('y-pt1'); YPT.t2 = val('y-pt2'); yPostDraw(); setTimeout(function(){ var c2 = document.getElementById('y-post'); if(!c2) return; c2.toBlob(function(bl){ var f = null; try{ f = new File([bl],'kdn-post.png',{type:'image/png'}); }catch(e){} if(f && navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f]}).catch(function(){}); return; } var u2 = URL.createObjectURL(bl), l = document.createElement('a'); l.href = u2; l.download = (G.gym.name||'gym').replace(/\W+/g,'-').toLowerCase()+'-post.png'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function(){ URL.revokeObjectURL(u2); },4000); },'image/png'); },120); return true; }
+    if(a==='x-ybr'){ yBrSwitch(v||''); return true; }
+    if(a==='x-ybrnew'){ var n = val('y-brn').slice(0,40); if(!n){ toast('Enter the branch name.'); return true; } var list = yBrList(); if(list.length>=9){ toast('Up to 10 branches.'); return true; } var nid = 'b'+Date.now().toString(36); list.push({id:nid,name:n}); try{ localStorage.setItem('kdn.gym.branches',JSON.stringify(list)); }catch(e){} toast('Set up '+n+' now. Switch back any time from Branches.'); yBrSwitch(nid); return true; }
+    return false;
+  }
+  document.addEventListener('change',function(e){
+    var t = e.target; if(!t || t.id!=='y-pimg' || !t.files || !t.files[0]) return;
+    var fr = new FileReader(); fr.onload = function(){ var im = new Image(); im.onload = function(){ YPT.img = im; var a = document.getElementById('y-pt1'), b = document.getElementById('y-pt2'); if(a) YPT.t1 = a.value.trim(); if(b) YPT.t2 = b.value.trim(); gRender(); }; im.src = fr.result; }; fr.readAsDataURL(t.files[0]);
   });
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */
   var HERO_BG = (function(){

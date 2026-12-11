@@ -291,6 +291,7 @@
     h += '<button type="button" class="gbtn ghost wide" data-g="x-diet" data-id="'+e.id+'">Diet and workout plan</button>';
     h += '<button type="button" class="gbtn ghost wide" data-g="x-tlmem" data-id="'+e.id+'">'+(e.tp?'Exercises and diet sent to app':'Send exercises and diet to their app')+'</button>';
     h += '<button type="button" class="gbtn gold wide" data-g="k-share-m" data-id="'+e.id+'">Share plan with member (QR)</button>';
+    h += yDetail(e);
     return h;
   }
 

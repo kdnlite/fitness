@@ -7,7 +7,7 @@
   var ZMSG = {
     holiday:'Hello {name}, {gym} will be closed on [date] for [reason]. We open again on [date]. See you soon!',
     offer:'Hello {name}! {gym} has a special offer: [offer details]. Valid till [date]. Reply to this message to know more.',
-    fee:'Hello {name}, a reminder from {gym}: your membership fee is due on {due}. Please pay at the front desk or by UPI. Thank you!',
+    fee:'Hello {name}, a reminder from {gym}: your membership fee is due on {due}. Please pay at the front desk or by UPI.{pay} Thank you!',
     miss:'Hello {name}, we have not seen you at {gym} for a while. Your progress matters to us. Come in this week and we will help you get back on track!',
     event:'Hello {name}! Join us at {gym} for [event name] on [date] at [time]. Bring a friend!'
   };
@@ -42,7 +42,7 @@
     if(d<t) d = new Date(t.getFullYear()+1,+md.slice(5,7)-1,+md.slice(8,10),12); return gDiff(d,t);
   }
   function zFill(t,m,extra){
-    return t.replace(/\{name\}/g,(m&&m.name||'').split(' ')[0]).replace(/\{gym\}/g,G.gym.name).replace(/\{due\}/g,m&&gOk(m.next)?gFmt(m.next):'').replace(/\{no\}/g,m?m.no:'')+(extra||'');
+    return t.replace(/\{name\}/g,(m&&m.name||'').split(' ')[0]).replace(/\{gym\}/g,G.gym.name).replace(/\{due\}/g,m&&gOk(m.next)?gFmt(m.next):'').replace(/\{no\}/g,m?m.no:'').replace(/\{pay\}/g,m&&typeof yPayTxt==='function'?yPayTxt(m.fee||0,m):'')+(extra||'');
   }
   function zBarRow(label,val,max,txt,cls){ var w = max>0 ? Math.max(2,Math.round(val/max*100)) : 0; return '<div class="zbr"><div class="zbr-h"><span>'+label+'</span><b>'+txt+'</b></div><div class="zbr-t"><i class="'+(cls||'')+'" style="width:'+w+'%"></i></div></div>'; }
   function zLast(){ var vm = gVisitMap(); return vm; }
@@ -53,6 +53,12 @@
     return [
       ['cctv','CCTV cameras',(gCams(G.gym).length?gCams(G.gym).length+' camera'+(gCams(G.gym).length>1?'s':'')+' · watch live':'Add your camera links to watch them here'),'M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1'],
       ['site','Gym website',(G.gym.site?'kdnfitness.com/'+G.gym.site:'Your own page with plans, photos and a trial form'),'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
+      ['yq','Today\u2019s messages','Fees, birthdays, follow-ups: send one by one','M4 6h16v10H8l-4 4zM8 10h8M8 13h5'],
+      ['yfees','Online fees (UPI)',(G.y&&G.y.upi?G.y.upi:'Pay link in every fee reminder'),'M4 6h16v12H4zM4 10h16M8 15h3'],
+      ['yref','Referrals','Members bring friends, both get rewards','M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20c0-3 3-5 6-5s6 2 6 5M14 15c3 0 8 1 8 5'],
+      ['yrev','Google reviews','Ask happy members in one tap','M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7z'],
+      ['ypost','Post maker','Instagram and WhatsApp posts with your logo','M4 4h16v16H4zM4 15l5-5 4 4 3-3 4 4'],
+      ['ybr','Branches','Run more than one gym from this app','M3 21V9l9-6 9 6v12M9 21v-6h6v6'],
       ['gads','Google Ads','Run your own ad on Google, step by step','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5M8 11h6M11 8v6'],
       ['join','Gym code and join requests',(G.gym.code?G.gym.code+(G.joinN?' · '+G.joinN+' waiting':''):'Let members and trainers join with a code'),'M4 7h16v10H4zM8 11h2M12 11h4M8 14h8'],
       ['tlex','Exercises','Every exercise with female and male photos, assign to members','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12'],
@@ -71,7 +77,7 @@
       ['kiosk','Self check-in kiosk','Members check in on a tablet','M7 3h10v18H7zM11 18h2']
     ];
   }
-  var ZGRP = [['Training',['tlex','tldi','tlyo','tlma']],['Front desk',['cctv','att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['site','gads','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
+  var ZGRP = [['Training',['tlex','tldi','tlyo','tlma']],['Front desk',['cctv','att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['yq','yfees','yref','yrev','ypost','site','gads','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['ybr','equip','settings','backup']]];
   function zMoreHtml(items){
     var by = {}, used = {}; items.forEach(function(x){ by[x[0]] = x; });
     var btn = function(x){ used[x[0]] = 1; return '<button type="button" class="gmk2" data-g="tab" data-t="'+x[0]+'"><span class="gmk"><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><i>›</i></button>'; };
@@ -475,7 +481,7 @@
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,gads:zAdsHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,gads:zAdsHtml,yq:yQueueHtml,yfees:yFeesHtml,yref:yRefHtml,yrev:yRevHtml,ypost:yPostHtml,ybr:yBrHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';
@@ -500,6 +506,7 @@
     if(pg==='tl-assign') return tlAssignHtml();
     if(pg==='tl-plan') return tlPlanHtml(o.id);
     if(pg==='z-pay') return zPayHtml(o.id);
+    if(pg==='y-decl') return yDeclHtml(o.id);
     if(pg==='z-cls') return zClsForm(o.id);
     if(pg==='z-sess') return zSessHtml(o.id,o.v);
     if(pg==='z-pt') return zPtForm(o.id,o.mid);
@@ -510,6 +517,7 @@
     return null;
   }
   function zSave(pg,id){
+    if(pg==='y-decl'){ var ye = yDeclSave(id); if(ye){ var e9 = $('xf-err'); if(e9){ e9.textContent = ye; e9.hidden = false; } } return true; }
     if(pg.indexOf('z-')!==0) return false;
     var err = '', v = function(i){ var el = $(i); return el ? el.value.trim() : ''; }, today = gK(gToday());
     if(pg==='z-pay'){ err = zPaySave(id); if(err){ var e0 = $('xf-err'); e0.textContent = err; e0.hidden = false; } return true; }
@@ -565,6 +573,7 @@
     if(jAct(a,b,id)) return true;
     if(tlAct(a,b,id,v)) return true;
     if(sAct(a,b)) return true;
+    if(yAct(a,b)) return true;
     if(adAct(a,b)) return true;
     if(a.indexOf('x-z')!==0) return false;
     var today = gK(gToday()), k, c, p;
