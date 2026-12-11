@@ -10,6 +10,10 @@
     balance:'For balance: always keep a sturdy chair or wall within reach. Do these on a firm floor, not on a soft mat.',
     yoga:'Gentle yoga: hold each pose for 3–5 slow breaths. Use the chair for support whenever you like.'
   };
+  /* Access: Professional, Family and Gym Elite plans; a member also gets the moves their gym sent them. Everyone else sees the cards with a lock. */
+  function snOk(){ if(typeof licensed!=='function' || !licensed()) return false; var p = typeof licPlan==='function' ? licPlan() : ''; return p==='pro' || p==='fam' || (p==='gym' && typeof gymTier==='function' && gymTier()==='elite'); }
+  function snGym(id){ return typeof gpHas==='function' && gpHas('ma','family',id); }
+  function snUp(){ if(typeof payWant!=='undefined') payWant = 'pro'; if(typeof setPlan==='function') setPlan('pro'); show('s-pay'); }
   function snG(){ if(SN.g) return SN.g; var g = (typeof fg==='function') ? fg() : 'm'; return g==='f' ? 'f' : 'm'; }
   function snHas(id,g){ return !!(SPH[id] && SPH[id][g]); }
   function snSrc(id,g,ph){ return 'assets/senior/'+id+'-'+g+'-'+ph+'.webp'; }
@@ -24,13 +28,16 @@
     var list = snList(SN.grp,g);
     if(!list.length){ SN.grp = 'daily'; list = snList('daily',g); }
     $('snnote').textContent = SNOTE[SN.grp] || '';
-    $('sncount').textContent = list.length+' '+(SN.grp==='yoga'?'poses':'exercises')+' · tap one to see how';
+    var ok = snOk();
+    $('sncount').textContent = ok ? list.length+' '+(SN.grp==='yoga'?'poses':'exercises')+' · tap one to see how' : list.length+' '+(SN.grp==='yoga'?'poses':'exercises')+' · comes with the Professional and Family plans';
     grid.innerHTML = list.map(function(m){
-      return '<button type="button" class="ycard" data-sn="'+m[0]+'"><span class="yimg"><img src="'+snSrc(m[0],g,'start')+'" alt="" loading="lazy" decoding="async"><img class="yend" src="'+snSrc(m[0],g,'end')+'" alt="'+esc(m[2])+'" loading="lazy" decoding="async"></span><span class="ytxt"><b>'+esc(m[2])+'</b><small>'+esc(snDose(m))+'</small></span></button>';
-    }).join('');
+      var lk = !ok && !snGym(m[0]);
+      return '<button type="button" class="ycard'+(lk?' snlock':'')+'" data-sn="'+m[0]+'">'+(lk?'<i class="snlk" aria-label="Locked">🔒</i>':'')+'<span class="yimg"><img src="'+snSrc(m[0],g,'start')+'" alt="" loading="lazy" decoding="async"><img class="yend" src="'+snSrc(m[0],g,'end')+'" alt="'+esc(m[2])+'" loading="lazy" decoding="async"></span><span class="ytxt"><b>'+esc(m[2])+'</b><small>'+esc(snDose(m))+'</small></span></button>';
+    }).join('') + (ok ? '' : '<div class="flock"><b>Unlock For your family</b><span>All gentle exercises and yoga for parents and anyone over 50, with help for knee, back, neck and shoulder pain, come with the Professional and Family plans.</span><button type="button" class="flockb" data-snup>See plans</button></div>');
   }
   function snOpen(id){
     var m = SNM.filter(function(x){ return x[0]===id; })[0]; if(!m) return; var g = snG();
+    if(!snOk() && !snGym(id)){ snUp(); return; }
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',m[2]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'
       +'<div class="yplay"><img src="'+snSrc(id,g,'start')+'" alt="Start position"><img class="yend" src="'+snSrc(id,g,'end')+'" alt="Finish position"><i class="ytag">Start → Finish</i></div>'
@@ -47,6 +54,7 @@
   document.addEventListener('click',function(e){
     var t = e.target.closest && e.target.closest('#sntabs [data-sng]'); if(t){ SN.g = t.getAttribute('data-sng'); snRender(); return; }
     var c = e.target.closest && e.target.closest('[data-sngrp]'); if(c){ SN.grp = c.getAttribute('data-sngrp'); snRender(); return; }
+    if(e.target.closest && e.target.closest('[data-snup]')){ snUp(); return; }
     var d = e.target.closest && e.target.closest('[data-sn]'); if(d){ snOpen(d.getAttribute('data-sn')); }
   });
   (function(){ if(!Object.keys(SPH).length){ var b = document.querySelector('[data-go="senior"]'); if(b) b.hidden = true; } })();

@@ -2,12 +2,13 @@
   /*@DATA*/
   var FS = {sp:'', g:''};
   var FLV = {b:'Beginner', i:'Intermediate', a:'Advanced'};
-  function fSports(){ return Object.keys(FT).filter(function(s){ return FPH[s] && Object.keys(FPH[s]).length; }); }
+  function fSportsAll(){ return Object.keys(FT).filter(function(s){ return FPH[s] && Object.keys(FPH[s]).length; }); }
+  function fSports(){ return fSportsAll().filter(function(s){ return s!=='family'; }); }
   function fSp(){ var l = fSports(); if(FS.sp && l.indexOf(FS.sp)>=0) return FS.sp; return l[0] || 'muaythai'; }
   function fG(){ if(FS.g) return FS.g; var g = (typeof fg==='function') ? fg() : 'm'; return g==='f' ? 'f' : 'm'; }
   function fRes(sp,id){ id = String(id); var k = id.indexOf(':'); return k>0 ? [id.slice(0,k), id.slice(k+1)] : [sp,id]; }
   function fHas(sp,id,g){ var r = fRes(sp,id); return !!(FPH[r[0]] && FPH[r[0]][r[1]] && FPH[r[0]][r[1]][g]); }
-  function fSrc(sp,id,g,ph){ var r = fRes(sp,id); return 'assets/fight/'+r[0]+'/'+r[1]+'-'+g+'-'+ph+'.webp'; }
+  function fSrc(sp,id,g,ph){ var r = fRes(sp,id); return (r[0]==='family' ? 'assets/senior/' : 'assets/fight/'+r[0]+'/')+r[1]+'-'+g+'-'+ph+'.webp'; }
   function fSpN(sp,id){ var r = fRes(sp,id); return FT[r[0]] ? FT[r[0]].n : ''; }
   /* Mix plan: a few moves from each striking style, level by level (moves with photos first) */
   var FMIX = ['muaythai','kickboxing','boxing','mma','karate'];
@@ -19,6 +20,7 @@
     });
     FT.mix = {n:'Mix', d:'A bit of everything: the best moves from Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan.', m:out, virt:1};
     FT.yoga = {n:'Yoga', d:'', m:[], virt:1};
+    if(typeof SNM!=='undefined'){ FT.family = {n:'For your family (50+)', d:'Gentle exercises and yoga for parents and anyone over 50, with help for knee, back, neck and shoulder pain.', m:SNM.map(function(x){ return [x[0],'b',x[2],x[3],x[4]]; }), virt:1}; FPH.family = SPH; }
   })();
   function fReal(){ return Object.keys(FT).filter(function(s){ return !FT[s].virt; }); }
   function fPro(){ return typeof licensed==='function' && licensed() && typeof licPlan==='function' && licPlan()==='pro'; }

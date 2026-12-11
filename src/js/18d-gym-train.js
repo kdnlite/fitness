@@ -27,7 +27,7 @@
   function tlSelN(){ var st = tlSt(); return {ex:tlCnt(st.sel), di:tlCnt(st.dsel), yo:tlCnt(st.ysel), ma:tlCnt(st.msel)}; }
   function tlSelTxt(n){ var a = []; if(n.ex) a.push(n.ex+' exercise'+(n.ex===1?'':'s')); if(n.di) a.push(n.di+' dish'+(n.di===1?'':'es')); if(n.yo) a.push(n.yo+' yoga pose'+(n.yo===1?'':'s')); if(n.ma) a.push(n.ma+' martial arts move'+(n.ma===1?'':'s')); return a.join(' · '); }
   function tlYoga(){ var st = tlSt(), q = st.q.trim().toLowerCase(); return YOGA.filter(function(y){ return yHas(y[0],st.g) && (!q || y[1].toLowerCase().indexOf(q)>=0); }); }
-  function tlSports(){ return typeof fSports==='function' ? fSports() : []; }
+  function tlSports(){ return typeof fSportsAll==='function' ? fSportsAll().filter(function(s){ return s!=='family' || (typeof gymTier==='function' && gymTier()==='elite'); }) : []; }
   function tlMoves(){ var st = tlSt(), sp = st.sp || tlSports()[0], q = st.q.trim().toLowerCase(); if(!sp || !FT[sp]) return []; return FT[sp].m.filter(function(m){ return fHas(sp,m[0],st.g) && (!q || m[2].toLowerCase().indexOf(q)>=0); }); }
   function tlChips(act,list,cur){ return '<div class="gchips tlchips">'+list.map(function(x){ var on = String(cur)===String(x[0]); return '<button type="button" class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-g="'+act+'" data-v="'+x[0]+'">'+esc(x[1])+'</button>'; }).join('')+'</div>'; }
   function tlHtml(){
