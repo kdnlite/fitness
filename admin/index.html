@@ -587,7 +587,14 @@ function addCoupon(){
 function siteView(){
   $('view').innerHTML = '<p class="note">Loading…</p>';
   api('content').then(function(c){
-    $('view').innerHTML = '<form class="f" id="kf2" style="margin-bottom:18px"><div class="plan"><h3>Mail key</h3>' +
+    $('view').innerHTML = '<form class="f" id="kf3" style="margin-bottom:18px"><div class="plan"><h3>Google Ads for gyms</h3>' +
+      '<p class="note" id="gkstate">Checking…</p>' +
+      '<p class="note">Google Cloud Console → your project → APIs &amp; Services → Credentials → OAuth client (Web application). Redirect URI: https://kdnfitness.com/api/gads/callback. Paste its Client ID and Client secret here.</p>' +
+      '<label>Client ID<input name="id" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="1234-abc.apps.googleusercontent.com"></label>' +
+      '<label>Client secret<input name="secret" type="password" autocomplete="off" placeholder="GOCSPX-..."></label>' +
+      '<label>Developer token <small>optional</small><input name="dev" autocomplete="off" autocapitalize="off" spellcheck="false"></label>' +
+      '<p class="err" id="gkerr" hidden></p><div class="acts"><button class="btn" type="submit">Save Google Ads keys</button></div></div></form>' +
+      '<form class="f" id="kf2" style="margin-bottom:18px"><div class="plan"><h3>Mail key</h3>' +
       '<p class="note" id="mkstate">Checking…</p>' +
       '<p class="note">On resend.com: API keys → Create API key → copy the key, then paste it here.</p>' +
       '<label>Resend key<input name="key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="re_..."></label>' +
@@ -601,6 +608,14 @@ function siteView(){
       '<div class="plan"><h3>Email signature</h3><p class="note">Added to new mails and welcome emails.</p><label>Signature<textarea name="signature" style="min-height:80px">'+esc(c.signature)+'</textarea></label></div>' +
       '<p class="note">Prices here change the plan cards on the website. Razorpay charges the amount set at checkout, so update that too when you change a price.</p>' +
       '<p class="err" id="serr" hidden></p><div class="acts"><button class="btn" type="submit">Save website</button><a class="btn quiet" href="/" target="_blank" rel="noopener">Open website</a></div></form>';
+    function gkShow(j){ $('gkstate').innerHTML = j.set ? '<span class="pill ok">Google Ads is on</span> Keys saved (' + esc(j.hint) + '). Gyms can now run ads from Gym Manager.' : '<span class="pill warn">Google Ads is off</span> Gyms see only the step-by-step guide.'; }
+    api('gadskey').then(gkShow).catch(function(){});
+    $('kf3').addEventListener('submit', function(e){
+      e.preventDefault(); var f = this, btn = f.querySelector('[type=submit]'), err = $('gkerr');
+      err.hidden = true; busy(btn, true, 'Saving…');
+      api('gadskey', {method:'PUT', body:{id: f.elements['id'].value, secret: f.elements['secret'].value, dev: f.elements['dev'].value}}).then(function(j){ busy(btn,false); f.elements['secret'].value=''; gkShow(j); toast('Google Ads keys saved.'); })
+        .catch(function(x){ busy(btn,false); err.hidden=false; err.textContent = x.message; });
+    });
     function mkShow(j){ $('mkstate').innerHTML = j.set ? '<span class="pill ok">Mail is on</span> Key saved (' + esc(j.hint) + ').' : '<span class="pill warn">Mail is off</span> Paste your Resend key to turn it on.'; }
     api('mailkey').then(mkShow).catch(function(){});
     $('kf2').addEventListener('submit', function(e){

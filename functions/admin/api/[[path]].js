@@ -1,6 +1,7 @@
 import {
   json, bad, now, cleanEmail, PLANS, getContent, sendMail, activate, welcomeText, addMonths, mailReady, resendKey, setResendKey,
 } from '../../_lib/kdn.js';
+import { gadsCfg, setGadsCfg } from '../../_lib/gads.js';
 
 const DAY = 86400000;
 
@@ -246,6 +247,10 @@ export async function onRequest(ctx) {
     }
 
     // ---------- website content ----------
+    if (res === 'gadskey') {
+      if (m === 'GET') { const c = await gadsCfg(env); return json({ set: !!c, hint: c ? c.id.slice(0, 10) + '…' : null }); }
+      if (m === 'PUT') { const b = await body(request); try { const c = await setGadsCfg(env, b); return json({ set: true, hint: c.id.slice(0, 10) + '…' }); } catch (e) { return bad(e.message); } }
+    }
     if (res === 'mailkey') {
       if (m === 'GET') {
         const k = await resendKey(env);
