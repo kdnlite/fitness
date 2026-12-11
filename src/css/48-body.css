@@ -9,7 +9,7 @@
 .bjhead small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b8934a}
 .bjhead h3{margin:4px 0 6px}
 .bjhead p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
-.bjstage{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2a3b5c 0%,#101828 70%);height:min(56vh,440px)}
+.bjstage{position:relative;width:100%;box-sizing:border-box;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#2a3b5c 0%,#101828 70%);height:min(56vh,440px)}
 #bjcv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .bjtag{position:absolute;left:14px;top:12px;color:#fff}
 .bjtag b{display:block;font-size:26px;line-height:1}
@@ -33,3 +33,9 @@
 html.dk .bjcheck{background:rgba(255,255,255,.04)}
 html.dk .bjmsg.ok{color:#a5d6a7}
 html.dk .bjmsg.warn{color:#ffcc80}
+.bjstage.av{background:linear-gradient(180deg,#141a2d 0%,#161d33 60%,#2f3a55 100%);height:min(62vh,520px)}
+.avbox{position:absolute;inset:0;touch-action:pan-y;cursor:grab;animation:avBreath 4s ease-in-out infinite}
+.avim{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease;pointer-events:none;user-select:none}
+@keyframes avBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.006)}}
+.avbox .avim{transform:scaleX(var(--avsx,1));transform-origin:50% 50%;transition:opacity .45s ease,transform .6s ease}
+.avbox{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}

@@ -1,6 +1,27 @@
   /* ---------- Body journey (Professional): a 3D figure built from your height, weight and gender that changes week by week with your plan, plus weekly check-ins ----------
      Drawn with a small WebGL ray marcher (no library). The shape is an estimate from BMI, not a scan. */
   var BJ = {wk:null, rot:0.35, drag:null, raf:0, gl:null, prog:null, cv:null, u:{}, t0:0, cur:null, aim:null};
+  /* Realistic game-style 3D renders of the KDN models at 5 body-fat stages (0 lean .. 4 heavy), 4 turntable views each */
+  var AVH = {"m":[1],"f":[1]};
+  var AVVG = {"m":["front","right","back","left"],"f":["front","right","back"]};
+  var AVV = AVVG.m;
+  function avHas(g){ return (AVH[g]||[]).length>=1; }
+  /* fat level each stage shows; with one stage the render is gently widened or slimmed until more stages are made */
+  var AVF = [0.05,0.3,0.5,0.75,1];
+  function avSrc(g,st,v){ return 'assets/avatar/'+g+'-'+st+'-'+v+'.webp'; }
+  /* fat look 0..1 -> two nearest stages and the blend between them */
+  function avPick(g,f){ var L = AVH[g], x = f*4, lo = L[0], hi = L[L.length-1];
+    for(var i=0;i<L.length;i++){ if(L[i]<=x) lo = L[i]; }
+    for(var j=L.length-1;j>=0;j--){ if(L[j]>=x) hi = L[j]; }
+    var t = hi===lo ? 0 : (x-lo)/(hi-lo); return [lo,hi,Math.max(0,Math.min(1,t))]; }
+  function avStageHtml(g){ var h = '';
+    AVH[g].forEach(function(st){ AVVG[g].forEach(function(v,vi){ h += '<img class="avim" data-st="'+st+'" data-v="'+vi+'" src="'+avSrc(g,st,v)+'" alt="" decoding="async"'+(vi?' loading="lazy"':'')+'>'; }); });
+    return '<div class="avbox" id="avbox">'+h+'</div>'; }
+  function avShow(g,f,vi){ var p = avPick(g,f), box = $('avbox'); if(!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ var st = +im.getAttribute('data-st'), v = +im.getAttribute('data-v'), o = 0;
+      if(v===vi){ if(st===p[0]) o = p[0]===p[1] ? 1 : 1-p[2]; else if(st===p[1]) o = p[2]; }
+      im.style.opacity = o; });
+    if(AVH[g].length===1){ var dlt = Math.max(-0.35,Math.min(0.6,f-AVF[AVH[g][0]])); box.style.setProperty('--avsx',(1+dlt*0.22).toFixed(3)); } }
   function bjOk(){ return typeof fPro==='function' && fPro(); }
   function bjData(){
     if(typeof S==='undefined' || !S || typeof calc!=='function') return null;
@@ -88,8 +109,8 @@
   function bjHtml(){
     var d = bjData(); if(!d) return '<p class="hint">Make your plan first to see your body journey.</p>';
     var w = BJ.wk==null ? Math.round(d.nowWk) : BJ.wk, kg = bjAt(d,w), lose = d.tw<d.sw;
-    var h = '<div class="bjhead"><small>Pro+ · Body journey</small><h3>Your body, week by week</h3><p>A 3D figure from your height, weight and plan. Slide through the weeks to see how you should look '+(lose?'as the weight comes off':'as you build up')+'. Drag the figure to turn it.</p></div>';
-    h += '<div class="bjstage"><canvas id="bjcv" aria-label="3D body figure"></canvas><div class="bjtag"><b>'+(Math.round(kg*10)/10)+' kg</b><small>'+(w===0?'Start':(d.wks&&w>=d.wks?'Goal':'Week '+w))+' · '+bjWkDate(d,w)+'</small></div></div>';
+    var h = '<div class="bjhead"><small>Pro+ · Body journey</small><h3>Your body, week by week</h3><p>A 3D figure from your height, weight and plan. Slide through the weeks to see how you should look '+(lose?'as the weight comes off':'as you build up')+'. Swipe or tap the figure to turn it around.</p></div>';
+    h += '<div class="bjstage'+(avHas(d.g?'f':'m')?' av':'')+'">'+(avHas(d.g?'f':'m') ? avStageHtml(d.g?'f':'m') : '<canvas id="bjcv" aria-label="3D body figure"></canvas>')+'<div class="bjtag"><b>'+(Math.round(kg*10)/10)+' kg</b><small>'+(w===0?'Start':(d.wks&&w>=d.wks?'Goal':'Week '+w))+' · '+bjWkDate(d,w)+'</small></div></div>';
     if(d.wks>0){
       h += '<div class="bjsl"><input type="range" id="bjwk" min="0" max="'+d.wks+'" step="1" value="'+w+'" aria-label="Week"><div class="bjsll"><span>Start '+(Math.round(d.sw*10)/10)+' kg</span><span>Goal '+(Math.round(d.tw*10)/10)+' kg</span></div></div>';
       h += '<div class="cbs bjq"><button type="button" class="cb" data-bjw="0">Start</button><button type="button" class="cb" data-bjw="'+Math.round(d.nowWk)+'">This week</button>'+(d.last?'<button type="button" class="cb" data-bjw="me">My real weight</button>':'')+'<button type="button" class="cb" data-bjw="'+d.wks+'">Goal</button></div>';
@@ -107,7 +128,7 @@
     h += '<p class="ynote">The figure is an estimate from your BMI and plan, on average. Where your body changes first (belly, face, arms) is different for everyone. A body scan from your photos is coming soon.</p>';
     return h;
   }
-  function bjSet(d,w,kg){ BJ.wk = w; BJ.aim = bjFat(kg!=null?kg:bjAt(d,w), d.h); BJ.g = d.g;
+  function bjSet(d,w,kg){ BJ.wk = w; BJ.aim = bjFat(kg!=null?kg:bjAt(d,w), d.h); BJ.g = d.g; if($('avbox')) avShow(d.g?'f':'m',BJ.aim,BJ.vi||0);
     var t = document.querySelector('.bjtag'); if(t) t.innerHTML = '<b>'+(Math.round((kg!=null?kg:bjAt(d,w))*10)/10)+' kg</b><small>'+(kg!=null?'Your real weight':(w===0?'Start':(d.wks&&w>=d.wks?'Goal':'Week '+w)))+' · '+(kg!=null&&d.last?d.last.k:bjWkDate(d,w))+'</small>';
     var sl = $('bjwk'); if(sl && w!=null) sl.value = w; }
   function bjOpen(){
@@ -115,7 +136,17 @@
     var d = bjData(); var o = document.createElement('div'); o.className = 'yov bjov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Body journey');
     o.innerHTML = '<div class="ysh bjsh"><button type="button" class="yx" data-yx aria-label="Close">×</button><div id="bjbody">'+bjHtml()+'</div></div>';
     document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
-    function wire(){ var cv = $('bjcv'); if(cv && d){ BJ.cur = null; var w = BJ.wk==null ? Math.round(d.nowWk) : BJ.wk; bjSet(d,w); bjMount(cv); } }
+    function wire(){
+      var box = $('avbox');
+      if(box && d){ BJ.vi = BJ.vi||0; var w0 = BJ.wk==null ? Math.round(d.nowWk) : BJ.wk; bjSet(d,w0);
+        var x0 = null, acc = 0, nv = AVVG[d.g?'f':'m'].length, turn = function(n){ BJ.vi = (BJ.vi+n+nv)%nv; avShow(d.g?'f':'m',BJ.aim,BJ.vi); };
+        box.addEventListener('pointerdown',function(e){ x0 = e.clientX; acc = 0; BJ.hold = Date.now(); box.setPointerCapture && box.setPointerCapture(e.pointerId); });
+        box.addEventListener('pointermove',function(e){ if(x0==null) return; acc += e.clientX-x0; x0 = e.clientX; while(acc>50){ turn(-1); acc -= 50; } while(acc<-50){ turn(1); acc += 50; } });
+        box.addEventListener('pointerup',function(e){ if(x0!=null && Math.abs(acc)<6 && Date.now()-BJ.hold<300) turn(1); x0 = null; BJ.hold = Date.now(); });
+        box.addEventListener('pointercancel',function(){ x0 = null; });
+        clearInterval(BJ.spin); BJ.spin = setInterval(function(){ if(!box.isConnected){ clearInterval(BJ.spin); return; } if(x0==null && Date.now()-(BJ.hold||0)>4000) turn(1); },2600);
+        return; }
+      var cv = $('bjcv'); if(cv && d){ BJ.cur = null; var w = BJ.wk==null ? Math.round(d.nowWk) : BJ.wk; bjSet(d,w); bjMount(cv); } }
     wire();
     var shut = function(){ cancelAnimationFrame(BJ.raf); BJ.raf = 0; BJ.gl = null; o.classList.add('out'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },180); };
     o.addEventListener('click',function(e){
