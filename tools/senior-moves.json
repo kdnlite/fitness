@@ -1,0 +1,291 @@
+{
+ "venue": "bright calm home-style studio: light wooden floor, cream wall, large window with soft daylight, a green potted plant, a sturdy wooden chair without arms and a dark green yoga mat",
+ "moves": [
+  [
+   "sitstand",
+   "ex",
+   "Sit to Stand",
+   "standing up straight in front of the wooden chair, arms stretched forward at shoulder height for balance, looking ahead",
+   "sitting upright on the front half of the wooden chair, feet flat and hip-width apart, arms crossed over the chest",
+   "knee,daily"
+  ],
+  [
+   "wallpush",
+   "ex",
+   "Wall Push-up",
+   "standing an arm's length from the cream wall, body in one straight line leaning in, elbows bent, chest close to the wall, palms flat on the wall at shoulder height",
+   "standing an arm's length from the cream wall, arms straight, palms flat on the wall at shoulder height, body straight",
+   "shoulder,daily"
+  ],
+  [
+   "seatedmarch",
+   "ex",
+   "Seated March",
+   "sitting upright on the wooden chair, right knee lifted up high towards the chest, left foot flat, hands holding the sides of the seat",
+   "sitting upright on the wooden chair, both feet flat on the floor, hands holding the sides of the seat",
+   "knee,daily"
+  ],
+  [
+   "heelraise",
+   "ex",
+   "Heel Raise",
+   "standing behind the wooden chair holding its backrest with both hands, rising high on the toes with both heels lifted, body tall",
+   "standing behind the wooden chair holding its backrest with both hands, feet flat, body tall",
+   "balance,knee"
+  ],
+  [
+   "sideleg",
+   "ex",
+   "Side Leg Raise",
+   "standing behind the wooden chair holding its backrest with both hands, right leg lifted straight out to the side about 30 cm, toes pointing forward, body upright",
+   "standing behind the wooden chair holding its backrest with both hands, feet together, body upright",
+   "back,balance"
+  ],
+  [
+   "legback",
+   "ex",
+   "Leg Back Raise",
+   "standing behind the wooden chair holding its backrest, right leg extended straight back a little with toes on the floor lifted slightly, body upright, no arch in the back",
+   "standing behind the wooden chair holding its backrest, feet together, body upright",
+   "back,balance"
+  ],
+  [
+   "kneeext",
+   "ex",
+   "Seated Knee Extension",
+   "sitting upright on the wooden chair, right leg straightened out in front level with the hip, toes up, hands holding the sides of the seat",
+   "sitting upright on the wooden chair, both feet flat on the floor, hands holding the sides of the seat",
+   "knee"
+  ],
+  [
+   "armraise",
+   "ex",
+   "Seated Arm Raise",
+   "sitting upright on the wooden chair, both arms raised straight overhead, palms facing each other",
+   "sitting upright on the wooden chair, feet flat, both hands resting on the thighs",
+   "shoulder,daily"
+  ],
+  [
+   "armcircle",
+   "ex",
+   "Arm Circles",
+   "standing tall with feet hip-width apart, both arms stretched out straight to the sides at shoulder height, palms down, making small circles",
+   "standing tall with feet hip-width apart, arms relaxed by the sides",
+   "shoulder"
+  ],
+  [
+   "seatedtwist",
+   "ex",
+   "Seated Twist",
+   "sitting upright on the wooden chair, upper body turned to the right, right hand on the backrest, left hand on the right knee",
+   "sitting upright on the wooden chair facing forward, feet flat, hands on the thighs",
+   "back"
+  ],
+  [
+   "heeltoe",
+   "ex",
+   "Heel-to-Toe Walk",
+   "walking in a straight line on the floor, right heel placed directly in front of the left toes, arms out slightly to the sides for balance",
+   "standing tall with feet together, arms relaxed by the sides, ready to walk",
+   "balance"
+  ],
+  [
+   "stepup",
+   "ex",
+   "Step Touch",
+   "standing with the right foot stepped out to the side and the left foot touching beside it, arms swinging gently, light smile",
+   "standing tall with feet together, arms relaxed by the sides",
+   "daily"
+  ],
+  [
+   "tadasana50",
+   "yoga",
+   "Mountain Pose",
+   "standing tall on the yoga mat, feet together, arms stretched straight overhead with palms together, looking ahead",
+   "standing relaxed on the yoga mat, feet hip-width apart, arms by the sides",
+   "yoga,balance"
+  ],
+  [
+   "chaircatcow",
+   "yoga",
+   "Seated Cat-Cow",
+   "sitting on the wooden chair, hands on the knees, spine rounded forward, chin towards the chest",
+   "sitting on the wooden chair, hands on the knees, chest lifted and spine gently arched, looking slightly up",
+   "yoga,back,neck"
+  ],
+  [
+   "chairfold",
+   "yoga",
+   "Seated Forward Bend",
+   "sitting on the front of the wooden chair, feet wide and flat, upper body folded gently forward over the thighs, hands reaching towards the floor, head relaxed",
+   "sitting upright on the front of the wooden chair, feet wide and flat, hands on the thighs",
+   "yoga,back"
+  ],
+  [
+   "chairside",
+   "yoga",
+   "Seated Side Stretch",
+   "sitting upright on the wooden chair, right arm raised over the head and bending gently to the left, left hand resting on the seat",
+   "sitting upright on the wooden chair, feet flat, hands on the thighs",
+   "yoga,back"
+  ],
+  [
+   "treechair",
+   "yoga",
+   "Supported Tree Pose",
+   "standing on the left leg beside the wooden chair, left hand on the backrest, right foot resting on the inner left ankle or calf (never the knee), right hand on the chest",
+   "standing tall beside the wooden chair, left hand on the backrest, feet together",
+   "yoga,balance"
+  ],
+  [
+   "warrior50",
+   "yoga",
+   "Supported Warrior II",
+   "legs wide on the yoga mat, right knee gently bent over the ankle, left leg straight, arms stretched out to the sides at shoulder height, looking over the right hand",
+   "standing with legs wide on the yoga mat, both legs straight, hands on the hips, upright",
+   "yoga,knee"
+  ],
+  [
+   "setu50",
+   "yoga",
+   "Bridge Pose",
+   "lying on the back on the yoga mat, knees bent, feet flat, hips lifted into a gentle bridge, arms flat on the mat beside the body",
+   "lying on the back on the yoga mat, knees bent, feet flat hip-width apart, arms flat beside the body",
+   "yoga,back,knee"
+  ],
+  [
+   "balasana50",
+   "yoga",
+   "Child's Pose",
+   "kneeling on the yoga mat, sitting back on the heels, upper body folded forward, forehead resting on the mat, arms stretched forward",
+   "kneeling upright on the yoga mat, sitting on the heels, hands on the thighs",
+   "yoga,back"
+  ],
+  [
+   "anulom",
+   "yoga",
+   "Anulom Vilom",
+   "sitting cross-legged on the yoga mat, spine straight, right thumb closing the right nostril, left hand on the left knee in gyan mudra, eyes closed",
+   "sitting cross-legged on the yoga mat, spine straight, both hands on the knees, eyes closed",
+   "yoga,daily"
+  ],
+  [
+   "shavasana50",
+   "yoga",
+   "Shavasana",
+   "lying flat on the back on the yoga mat, legs relaxed apart, arms slightly away from the body with palms up, eyes closed",
+   "sitting on the yoga mat with legs stretched forward, hands beside the hips, about to lie down",
+   "yoga,daily"
+  ],
+  [
+   "necktilt",
+   "ex",
+   "Neck Side Tilt",
+   "sitting upright on the wooden chair, head gently tilted to the right with the right ear towards the right shoulder, shoulders down and relaxed, hands on the thighs",
+   "sitting upright on the wooden chair, head straight, shoulders relaxed, hands on the thighs",
+   "neck"
+  ],
+  [
+   "chintuck",
+   "ex",
+   "Chin Tuck",
+   "sitting upright on the wooden chair, chin gently pulled straight back making a slight double chin, head level, side view",
+   "sitting upright on the wooden chair, head slightly forward in a normal relaxed posture, side view",
+   "neck"
+  ],
+  [
+   "neckturn",
+   "ex",
+   "Neck Turn",
+   "sitting upright on the wooden chair, head turned slowly to the right looking over the right shoulder, shoulders still",
+   "sitting upright on the wooden chair, head facing forward, shoulders relaxed",
+   "neck"
+  ],
+  [
+   "shoulderroll",
+   "ex",
+   "Shoulder Shrug",
+   "sitting upright on the wooden chair, both shoulders lifted up towards the ears, arms hanging relaxed",
+   "sitting upright on the wooden chair, shoulders down and relaxed, arms hanging by the sides",
+   "neck,shoulder"
+  ],
+  [
+   "bladesqueeze",
+   "ex",
+   "Shoulder Blade Squeeze",
+   "sitting upright on the wooden chair, elbows bent at 90 degrees and pulled back, shoulder blades squeezed together, chest open",
+   "sitting upright on the wooden chair, elbows bent at 90 degrees in front of the body, palms facing each other",
+   "neck,shoulder,back"
+  ],
+  [
+   "kneechest",
+   "ex",
+   "Knee to Chest",
+   "lying on the back on the yoga mat, right knee hugged gently to the chest with both hands, left leg bent with foot flat",
+   "lying on the back on the yoga mat, both knees bent, feet flat, arms by the sides",
+   "back"
+  ],
+  [
+   "pelvictilt",
+   "ex",
+   "Pelvic Tilt",
+   "lying on the back on the yoga mat, knees bent, feet flat, lower back pressed flat into the mat, belly tight, hips slightly tilted up",
+   "lying on the back on the yoga mat, knees bent, feet flat, natural small curve in the lower back, arms by the sides",
+   "back"
+  ],
+  [
+   "heelslide",
+   "ex",
+   "Heel Slide",
+   "lying on the back on the yoga mat, right knee bent with the right heel slid up towards the hips, left leg straight",
+   "lying on the back on the yoga mat, both legs straight and relaxed, arms by the sides",
+   "knee"
+  ],
+  [
+   "quadset",
+   "ex",
+   "Straight Leg Raise",
+   "lying on the back on the yoga mat, left knee bent with foot flat, right leg straight and lifted about 30 cm off the mat, toes up",
+   "lying on the back on the yoga mat, left knee bent with foot flat, right leg straight resting on the mat",
+   "knee,back"
+  ],
+  [
+   "wristankle",
+   "ex",
+   "Wrist and Ankle Circles",
+   "sitting upright on the wooden chair, right foot lifted a little off the floor drawing a circle with the ankle, both hands held forward rotating at the wrists",
+   "sitting upright on the wooden chair, both feet flat, hands on the thighs",
+   "daily"
+  ]
+ ],
+ "groups": [
+  [
+   "daily",
+   "Daily Easy Workout"
+  ],
+  [
+   "knee",
+   "Knee Pain"
+  ],
+  [
+   "back",
+   "Back Pain"
+  ],
+  [
+   "neck",
+   "Neck Pain"
+  ],
+  [
+   "shoulder",
+   "Shoulder Pain"
+  ],
+  [
+   "balance",
+   "Balance (Fall Prevention)"
+  ],
+  [
+   "yoga",
+   "Gentle Yoga"
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+/* 50+ Easy Fitness screen */
+.snhero{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px;margin:4px 0 14px;color:#fff;background:linear-gradient(135deg,#2f5d50 0%,#3f7a64 45%,#c9a24e 130%);box-shadow:0 10px 30px rgba(47,93,80,.25)}
+.snhero small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.snhero h2{margin:4px 0 8px;font-size:26px;line-height:1.15;color:#fff}
+.snhero p{margin:0;font-size:15px;line-height:1.5;opacity:.95}
+#sngrp{margin:0 0 10px}
+.snnote{margin:10px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(63,122,100,.1);border:1px solid rgba(63,122,100,.25);font-size:14px;line-height:1.45}

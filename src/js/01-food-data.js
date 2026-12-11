@@ -594,6 +594,32 @@
   D('salmondevilled','Salmon devilled eggs (3)','s','n','6 halves',15,[['egg',150],['salmon',40],['greek',30],['herbs',3]],['plate','#F2C94C','#F2A37B'],
     'Hard boil the eggs for 10 minutes, cool, peel and halve. | Mash the yolks with Greek yoghurt, mustard, salt and pepper and spoon back in. | Top with flakes of cooked salmon and dill.');
 
+  /* ===== More healthy non-veg (lean protein, simple Indian home cooking) ===== */
+  D('eggbhurjitoast','Egg white bhurji with multigrain toast','b','n','1 plate',15,[['eggwhite',150],['egg',50],['onion',30],['tomato',30],['bread',40],['oil',4]],['plate','#F2C94C','#E5483B'],
+    'Saute the onion, green chilli and tomato in the oil with turmeric and salt. | Add the whisked egg whites and egg and scramble on low heat until just set. | Finish with coriander and serve with the toast.');
+  D('chickenoatsupma','Chicken masala oats','b','n','1 bowl',20,[['oats',50],['chicken',80],['onion',30],['tomato',30],['mixveg',50],['oil',5]],['bowl','#C9884A','#5BAE4E'],
+    'Cook small pieces of chicken with onion, tomato and spices until done. | Add the vegetables and the oats with about 1 cup of water. | Simmer for 4 to 5 minutes until soft and serve hot.');
+  D('tunasandwich','Tuna and egg protein sandwich','b','n','1 sandwich',10,[['tuna',70],['egg',50],['bread',60],['greek',20],['lettuce',20],['tomato',30]],['plate','#E8C48A','#7FB04E'],
+    'Mash the drained tuna and a boiled egg with Greek yoghurt, salt and pepper. | Spread on the bread with lettuce and tomato slices. | Close and toast lightly.');
+  D('grilledchickensalad','Grilled chicken salad bowl','l','n','1 big bowl',20,[['chicken',150],['lettuce',60],['cucumber',60],['tomato',50],['corn',30],['oliveoil',8],['lemon',10]],['bowl','#7FB04E','#C77A33'],
+    'Season the chicken with salt, pepper and paprika and grill for 6 to 7 minutes a side, then slice. | Toss the lettuce, cucumber, tomato and corn with olive oil and lemon. | Top with the chicken.');
+  D('fishcurryroti','Homestyle fish curry with 2 roti','l','n','1 plate',35,[['fish',170],['onion',40],['tomato',60],['atta',60],['oil',6]],['plate','#E8913A','#E6B870'],
+    'Make a light masala with onion, tomato, ginger-garlic and spices in the oil. | Add water, bring to a simmer and cook the fish pieces gently for 8 minutes. | Serve with two roti.');
+  D('chickenbrownrice','Chicken and vegetable brown rice pulao','l','n','1 plate',35,[['chicken',120],['rice',60],['mixveg',80],['onion',30],['curd',30],['ghee',6]],['rice','#FFFFFF','#C77A33'],
+    'Marinate the chicken in curd and spices for 15 minutes. | Fry whole spices and onion in the ghee, add the chicken and vegetables and cook for 5 minutes. | Add the rinsed rice with water and cook until done.');
+  D('eggcurryspinach','Egg and spinach curry with 1 roti','l','n','1 plate',25,[['egg',100],['spinach',100],['onion',30],['tomato',40],['atta',30],['oil',5]],['bowl','#3E7D3A','#F2C94C'],
+    'Blanch and puree the spinach. | Cook onion, tomato, ginger-garlic and spices in the oil, add the spinach and simmer. | Add halved boiled eggs and serve with a roti.');
+  D('chickensoup','Chicken clear soup with vegetables','d','n','1 big bowl',30,[['chicken',120],['mixveg',100],['garlic',5],['ginger',5],['oil',3]],['bowl','#E9D9A6','#5BAE4E'],
+    'Boil the chicken with garlic, ginger, pepper and salt for 15 minutes and shred it. | Add the vegetables and simmer for 5 more minutes. | Finish with lemon and coriander.');
+  D('prawnstirfry','Prawn and broccoli stir fry','d','n','1 plate',20,[['prawns',150],['broccoli',100],['capsicum',60],['garlic',6],['oil',6]],['plate','#F28C6B','#5BAE4E'],
+    'Stir fry the garlic in hot oil for a few seconds. | Add the prawns and cook for 2 minutes, then the broccoli and capsicum for 3 more. | Season with a little soy sauce, pepper and lemon.');
+  D('chickenmethi','Chicken methi with cucumber raita','d','n','1 plate',35,[['chicken',160],['methi',40],['onion',40],['tomato',40],['curd',80],['cucumber',50],['oil',6]],['plate','#7A9A3A','#FFFFFF'],
+    'Cook onion, tomato, ginger-garlic and spices in the oil, add the chicken and cook for 15 minutes. | Stir in the chopped methi leaves and cook until wilted. | Serve with curd mixed with grated cucumber and roasted cumin.');
+  D('boiledeggchaat','Boiled egg chaat','s','n','1 bowl',10,[['egg',100],['onion',20],['tomato',30],['cucumber',30],['lemon',5]],['bowl','#F2C94C','#E5483B'],
+    'Chop the boiled eggs. | Mix with onion, tomato, cucumber, lemon, chaat masala and coriander. | Serve straight away.');
+  D('chickentikkabites','Air-fried chicken tikka bites','s','n','8 pieces',25,[['chicken',120],['curd',30],['lemon',5]],['plate','#D9542B','#5BAE4E'],
+    'Marinate the chicken cubes in curd, tikka spices, lemon and salt for 20 minutes. | Air-fry at 200°C for 12 to 14 minutes, turning once. | Serve with mint chutney.');
+
   /* ---- computed nutrition ---- */
   var DISHMAP = {};
   DISHES.forEach(function(x){
