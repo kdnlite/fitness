@@ -107,7 +107,7 @@
     'Theme: Auto':'थीम: अपने आप','Theme: Dark':'थीम: डार्क','Theme: Light':'थीम: लाइट',
     /* footer */
     'Privacy policy':'प्राइवेसी पॉलिसी','Fitness Tracker · Estimates only, not medical advice. ·':'फ़िटनेस ट्रैकर · सिर्फ़ अनुमान, डॉक्टरी सलाह नहीं। ·'
-  }; hiDict.d = D; return D; }
+  }; if(typeof HIX==='object') for(var hk in HIX){ if(D[hk]===undefined) D[hk] = HIX[hk]; } hiDict.d = D; return D; }
   /* text with numbers inside */
   function hiRx(){ return hiRx.r || (hiRx.r = [
     [/^(\d+)-day streak$/,'$1 दिन की स्ट्रीक'],[/^Exercise (\d+) of (\d+)$/i,'एक्सरसाइज़ $1 / $2'],[/^of (\d+)$/,'/ $1'],[/^Set$/,'सेट'],[/^Set (\d+) of (\d+)$/,'सेट $1 / $2'],
@@ -122,13 +122,14 @@
     [/^Question (\d+) of (\d+)$/,'सवाल $1 / $2'],[/^About (\d+) weeks?$/,'लगभग $1 हफ़्ते'],[/^About (\d+) months?$/,'लगभग $1 महीने'],
     [/^Lose ([\d.]+) kg \(([\d.]+) to ([\d.]+) kg\)$/,'$1 kg घटाना ($2 से $3 kg)'],[/^Gain ([\d.]+) kg \(([\d.]+) to ([\d.]+) kg\)$/,'$1 kg बढ़ाना ($2 से $3 kg)'],[/^Stay at ([\d.]+) kg$/,'$1 kg पर बने रहना'],
     [/^Premium active · until (.+)$/,'प्रीमियम चालू · $1 तक'],[/^(.+) · (.+) · valid till (.+)$/,'$1 · $2 · $3 तक मान्य'],[/^Active · (.+) left$/,'चालू · $1 बाकी'],[/^on a vegan diet\.$/,'वीगन डाइट पर।'],[/^on a vegetarian diet\.$/,'शाकाहारी डाइट पर।'],[/^on a non-vegetarian diet\.$/,'मांसाहारी डाइट पर।'],[/^Pay ₹([\d,]+)$/,'₹$1 चुकाएँ'],[/^(\d+) exercises\. Open any one for the pictures, calories burned and alternatives\.$/,'$1 एक्सरसाइज़। फ़ोटो, जली कैलोरी और विकल्प देखने के लिए किसी को भी खोलें।']
-  ]); }
+  ].concat(typeof HIXR==='object' ? HIXR : [])); }
   function hiText(t){
     var D = hiDict(), k = t.replace(/\s+/g,' ').trim(); if(!k) return null;
     if(D[k]!==undefined) return t.replace(k,D[k]);
     var R = hiRx();
     for(var i=0;i<R.length;i++){ if(R[i][0].test(k)) return t.replace(k,k.replace(R[i][0],R[i][1])); }
     var m = k.match(/^Edit (.+)$/); if(m && D[m[1]]) return t.replace(k,D[m[1]]+' बदलें');
+    m = k.match(/^(.+) \((\d+)\)$/); if(m && D[m[1]]) return t.replace(k,D[m[1]]+' ('+m[2]+')');
     return null;
   }
   function hiNode(root){
