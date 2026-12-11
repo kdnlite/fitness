@@ -5827,6 +5827,30 @@ body.gymmode .gtop .ghfx .sw{width:45%}
 .sadmx{background:#E9C05A;color:#111;border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.92rem}
 .sadmov iframe{flex:1;width:100%;border:0;background:#0A0D14}
 body.sadmon{overflow:hidden}
+.adsteps{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:4px 0 6px;scrollbar-width:none}
+.adsteps::-webkit-scrollbar{display:none}
+.adst{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;border:1px solid rgba(233,192,90,.28);background:rgba(255,255,255,.04);color:inherit;font:600 .8rem var(--font-body);white-space:nowrap;cursor:pointer}
+.adst b{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(233,192,90,.15);color:#E9C05A;font-size:.75rem}
+.adst.on{border-color:#E9C05A;background:rgba(233,192,90,.14)}.adst.on b{background:#E9C05A;color:#111}
+.adst.done b{background:#2f9e6a;color:#fff}
+.adc h4{margin:2px 0 8px}.adk{color:#E9C05A;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.68rem}
+.adol{margin:6px 0 12px;padding-left:20px;line-height:1.55}.adol li{margin:4px 0}
+.adh{margin:14px 0 6px;font-size:.88rem}.adh small{font-weight:500;opacity:.7}
+.adrow{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.adrow span{flex:1;min-width:0;font-size:.9rem;line-height:1.35;word-break:break-word}.adrow i{display:block;font-style:normal;font-size:.68rem;opacity:.55;margin-top:2px}
+.adcp{flex:0 0 auto;border:0;border-radius:9px;padding:7px 12px;background:#E9C05A;color:#111;font:800 .76rem var(--font-body);cursor:pointer}
+.adkw{font-size:.86rem;line-height:1.5;opacity:.85;margin:0 0 4px}
+.adchips{display:flex;flex-wrap:wrap;gap:8px}.adchips button{border:1px solid rgba(233,192,90,.35);background:transparent;color:inherit;border-radius:999px;padding:9px 16px;font:700 .88rem var(--font-body);cursor:pointer}
+.adchips button.on{background:#E9C05A;color:#111;border-color:#E9C05A}
+.adsum{display:flex;flex-direction:column;gap:4px;margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:rgba(233,192,90,.1);border:1px solid rgba(233,192,90,.3)}
+.adsum b{color:#E9C05A;font-size:1.05rem}.adsum span{font-size:.84rem;opacity:.85;line-height:1.45}
+.adc .gbtn.wide{margin-top:10px}
+.adnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}.adnav .gbtn{min-width:110px}
+.adc .adrow{padding:8px 8px 8px 12px;margin:6px 0;min-height:0;height:auto;background:#F8F4EA;border:1px solid #ECE2CC;border-radius:12px}
+.adc .adrow>span{display:block;padding:0;margin:0;min-height:0;color:#1d1a14}
+.adc .adrow>span i{color:#8a7f69;opacity:1}
+.adc .adcp{padding:7px 12px;min-height:0;height:auto;line-height:1.2}
+html.dk .adc .adrow{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}html.dk .adc .adrow>span{color:inherit}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -11810,7 +11834,7 @@ body.sadmon{overflow:hidden}
     h += '<div class="gdw-h">'+(g.logo?'<img class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name)+'</b><small>Gym manager</small></div><button type="button" class="giconb sm" data-g="drawer" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
     h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+it('join',g.code?'Gym code and join requests':'Get your gym code','M4 7h16v10H4zM8 11h2M12 11h4',(g.code&&G.joinN)||'')+'</div>';
     h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('cctv')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
-    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('site')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
+    h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('site')+mi('gads')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
     h += '<div class="gdw-s"><h5>Training</h5>'+it('tlex','Exercises','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('tldi','Diets','M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9')+it('tlyo','Yoga','M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 10l8 2 8-2M12 12v4l-4 6M12 16l4 6')+it('tlma','MMA and martial arts','M7 11V6a2 2 0 0 1 4 0v4M11 9V5a2 2 0 0 1 4 0v6M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-3a2 2 0 0 1 3-1.7')+'</div>';
     h += '<div class="gdw-s"><h5>Setup</h5>'+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
     return h+'</aside></div>';
@@ -13718,6 +13742,7 @@ body.sadmon{overflow:hidden}
     return [
       ['cctv','CCTV cameras',(gCams(G.gym).length?gCams(G.gym).length+' camera'+(gCams(G.gym).length>1?'s':'')+' · watch live':'Add your camera links to watch them here'),'M3 7l12-3 2 6-12 3zM9 12l1 4H6v4M17 7l4-1v5l-4 1'],
       ['site','Gym website',(G.gym.site?'kdnfitness.com/'+G.gym.site:'Your own page with plans, photos and a trial form'),'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18'],
+      ['gads','Google Ads','Run your own ad on Google, step by step','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5M8 11h6M11 8v6'],
       ['join','Gym code and join requests',(G.gym.code?G.gym.code+(G.joinN?' · '+G.joinN+' waiting':''):'Let members and trainers join with a code'),'M4 7h16v10H4zM8 11h2M12 11h4M8 14h8'],
       ['tlex','Exercises','Every exercise with female and male photos, assign to members','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12'],
       ['tldi','Diets','Every dish, build a member’s diet','M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9'],
@@ -13735,7 +13760,7 @@ body.sadmon{overflow:hidden}
       ['kiosk','Self check-in kiosk','Members check in on a tablet','M7 3h10v18H7zM11 18h2']
     ];
   }
-  var ZGRP = [['Training',['tlex','tldi','tlyo','tlma']],['Front desk',['cctv','att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['site','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
+  var ZGRP = [['Training',['tlex','tldi','tlyo','tlma']],['Front desk',['cctv','att','kiosk','pass','cls','pt','store','lock']],['Members and growth',['site','gads','join','rep','ren','leads','bc','eng','plans','studio']],['Team and money',['rem','satt']],['Gym setup',['equip','settings','backup']]];
   function zMoreHtml(items){
     var by = {}, used = {}; items.forEach(function(x){ by[x[0]] = x; });
     var btn = function(x){ used[x[0]] = 1; return '<button type="button" class="gmk2" data-g="tab" data-t="'+x[0]+'"><span class="gmk"><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span><i>›</i></button>'; };
@@ -14139,7 +14164,7 @@ body.sadmon{overflow:hidden}
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,gads:zAdsHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';
@@ -14229,6 +14254,7 @@ body.sadmon{overflow:hidden}
     if(jAct(a,b,id)) return true;
     if(tlAct(a,b,id,v)) return true;
     if(sAct(a,b)) return true;
+    if(adAct(a,b)) return true;
     if(a.indexOf('x-z')!==0) return false;
     var today = gK(gToday()), k, c, p;
     if(a==='x-zday'){ gS.x.zd = v; gRender(); return true; }
@@ -14727,6 +14753,104 @@ body.sadmon{overflow:hidden}
     h += '<div class="zgrp"><h4>Account</h4><div class="gplanc"><div><b>'+esc(tn)+'</b><small>'+G.members.length.toLocaleString('en-IN')+(mx<100000?' of '+mx.toLocaleString('en-IN'):'')+' members</small></div></div>'+row('data-g="logout"','M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3','Log out','Your gym data stays safe on this device')+'</div>';
     return h;
   }
+  /* ---------- Google Ads helper: the owner runs their own Google ad, step by step ---------- */
+  var ADSTEPS = ['Google Maps listing','Your ad text','Area and budget','Where people land','Create the ad on Google','After it goes live'];
+  function adSt(){ var g = G.gym; if(!g.ads) g.ads = {step:0, km:3, bud:300, offer:'', area:''}; return g.ads; }
+  function adArea(){
+    var a = adSt(); if(a.area) return a.area;
+    var parts = String(G.gym.address||'').split(/[,\n]/).map(function(x){ return x.trim(); }).filter(function(x){ return x && !/^\d+$/.test(x) && !/building|house|flat|floor|plot|shop|no\.|near/i.test(x); });
+    return parts.length ? parts[Math.max(0,parts.length-2)] : '';
+  }
+  function adCheapest(){
+    var best = null;
+    gPlansList().forEach(function(p){ if(p.price>0 && p.months>0){ var pm = Math.round(p.price/p.months); if(best===null || pm<best) best = pm; } });
+    return best;
+  }
+  function adCut(s,n){ s = String(s).replace(/\s+/g,' ').trim(); if(s.length<=n) return s; s = s.slice(0,n); var i = s.lastIndexOf(' '); return (i>n*0.6 ? s.slice(0,i) : s).replace(/[,·\-–]+$/,'').trim(); }
+  function adText(){
+    var g = G.gym, a = adSt(), nm = g.name||'Our gym', ar = adArea(), off = (a.offer||'').trim(), pm = adCheapest();
+    var H = [], D = [], K = [];
+    var push = function(L,s,n){ s = adCut(s,n); if(s && L.indexOf(s)<0) L.push(s); };
+    push(H,nm,30);
+    if(ar) push(H,'Gym in '+ar,30);
+    push(H,off || 'Free Trial Session',30);
+    if(pm) push(H,'Plans from ₹'+pm.toLocaleString('en-IN')+'/month',30);
+    push(H,'Expert Trainers, Modern Gym',30);
+    push(H,'Join Today, Start Tomorrow',30);
+    if(g.tag) push(H,g.tag,30);
+    push(H,'Weight Loss and Muscle Gain',30);
+    push(D,nm+(ar?' in '+ar:'')+'. Modern equipment, certified trainers and diet guidance. '+(off||'Book a free trial today.'),90);
+    push(D,(pm?'Membership plans from ₹'+pm.toLocaleString('en-IN')+' a month. ':'')+'Weight loss, muscle gain and fitness for men and women.',90);
+    push(D,'Call or WhatsApp us now'+(ar?' and visit our gym in '+ar:'')+'. Friendly staff, clean space, flexible timings.',90);
+    var base = ['gym','gym near me','fitness centre','gym membership','weight loss gym','unisex gym','personal trainer','gym fees'];
+    base.forEach(function(k){ K.push(k); if(ar && /gym|fitness|trainer/.test(k) && k!=='gym near me') K.push(k+' in '+ar.toLowerCase()); });
+    if(ar) K.push('gym near '+ar.toLowerCase());
+    return {h:H.slice(0,8), d:D, k:K.slice(0,14)};
+  }
+  function adLink(){
+    if(G.gym.site) return 'https://kdnfitness.com/'+G.gym.site;
+    var p = String(G.gym.phone||'').replace(/\D/g,''); if(p.length===10) p = '91'+p;
+    return p ? 'https://wa.me/'+p : '';
+  }
+  function adCopyRow(t,lim){ return '<div class="adrow"><span>'+esc(t)+(lim?'<i>'+t.length+'/'+lim+'</i>':'')+'</span><button type="button" class="adcp" data-g="x-adcopy" data-v="'+esc(t)+'" aria-label="Copy">Copy</button></div>'; }
+  function zAdsHtml(){
+    var a = adSt(), g = G.gym, s = Math.max(0,Math.min(ADSTEPS.length-1,a.step|0));
+    var h = '<div class="ghead2"><h3>Google Ads</h3><p>Show your gym on Google when people nearby search for a gym. Follow the steps: KDN writes the ad for you, and you run it from your own Google account.</p></div>';
+    h += '<div class="adsteps">'+ADSTEPS.map(function(t,i){ return '<button type="button" class="adst'+(i===s?' on':'')+(i<s?' done':'')+'" data-g="x-adstep" data-v="'+i+'"><b>'+(i<s?'✓':(i+1))+'</b><span>'+t+'</span></button>'; }).join('')+'</div>';
+    h += '<div class="gcard dark adc"><small class="adk">Step '+(s+1)+' of '+ADSTEPS.length+'</small><h4>'+ADSTEPS[s]+'</h4>';
+    var addr = [g.name, g.address, g.phone].filter(Boolean).join('\n');
+    if(s===0){
+      h += '<p class="ghint">Do this first, it is free. A Google Business Profile puts your gym on Google Maps and in “gym near me” searches, with your photos, timings and reviews. Your ads also work better with it.</p>';
+      h += '<ol class="adol"><li>Tap <b>Open Google Business</b> and sign in with your Google account.</li><li>Business name: <b>'+esc(g.name||'')+'</b>. Category: <b>Gym</b>.</li><li>Add your address, phone and website (copy them below).</li><li>Google sends a verification code (by call, SMS, video or post). Enter it to go live.</li><li>Add 10 or more photos and ask happy members for reviews.</li></ol>';
+      h += (g.name?adCopyRow(g.name):'')+(g.address?adCopyRow(String(g.address).replace(/\s*\n\s*/g,', ')):'')+(g.phone?adCopyRow(String(g.phone)):'')+(adLink()?adCopyRow(adLink()):'');
+      h += '<a class="gbtn gold wide" href="https://business.google.com/create" target="_blank" rel="noopener">Open Google Business</a>';
+      h += '<button type="button" class="gbtn ghost wide" data-g="x-adstep" data-v="1">I already have it, next</button>';
+    } else if(s===1){
+      var t = adText();
+      h += '<label class="gl" for="ad-area">Your area <small>(people search with it)</small></label><input class="gin" id="ad-area" maxlength="30" placeholder="Ashok Vihar" value="'+esc(adArea())+'">';
+      h += '<label class="gl" for="ad-off">Your offer <small>(optional)</small></label><input class="gin" id="ad-off" maxlength="30" placeholder="Free 3-day trial" value="'+esc(a.offer||'')+'">';
+      h += '<button type="button" class="gbtn ghost wide" data-g="x-adtext">Update ad text</button>';
+      h += '<h5 class="adh">Headlines <small>(up to 30 letters each)</small></h5>'+t.h.map(function(x){ return adCopyRow(x,30); }).join('');
+      h += '<h5 class="adh">Descriptions <small>(up to 90 letters each)</small></h5>'+t.d.map(function(x){ return adCopyRow(x,90); }).join('');
+      h += '<h5 class="adh">Keywords</h5><p class="adkw">'+t.k.map(esc).join(', ')+'</p>'+adCopyRow(t.k.join(', '));
+      h += '<button type="button" class="gbtn gold wide" data-g="x-adall">Copy everything</button>';
+    } else if(s===2){
+      h += '<p class="ghint">Most members come from within a few kilometres. Start small, see what works for a week, then increase.</p>';
+      h += '<h5 class="adh">Show my ad within</h5><div class="adchips">'+[2,3,5,8].map(function(k){ return '<button type="button" class="'+(a.km===k?'on':'')+'" data-g="x-adkm" data-v="'+k+'">'+k+' km</button>'; }).join('')+'</div>';
+      h += '<h5 class="adh">Spend per day</h5><div class="adchips">'+[150,300,500,1000].map(function(k){ return '<button type="button" class="'+(a.bud===k?'on':'')+'" data-g="x-adbud" data-v="'+k+'">₹'+k.toLocaleString('en-IN')+'</button>'; }).join('')+'</div>';
+      h += '<div class="adsum"><b>About ₹'+(a.bud*30).toLocaleString('en-IN')+' a month</b><span>'+a.km+' km around '+esc(adArea()||'your gym')+'. Google never charges more than your daily limit on average, and you can pause any time.</span></div>';
+      h += '<p class="ghint">Tip: run the ad from 6 am to 10 pm only, and pick “Calls” or “Website visits” as the goal. You will set both on Google in step 5.</p>';
+    } else if(s===3){
+      var L = adLink();
+      h += '<p class="ghint">When someone taps your ad, this is where they go. Your KDN gym website is best: it shows your plans and photos and sends free trial requests straight to this app.</p>';
+      if(L) h += adCopyRow(L);
+      if(!g.site) h += '<button type="button" class="gbtn gold wide" data-g="tab" data-t="site">Make my gym website</button><p class="ghint">No website yet? The ad can also open WhatsApp chat with you (link above), or just show your phone number as a call button.</p>';
+      else h += '<a class="gbtn ghost wide" href="'+esc(L)+'" target="_blank" rel="noopener">Check my page</a>';
+    } else if(s===4){
+      h += '<ol class="adol"><li>Tap <b>Open Google Ads</b> and sign in with the same Google account. Choose <b>Smart campaign</b> or the simple setup if Google asks (not Expert mode).</li><li>Goal: <b>Get more calls</b> or <b>Get more website visits</b>.</li><li>Business: pick your Google Business Profile from step 1.</li><li>Website: paste the link from step 4.</li><li>Ad: paste the headlines and descriptions from step 2.</li><li>Keywords or “search themes”: paste the keywords from step 2.</li><li>Location: your gym address, radius <b>'+a.km+' km</b>.</li><li>Budget: <b>₹'+a.bud.toLocaleString('en-IN')+' a day</b>.</li><li>Add your payment method and publish. Google reviews new ads, usually within a day.</li></ol>';
+      h += '<button type="button" class="gbtn ghost wide" data-g="x-adall">Copy my ad text again</button>';
+      h += '<a class="gbtn gold wide" href="https://ads.google.com/home/" target="_blank" rel="noopener">Open Google Ads</a>';
+      h += '<p class="ghint">You pay Google directly. KDN never sees your Google account or card.</p>';
+    } else {
+      h += '<ol class="adol"><li>Answer every call and WhatsApp quickly. New enquiries from your website show up in <b>Enquiries</b>.</li><li>After 7 days, open Google Ads and look at clicks and calls. Keep the headlines that get clicks and remove the rest.</li><li>If calls are few, try a stronger offer (free trial, joining fee waived) or a bigger area.</li><li>Ask every new member: “How did you find us?” and note it.</li></ol>';
+      h += '<button type="button" class="gbtn gold wide" data-g="tab" data-t="leads">Open Enquiries</button>';
+    }
+    h += '<div class="adnav">'+(s>0?'<button type="button" class="gbtn ghost" data-g="x-adstep" data-v="'+(s-1)+'">Back</button>':'<span></span>')+(s<ADSTEPS.length-1?'<button type="button" class="gbtn gold" data-g="x-adstep" data-v="'+(s+1)+'">Next</button>':'<button type="button" class="gbtn gold" data-g="x-adstep" data-v="0">Start again</button>')+'</div></div>';
+    return h;
+  }
+  function adAct(a,b){
+    if(a.indexOf('x-ad')!==0) return false;
+    var st = adSt(), v = b && b.getAttribute('data-v');
+    var keep = function(){ var e1 = document.getElementById('ad-area'), e2 = document.getElementById('ad-off'); if(e1) st.area = e1.value.trim().slice(0,30); if(e2) st.offer = e2.value.trim().slice(0,30); };
+    if(a==='x-adstep'){ keep(); st.step = +v||0; gSave(); gRender(); try{ window.scrollTo(0,0); }catch(e){} return true; }
+    if(a==='x-adtext'){ keep(); gSave(); gRender(); toast('Ad text updated.'); return true; }
+    if(a==='x-adkm'){ st.km = +v; gSave(); gRender(); return true; }
+    if(a==='x-adbud'){ st.bud = +v; gSave(); gRender(); return true; }
+    if(a==='x-adcopy'){ adCopy(v||''); return true; }
+    if(a==='x-adall'){ keep(); var t = adText(); adCopy('HEADLINES\n'+t.h.join('\n')+'\n\nDESCRIPTIONS\n'+t.d.join('\n')+'\n\nKEYWORDS\n'+t.k.join(', ')+(adLink()?'\n\nLINK\n'+adLink():'')); return true; }
+    return false;
+  }
+  function adCopy(t){ var done = function(){ toast('Copied.'); }; if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,function(){ kCopyOld(t,done); }); } else kCopyOld(t,done); }
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */
   var HERO_BG = (function(){
     var s = '<defs><linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FF"/><stop offset="1" stop-color="#DCE7FB"/></linearGradient></defs>';
