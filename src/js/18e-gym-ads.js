@@ -112,12 +112,13 @@
   }
   function gaReport(){ gaPost({a:'report'}).then(function(r){ GA.rep = r; if(gS.tab==='gads') gRender(); }).catch(function(){}); }
   function adForm(){
-    var a = adSt(); if(!a.f){ var t = adText(); a.f = {h:t.h.slice(0,10), d:t.d.slice(0,4), k:t.k.join(', '), url:adLink(), pin:(String(G.gym.address||'').match(/\b\d{6}\b/)||[''])[0], city:'', street:String(G.gym.address||'').split(/\n/)[0].slice(0,120), km:a.km||3, bud:a.bud||300, days:7}; }
+    var a = adSt(); if(!a.f){ var t = adText(); var ad0 = String(G.gym.address||''), pin0 = (ad0.match(/\b\d{6}\b/)||[''])[0], segs = ad0.replace(/\b\d{6}\b/g,'').split(/[,\n]/).map(function(x){ return x.trim(); }).filter(function(x){ return x && /[a-z]/i.test(x); });
+      a.f = {h:t.h.slice(0,10), d:t.d.slice(0,4), k:t.k.join(', '), url:adLink(), pin:pin0, city:(segs.length>1?segs[segs.length-1]:''), street:ad0.split(/\n/)[0].slice(0,120), km:a.km||3, bud:a.bud||300, days:7}; }
     return a.f;
   }
   function adReadForm(){
     var f = adForm(), v = function(id){ var e = document.getElementById(id); return e ? e.value : null; };
-    if(!document.getElementById('gf-h0')) return f;
+    if(!document.getElementById('gf-h0')){ var p0 = v('gf-pin'), c0 = v('gf-city'); if(p0!==null) f.pin = p0.replace(/\D/g,''); if(c0!==null) f.city = c0.trim(); gSave(); return f; }
     var H = [], D = []; for(var i=0;i<10;i++){ var x = v('gf-h'+i); if(x!==null) H.push(x.trim()); } for(var j=0;j<4;j++){ var y = v('gf-d'+j); if(y!==null) D.push(y.trim()); }
     f.h = H; f.d = D; f.k = v('gf-k')||''; f.url = (v('gf-url')||'').trim(); f.pin = (v('gf-pin')||'').replace(/\D/g,''); f.city = (v('gf-city')||'').trim(); f.street = (v('gf-st')||'').trim();
     gSave(); return f;
@@ -127,8 +128,25 @@
     var H = f.h.filter(Boolean), host = String(f.url||'kdnfitness.com').replace(/^https?:\/\//,'').split('/')[0];
     return '<div class="gaprev"><small>Preview on Google</small><div class="gaprev-c"><div class="gaprev-u"><span class="gaprev-ic">'+esc((G.gym.name||'G').charAt(0))+'</span><div><b>Sponsored</b><i>'+esc(host)+'</i></div></div><h5>'+esc(H.slice(0,3).join(' | ')||'Your headline')+'</h5><p>'+esc((f.d.filter(Boolean)[0])||'Your description')+'</p>'+(G.gym.phone?'<span class="gaprev-call">Call '+esc(String(G.gym.phone))+'</span>':'')+'</div></div>';
   }
+  function gaSimpleHtml(){
+    var f = adForm(), st = GA.st, h = '';
+    var near = (f.city||adArea()||'your gym');
+    h += '<div class="gcard dark adc gasimple"><small class="adk">Your ad is ready</small><h4>This is how people will see it on Google</h4>'+gaPreview(f);
+    h += '<button type="button" class="glink gaedit" data-g="x-gaedit">Change the ad text</button>';
+    h += '<h5 class="adh">How much a day?</h5><div class="gabud">'+[[150,'Small'],[300,'Recommended'],[500,'More members']].map(function(k){ return '<button type="button" class="'+(f.bud===k[0]?'on':'')+'" data-g="x-gaf" data-f="bud" data-v="'+k[0]+'"><b>₹'+k[0]+'</b><small>'+k[1]+'</small></button>'; }).join('')+'</div>';
+    h += '<div class="adchips gadays">'+[[7,'7 days'],[15,'15 days'],[30,'30 days']].map(function(k){ return '<button type="button" class="'+(f.days===k[0]?'on':'')+'" data-g="x-gaf" data-f="days" data-v="'+k[0]+'">'+k[1]+'</button>'; }).join('')+'</div>';
+    h += '<p class="ghint">Shown to people searching within '+f.km+' km of '+esc(near)+', 6 am to 10 pm. Total up to ₹'+(f.bud*f.days).toLocaleString('en-IN')+', paid by you directly to Google. Stop any time.</p>';
+    if(!f.pin || !f.city){
+      h += '<div class="gtwo"><div><label class="gl" for="gf-pin">Gym pincode</label><input class="gin" id="gf-pin" inputmode="numeric" maxlength="6" placeholder="110052" value="'+esc(f.pin)+'"></div><div><label class="gl" for="gf-city">City</label><input class="gin" id="gf-city" maxlength="60" placeholder="Delhi" value="'+esc(f.city)+'"></div></div>';
+    }
+    if(GA.bill) h += '<div class="gapay"><b>One last step: add payment on Google</b><span>Google needs your card or UPI once. It opens Google’s own page; KDN never sees it.</span><a class="gbtn gold wide" href="https://ads.google.com/aw/billing/summary?__e='+esc(st.cid||'')+'" target="_blank" rel="noopener">Add payment on Google</a></div>';
+    else if(GA.err) h += '<p class="gaerr">'+esc(GA.err)+'</p>';
+    h += '<button type="button" class="gbtn gold wide gago" data-g="x-garun"'+(GA.busy?' disabled':'')+'>'+(GA.busy?'Starting your ad…':(GA.bill?'I added payment, run my ad':'Run my ad on Google'))+'</button></div>';
+    return h;
+  }
   function gaFormHtml(){
     var f = adForm(), h = '';
+    h += '<button type="button" class="glink gaedit" data-g="x-gaedit">← Back to the simple view</button>';
     h += '<div class="gcard dark adc"><small class="adk">Step 1 · Your ad</small><h4>What people will see</h4><p class="ghint">KDN AI has filled this in from your gym details. Change anything you like.</p>';
     h += '<h5 class="adh">Headlines <small>(3 to 10, up to 30 letters)</small></h5>';
     for(var i=0;i<10;i++) h += '<input class="gin gfin" id="gf-h'+i+'" maxlength="30" placeholder="Headline '+(i+1)+'" value="'+esc(f.h[i]||'')+'">';
@@ -177,21 +195,34 @@
     var st = GA.st;
     if(!st) return '<div class="gcard dark adc"><p class="ghint">Checking your Google Ads…</p></div>';
     if(!st.ok) return '<div class="gcard dark adc"><p class="gaerr">'+esc(st.error||'Something went wrong.')+'</p><button type="button" class="gbtn ghost wide" data-g="x-gare">Try again</button></div>';
-    if(!st.ready) return '<div class="gcard dark adc"><span class="gabadge wait">Coming soon</span><h4>Run ads straight from KDN</h4><p class="ghint">Very soon you will sign in with Google once, and KDN AI will create, run and report your ad right here, with you paying Google directly. KDN is finishing Google’s approval. Until then, the step-by-step guide gets your ad live in about 15 minutes.</p><button type="button" class="gbtn gold wide" data-g="x-gamode" data-v="guide">Open the step-by-step guide</button></div>';
-    if(!st.linked) return '<div class="gcard dark adc"><small class="adk">One time only</small><h4>Connect your Google account</h4><p class="ghint">Sign in with the Google account that has (or will have) your Google Ads. KDN can then create and manage your gym’s ad. You pay Google directly; KDN never sees your card.</p>'+(GA.poll?'<p class="ghint"><b>Waiting for Google sign-in…</b> Finish it in the window that opened, then come back here.</p>':'')+'<button type="button" class="gbtn gold wide gagoogle" data-g="x-galink"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>Sign in with Google</button><a class="gbtn ghost wide" href="https://ads.google.com/home/" target="_blank" rel="noopener">No Google Ads account? Create one free</a></div>';
-    var h = '<div class="galink"><span>Connected: <b>'+esc(st.email||'Google account')+'</b>'+(st.cname?' · '+esc(st.cname):'')+'</span><button type="button" class="glink" data-g="x-gaunlink">Disconnect</button></div>';
+    if(!st.ready) return '<div class="gcard dark adc"><span class="gabadge wait">Coming soon</span><h4>Run ads straight from KDN</h4><p class="ghint">KDN is finishing Google’s approval. Until then, the step-by-step guide gets your ad live in about 15 minutes.</p><button type="button" class="gbtn gold wide" data-g="x-gamode" data-v="guide">Open the step-by-step guide</button></div>';
+    var G_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>';
+    var steps = function(n){ return '<div class="gaflow">'+['Connect Google','Pick budget','Ad is live'].map(function(t,i){ return '<span class="'+(i<n?'done':i===n?'on':'')+'"><b>'+(i<n?'✓':i+1)+'</b>'+t+'</span>'; }).join('<i></i>')+'</div>'; };
+    if(!st.linked) return steps(0)+'<div class="gcard dark adc gahero"><h4>Get new members from Google</h4><p class="ghint">When people nearby search “gym near me”, your gym shows up at the top. KDN AI writes the ad; you only pick a budget. You pay Google directly, no commission.</p>'+(GA.poll?'<p class="gawait">Finish the Google sign-in in the window that opened. This screen moves on by itself.</p>':'')+'<button type="button" class="gbtn wide gagoogle" data-g="x-galink">'+G_ICON+'Start with Google</button></div>';
+    var h = '';
     if(!st.cid){
-      if(!(st.ids||[]).length) return h+'<div class="gcard dark adc"><h4>No Google Ads account found</h4><p class="ghint">This Google account has no Google Ads account yet. Create one free (skip making a campaign there), then tap Check again.</p><a class="gbtn gold wide" href="https://ads.google.com/home/" target="_blank" rel="noopener">Create Google Ads account</a><button type="button" class="gbtn ghost wide" data-g="x-gare">Check again</button></div>';
-      return h+'<div class="gcard dark adc"><h4>Which Google Ads account?</h4>'+st.ids.map(function(id){ return '<button type="button" class="gbtn ghost wide" data-g="x-gacid" data-v="'+esc(id)+'">'+esc(id.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'))+'</button>'; }).join('')+'</div>';
+      if(!(st.ids||[]).length){
+        if(!GA.poll2) gaWaitAccount();
+        return steps(0)+'<div class="gcard dark adc"><h4>Make your free Google Ads account</h4><p class="ghint">Your Google login '+esc(st.email||'')+' has no Google Ads account yet. Tap below, follow Google’s steps (about 2 minutes), and skip any campaign it suggests. This screen moves on by itself when the account is ready.</p><a class="gbtn gold wide" href="https://ads.google.com/aw/signup/aboutyourbusiness" target="_blank" rel="noopener">Make my free account</a><button type="button" class="glink gaedit" data-g="x-gaunlink">Use a different Google login</button></div>';
+      }
+      return steps(1)+'<div class="gcard dark adc"><h4>Which Google Ads account?</h4>'+st.ids.map(function(id){ return '<button type="button" class="gbtn ghost wide" data-g="x-gacid" data-v="'+esc(id)+'">'+esc(id.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'))+'</button>'; }).join('')+'</div>';
     }
-    if(st.camp && !GA.fresh) return h+gaReportHtml();
-    return h+gaFormHtml();
+    if(st.camp && !GA.fresh) return steps(3)+gaReportHtml()+'<div class="galink"><span>Google: <b>'+esc(st.email||'')+'</b></span><button type="button" class="glink" data-g="x-gaunlink">Disconnect</button></div>';
+    return steps(1)+(GA.edit ? gaFormHtml() : gaSimpleHtml())+'<div class="galink"><span>Google: <b>'+esc(st.email||'')+'</b></span><button type="button" class="glink" data-g="x-gaunlink">Disconnect</button></div>';
+  }
+  function gaWaitAccount(){
+    clearInterval(GA.poll2); var n = 0;
+    GA.poll2 = setInterval(function(){
+      n++; if(gS.tab!=='gads' || n>90){ clearInterval(GA.poll2); GA.poll2 = 0; return; }
+      gaPost({a:'status', fresh:1}).then(function(s){ if(s.ok && (s.ids||[]).length){ clearInterval(GA.poll2); GA.poll2 = 0; GA.st = s; gRender(); toast('Google Ads account found.'); } }).catch(function(){});
+    },6000);
   }
   function zAdsHtml(){
     var a = adSt(), mode = a.mode || 'app';
-    var h = '<div class="ghead2"><h3>Google Ads</h3><p>Show your gym on Google when people nearby search for a gym. KDN AI writes the ad; you pay Google directly, no commission.</p></div>';
-    h += '<div class="gaseg"><button type="button" class="'+(mode==='app'?'on':'')+'" data-g="x-gamode" data-v="app">Run from app</button><button type="button" class="'+(mode==='guide'?'on':'')+'" data-g="x-gamode" data-v="guide">Step-by-step guide</button></div>';
-    return h + (mode==='guide' ? adGuideHtml() : gaAppHtml());
+    var h = '<div class="ghead2"><h3>Google Ads</h3><p>'+(mode==='guide'?'Do it yourself on Google, step by step.':'Show your gym at the top of Google when people nearby search for a gym.')+'</p></div>';
+    h += mode==='guide' ? adGuideHtml() : gaAppHtml();
+    h += '<p class="gaalt"><button type="button" class="glink" data-g="x-gamode" data-v="'+(mode==='guide'?'app':'guide')+'">'+(mode==='guide'?'Back to: run the ad from KDN':'Prefer doing it yourself on Google? Open the guide')+'</button></p>';
+    return h;
   }
   function gaAct(a,b){
     if(a.indexOf('x-ga')!==0) return false;
@@ -218,11 +249,12 @@
     if(a==='x-garun'){
       var F = adReadForm(); GA.busy = true; GA.err = ''; gRender();
       var ad = {name:G.gym.name||'', h:F.h, d:F.d, k:String(F.k||'').split(/[,\n]/).map(function(x){ return x.trim(); }).filter(Boolean), url:F.url, km:F.km, bud:F.bud, days:F.days, pin:F.pin, city:F.city, street:F.street, phone:G.gym.phone||'', imgs:(GA.imgs||[]).map(function(im){ return {d:im.d}; })};
-      gaPost({a:'run', ad:ad}).then(function(r){ if(r.ok){ GA.fresh = false; GA.st = null; GA.rep = null; if(r.warn && r.warn.length) setTimeout(function(){ toast(r.warn[0]); },1500); } done(r,'Your ad is created. Google will check it, usually within a day.'); if(r.ok) gaLoad(true); }).catch(fail);
+      gaPost({a:'run', ad:ad}).then(function(r){ GA.bill = !r.ok && /payment|billing/i.test(r.error||''); if(r.ok){ GA.bill = false; GA.edit = false; GA.fresh = false; GA.st = null; GA.rep = null; if(r.warn && r.warn.length) setTimeout(function(){ toast(r.warn[0]); },1500); } done(r,'Your ad is created. Google will check it, usually within a day.'); if(r.ok) gaLoad(true); if(GA.bill){ GA.err=''; gRender(); } }).catch(fail);
       return true;
     }
     if(a==='x-gapause' || a==='x-garesume'){ GA.busy = true; gRender(); gaPost({a:a==='x-gapause'?'pause':'resume'}).then(function(r){ done(r, a==='x-gapause'?'Ad paused.':'Ad is on again.'); if(r.ok) gaReport(); }).catch(fail); return true; }
     if(a==='x-gabud'){ GA.busy = true; gRender(); gaPost({a:'budget', bud:+v}).then(function(r){ done(r,'Budget changed.'); if(r.ok) gaReport(); }).catch(fail); return true; }
+    if(a==='x-gaedit'){ adReadForm(); GA.edit = !GA.edit; gRender(); return true; }
     if(a==='x-ganew'){ GA.fresh = true; adSt().f = null; GA.imgs = []; gRender(); return true; }
     return false;
   }

@@ -51,3 +51,21 @@ html.dk .gatiles div{background:rgba(255,255,255,.05);border-color:rgba(255,255,
 .gabars{display:flex;align-items:flex-end;gap:4px;height:110px;padding:6px 0 18px}
 .gabars span{position:relative;flex:1;height:100%;display:flex;align-items:flex-end}.gabars i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#F3D27A,#C9962B)}
 .gabars small{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-size:.6rem;opacity:.6}
+
+.gaflow{display:flex;align-items:center;gap:6px;margin:4px 0 12px;font:700 .74rem var(--font-body)}
+.gaflow span{display:flex;align-items:center;gap:6px;opacity:.55;white-space:nowrap}.gaflow span.on,.gaflow span.done{opacity:1}
+.gaflow b{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(233,192,90,.18);color:#B88A1E;font-size:.72rem}
+.gaflow span.on b{background:#E9C05A;color:#111}.gaflow span.done b{background:#2f9e6a;color:#fff}
+.gaflow i{flex:1;height:2px;min-width:10px;background:rgba(233,192,90,.35)}
+.gahero h4{font-size:1.2rem}
+.gawait{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(233,192,90,.14);font-size:.86rem;font-weight:700}
+.gabud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gabud button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;border:1.5px solid rgba(233,192,90,.35);background:transparent;color:inherit;cursor:pointer}
+.gabud button b{font:800 1.1rem var(--font-display)}.gabud button small{font-size:.68rem;opacity:.75}
+.gabud button.on{background:#E9C05A;border-color:#E9C05A;color:#111}
+.gadays{margin-top:10px}
+.gago{margin-top:14px;padding:16px!important;font-size:1.02rem!important}
+.gaedit{display:inline-block;margin:10px 0 2px;font-weight:700}
+.gapay{display:flex;flex-direction:column;gap:6px;margin:14px 0 0;padding:14px;border-radius:14px;background:rgba(233,192,90,.12);border:1px solid rgba(233,192,90,.4)}
+.gapay span{font-size:.84rem;opacity:.85;line-height:1.45}
+.gaalt{text-align:center;margin:14px 0 4px;font-size:.84rem}
