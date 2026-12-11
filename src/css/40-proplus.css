@@ -41,13 +41,6 @@ html.dk .prbox:not(.dk),html.dk .prdet:not(.dk){background:linear-gradient(160de
 /* meditation */
 .medsec{margin:4px 0 18px}
 .medsec h3{margin:0 0 4px;font:800 1.15rem var(--font-display)}
-.medgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
-.medc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px;text-align:left;font:inherit;cursor:pointer;border:1.5px solid #E7D7B0;border-radius:18px;background:linear-gradient(160deg,#FFFDF7,#F4ECDA);color:var(--fg)}
-.medc i{font-style:normal;font-size:1.5rem}
-.medc b{font:800 .95rem var(--font-display)}
-.medc small{font-size:.78rem;line-height:1.35;color:var(--muted)}
-.medc em{font-style:normal;margin-top:4px;padding:3px 10px;border-radius:99px;font:700 .75rem var(--font-body);background:#0B1220;color:#E9CF9C}
-html.dk .medc{background:#131C30;border-color:rgba(233,207,156,.2)}
 .medov{position:fixed;inset:0;z-index:2147481000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;color:#fff;background:radial-gradient(80% 60% at 50% 40%,#1b2a4a 0%,#0B1220 60%,#05080F 100%);animation:medIn .3s ease}
 .medov.out{opacity:0;transition:opacity .2s}
 @keyframes medIn{from{opacity:0}to{opacity:1}}
@@ -88,3 +81,38 @@ html.dk .pxwrap{background:linear-gradient(160deg,#1A2440,#121A2C);border-color:
 html.dk .pxcard:not(.dk){background:#131C30;border-color:rgba(233,207,156,.16)}
 .prhero>.hx-glow,.prhero>.hx-shine{position:absolute}
 #rvpx .pxwrap{margin-top:14px}
+
+/* meditation cards v2 */
+.medgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (min-width:720px){.medgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.medc{position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;font:inherit;cursor:pointer;border:0;border-radius:22px;background:#fff;color:#0B1220;box-shadow:0 10px 26px -14px rgba(11,18,32,.45),0 0 0 1px rgba(11,18,32,.06);transition:transform .2s ease,box-shadow .2s ease}
+.medc:active{transform:scale(.97)}
+html.dk .medc{background:#131C30;box-shadow:0 10px 26px -14px rgba(0,0,0,.8),0 0 0 1px rgba(233,207,156,.14)}
+.medart{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--mg)}
+.medart svg{position:absolute;inset:8% 10%;width:80%;height:84%;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+.medglow{position:absolute;left:50%;top:50%;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 68%);transform:translate(-50%,-50%) scale(.7);animation:medBr 8s ease-in-out infinite}
+@keyframes medBr{0%,100%{transform:translate(-50%,-50%) scale(.62);opacity:.55}50%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
+.medart:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 0,rgba(255,255,255,.18),transparent 60%),linear-gradient(0deg,rgba(0,0,0,.22),transparent 45%);pointer-events:none}
+.medmin{position:absolute;left:10px;bottom:9px;z-index:2;padding:3px 9px;border-radius:99px;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:800 .7rem var(--font-body);letter-spacing:.02em}
+.medtx{display:flex;flex-direction:column;gap:4px;padding:11px 13px 15px}
+.medtx b{font:800 .95rem/1.2 var(--font-display)}
+.medtx small{font-size:.76rem;line-height:1.38;color:#5B6475}
+html.dk .medc{color:#F3EBDD}html.dk .medtx small{color:#AEB6C6}
+.medgo{position:absolute;right:10px;top:calc(75% * 0 + 10px);z-index:2;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.medgo svg{width:15px;height:15px;fill:#0B1220;margin-left:2px}
+.mt-calm{--mg:linear-gradient(150deg,#3FBF9B,#1E7F72 55%,#0F4D4A)}
+.mt-box{--mg:linear-gradient(150deg,#6C7BFF,#3D49C9 55%,#222A7A)}
+.mt-sleep{--mg:linear-gradient(160deg,#2B3A78,#18204A 60%,#0B1030)}
+.mt-anulom{--mg:linear-gradient(150deg,#FFB257,#F0793A 55%,#B9461F)}
+.mt-bhramari{--mg:linear-gradient(150deg,#F7C948,#E3A21A 55%,#A86A06)}
+.mt-still{--mg:linear-gradient(160deg,#8B5CF6,#5B2FB8 55%,#2E1665)}
+.medbox{animation:medBox 16s linear infinite}
+@keyframes medBox{to{stroke-dashoffset:-144}}
+.medtw{animation:medTw 3s ease-in-out infinite}
+@keyframes medTw{0%,100%{opacity:.25}50%{opacity:1}}
+.medl{animation:medLR 4s ease-in-out infinite}.medr{animation:medLR 4s ease-in-out infinite -2s}
+@keyframes medLR{0%,100%{opacity:.25}50%{opacity:1}}
+.medw1,.medw2,.medw3{animation:medTw 1.8s ease-in-out infinite}.medw2{animation-delay:.25s}.medw3{animation-delay:.5s}
+.medfl{transform-origin:0 48px;animation:medFl 2.4s ease-in-out infinite}
+@keyframes medFl{0%,100%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.94,1.06) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.medglow,.medbox,.medtw,.medl,.medr,.medw1,.medw2,.medw3,.medfl{animation:none}}

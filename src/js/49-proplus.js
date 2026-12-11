@@ -47,8 +47,21 @@
   function medHtml(){
     var pro = fPro();
     var h = '<div class="medsec"><h3>Meditation and breathing</h3><p class="hint">Sit tall in a quiet place, close your eyes and follow the circle.</p><div class="medgrid">'
-      +MED.map(function(m){ return '<button type="button" class="medc" data-med="'+m.id+'"><i aria-hidden="true">'+m.i+'</i><b>'+esc(m.n)+'</b><small>'+esc(m.d)+'</small><em>'+m.min+' min</em></button>'; }).join('')+'</div></div>';
+      +MED.map(function(m){ return '<button type="button" class="medc mt-'+m.id+'" data-med="'+m.id+'"><span class="medart" aria-hidden="true">'+medArt(m.id)+'<span class="medmin">'+m.min+' min</span></span><span class="medtx"><b>'+esc(m.n)+'</b><small>'+esc(m.d)+'</small></span><span class="medgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>'; }).join('')+'</div></div>';
     return pro ? h : proLock(h);
+  }
+
+  /* thumbnail art for each session: soft gradient, a slow breathing glow and a small line drawing */
+  function medArt(id){
+    var A = {
+      calm:'<svg viewBox="0 0 120 90"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M60 70c-14-10-20-24-14-40 14 4 22 16 14 40z" fill="rgba(255,255,255,.22)"/><path d="M60 70c14-10 20-24 14-40-14 4-22 16-14 40z" fill="rgba(255,255,255,.12)"/><path d="M60 70V40"/><path d="M30 78h60" opacity=".6"/></g></svg>',
+      box:'<svg viewBox="0 0 120 90"><g fill="none" stroke="#fff" stroke-linecap="round"><rect x="42" y="27" width="36" height="36" rx="6" stroke-width="2.2" opacity=".55"/><rect class="medbox" x="42" y="27" width="36" height="36" rx="6" stroke-width="3.4" stroke-dasharray="36 108"/></g><g fill="#fff" font-size="7" font-weight="800" text-anchor="middle" font-family="sans-serif" opacity=".85"><text x="60" y="21">IN</text><text x="93" y="48">HOLD</text><text x="60" y="75">OUT</text><text x="27" y="48">HOLD</text></g></svg>',
+      sleep:'<svg viewBox="0 0 120 90"><path d="M70 18a28 28 0 1 0 22 42A24 24 0 0 1 70 18z" fill="#FFF3CF"/><g fill="#fff"><circle class="medtw" cx="26" cy="22" r="1.8"/><circle class="medtw" cx="40" cy="60" r="1.4" style="animation-delay:-1s"/><circle class="medtw" cx="100" cy="24" r="1.6" style="animation-delay:-2s"/><circle class="medtw" cx="22" cy="44" r="1.2" style="animation-delay:-.5s"/></g><g fill="#fff" font-weight="800" font-family="sans-serif" opacity=".8"><text x="92" y="52" font-size="9">z</text><text x="99" y="44" font-size="7">z</text></g></svg>',
+      anulom:'<svg viewBox="0 0 120 90"><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M60 18c-4 14-10 26-12 38 0 8 6 12 12 12s12-4 12-12c-2-12-8-24-12-38z" fill="rgba(255,255,255,.16)"/><path class="medl" d="M30 40c6 10 10 16 18 22"/><path class="medr" d="M90 40c-6 10-10 16-18 22"/><path d="M27 36l3 4 4-2M93 36l-3 4-4-2"/></g></svg>',
+      bhramari:'<svg viewBox="0 0 120 90"><g fill="none" stroke="#fff" stroke-linecap="round"><path class="medw1" d="M74 32c6 7 6 19 0 26" stroke-width="2.4"/><path class="medw2" d="M82 26c10 11 10 27 0 38" stroke-width="2.2"/><path class="medw3" d="M90 20c14 15 14 35 0 50" stroke-width="2"/></g><g transform="translate(38 45)"><ellipse rx="14" ry="10" fill="#FFE08A"/><path d="M-5-9v18M3-9v18" stroke="#3B2A08" stroke-width="3.4"/><ellipse cx="-3" cy="-13" rx="7" ry="5" fill="rgba(255,255,255,.75)"/><ellipse cx="6" cy="-12" rx="6" ry="4.5" fill="rgba(255,255,255,.6)"/></g></svg>',
+      still:'<svg viewBox="0 0 120 90"><g transform="translate(60 0)"><path class="medfl" d="M0 22c7 10 9 18 0 26-9-8-7-16 0-26z" fill="#FFD27A"/><path d="M0 34c3 4 3 8 0 12-3-4-3-8 0-12z" fill="#fff"/><rect x="-9" y="50" width="18" height="26" rx="3" fill="#F7EEDC"/><path d="M-22 78h44" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".6"/></g></svg>'
+    };
+    return '<span class="medglow"></span>'+(A[id]||'');
   }
   var MP = null;
   function medOpen(id){
