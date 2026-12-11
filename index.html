@@ -5925,6 +5925,15 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
 .ycard.snlock{position:relative}
 .ycard.snlock .yimg{filter:saturate(.7) brightness(.85)}
 .snlk{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.6);font-style:normal;font-size:16px}
+/* Tablets and small laptops: use the screen width instead of a narrow phone column */
+@media (min-width:820px){
+  body:not(.onland):not(.gymmode) .wrap,
+  body:not(.onland):not(.gymmode) .hd-in{max-width:min(1100px,calc(100vw - 56px))}
+  body:not(.onland):not(.gymmode) .hd-in{padding-inline:0}
+  body:not(.onland) .bnav{justify-content:center;gap:clamp(8px,3vw,40px)}
+  body:not(.onland) .bnav button{max-width:140px;font-size:12.5px}
+  body:not(.onland):not(.gymmode) .ygrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">

@@ -1,0 +1,9 @@
+/* Tablets and small laptops: use the screen width instead of a narrow phone column */
+@media (min-width:820px){
+  body:not(.onland):not(.gymmode) .wrap,
+  body:not(.onland):not(.gymmode) .hd-in{max-width:min(1100px,calc(100vw - 56px))}
+  body:not(.onland):not(.gymmode) .hd-in{padding-inline:0}
+  body:not(.onland) .bnav{justify-content:center;gap:clamp(8px,3vw,40px)}
+  body:not(.onland) .bnav button{max-width:140px;font-size:12.5px}
+  body:not(.onland):not(.gymmode) .ygrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
