@@ -609,7 +609,7 @@
     'Marinate the chicken in curd and spices for 15 minutes. | Fry whole spices and onion in the ghee, add the chicken and vegetables and cook for 5 minutes. | Add the rinsed rice with water and cook until done.');
   D('eggcurryspinach','Egg and spinach curry with 1 roti','l','n','1 plate',25,[['egg',100],['spinach',100],['onion',30],['tomato',40],['atta',30],['oil',5]],['bowl','#3E7D3A','#F2C94C'],
     'Blanch and puree the spinach. | Cook onion, tomato, ginger-garlic and spices in the oil, add the spinach and simmer. | Add halved boiled eggs and serve with a roti.');
-  D('chickensoup','Chicken clear soup with vegetables','d','n','1 big bowl',30,[['chicken',120],['mixveg',100],['garlic',5],['ginger',5],['oil',3]],['bowl','#E9D9A6','#5BAE4E'],
+  D('chickenclearsoup','Chicken clear soup with vegetables','d','n','1 big bowl',30,[['chicken',120],['mixveg',100],['garlic',5],['ginger',5],['oil',3]],['bowl','#E9D9A6','#5BAE4E'],
     'Boil the chicken with garlic, ginger, pepper and salt for 15 minutes and shred it. | Add the vegetables and simmer for 5 more minutes. | Finish with lemon and coriander.');
   D('prawnstirfry','Prawn and broccoli stir fry','d','n','1 plate',20,[['prawns',150],['broccoli',100],['capsicum',60],['garlic',6],['oil',6]],['plate','#F28C6B','#5BAE4E'],
     'Stir fry the garlic in hot oil for a few seconds. | Add the prawns and cook for 2 minutes, then the broccoli and capsicum for 3 more. | Season with a little soy sauce, pepper and lemon.');
@@ -619,6 +619,108 @@
     'Chop the boiled eggs. | Mix with onion, tomato, cucumber, lemon, chaat masala and coriander. | Serve straight away.');
   D('chickentikkabites','Air-fried chicken tikka bites','s','n','8 pieces',25,[['chicken',120],['curd',30],['lemon',5]],['plate','#D9542B','#5BAE4E'],
     'Marinate the chicken cubes in curd, tikka spices, lemon and salt for 20 minutes. | Air-fry at 200°C for 12 to 14 minutes, turning once. | Serve with mint chutney.');
+
+  /* ===== More dishes: vegan, gym snacks, budget non-veg (batch 1) ===== */
+  D("ragichilla","Ragi and vegetable chilla (2)","b","g","2 chillas",15,[["ragi", 50], ["onion", 30], ["tomato", 30], ["spinach", 30], ["oil", 4]],["plate", "#8B5A3C", "#5BAE4E"],
+    "Mix ragi flour with chopped onion, tomato, spinach, green chilli, salt and water into a thin batter. | Spread on a hot tawa with a few drops of oil. | Cook both sides until crisp and serve with green chutney.");
+  D("soyaupma","Soya and vegetable upma","b","g","1 bowl",20,[["sooji", 40], ["soya", 25], ["mixveg", 60], ["oil", 5]],["bowl", "#E9C46A", "#9A6A3A"],
+    "Soak the soya granules in hot water for 10 minutes and squeeze. | Temper mustard seeds and curry leaves in oil, add the vegetables and soya. | Add roasted sooji and hot water, stir until thick.");
+  D("peanutpoha","Peanut and sprouts poha","b","g","1 plate",15,[["poha", 50], ["peanut", 15], ["sprouts", 40], ["onion", 30], ["oil", 4], ["lemon", 5]],["poha", "#F4D35E"],
+    "Rinse the poha and drain. | Fry mustard seeds, curry leaves, onion and peanuts in oil, add turmeric and the sprouts. | Mix in the poha, salt and lemon and serve.");
+  D("jowarupma","Jowar vegetable upma","b","g","1 bowl",20,[["jowar", 50], ["mixveg", 70], ["onion", 30], ["oil", 5]],["bowl", "#D9C49A", "#5BAE4E"],
+    "Dry roast coarse jowar rawa until fragrant. | Temper mustard, curry leaves and onion in oil, add the vegetables. | Add the rawa with 2 cups of water and cook covered until soft.");
+  D("tofuparatha","Tofu stuffed paratha (2 small)","b","g","2 small",25,[["atta", 60], ["tofu", 80], ["onion", 20], ["oil", 5]],["roti"],
+    "Crumble the tofu with onion, coriander, chilli and spices. | Stuff into the atta dough and roll out. | Cook on a tawa with a little oil until golden.");
+  D("besanoatschilla","Besan and oats chilla (2)","b","g","2 chillas",15,[["besan", 40], ["oats", 20], ["onion", 30], ["tomato", 30], ["oil", 4]],["chilla"],
+    "Mix besan, powdered oats, onion, tomato, chilli, salt and water. | Spread thin on a hot tawa with a little oil. | Cook both sides and serve with chutney.");
+  D("chanadalpancake","Chana dal pancake (2) with chutney","b","g","2 pancakes",20,[["chanadal", 50], ["onion", 30], ["ginger", 5], ["oil", 5]],["chilla"],
+    "Soak the chana dal for 4 hours and grind with ginger and chilli. | Add onion and salt and spread on a hot tawa. | Cook both sides with a little oil.");
+  D("smoothiebowl","Banana, oats and peanut smoothie bowl","b","g","1 bowl",5,[["banana", 100], ["oats", 30], ["soymilk", 150], ["pbutter", 10], ["chia", 5]],["bowl", "#F6D447", "#8B5A3C"],
+    "Blend the banana, oats, soy milk and peanut butter until thick. | Pour into a bowl. | Top with chia seeds and banana slices.");
+  D("moongsproutsdosa","Moong sprouts dosa (2)","b","g","2 dosas",20,[["sprouts", 80], ["rice", 20], ["ginger", 5], ["oil", 5]],["chilla"],
+    "Grind the sprouted moong with soaked rice, ginger, chilli and salt. | Spread thin on a hot tawa. | Cook with a little oil until crisp.");
+  D("rajmasalad","Rajma salad bowl","l","g","1 bowl",10,[["rajma", 50], ["cucumber", 50], ["tomato", 50], ["onion", 30], ["lemon", 10], ["oliveoil", 5]],["bowl", "#8E2F2A", "#5BAE4E"],
+    "Use boiled rajma, rinsed and drained. | Mix with cucumber, tomato, onion, coriander, lemon, olive oil and chaat masala. | Serve chilled.");
+  D("soyabhurjiroti","Soya bhurji with 2 rotis","l","g","1 plate",20,[["soya", 40], ["onion", 40], ["tomato", 50], ["atta", 60], ["oil", 6]],["plate", "#9A6A3A", "#E6B870"],
+    "Soak and squeeze the soya granules. | Cook onion and tomato with spices, add the soya and cook for 5 minutes. | Serve with two rotis.");
+  D("chanapalakrice","Chana palak with brown rice","l","g","1 plate",30,[["chickpea", 50], ["spinach", 100], ["onion", 30], ["rice", 50], ["oil", 6]],["plate", "#3E7D3A", "#FFFFFF"],
+    "Cook the boiled chana with onion, tomato, garlic and spices. | Add pureed spinach and simmer for 5 minutes. | Serve with rice.");
+  D("tofutikkaroti","Tofu tikka with 2 rotis and salad","l","g","1 plate",30,[["tofu", 150], ["capsicum", 50], ["onion", 40], ["atta", 60], ["oil", 6]],["plate", "#D9542B", "#E6B870"],
+    "Marinate tofu cubes in tikka masala, lemon and a little oil. | Grill with capsicum and onion for 12 minutes. | Serve with rotis and salad.");
+  D("vegsoyabiryani","Brown rice soya biryani with salad","l","g","1 plate",40,[["rice", 60], ["soya", 30], ["mixveg", 80], ["onion", 40], ["oil", 6]],["rice", "#FFFFFF", "#9A6A3A"],
+    "Soak the soya chunks and squeeze. | Fry whole spices, onion, vegetables and soya with biryani masala. | Add rinsed rice and water and cook covered until done.");
+  D("moongdosasabzi","Masoor dal and lauki with jowar roti","l","g","1 plate",30,[["masoor", 40], ["lauki", 100], ["jowar", 50], ["oil", 5]],["plate", "#E8913A", "#D9C49A"],
+    "Pressure cook the masoor dal with chopped lauki, turmeric and salt. | Temper with cumin, garlic and red chilli. | Serve with two jowar rotis.");
+  D("chanaspinachsoup","Chickpea and spinach soup","d","g","1 big bowl",25,[["chickpea", 40], ["spinach", 80], ["tomato", 50], ["onion", 30], ["oil", 4]],["bowl", "#3E7D3A", "#E5483B"],
+    "Saute onion, garlic and tomato in the oil. | Add boiled chickpeas, spinach and water and simmer for 10 minutes. | Blend half and season with pepper and lemon.");
+  D("tofuveggiestir","Tofu, peas and capsicum stir fry with 1 roti","d","g","1 plate",20,[["tofu", 150], ["peas", 50], ["capsicum", 60], ["atta", 30], ["oil", 6]],["plate", "#F1E7D4", "#5BAE4E"],
+    "Stir fry the tofu cubes in hot oil until golden. | Add the peas and capsicum with soy sauce, garlic and pepper. | Serve with one roti.");
+  D("moongsoupveg","Moong dal soup with sauteed vegetables","d","g","1 bowl and 1 plate",25,[["moong", 40], ["mixveg", 100], ["garlic", 5], ["oil", 5]],["bowl", "#F2C94C", "#5BAE4E"],
+    "Cook the moong dal into a thin soup with turmeric and salt. | Temper with cumin and garlic. | Serve with the vegetables sauteed with pepper.");
+  D("kalachanasalad","Kala chana and cucumber salad","d","g","1 bowl",10,[["kalachana", 50], ["cucumber", 80], ["tomato", 40], ["onion", 20], ["lemon", 10]],["bowl", "#5C3A21", "#5BAE4E"],
+    "Use boiled kala chana. | Mix with cucumber, tomato, onion, coriander, lemon and chaat masala. | Serve.");
+  D("quinoakhichdi","Quinoa and moong khichdi","d","g","1 bowl",25,[["quinoa", 40], ["moong", 30], ["mixveg", 80], ["oil", 5]],["bowl", "#E9D9A6", "#5BAE4E"],
+    "Rinse the quinoa and moong dal. | Temper cumin in oil, add vegetables, quinoa, dal, turmeric and water. | Pressure cook for 2 whistles.");
+  D("roastedmakhanamix","Roasted makhana and peanut mix","s","g","1 bowl",10,[["makhana", 25], ["peanut", 15], ["oil", 3]],["bowl", "#F1E7D4", "#C9884A"],
+    "Dry roast the makhana and peanuts in a pan with a few drops of oil. | Add salt, pepper and chaat masala. | Cool and store in a jar.");
+  D("chanatikki","Baked chana tikki (3)","s","g","3 tikkis",25,[["chickpea", 60], ["oats", 15], ["onion", 20], ["oil", 3]],["disc", "#C9884A", "#5BAE4E"],
+    "Mash boiled chickpeas with oats, onion, coriander and spices. | Shape into small tikkis. | Bake or air-fry at 200°C for 15 minutes.");
+  D("soymilkoatsshake","Soy milk and oats shake","s","g","1 glass",5,[["soymilk", 250], ["oats", 25], ["banana", 60], ["dates", 10]],["glass", "#E9D9A6"],
+    "Blend soy milk, oats, banana and dates until smooth. | Add ice if you like. | Drink straight away.");
+  D("peanutsprouts","Peanut and sprouts chaat","s","g","1 bowl",10,[["sprouts", 60], ["peanut", 15], ["onion", 20], ["tomato", 20], ["lemon", 5]],["bowl", "#7FB04E", "#C9884A"],
+    "Steam the sprouts for 3 minutes. | Mix with roasted peanuts, onion, tomato, lemon and chaat masala. | Serve.");
+  D("applepb","Apple slices with peanut butter","s","g","1 apple",5,[["apple", 150], ["pbutter", 15]],["apple", "#E5483B"],
+    "Slice the apple. | Serve with peanut butter for dipping. | Sprinkle cinnamon if you like.");
+  D("paneersandwich","Paneer bhurji sandwich","s","v","1 sandwich",10,[["paneer", 60], ["bread", 60], ["onion", 20], ["tomato", 20]],["toast"],
+    "Crumble the paneer and cook with onion, tomato and spices for 3 minutes. | Fill between the bread slices. | Toast and serve.");
+  D("greekberry","Greek yoghurt with banana and honey","s","v","1 bowl",5,[["greek", 150], ["banana", 60], ["honey", 8]],["bowl", "#FFFFFF", "#F6D447"],
+    "Spoon the Greek yoghurt into a bowl. | Top with banana slices. | Drizzle honey.");
+  D("paneertikkacubes","Paneer and cucumber salad","s","v","1 bowl",10,[["paneer", 80], ["cucumber", 80], ["lemon", 5]],["cubes", "#FFF8E1"],
+    "Cut the paneer and cucumber into cubes. | Toss with lemon, salt, pepper and chaat masala. | Serve.");
+  D("oatsbananashake","Oats banana milkshake","s","v","1 glass",5,[["milk", 250], ["oats", 25], ["banana", 100]],["glass", "#F6E7B0"],
+    "Blend milk, oats and banana until smooth. | Add cinnamon. | Drink after the workout.");
+  D("wheypb","Whey shake with peanut butter","s","v","1 glass",5,[["whey", 30], ["milk", 250], ["pbutter", 15]],["glass", "#C9884A"],
+    "Add milk, whey and peanut butter to a shaker or blender. | Blend until smooth. | Drink within 30 minutes after training.");
+  D("curdmuesli","Curd with oats and seeds","s","v","1 bowl",5,[["curd", 150], ["oats", 20], ["flax", 5], ["pumpkinseed", 5]],["bowl", "#FFFFFF", "#C9884A"],
+    "Mix the curd with oats. | Top with flax and pumpkin seeds. | Add fruit if you like.");
+  D("chanasattu","Sattu cooler (salted)","s","g","1 glass",5,[["sattu", 30], ["lemon", 10], ["onion", 10]],["glass", "#D9C49A"],
+    "Whisk sattu in a glass of cold water. | Add lemon, roasted cumin, black salt and chopped onion. | Stir and drink.");
+  D("eggwhitesandwich","Egg white sandwich","s","n","1 sandwich",10,[["eggwhite", 120], ["bread", 60], ["onion", 15], ["tomato", 20]],["toast"],
+    "Scramble the egg whites with onion, tomato, salt and pepper. | Fill between the bread slices. | Toast lightly.");
+  D("chickenwrap","Grilled chicken roti wrap","s","n","1 wrap",15,[["chicken", 100], ["atta", 40], ["onion", 20], ["curd", 20]],["roti"],
+    "Grill the chicken with salt, pepper and tikka masala and slice. | Roll in a roti with onion and a spoon of curd mint sauce. | Wrap tightly and serve.");
+  D("boiledeggsnack","4 boiled egg whites with pepper","s","n","4 whites",12,[["eggwhite", 130]],["egg"],
+    "Boil the eggs for 10 minutes, cool and peel. | Remove the yolks. | Sprinkle salt, pepper and chaat masala.");
+  D("chickensalad","Shredded chicken salad","s","n","1 bowl",15,[["chicken", 100], ["cucumber", 50], ["tomato", 40], ["onion", 20], ["lemon", 10]],["bowl", "#C77A33", "#5BAE4E"],
+    "Boil the chicken with salt and pepper and shred it. | Mix with cucumber, tomato, onion, lemon and coriander. | Serve.");
+  D("tunabites","Tuna salad on cucumber rounds","s","n","8 pieces",10,[["tuna", 70], ["cucumber", 100], ["greek", 20], ["lemon", 5]],["plate", "#C9CFD8", "#5BAE4E"],
+    "Mix the tuna with Greek yoghurt, lemon, salt and pepper. | Cut the cucumber into thick rounds. | Top each round with the tuna mix.");
+  D("eggmuffins","Egg and vegetable muffins (3)","s","n","3 muffins",25,[["egg", 100], ["mixveg", 60], ["onion", 20]],["disc", "#F2C94C", "#5BAE4E"],
+    "Whisk the eggs with chopped vegetables, onion, salt and pepper. | Pour into a greased muffin tray or katoris. | Bake or air-fry at 180°C for 15 minutes.");
+  D("chickenkebab","Chicken reshmi kebab (4)","s","n","4 pieces",25,[["chicken", 120], ["curd", 30], ["lemon", 5]],["plate", "#F1E7D4", "#5BAE4E"],
+    "Marinate chicken mince or pieces in curd, ginger-garlic, green chilli and spices. | Shape onto skewers. | Grill or air-fry for 12 minutes.");
+  D("eggbhurjiroti","Egg bhurji with 2 rotis","b","n","1 plate",15,[["egg", 100], ["onion", 30], ["tomato", 30], ["atta", 60], ["oil", 5]],["plate", "#F2C94C", "#E6B870"],
+    "Cook onion, green chilli and tomato in oil with turmeric. | Add the eggs and scramble until set. | Serve with two rotis.");
+  D("eggpoha","Egg poha","b","n","1 plate",15,[["poha", 50], ["egg", 50], ["onion", 30], ["peas", 20], ["oil", 4]],["poha", "#F4D35E"],
+    "Rinse the poha. | Fry mustard seeds, onion and peas, then scramble in the egg. | Add the poha, turmeric, salt and lemon and mix.");
+  D("eggparatha","Egg paratha (1) with curd","b","n","1 paratha",15,[["atta", 50], ["egg", 50], ["onion", 15], ["curd", 60], ["oil", 5]],["roti"],
+    "Roll out a paratha and half cook it on the tawa. | Pour a beaten egg with onion and chilli inside its layer. | Cook both sides and serve with curd.");
+  D("chickenrajma","Chicken and rajma rice bowl","l","n","1 plate",35,[["chicken", 100], ["rajma", 30], ["rice", 50], ["onion", 30], ["oil", 6]],["rice", "#FFFFFF", "#8E2F2A"],
+    "Cook the chicken pieces in a light onion tomato masala. | Add boiled rajma and simmer for 5 minutes. | Serve over rice.");
+  D("eggfriedrice","Egg fried brown rice with vegetables","l","n","1 plate",20,[["rice", 60], ["egg", 100], ["mixveg", 80], ["oil", 6]],["rice", "#F2C94C", "#5BAE4E"],
+    "Use cooked rice, cooled. | Scramble the eggs in oil, add vegetables and stir fry. | Add the rice, soy sauce and pepper and toss.");
+  D("chickendalroti","Chicken keema with 2 rotis","l","n","1 plate",30,[["chicken", 120], ["peas", 40], ["onion", 30], ["atta", 60], ["oil", 6]],["plate", "#B5651D", "#E6B870"],
+    "Cook minced chicken with onion, ginger-garlic, tomato and spices. | Add peas and cook until done. | Serve with two rotis.");
+  D("fishfryroti","Tawa fish with dal and 1 roti","l","n","1 plate",30,[["fish", 150], ["moong", 30], ["atta", 30], ["oil", 6]],["plate", "#7BA7CB", "#F2C94C"],
+    "Rub the fish with turmeric, chilli, lemon and salt. | Cook on a hot tawa with a little oil for 4 minutes a side. | Serve with moong dal and a roti.");
+  D("chickenkhichdi","Chicken and moong khichdi","d","n","1 bowl",30,[["chicken", 80], ["moong", 30], ["rice", 30], ["mixveg", 50], ["ghee", 5]],["bowl", "#F2C94C", "#C77A33"],
+    "Cook small chicken pieces with cumin and ginger in ghee. | Add rinsed rice, moong dal, vegetables, turmeric and water. | Pressure cook for 3 whistles.");
+  D("eggdalroti","Egg tadka dal with 2 rotis","d","n","1 plate",25,[["egg", 50], ["moong", 40], ["atta", 60], ["onion", 20], ["oil", 5]],["plate", "#F2C94C", "#E6B870"],
+    "Cook the moong dal. | Make a tadka of onion, garlic and spices and scramble an egg into it. | Mix into the dal and serve with rotis.");
+  D("chickenstew","Kerala chicken and vegetable stew with 1 appam","d","n","1 bowl",35,[["chicken", 120], ["mixveg", 80], ["coconut", 20], ["rice", 30], ["oil", 5]],["bowl", "#F1E7D4", "#C77A33"],
+    "Cook the chicken with whole spices, ginger and green chilli. | Add vegetables, thin coconut milk and simmer until tender. | Serve with one appam or a little rice.");
+  D("fishcurryrice2","Bengali fish curry (light) with rice","d","n","1 plate",35,[["fish", 150], ["tomato", 40], ["potato", 50], ["rice", 50], ["oil", 6]],["plate", "#E8913A", "#FFFFFF"],
+    "Lightly fry the fish pieces with turmeric and salt. | Make a thin curry with cumin, ginger, tomato and potato. | Add the fish, simmer and serve with rice.");
 
   /* ---- computed nutrition ---- */
   var DISHMAP = {};
