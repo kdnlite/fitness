@@ -6058,6 +6058,13 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
 .bjhome.top .bjspot{display:none}
 .bjhome.top .bjhs{background:none!important}
 .bjhome.top::before{background:linear-gradient(160deg,#141d33 0%,#0f172a 55%,#0b1120 100%)}
+/* v5 */
+.avim{transition:none!important}
+.avbox{transition:transform .25s ease-out}
+.bjhome.top{margin-left:-8px;margin-right:-8px;padding:2px;background:linear-gradient(135deg,#fff1c9 0%,#d9b46a 18%,#8a6a2c 40%,#f0d595 62%,#a8843f 82%,#f6e3b4 100%);box-shadow:0 14px 34px rgba(11,18,32,.28),0 0 18px rgba(233,207,156,.35),inset 0 0 0 1px rgba(255,240,200,.35)}
+.bjhome.top::before{inset:2px;border-radius:22px}
+#home>.bjhome.top+.hx-sub{margin-top:-4px}
+#home>.hx-sub.xpro+*{margin-top:-4px}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -19762,25 +19769,19 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
   function avImgs(g,id){ var h = '';
     avList(g).forEach(function(st){ var vs = avViews(g,st); vs.forEach(function(v,vi){ h += '<img class="avim" data-st="'+st+'" data-a="'+(vi*360/vs.length)+'" src="'+avSrc(g,st,v)+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; }); });
     return '<div class="avbox" id="'+id+'">'+h+'</div>'; }
-  /* show the body for this BMI at angle ang (degrees): the two nearest views are blended, so turning is smooth */
+  /* one clean view at a time (no blending, which left ghost outlines) */
   function avPaint(box,g,bmi,ang){ if(!box) return; var st = avNear(g,bmi), n = avViews(g,st).length, step = 360/n;
-    ang = ((ang%360)+360)%360; var i0 = Math.floor(ang/step), t = (ang-i0*step)/step, a0 = (i0*step)%360, a1 = ((i0+1)*step)%360;
-    t = t<0.4 ? 0 : t>0.6 ? 1 : (t-0.4)*5;   /* hold each view, blend only in the middle */
-    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ var o = 0;
-      if(+im.getAttribute('data-st')===st){ var a = +im.getAttribute('data-a'); if(a===a0) o = 1-t; else if(a===a1) o = t; }
-      im.style.opacity = o; }); }
-  /* touch and drag turns the body the way your finger moves (like a game lobby); it keeps a little spin and slowly turns by itself */
+    ang = ((ang%360)+360)%360; var a0 = (Math.round(ang/step)%n)*step;
+    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ im.style.opacity = (+im.getAttribute('data-st')===st && +im.getAttribute('data-a')===a0) ? 1 : 0; }); }
+  /* turns only while you drag it, slowly, the way your finger moves; stays still otherwise */
   function avSpin(box,g,getBmi){
-    if(!box) return; var x0 = null, ang = 0, vel = 0, last = 0, lastX = 0, lastT = 0;
-    var paint = function(){ avPaint(box,g,getBmi(),ang); box.style.setProperty('--tilt',(Math.max(-14,Math.min(14,vel*0.6))).toFixed(1)+'deg'); };
-    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; lastX = e.clientX; lastT = performance.now(); vel = 0; last = Date.now(); if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
-    box.addEventListener('pointermove',function(e){ if(x0==null) return; var now = performance.now(), dx = e.clientX-lastX; ang -= dx*1.1; vel = -dx*1.1/Math.max(8,now-lastT)*16; lastX = e.clientX; lastT = now; paint(); });
-    box.addEventListener('pointerup',function(){ x0 = null; last = Date.now(); });
-    box.addEventListener('pointercancel',function(){ x0 = null; });
+    if(!box) return; var x0 = null, ang = 0, lastX = 0, tilt = 0;
+    var paint = function(){ avPaint(box,g,getBmi(),ang); box.style.setProperty('--tilt',tilt.toFixed(1)+'deg'); };
+    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; lastX = e.clientX; if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove',function(e){ if(x0==null) return; var dx = e.clientX-lastX; lastX = e.clientX; ang -= dx*0.45; tilt = Math.max(-10,Math.min(10,-dx*1.2)); paint(); });
+    var up = function(){ x0 = null; tilt = 0; paint(); };
+    box.addEventListener('pointerup',up); box.addEventListener('pointercancel',up);
     paint();
-    (function tick(){ if(!box.isConnected) return;
-      if(x0==null && Math.abs(vel)>0.05){ ang += vel; vel *= 0.9; if(Math.abs(vel)<=0.05){ vel = 0; } paint(); }  /* turns only when you turn it */
-      requestAnimationFrame(tick); })();
   }
 
   function bjOk(){ return typeof fPro==='function' && fPro(); }
