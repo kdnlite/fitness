@@ -4,13 +4,13 @@
   /* Realistic game-style 3D renders of the KDN models at 5 body-fat stages (0 lean .. 4 heavy), 4 turntable views each */
   /* Stages are set by BMI (height 178 cm men / 165 cm women in the renders): 0=BMI 20, 1=23, 2=26, 3=29, 4=32, 5=36 */
   var AVB = [20,23,26,29,32,36];
-  var AVH = {"m":[],"f":[]};          /* stages made so far */
-  var AVP = {"m":1,"f":1};            /* placeholder render (one body) shown until two stages exist */
-  var AVVG = {"m":["front","right","back","left"],"f":["front","right","back"]};
+  var AVH = {"m":[0,1,3],"f":[0,1,3]};          /* stages made so far */
+  var AVP = {"m":1,"f":1};  /* only used if a set has fewer than two stages */            /* placeholder render (one body) shown until two stages exist */
+  var AVVG = {"m":["front","right","back","left"],"f":["front","right","back","left"]};
   var AVV = AVVG.m;
   function avList(g){ return AVH[g].length>=2 ? AVH[g] : ['p']; }
   function avHas(g){ return true; }
-  function avSrc(g,st,v){ return st==='p' ? 'assets/avatar/'+g+'-'+AVP[g]+'-'+v+'.webp' : 'assets/avatar/b-'+g+'-'+st+'-'+v+'.webp'; }
+  function avSrc(g,st,v){ return st==='p' ? 'assets/avatar/b-'+g+'-'+AVP[g]+'-'+v+'.webp' : 'assets/avatar/b-'+g+'-'+st+'-'+v+'.webp'; }
   /* your BMI -> the two nearest stages and how much of each to show */
   function avPick(g,bmi){ var L = avList(g); if(L[0]==='p') return ['p','p',0];
     var lo = L[0], hi = L[L.length-1];
@@ -22,7 +22,7 @@
     return '<div class="avbox" id="avbox">'+h+'</div><p class="avnote" id="avnote">Body stages for every weight are being added. Until then this shows one body.</p>'; }
   function avShow(g,f,vi){ var p = avPick(g,f), box = $('avbox'); if(!box) return;
     Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ var st = im.getAttribute('data-st'), v = +im.getAttribute('data-v'), o = 0; if(st!=='p') st = +st;
-      if(v===vi){ if(st===p[0]) o = p[0]===p[1] ? 1 : 1-p[2]; else if(st===p[1]) o = p[2]; }
+      if(v===vi){ var near = p[2]<0.5 ? p[0] : p[1]; if(st===near) o = 1; }  /* one body at a time: blending two body sizes leaves ghost outlines */
       im.style.opacity = o; });
     var nt = $('avnote'); if(nt) nt.hidden = avList(g)[0]!=='p'; }
   function bjOk(){ return typeof fPro==='function' && fPro(); }
@@ -131,8 +131,8 @@
     h += '<p class="ynote">The figure is an estimate from your BMI and plan, on average. Where your body changes first (belly, face, arms) is different for everyone. A body scan from your photos is coming soon.</p>';
     return h;
   }
-  function bjSet(d,w,kg){ BJ.wk = w; BJ.aim = bjFat(kg!=null?kg:bjAt(d,w), d.h); BJ.g = d.g; BJ.bmi = (kg!=null?kg:bjAt(d,w))/Math.pow(d.h/100,2); if($('avbox')) avShow(d.g?'f':'m',BJ.bmi,BJ.vi||0);
-    var t = document.querySelector('.bjtag'); if(t) t.innerHTML = '<b>'+(Math.round((kg!=null?kg:bjAt(d,w))*10)/10)+' kg</b><small>'+(kg!=null?'Your real weight':(w===0?'Start':(d.wks&&w>=d.wks?'Goal':'Week '+w)))+' · '+(kg!=null&&d.last?d.last.k:bjWkDate(d,w))+'</small>';
+  function bjSet(d,w,kg){ BJ.wk = w; BJ.aim = bjFat(kg!=null?kg:bjAt(d,w), d.h); BJ.g = d.g; BJ.bmi = (kg!=null?kg:bjAt(d,w))/Math.pow(d.h/100,2) + Math.max(0,Math.min(1.5,((S&&S.age||30)-30)*0.05)); /* at the same BMI, older bodies carry a little more fat round the middle */ if($('avbox')) avShow(d.g?'f':'m',BJ.bmi,BJ.vi||0);
+    var t = document.querySelector('.bjtag'); if(t) t.innerHTML = '<b>'+(Math.round((kg!=null?kg:bjAt(d,w))*10)/10)+' kg</b><small>BMI '+(Math.round((kg!=null?kg:bjAt(d,w))/Math.pow(d.h/100,2)*10)/10)+' · '+(kg!=null?'Your real weight':(w===0?'Start':(d.wks&&w>=d.wks?'Goal':'Week '+w)))+' · '+(kg!=null&&d.last?d.last.k:bjWkDate(d,w))+'</small>';
     var sl = $('bjwk'); if(sl && w!=null) sl.value = w; }
   function bjOpen(){
     if(!bjOk()){ if(typeof fUp==='function') fUp(); return; }
