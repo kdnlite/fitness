@@ -150,3 +150,5 @@
 html:not(.dk) body:not(.onland) .hd,html:not(.dk) body:not(.onland) .hd.sc{background:#fff}
 html:not(.dk) body:not(.onland) .hd.sc::before{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(.onland) .hd.sc::before,html.dk .hd::before{background:#0B1220!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* body size for BMI inside a stage and for height */
+.bjhome.top .avbox,#bjav{transform:perspective(800px) rotateY(var(--tilt,0deg)) scale(var(--sx,1),var(--sy,1));transform-origin:50% 100%}
