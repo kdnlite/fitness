@@ -6030,25 +6030,31 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
 .bjhome .avbox{-webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 50% 45%,#000 60%,transparent 100%)}
 .bjhome .bjplat{bottom:3%;z-index:0}
 .bjhome .avbox{z-index:1}
-/* v3: greeting, pop-out body, smoother corners, plan card with the Pro+ badge */
-.bjhome.top{margin-top:34px;overflow:visible;border-radius:26px}
-.bjhome.top::before{inset:1.5px;border-radius:24.5px}
-.bjhome.top .bjshine{border-radius:26px}
-.bjhome.top .bjhs{overflow:visible;border-radius:24.5px 0 0 24.5px}
-.bjhome.top .avbox{top:-15%;bottom:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect;transform:perspective(800px) rotateY(var(--tilt,0deg));animation:none}
-.bjhome.top .avim{object-fit:contain;object-position:50% 100%}
-.bjhome.top .bjspot{top:0;border-radius:24.5px 0 0 24.5px;overflow:hidden}
+/* v4: clean premium card, character inside, close to the header, no idle motion */
+.avbox{animation:none!important}
+.bjhome.top{margin-top:6px;border-radius:24px;overflow:hidden;min-height:300px;grid-template-columns:44% 1fr}
+.bjhome.top::before{inset:1px;border-radius:23px}
+.bjhome.top{padding:1px}
+.bjhome.top .bjshine{border-radius:24px}
+.bjhome.top .bjhs{overflow:hidden;border-radius:23px 0 0 23px}
+.bjhome.top .avbox{top:6%;bottom:5%;left:-8%;right:-8%;-webkit-mask-image:none;mask-image:none;transform:perspective(800px) rotateY(var(--tilt,0deg))}
+.bjhome.top .avim{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 10px rgba(0,0,0,.55))}
+.bjhome.top .bjplat{bottom:3%;width:64%;height:10%}
+.bjhome.top .bjspot{top:-20%}
+.bjhome.top .bjht{padding:16px 16px 16px 6px;gap:4px}
+.bjhome.top .bjht>b{font-size:34px}
 .bjhi{font-size:13px;color:rgba(255,255,255,.78)}
 .bjhi b{color:#fff;font-weight:700}
+.bjhome .bjshine::after{animation-duration:6s}
 .hx-sub.xpro .hx-badge-in{margin:0 0 6px;font-size:.78rem;padding:5px 12px}
 .hx-sub.xpro .hx-subl>small{display:block}
-#bjav{transform:perspective(900px) rotateY(var(--tilt,0deg));animation:none}
-.bjhome.top .avbox{top:-24%;bottom:2%;left:-22%;right:-22%;-webkit-mask-image:none;mask-image:none}
-.bjhome.top .avim{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(233,207,156,.18))}
-.bjhome.top .bjplat{bottom:2%;width:70%}
-.bjhome.top .bjht{z-index:3}
-.bjhome.top .avbox{z-index:2}
+#bjav{transform:perspective(900px) rotateY(var(--tilt,0deg))}
 .bjstage .avim{filter:drop-shadow(0 18px 16px rgba(0,0,0,.55))}
+#home>.bjhome.top:first-child{margin-top:-12px}
+.bjhome.top .avbox{top:4%;bottom:8%;left:-14%;right:-14%}
+.bjhome.top .bjplat{bottom:3.5%}
+.bjhome.top .avbox{bottom:5%}
+.bjhome.top .bjplat{bottom:2%}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -19770,7 +19776,7 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
     box.addEventListener('pointercancel',function(){ x0 = null; });
     paint();
     (function tick(){ if(!box.isConnected) return;
-      if(x0==null){ if(Math.abs(vel)>0.05){ ang += vel; vel *= 0.94; } else { vel = 0; if(Date.now()-last>2500) ang += 0.45; } paint(); }
+      if(x0==null && Math.abs(vel)>0.05){ ang += vel; vel *= 0.9; if(Math.abs(vel)<=0.05){ vel = 0; } paint(); }  /* turns only when you turn it */
       requestAnimationFrame(tick); })();
   }
 

@@ -30,7 +30,7 @@
     box.addEventListener('pointercancel',function(){ x0 = null; });
     paint();
     (function tick(){ if(!box.isConnected) return;
-      if(x0==null){ if(Math.abs(vel)>0.05){ ang += vel; vel *= 0.94; } else { vel = 0; if(Date.now()-last>2500) ang += 0.45; } paint(); }
+      if(x0==null && Math.abs(vel)>0.05){ ang += vel; vel *= 0.9; if(Math.abs(vel)<=0.05){ vel = 0; } paint(); }  /* turns only when you turn it */
       requestAnimationFrame(tick); })();
   }
 
