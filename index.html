@@ -19797,7 +19797,7 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
   /* functions, not vars: the home card is drawn at start-up before this part of the file has run */
   function avB(){ return [20,23,26,29,32,36]; }
   function avStages(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages made so far */
-  function avDiag(){ return {"m":[0,1,3],"f":[0,1,3]}; }   /* stages that also have the 4 three-quarter views */
+  function avDiag(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages that also have the 4 three-quarter views */
   function avViews(g,st){ return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
   function avList(g){ return avStages()[g]; }
   function avSrc(g,st,v){ return 'assets/avatar/b-'+g+'-'+st+'-'+v+'.webp?v=cut2'; }  /* ?v: new version of the renders with the background cut out (old copies stay in phone caches) */
