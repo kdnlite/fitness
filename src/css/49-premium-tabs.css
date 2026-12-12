@@ -70,4 +70,19 @@
 
   /* Edit plan at the bottom */
   #s-result #b-edit{width:100%;border:0;border-radius:16px;padding:15px;background:linear-gradient(135deg,#F3DFAE 0%,#E0BC74 55%,#C9A45C 100%);color:#2A1E07;font-weight:700;box-shadow:0 10px 22px rgba(201,164,92,.35)}
+
+  /* v2: tighter spacing at the top, gold-edged cards, ivory page */
+  #s-result #p-ex,#s-result #p-diet{gap:12px}
+  #s-result #p-ex>.wohero+*,#s-result #p-diet>.wohero+*{margin-top:-2px}
+  body.hasnav #s-result{background:linear-gradient(180deg,#FFFDF8 0%,#F7F1E4 100%)}
+  #p-diet .mcard,#p-ex .wolist details.ex{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#F3DFAE 0%,#C9A45C 35%,#F6E6C0 60%,#B08A3E 100%) border-box;box-shadow:0 14px 30px rgba(14,23,48,.10),0 2px 6px rgba(201,164,92,.12)}
+  #p-diet .wohero,#p-ex .wohero{border:1.5px solid transparent;background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.18) 0,transparent 55%) padding-box,linear-gradient(155deg,#22325C 0%,#0E1730 70%) padding-box,linear-gradient(135deg,#F3DFAE,#C9A45C 40%,#F6E6C0 65%,#B08A3E) border-box}
+  #p-diet .wohero h3,#p-ex .wohero h3{letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+  #p-diet .wohero small::before,#p-ex .wohero small::before{content:"♛ ";color:#E9CF9C}
+  #p-ex .wolist details.ex>summary .pics::before{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(14,23,48,.55));z-index:1;pointer-events:none}
+  #p-ex .wolist details.ex>summary .pics img.eph:nth-child(2),#p-ex .wolist details.ex>summary .pics::after{z-index:2}
+  #p-diet .mcard .fd>summary .mpic{box-shadow:0 10px 22px rgba(14,23,48,.22),0 0 0 1px rgba(201,164,92,.35)}
+  #p-diet .mcard .mh>div:first-child b::before{content:"";display:inline-block;width:18px;height:1.5px;background:linear-gradient(90deg,#C9A45C,#F3DFAE);vertical-align:middle;margin-right:8px}
+  #p-diet .tfy h2::after,#p-ex .tfy h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,#C9A45C,#F3DFAE)}
+  #p-ex .gw-start{margin:0;border:1.5px solid transparent;background:linear-gradient(150deg,#2B3A5C,#0B1220) padding-box,linear-gradient(135deg,#F3DFAE,#C9A45C 40%,#F6E6C0 65%,#B08A3E) border-box}
 }
