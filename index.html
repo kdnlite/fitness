@@ -9738,13 +9738,14 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
     h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<span class="hx-badge xpro hx-badge-in"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span>':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small.replace(/^Professional plan · /,''))+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
 
     if(typeof eHomeCard==='function') h += eHomeCard();
+    h += '<button type="button" class="hx-protile hx-aitile" data-hm="ai"><span class="hx-prico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>KDN AI</b><small>Ask anything about your diet and training · Hindi & English</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
     /* main tiles */
     if(typeof kBadgeHtml==='function') h += kBadgeHtml();
-    if(isPro) h += '<button type="button" class="hx-protile" data-hm="fight"><span class="hx-prico" aria-hidden="true">♛</span><span><b>Pro+ training</b><small>Martial arts plans · Muay Thai, Boxing, MMA, Karate and more</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
+    if(false) h += '<button type="button" class="hx-protile" data-hm="fight"><span class="hx-prico" aria-hidden="true">♛</span><span><b>Pro+ training</b><small>Martial arts plans · Muay Thai, Boxing, MMA, Karate and more</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
     h += '<div class="hx-grid">';
     var onPhone = document.documentElement.classList.contains('kdn-native') || (window.matchMedia && matchMedia('(max-width: 819px)').matches);  /* phone: no My plan tile or galleries (they are in Track, Diet and Workout) */
     if(!onPhone) h += '<button type="button" class="hx-tile gold" data-hm="plan">'+hmIco('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')+'<b>My plan</b><small>Today’s diet, workout and tracker</small></button>';
-    h += '<button type="button" class="hx-tile navy" data-hm="ai">'+hmIco('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')+'<b>KDN AI</b><small>Ask anything · Hindi & English</small></button>';
+    if(false) h += '<button type="button" class="hx-tile navy" data-hm="ai">'+hmIco('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')+'<b>KDN AI</b><small>Ask anything · Hindi & English</small></button>';
     if(false) h += '<button type="button" class="hx-tile'+(hmProf?' on':'')+'" data-hm="prof" aria-expanded="'+hmProf+'">'+hmIco('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>')+'<b>My profile</b><small>Your body details and goal</small></button>';
     h += '<button type="button" class="hx-tile" data-hm="edit">'+hmIco('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>')+'<b>Edit plan</b><small>Change weight, goal, diet or days</small></button>';
     h += '</div>';
