@@ -129,3 +129,5 @@
 .bjhome.top::before{inset:2px;border-radius:22px}
 #home>.bjhome.top+.hx-sub{margin-top:-4px}
 #home>.hx-sub.xpro+*{margin-top:-4px}
+#home>.bjhome.top+.hx-sub{margin-top:-8px}
+.hx-grid>.hx-tile:last-child:nth-child(odd){grid-column:1/-1}
