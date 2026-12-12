@@ -141,3 +141,8 @@
 #home .hx-health .hx-go,#home .hx-protile .hx-go{color:#E9CF9C}
 #home .hx-health .hx-per,#home .hx-health span{color:#C9D1DF}
 #home .hx-aitile+*{margin-top:-4px}
+/* weight unit visible on iPhone (gradient text hid the inner "kg") */
+.bjhome .bjht>b em{-webkit-text-fill-color:#e9cf9c;color:#e9cf9c;background:none}
+/* period card: keep the red drop, highlight the line on a light white strip */
+#home .hx-cyc .hx-hic{background:linear-gradient(140deg,#E86A8E,#B8325C);color:#fff;box-shadow:0 6px 14px rgba(184,50,92,.35)}
+#home .hx-cyc .hx-ht2 b{display:inline-block;align-self:flex-start;margin-top:3px;padding:4px 12px;border-radius:10px;background:rgba(255,255,255,.92);color:#8A1F3D;box-shadow:0 2px 8px rgba(0,0,0,.25)}

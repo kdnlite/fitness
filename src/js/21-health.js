@@ -789,7 +789,7 @@
     var P = hPeople()[0]; if(!P) return '';
     var D = hLoad(), p = D.ppl[P.id], c = p && p.cyc && p.cyc.periods && p.cyc.periods.length ? hCyc(hP(P.id).cyc) : null;
     var line = !c ? 'Track your period' : c.onPeriod ? 'Period day '+c.cday : c.late>0 ? 'Period '+c.late+' day'+(c.late>1?'s':'')+' late' : c.until===0 ? 'Period expected today' : 'Next period in '+c.until+' day'+(c.until>1?'s':'');
-    return '<button type="button" class="hx-health" data-hm="health"><span class="hx-hic">'+hI('<path d="M12 3c3 4.5 6 8 6 11.5A6 6 0 0 1 6 14.5C6 11 9 7.5 12 3z"/>')+'</span><span class="hx-ht2"><small>Period tracker</small><b>'+esc(line)+'</b></span><span class="hx-go" aria-hidden="true">›</span></button>';
+    return '<button type="button" class="hx-health hx-cyc" data-hm="health"><span class="hx-hic">'+hI('<path d="M12 3c3 4.5 6 8 6 11.5A6 6 0 0 1 6 14.5C6 11 9 7.5 12 3z"/>')+'</span><span class="hx-ht2"><small>Period tracker</small><b>'+esc(line)+'</b></span><span class="hx-go" aria-hidden="true">›</span></button>';
   }
   /* ---- events ---- */
   $('health').addEventListener('click',function(ev){

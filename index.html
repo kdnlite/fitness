@@ -6077,6 +6077,11 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
 #home .hx-health .hx-go,#home .hx-protile .hx-go{color:#E9CF9C}
 #home .hx-health .hx-per,#home .hx-health span{color:#C9D1DF}
 #home .hx-aitile+*{margin-top:-4px}
+/* weight unit visible on iPhone (gradient text hid the inner "kg") */
+.bjhome .bjht>b em{-webkit-text-fill-color:#e9cf9c;color:#e9cf9c;background:none}
+/* period card: keep the red drop, highlight the line on a light white strip */
+#home .hx-cyc .hx-hic{background:linear-gradient(140deg,#E86A8E,#B8325C);color:#fff;box-shadow:0 6px 14px rgba(184,50,92,.35)}
+#home .hx-cyc .hx-ht2 b{display:inline-block;align-self:flex-start;margin-top:3px;padding:4px 12px;border-radius:10px;background:rgba(255,255,255,.92);color:#8A1F3D;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -16997,7 +17002,7 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
     var P = hPeople()[0]; if(!P) return '';
     var D = hLoad(), p = D.ppl[P.id], c = p && p.cyc && p.cyc.periods && p.cyc.periods.length ? hCyc(hP(P.id).cyc) : null;
     var line = !c ? 'Track your period' : c.onPeriod ? 'Period day '+c.cday : c.late>0 ? 'Period '+c.late+' day'+(c.late>1?'s':'')+' late' : c.until===0 ? 'Period expected today' : 'Next period in '+c.until+' day'+(c.until>1?'s':'');
-    return '<button type="button" class="hx-health" data-hm="health"><span class="hx-hic">'+hI('<path d="M12 3c3 4.5 6 8 6 11.5A6 6 0 0 1 6 14.5C6 11 9 7.5 12 3z"/>')+'</span><span class="hx-ht2"><small>Period tracker</small><b>'+esc(line)+'</b></span><span class="hx-go" aria-hidden="true">›</span></button>';
+    return '<button type="button" class="hx-health hx-cyc" data-hm="health"><span class="hx-hic">'+hI('<path d="M12 3c3 4.5 6 8 6 11.5A6 6 0 0 1 6 14.5C6 11 9 7.5 12 3z"/>')+'</span><span class="hx-ht2"><small>Period tracker</small><b>'+esc(line)+'</b></span><span class="hx-go" aria-hidden="true">›</span></button>';
   }
   /* ---- events ---- */
   $('health').addEventListener('click',function(ev){
