@@ -9745,7 +9745,7 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
     var onPhone = document.documentElement.classList.contains('kdn-native') || (window.matchMedia && matchMedia('(max-width: 819px)').matches);  /* phone: no My plan tile or galleries (they are in Track, Diet and Workout) */
     if(!onPhone) h += '<button type="button" class="hx-tile gold" data-hm="plan">'+hmIco('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')+'<b>My plan</b><small>Today’s diet, workout and tracker</small></button>';
     h += '<button type="button" class="hx-tile navy" data-hm="ai">'+hmIco('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')+'<b>KDN AI</b><small>Ask anything · Hindi & English</small></button>';
-    h += '<button type="button" class="hx-tile'+(hmProf?' on':'')+'" data-hm="prof" aria-expanded="'+hmProf+'">'+hmIco('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>')+'<b>My profile</b><small>Your body details and goal</small></button>';
+    if(false) h += '<button type="button" class="hx-tile'+(hmProf?' on':'')+'" data-hm="prof" aria-expanded="'+hmProf+'">'+hmIco('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>')+'<b>My profile</b><small>Your body details and goal</small></button>';
     h += '<button type="button" class="hx-tile" data-hm="edit">'+hmIco('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>')+'<b>Edit plan</b><small>Change weight, goal, diet or days</small></button>';
     h += '</div>';
     if(typeof hHomeCard==='function') h += hHomeCard();
