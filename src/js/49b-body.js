@@ -11,20 +11,20 @@
   function avSrc(g,st,v){ return 'assets/avatar/b-'+g+'-'+st+'-'+v+'.webp?v=cut2'; }  /* ?v: new version of the renders with the background cut out (old copies stay in phone caches) */
   function avNear(g,bmi){ var L = avList(g), best = L[0]; L.forEach(function(st){ if(Math.abs(avB()[st]-bmi) < Math.abs(avB()[best]-bmi)) best = st; }); return best; }
   /* only the body for this BMI is loaded; small differences inside a stage and your height are shown by gently resizing it */
-  function avImgs(g,id,bmi,hcm){ var st = avNear(g,bmi), vs = avViews(g,st), h = '';
+  function avImgs(g,id,bmi,hcm){ if(myOn()) return myImgs(id,bmi,hcm); var st = avNear(g,bmi), vs = avViews(g,st), h = '';
     vs.forEach(function(v,vi){ h += '<img class="avim" data-st="'+st+'" data-a="'+(vi*360/vs.length)+'" src="'+avSrc(g,st,v)+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; });
     var sx = Math.max(0.95,Math.min(1.05,1+(bmi-avB()[st])*0.014)), sy = Math.max(0.92,Math.min(1.06,(hcm||(g==='f'?165:178))/(g==='f'?165:178)));
     return '<div class="avbox" id="'+id+'" style="--sx:'+sx.toFixed(3)+';--sy:'+sy.toFixed(3)+'">'+h+'</div>'; }
   /* one clean view at a time (no blending, which left ghost outlines) */
-  function avPaint(box,g,bmi,ang){ if(!box) return; var st = avNear(g,bmi), n = avViews(g,st).length, step = 360/n;
+  function avPaint(box,g,bmi,ang){ if(!box) return; if(box.classList.contains('mine')){ myPaint(box,bmi,ang); return; } var st = avNear(g,bmi), n = avViews(g,st).length, step = 360/n;
     ang = ((ang%360)+360)%360; var a0 = (Math.round(ang/step)%n)*step;
     Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ im.style.opacity = (+im.getAttribute('data-st')===st && +im.getAttribute('data-a')===a0) ? 1 : 0; }); }
   /* turns only while you drag it, slowly, the way your finger moves; stays still otherwise */
   function avSpin(box,g,getBmi){
     if(!box) return; var x0 = null, ang = 0, lastX = 0, tilt = 0;
     var paint = function(){ avPaint(box,g,getBmi(),ang); box.style.setProperty('--tilt',tilt.toFixed(1)+'deg'); };
-    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; lastX = e.clientX; if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
-    box.addEventListener('pointermove',function(e){ if(x0==null) return; var dx = e.clientX-lastX; lastX = e.clientX; ang -= dx*0.45; tilt = Math.max(-10,Math.min(10,-dx*1.2)); paint(); });
+    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; lastX = e.clientX; box.__mv = 0; if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove',function(e){ if(x0==null) return; var dx = e.clientX-lastX; lastX = e.clientX; box.__mv = (box.__mv||0)+Math.abs(dx); ang -= dx*0.45; tilt = Math.max(-10,Math.min(10,-dx*1.2)); paint(); });
     var up = function(){ x0 = null; tilt = 0; paint(); };
     box.addEventListener('pointerup',up); box.addEventListener('pointercancel',up);
     paint();
@@ -55,7 +55,7 @@
     h += '<div class="bjrow"><div class="bjcheck"><b>Weekly check-in</b>'
       +(d.last ? '<span class="bjmsg '+(Math.abs(diff)<0.6||ahead?'ok':'warn')+'">Last: '+d.last.kg+' kg · '+(Math.abs(diff)<0.6 ? 'right on track' : ahead ? bjR1(Math.abs(diff))+' kg ahead' : bjR1(Math.abs(diff))+' kg behind plan')+'</span>' : '<span class="bjmsg">Weigh in once a week, in the morning.</span>')
       +'<div class="bjin"><input type="number" id="bjkg" inputmode="decimal" step="0.1" min="20" max="300" placeholder="Today’s weight (kg)"><button type="button" class="bjsave" data-bjsave>Save</button></div><p class="bjerr" id="bjerr"></p></div>'
-      +'<button type="button" class="bjme" data-bjme><span aria-hidden="true">📷</span><b>Make it look like me</b><small>4 photos → your own 3D character</small></button></div>';
+      +'<button type="button" class="bjme" data-bjme><span aria-hidden="true">📷</span><b>'+(myOn()?'Retake my photos':'Make it look like me')+'</b><small>'+(myOn()?'Your character is made from your photos'+'</small><em class="bjkdn" data-bjkdn role="button" tabindex="0">Use the KDN model instead</em>':'4 photos → your own 3D character</small>')+'</button></div>';
     h += '<p class="bjfoot">The body follows your plan and changes by itself each week. It is an estimate for your height, weight and age: where the change shows first is different for everyone.</p>';
     return h;
   }
@@ -70,6 +70,7 @@
     var shut = function(){ o.classList.add('out'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },180); };
     o.addEventListener('click',function(e){
       if(e.target.closest('[data-bjx]')){ shut(); return; }
+      if(e.target.closest('[data-bjkdn]')){ myForget().then(function(){ d = bjData(); $('bjfull').innerHTML = bjHtml(d); wire(); if(typeof toast==='function') toast('Back to the KDN model.'); }); return; }
       if(e.target.closest('[data-bjme]')){ bjPhotos(); return; }
       if(e.target.closest('[data-bjsave]')){
         var kg = parseFloat(($('bjkg')||{}).value), err = addWeight(todayKey(),kg);
@@ -89,7 +90,7 @@
       +'<ul class="bjrules"><li>Wear fitted clothes: a gym T-shirt and track pants or leggings. Not loose, not too tight.</li><li>Stand straight against a plain wall in good light, arms a little away from your body.</li><li>Your whole body, head to feet, must be in each photo.</li></ul>'
       +'<div class="bjpgrid">'+slot('front','Front')+slot('right','Right side')+slot('back','Back')+slot('left','Left side')+'</div>'
       +'<button type="button" class="bjgo" data-bjbuild'+(all?'':' disabled')+'>Build my 3D character</button>'
-      +'<p class="bjfoot">Your photos are used only to build your character and are deleted right after. Not for anyone under 18.</p>';
+      +'<p class="bjfoot">Your photos stay on this phone. They are never uploaded. Not for anyone under 18.</p>';
   }
   function bjPhotos(){
     var o = document.createElement('div'); o.className = 'bjov bjov2'; o.innerHTML = '<div class="bjfull" id="bjpf">'+bjPhotosHtml()+'</div>'; document.body.appendChild(o);
@@ -102,29 +103,122 @@
     });
   }
   function bjBuild(el){
-    var end = Date.now()+120000, steps = ['Reading your 4 photos','Measuring your shoulders, waist and hips','Matching your body shape','Building your 3D character','Making every week of your plan'];
+    var end = Date.now()+120000, steps = ['Reading your 4 photos','Finding your body in each photo','Measuring your shoulders, waist and hips','Building your 3D character','Making every week of your plan'];
     el.innerHTML = '<div class="bjbuild"><div class="bjring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" id="bjrg"/></svg><b id="bjct">2:00</b></div><p id="bjst">'+steps[0]+'</p></div>';
-    var sent = bjSend(), iv = setInterval(function(){
+    var made = myMake(), iv = setInterval(function(){
       var left = Math.max(0,end-Date.now()), s = Math.ceil(left/1000), rg = $('bjrg');
       if(!rg){ clearInterval(iv); return; }
       $('bjct').textContent = Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
       rg.style.strokeDashoffset = String(327*(left/120000));
       $('bjst').textContent = steps[Math.min(steps.length-1, Math.floor((120000-left)/24000))];
-      if(left<=0){ clearInterval(iv); sent.then(function(r){ bjBuilt(el,r); }); }
+      if(left<=0){ clearInterval(iv); made.then(function(r){ bjBuilt(el,r); }); }
     },250);
-  }
-  /* sends the photos to the server, which builds the character and deletes the photos; returns {ok, set} */
-  function bjSend(){
-    var fd = new FormData(); Object.keys(BJP).forEach(function(k){ if(BJP[k]) fd.append(k,BJP[k].file); });
-    var d = bjData(); if(d){ fd.append('g',d.g); fd.append('h',d.h); fd.append('kg',bjR1(bjNow(d))); fd.append('age',d.age); }
-    return fetch('/api/avatar/build',{method:'POST',body:fd}).then(function(r){ return r.json(); }).catch(function(){ return {ok:false,msg:'net'}; });
   }
   function bjBuilt(el,r){
     Object.keys(BJP).forEach(function(k){ if(BJP[k]) URL.revokeObjectURL(BJP[k].url); BJP[k] = null; });
-    if(r && r.ok && r.set){ try{ localStorage.setItem('kdn.myav',JSON.stringify(r.set)); }catch(e){}
-      el.innerHTML = '<div class="bjbuild"><b class="bjdone">Your 3D character is ready</b><button type="button" class="bjgo" data-bjpx>See it</button></div>'; return; }
-    el.innerHTML = '<div class="bjbuild"><b class="bjdone">Personal characters are almost here</b><p>We are switching on the service that turns your photos into your own 3D character. Your photos were not kept. Until then, your body journey uses the KDN character with your height, weight and age.</p><button type="button" class="bjgo" data-bjpx>OK</button></div>';
+    if(r && r.ok){ myRefresh();
+      el.innerHTML = '<div class="bjbuild"><b class="bjdone">Your 3D character is ready</b><p>It is built from your own photos and now follows your plan: as your weight goes down or up, your body on screen changes with it.</p><button type="button" class="bjgo" data-bjpx>See it</button></div>'; return; }
+    el.innerHTML = '<div class="bjbuild"><b class="bjdone">We could not read your photos</b><p>'+esc((r&&r.msg)||'Please try again.')+'</p><button type="button" class="bjgo" data-bjpx>OK</button></div>';
   }
+
+  /* ---- Your own character, made on this phone from your 4 photos (nothing is uploaded) ----
+     Each photo: the plain wall behind you is cut away, the body is lined up the same way in all 4,
+     then saved on this phone. When your plan weight changes, the body is drawn wider or slimmer,
+     most at the belly, waist and hips, less at the chest and thighs, least at the head, arms' ends and feet. */
+  var MY = {on:false, im:{}, meta:null, cache:{}};
+  var MYV = ['front','right','back','left'];
+  function myOn(){ return typeof MY!=="undefined" && !!MY && MY.on; }
+  function myDb(){ return new Promise(function(ok,no){ try{ var q = indexedDB.open('kdn-me',1); q.onupgradeneeded = function(){ q.result.createObjectStore('av'); }; q.onsuccess = function(){ ok(q.result); }; q.onerror = function(){ no(q.error); }; }catch(e){ no(e); } }); }
+  function myPut(v){ return myDb().then(function(db){ return new Promise(function(ok,no){ var t = db.transaction('av','readwrite'); if(v) t.objectStore('av').put(v,'set'); else t.objectStore('av').delete('set'); t.oncomplete = function(){ ok(); }; t.onerror = function(){ no(t.error); }; }); }); }
+  function myGet(){ return myDb().then(function(db){ return new Promise(function(ok){ var q = db.transaction('av').objectStore('av').get('set'); q.onsuccess = function(){ ok(q.result||null); }; q.onerror = function(){ ok(null); }; }); }).catch(function(){ return null; }); }
+  function myLoad(){
+    return myGet().then(function(v){
+      if(!v || !v.views){ MY.on = false; return false; }
+      return Promise.all(MYV.map(function(k){ return new Promise(function(ok){ var im = new Image(); im.onload = function(){ ok([k,im]); }; im.onerror = function(){ ok([k,null]); }; im.src = URL.createObjectURL(v.views[k]); }); }))
+        .then(function(L){ var im = {}, good = true; L.forEach(function(x){ im[x[0]] = x[1]; if(!x[1]) good = false; }); if(!good) return false; MY.im = im; MY.meta = v.meta; MY.cache = {}; MY.on = true; return true; });
+    });
+  }
+  function myImgs(id,bmi,hcm){
+    var m = MY.meta, sy = Math.max(0.94,Math.min(1.06,(hcm||m.h)/m.h));
+    return '<div class="avbox mine" id="'+id+'" style="--sx:1;--sy:'+sy.toFixed(3)+'"><canvas class="avim" width="600" height="900" style="opacity:1"></canvas></div>'; }
+  /* how much each height band of the body widens with fat: 0 = top of head, 1 = soles of the feet */
+  function myBand(t){
+    var P = [[0,.15],[.12,.2],[.17,.45],[.27,.7],[.36,.95],[.44,1.1],[.52,1.05],[.6,.85],[.7,.6],[.8,.35],[.9,.2],[1,.12]];
+    for(var i=1;i<P.length;i++) if(t<=P[i][0]){ var a = P[i-1], b = P[i], u = (t-a[0])/(b[0]-a[0]); return a[1]+(b[1]-a[1])*u; }
+    return .12; }
+  function myWarp(k,f){
+    var key = k+'|'+f.toFixed(3); if(MY.cache[key]) return MY.cache[key];
+    var im = MY.im[k], m = MY.meta.v[k], c = document.createElement('canvas'); c.width = 600; c.height = 900; var x = c.getContext('2d');
+    if(Math.abs(f-1)<0.004){ x.drawImage(im,0,0); }
+    else { var top = m.t, bot = m.b, cx = m.cx;
+      for(var y=0;y<900;y++){ var t = Math.max(0,Math.min(1,(y-top)/Math.max(1,bot-top))), s = 1+(f-1)*myBand(t);
+        x.drawImage(im,0,y,600,1,cx-cx*s,y,600*s,1); } }
+    var n = Object.keys(MY.cache); if(n.length>24) MY.cache = {};
+    MY.cache[key] = c; return c; }
+  function myPaint(box,bmi,ang){
+    var cv = box.querySelector('canvas'); if(!cv || !MY.on) return;
+    ang = ((ang%360)+360)%360; var k = MYV[Math.round(ang/90)%4];
+    /* width of a body section grows with the square root of the weight it carries */
+    var f = Math.max(0.72,Math.min(1.4,Math.sqrt(bmi/MY.meta.bmi)));
+    var src = myWarp(k,f), x = cv.getContext('2d'); x.clearRect(0,0,600,900); x.drawImage(src,0,0); }
+  /* cut the plain background away: flood from the photo's edges through pixels that look like the wall */
+  function myCut(file){
+    return new Promise(function(ok,no){
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onerror = function(){ no('One of the photos could not be opened. Please use a normal JPG or PNG photo.'); };
+      im.onload = function(){
+        var sc = Math.min(1,1000/Math.max(im.naturalWidth,im.naturalHeight)), W = Math.round(im.naturalWidth*sc), H = Math.round(im.naturalHeight*sc);
+        var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d'); x.drawImage(im,0,0,W,H); URL.revokeObjectURL(u);
+        var D = x.getImageData(0,0,W,H), p = D.data, N = W*H, bg = new Uint8Array(N), Q = new Int32Array(N), qh = 0, qt = 0;
+        var br = [], i, j;
+        for(i=0;i<W;i++){ br.push(i); br.push((H-1)*W+i); } for(j=0;j<H;j++){ br.push(j*W); br.push(j*W+W-1); }
+        var lum = function(q){ return p[q*4]*0.3+p[q*4+1]*0.59+p[q*4+2]*0.11; };
+        var near = function(a,b2,t){ return Math.abs(p[a*4]-p[b2*4])+Math.abs(p[a*4+1]-p[b2*4+1])+Math.abs(p[a*4+2]-p[b2*4+2])<t; };
+        br.forEach(function(q){ if(!bg[q]){ bg[q] = 1; Q[qt++] = q; } });
+        while(qh<qt){ var q = Q[qh++], qx = q%W, qy = (q/W)|0;
+          var nb = [qx>0?q-1:-1, qx<W-1?q+1:-1, qy>0?q-W:-1, qy<H-1?q+W:-1];
+          for(var z=0;z<4;z++){ var r = nb[z]; if(r<0 || bg[r]) continue; if(near(q,r,26)){ bg[r] = 1; Q[qt++] = r; } } }
+        /* keep only the biggest piece that is not wall: that is you */
+        var lab = new Int32Array(N), best = 0, bestN = 0, id = 0;
+        for(i=0;i<N;i++){ if(bg[i] || lab[i]) continue; id++; var cnt = 0; qh = qt = 0; Q[qt++] = i; lab[i] = id;
+          while(qh<qt){ var q2 = Q[qh++], x2 = q2%W, y2 = (q2/W)|0; cnt++;
+            var n2 = [x2>0?q2-1:-1, x2<W-1?q2+1:-1, y2>0?q2-W:-1, y2<H-1?q2+W:-1];
+            for(var z2=0;z2<4;z2++){ var r2 = n2[z2]; if(r2>=0 && !bg[r2] && !lab[r2]){ lab[r2] = id; Q[qt++] = r2; } } }
+          if(cnt>bestN){ bestN = cnt; best = id; } }
+        var frac = bestN/N, cut = frac>0.04 && frac<0.8;
+        var minX = W, maxX = 0, minY = H, maxY = 0, sx = 0;
+        for(i=0;i<N;i++){ var on = cut ? lab[i]===best : true; if(cut) p[i*4+3] = on ? 255 : 0;
+          if(on){ var xx = i%W, yy = (i/W)|0; if(xx<minX) minX = xx; if(xx>maxX) maxX = xx; if(yy<minY) minY = yy; if(yy>maxY) maxY = yy; sx += xx; } }
+        var cxs = bestN ? sx/(cut?bestN:N) : W/2;
+        /* soften the cut edge by one pixel */
+        if(cut){ for(i=W;i<N-W;i++){ if(p[i*4+3]===255 && (p[(i-1)*4+3]===0 || p[(i+1)*4+3]===0 || p[(i-W)*4+3]===0 || p[(i+W)*4+3]===0)) p[i*4+3] = 150; } }
+        x.putImageData(D,0,0);
+        /* line the body up: head near the top, feet near the bottom, centred */
+        var bh = maxY-minY+1, s2 = 820/bh, o = document.createElement('canvas'); o.width = 600; o.height = 900; var ox = o.getContext('2d');
+        var dx = 300-cxs*s2, dy = 40-minY*s2; ox.imageSmoothingQuality = 'high'; ox.drawImage(c,dx,dy,W*s2,H*s2);
+        var meta = {t:40, b:860, cx:300, cut:cut};
+        o.toBlob(function(bl){ if(!bl){ no('Your phone could not save the photo.'); return; } ok({blob:bl, meta:meta}); },'image/png');
+      };
+      im.src = u;
+    });
+  }
+  function myMake(){
+    var d = bjData(); if(!d) return Promise.resolve({ok:false,msg:'Make your plan first.'});
+    var kg0 = d.last ? d.last.kg : bjNow(d), out = {views:{}, meta:{v:{}, h:d.h, kg:kg0, bmi:bjBmi(d,kg0), t:Date.now()}};
+    return MYV.reduce(function(pr,k){ return pr.then(function(){ return myCut(BJP[k].file).then(function(r){ out.views[k] = r.blob; out.meta.v[k] = r.meta; }); }); }, Promise.resolve())
+      .then(function(){ return myPut(out); }).then(function(){ return myLoad(); })
+      .then(function(ok){ return ok ? {ok:true} : {ok:false,msg:'Your phone could not keep the character. Please try again.'}; })
+      .catch(function(e){ return {ok:false, msg: typeof e==='string' ? e : 'Please try again with clear photos against a plain wall.'}; });
+  }
+  function myForget(){ return myPut(null).then(function(){ MY.on = false; MY.im = {}; MY.cache = {}; myRefresh(); }); }
+  /* redraw every body on screen (home card, full screen, Track) */
+  function myRefresh(){
+    var d = bjData(); if(!d) return;
+    ['bjhav','bjav','bjpav'].forEach(function(id){ var b = document.getElementById(id); if(!b) return;
+      var w = document.createElement('div'); w.innerHTML = avImgs(d.g,id,bjBmi(d,bjNow(d)),d.h); var nb = w.firstChild; b.parentNode.replaceChild(nb,b);
+      avSpin(nb,d.g,function(){ return bjBmi(d,bjNow(d)); }); nb.__w = 1; });
+  }
+  myLoad().then(function(ok){ if(ok) myRefresh(); });
 
   /* ---- Home: 3D character card that turns 360 when you drag it ---- */
   function bjGreet(){ var hr = new Date().getHours(); return hr<12 ? 'Good morning' : hr<17 ? 'Good afternoon' : 'Good evening'; }
@@ -137,6 +231,10 @@
       +(d.wks ? '<span class="bjwk">Week '+wk+' of '+d.wks+'</span><i class="bjmini"><em style="width:'+pct+'%"></em></i><span class="bjgl">Goal <b>'+bjR1(d.tw)+' kg</b> by '+bjWkDate(d,d.wks)+'</span>' : '')
       +'<button type="button" class="bjopen" data-bjopen>Open ›</button><em class="bjdrag">↔ Drag the body to turn it</em></div></div>';
   }
+  /* Track tab ("Your plan"): the body sits where the profile photo was */
+  function bjMiniHtml(){ if(!bjOk()) return ''; var d = bjData(); if(!d) return '';
+    return '<div class="ph-art phav bjmini3" data-bjopen role="button" tabindex="0" aria-label="Open your body journey">'+avImgs(d.g,'bjpav',bjBmi(d,bjNow(d)),d.h)+'<i class="bjm3t">↔ 360°</i></div>'; }
+  function bjMiniWire(){ var b = document.getElementById('bjpav'); if(!b || b.__w) return; b.__w = 1; var d = bjData(); if(d) avSpin(b,d.g,function(){ return bjBmi(d,bjNow(d)); }); }
   function bjHomeWire(){ var b = document.getElementById('bjhav'); if(!b || b.__w) return; b.__w = 1; var d = bjData(); if(d) avSpin(b,d.g,function(){ return bjBmi(d,bjNow(d)); }); }
-  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('[data-bjopen]')) bjOpen(); });
-  new MutationObserver(function(){ if(document.getElementById('bjhav')) bjHomeWire(); }).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('click',function(e){ var o = e.target.closest && e.target.closest('[data-bjopen]'); if(!o) return; var bx = o.querySelector('.avbox'); if(bx && bx.__mv>6 && e.target.closest('.avbox')){ bx.__mv = 0; return; } bjOpen(); });
+  new MutationObserver(function(){ if(document.getElementById('bjhav')) bjHomeWire(); if(document.getElementById('bjpav')) bjMiniWire(); }).observe(document.documentElement,{childList:true,subtree:true});
