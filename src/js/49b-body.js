@@ -17,7 +17,7 @@
   /* drag (or tap) to turn; turns by itself when left alone */
   function avSpin(box,g,getBmi){
     if(!box) return; var x0 = null, acc = 0, nv = avViews(g).length, vi = 0, last = 0;
-    var turn = function(n){ vi = (vi+n+nv)%nv; avPaint(box,g,getBmi(),vi); };
+    var turn = function(n){ vi = (vi+n+nv)%nv; avPaint(box,g,getBmi(),vi); if(box.animate) box.animate([{transform:'perspective(700px) rotateY(0deg)'},{transform:'perspective(700px) rotateY('+(n*-22)+'deg) scale(.985)'},{transform:'perspective(700px) rotateY(0deg)'}],{duration:420,easing:'ease-out'}); };
     box.addEventListener('pointerdown',function(e){ x0 = e.clientX; acc = 0; last = Date.now(); if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove',function(e){ if(x0==null) return; acc += e.clientX-x0; x0 = e.clientX; while(acc>40){ turn(-1); acc -= 40; } while(acc<-40){ turn(1); acc += 40; } });
     box.addEventListener('pointerup',function(){ if(x0!=null && Math.abs(acc)<6 && Date.now()-last<300) turn(1); x0 = null; last = Date.now(); });
@@ -123,10 +123,14 @@
   }
 
   /* ---- Home: 3D character card that turns 360 when you drag it ---- */
-  function bjCardHtml(){
+  function bjCardHtml(top){
     if(!bjOk()) return ''; var d = bjData(); if(!d) return '';
-    var kg = bjNow(d);
-    return '<div class="bjhome"><div class="bjhs">'+avImgs(d.g,'bjhav')+'</div><div class="bjht"><small>Pro+ · Body journey</small><b>'+bjR1(kg)+' kg</b><span>'+(d.wks?'Week '+Math.min(d.wks,Math.floor(d.nowWk)+1)+' of '+d.wks+' · goal '+bjR1(d.tw)+' kg':'Your body today')+'</span><button type="button" class="bjopen" data-bjopen>Open ›</button><em>Drag the body to turn it</em></div></div>';
+    var kg = bjNow(d), wk = Math.min(d.wks||0,Math.floor(d.nowWk)+1), pct = d.wks ? Math.round(Math.min(1,d.nowWk/d.wks)*100) : 0;
+    return '<div class="bjhome'+(top?' top':'')+'"><i class="bjshine" aria-hidden="true"></i>'
+      +'<div class="bjhs"><i class="bjspot" aria-hidden="true"></i><i class="bjplat" aria-hidden="true"></i>'+avImgs(d.g,'bjhav')+'</div>'
+      +'<div class="bjht"><small>Pro+ · Body journey</small><b>'+bjR1(kg)+'<em> kg</em></b><span class="bjbmi">BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · your body today</span>'
+      +(d.wks ? '<span class="bjwk">Week '+wk+' of '+d.wks+'</span><i class="bjmini"><em style="width:'+pct+'%"></em></i><span class="bjgl">Goal <b>'+bjR1(d.tw)+' kg</b> by '+bjWkDate(d,d.wks)+'</span>' : '')
+      +'<button type="button" class="bjopen" data-bjopen>Open ›</button><em class="bjdrag">↔ Drag the body to turn it</em></div></div>';
   }
   function bjHomeWire(){ var b = document.getElementById('bjhav'); if(!b || b.__w) return; b.__w = 1; var d = bjData(); if(d) avSpin(b,d.g,function(){ return bjBmi(d,bjNow(d)); }); }
   document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('[data-bjopen]')) bjOpen(); });
