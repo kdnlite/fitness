@@ -3,7 +3,7 @@
      The body shown is always the one your plan expects for today: it changes by itself as the weeks pass. */
   /* Stages by BMI (renders made at 178 cm for men, 165 cm for women): 0=BMI 20, 1=23, 2=26, 3=29, 4=32, 5=36 */
   /* functions, not vars: the home card is drawn at start-up before this part of the file has run */
-  function avB(){ return [20,23,26,29,32,36]; }
+  function avB(){ return [20,23,26,29,32,36,17,21.5,24.5,27.5,30.5,34,40]; }   /* 6-12: in-between sizes and very thin / very heavy, used once their renders are in */
   function avStages(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages made so far */
   function avDiag(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages that also have the 4 three-quarter views */
   function avViews(g,st){ return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
@@ -18,7 +18,8 @@
   /* one clean view at a time (no blending, which left ghost outlines) */
   function avPaint(box,g,bmi,ang){ if(!box) return; if(box.classList.contains('mine')){ myPaint(box,bmi,ang); return; } var st = avNear(g,bmi), n = avViews(g,st).length, step = 360/n;
     ang = ((ang%360)+360)%360; var a0 = (Math.round(ang/step)%n)*step;
-    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ im.style.opacity = (+im.getAttribute('data-st')===st && +im.getAttribute('data-a')===a0) ? 1 : 0; }); }
+    var fr = Math.max(-1,Math.min(1,(((ang-a0+540)%360)-180)/(step/2)));   /* how far between this view and the next: squeeze a little, as a real body narrows while it turns */
+    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ var on = +im.getAttribute('data-st')===st && +im.getAttribute('data-a')===a0; im.style.opacity = on ? 1 : 0; if(on) im.style.transform = 'scaleX('+(1-0.09*Math.abs(fr)).toFixed(3)+')'; }); }
   /* turns only while you drag it, slowly, the way your finger moves; stays still otherwise */
   function avSpin(box,g,getBmi){
     if(!box) return; var x0 = null, ang = 0, lastX = 0, tilt = 0;
@@ -135,7 +136,7 @@
     return myGet().then(function(v){
       if(!v || !v.views){ MY.on = false; return false; }
       return Promise.all(MYV.map(function(k){ return new Promise(function(ok){ var im = new Image(); im.onload = function(){ ok([k,im]); }; im.onerror = function(){ ok([k,null]); }; im.src = URL.createObjectURL(v.views[k]); }); }))
-        .then(function(L){ var im = {}, good = true; L.forEach(function(x){ im[x[0]] = x[1]; if(!x[1]) good = false; }); if(!good) return false; MY.im = im; MY.meta = v.meta; MY.cache = {}; MY.on = true; return true; });
+        .then(function(L){ var im = {}, good = true; L.forEach(function(x){ im[x[0]] = x[1]; if(!x[1]) good = false; }); if(!good) return false; MY.im = im; MY.meta = v.meta; MY.cache = {}; MY.cen = {}; MY.on = true; return true; });
     });
   }
   function myImgs(id,bmi,hcm){
@@ -150,17 +151,27 @@
     var key = k+'|'+f.toFixed(3); if(MY.cache[key]) return MY.cache[key];
     var im = MY.im[k], m = MY.meta.v[k], c = document.createElement('canvas'); c.width = 600; c.height = 900; var x = c.getContext('2d');
     if(Math.abs(f-1)<0.004){ x.drawImage(im,0,0); }
-    else { var top = m.t, bot = m.b, cx = m.cx;
-      for(var y=0;y<900;y++){ var t = Math.max(0,Math.min(1,(y-top)/Math.max(1,bot-top))), s = 1+(f-1)*myBand(t);
+    else { var top = m.t, bot = m.b, C = myCentres(k);
+      for(var y=0;y<900;y++){ var t = Math.max(0,Math.min(1,(y-top)/Math.max(1,bot-top))), s = 1+(f-1)*myBand(t), cx = C[y];
         x.drawImage(im,0,y,600,1,cx-cx*s,y,600*s,1); } }
     var n = Object.keys(MY.cache); if(n.length>24) MY.cache = {};
     MY.cache[key] = c; return c; }
+  /* the middle of the body on every row, so each part widens around itself (not around one line down the photo) */
+  function myCentres(k){ MY.cen = MY.cen || {}; if(MY.cen[k]) return MY.cen[k];
+    var c = document.createElement('canvas'); c.width = 600; c.height = 900; var x = c.getContext('2d'); x.drawImage(MY.im[k],0,0);
+    var p = x.getImageData(0,0,600,900).data, C = new Float32Array(900), last = 300;
+    for(var y=0;y<900;y++){ var a = -1, b = -1; for(var xx=0;xx<600;xx++){ if(p[(y*600+xx)*4+3]>100){ if(a<0) a = xx; b = xx; } }
+      C[y] = a<0 ? last : (a+b)/2; last = C[y]; }
+    /* smooth it so the outline stays clean */
+    var S = new Float32Array(900); for(y=0;y<900;y++){ var sum = 0, n = 0; for(var d=-12;d<=12;d++){ var yy = y+d; if(yy>=0 && yy<900){ sum += C[yy]; n++; } } S[y] = sum/n; }
+    MY.cen[k] = S; return S; }
   function myPaint(box,bmi,ang){
     var cv = box.querySelector('canvas'); if(!cv || !MY.on) return;
     ang = ((ang%360)+360)%360; var k = MYV[Math.round(ang/90)%4];
     /* width of a body section grows with the square root of the weight it carries */
     var f = Math.max(0.72,Math.min(1.4,Math.sqrt(bmi/MY.meta.bmi)));
-    var src = myWarp(k,f), x = cv.getContext('2d'); x.clearRect(0,0,600,900); x.drawImage(src,0,0); }
+    var src = myWarp(k,f), x = cv.getContext('2d'); x.clearRect(0,0,600,900); x.drawImage(src,0,0);
+    var fr = Math.max(-1,Math.min(1,(((ang-Math.round(ang/90)*90)+540)%360-180)/45)); cv.style.transform = 'scaleX('+(1-0.09*Math.abs(fr)).toFixed(3)+')'; }
   /* cut the plain background away: flood from the photo's edges through pixels that look like the wall */
   function myCut(file){
     return new Promise(function(ok,no){
@@ -210,7 +221,7 @@
       .then(function(ok){ return ok ? {ok:true} : {ok:false,msg:'Your phone could not keep the character. Please try again.'}; })
       .catch(function(e){ return {ok:false, msg: typeof e==='string' ? e : 'Please try again with clear photos against a plain wall.'}; });
   }
-  function myForget(){ return myPut(null).then(function(){ MY.on = false; MY.im = {}; MY.cache = {}; myRefresh(); }); }
+  function myForget(){ return myPut(null).then(function(){ MY.on = false; MY.im = {}; MY.cache = {}; MY.cen = {}; myRefresh(); }); }
   /* redraw every body on screen (home card, full screen, Track) */
   function myRefresh(){
     var d = bjData(); if(!d) return;
