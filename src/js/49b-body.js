@@ -5,25 +5,33 @@
   /* functions, not vars: the home card is drawn at start-up before this part of the file has run */
   function avB(){ return [20,23,26,29,32,36]; }
   function avStages(){ return {"m":[0,1,3],"f":[0,1,3]}; }   /* stages made so far */
-  function avViews(g){ return ["front","right","back","left"]; }
+  function avDiag(){ return {"m":[],"f":[]}; }   /* stages that also have the 4 three-quarter views */
+  function avViews(g,st){ return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
   function avList(g){ return avStages()[g]; }
   function avSrc(g,st,v){ return 'assets/avatar/b-'+g+'-'+st+'-'+v+'.webp'; }
   function avNear(g,bmi){ var L = avList(g), best = L[0]; L.forEach(function(st){ if(Math.abs(avB()[st]-bmi) < Math.abs(avB()[best]-bmi)) best = st; }); return best; }
   function avImgs(g,id){ var h = '';
-    avList(g).forEach(function(st){ avViews(g).forEach(function(v,vi){ h += '<img class="avim" data-st="'+st+'" data-v="'+vi+'" src="'+avSrc(g,st,v)+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; }); });
+    avList(g).forEach(function(st){ var vs = avViews(g,st); vs.forEach(function(v,vi){ h += '<img class="avim" data-st="'+st+'" data-a="'+(vi*360/vs.length)+'" src="'+avSrc(g,st,v)+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; }); });
     return '<div class="avbox" id="'+id+'">'+h+'</div>'; }
-  function avPaint(box,g,bmi,vi){ if(!box) return; var st = avNear(g,bmi);
-    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ im.style.opacity = (+im.getAttribute('data-st')===st && +im.getAttribute('data-v')===vi) ? 1 : 0; }); }
-  /* drag (or tap) to turn; turns by itself when left alone */
+  /* show the body for this BMI at angle ang (degrees): the two nearest views are blended, so turning is smooth */
+  function avPaint(box,g,bmi,ang){ if(!box) return; var st = avNear(g,bmi), n = avViews(g,st).length, step = 360/n;
+    ang = ((ang%360)+360)%360; var i0 = Math.floor(ang/step), t = (ang-i0*step)/step, a0 = (i0*step)%360, a1 = ((i0+1)*step)%360;
+    t = t<0.4 ? 0 : t>0.6 ? 1 : (t-0.4)*5;   /* hold each view, blend only in the middle */
+    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ var o = 0;
+      if(+im.getAttribute('data-st')===st){ var a = +im.getAttribute('data-a'); if(a===a0) o = 1-t; else if(a===a1) o = t; }
+      im.style.opacity = o; }); }
+  /* touch and drag turns the body the way your finger moves (like a game lobby); it keeps a little spin and slowly turns by itself */
   function avSpin(box,g,getBmi){
-    if(!box) return; var x0 = null, acc = 0, nv = avViews(g).length, vi = 0, last = 0;
-    var turn = function(n){ vi = (vi+n+nv)%nv; avPaint(box,g,getBmi(),vi); if(box.animate) box.animate([{transform:'perspective(700px) rotateY(0deg)'},{transform:'perspective(700px) rotateY('+(n*-22)+'deg) scale(.985)'},{transform:'perspective(700px) rotateY(0deg)'}],{duration:420,easing:'ease-out'}); };
-    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; acc = 0; last = Date.now(); if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
-    box.addEventListener('pointermove',function(e){ if(x0==null) return; acc += e.clientX-x0; x0 = e.clientX; while(acc>40){ turn(-1); acc -= 40; } while(acc<-40){ turn(1); acc += 40; } });
-    box.addEventListener('pointerup',function(){ if(x0!=null && Math.abs(acc)<6 && Date.now()-last<300) turn(1); x0 = null; last = Date.now(); });
+    if(!box) return; var x0 = null, ang = 0, vel = 0, last = 0, lastX = 0, lastT = 0;
+    var paint = function(){ avPaint(box,g,getBmi(),ang); box.style.setProperty('--tilt',(Math.max(-14,Math.min(14,vel*0.6))).toFixed(1)+'deg'); };
+    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; lastX = e.clientX; lastT = performance.now(); vel = 0; last = Date.now(); if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove',function(e){ if(x0==null) return; var now = performance.now(), dx = e.clientX-lastX; ang -= dx*1.1; vel = -dx*1.1/Math.max(8,now-lastT)*16; lastX = e.clientX; lastT = now; paint(); });
+    box.addEventListener('pointerup',function(){ x0 = null; last = Date.now(); });
     box.addEventListener('pointercancel',function(){ x0 = null; });
-    avPaint(box,g,getBmi(),0);
-    var iv = setInterval(function(){ if(!box.isConnected){ clearInterval(iv); return; } if(x0==null && Date.now()-last>3500) turn(1); },2400);
+    paint();
+    (function tick(){ if(!box.isConnected) return;
+      if(x0==null){ if(Math.abs(vel)>0.05){ ang += vel; vel *= 0.94; } else { vel = 0; if(Date.now()-last>2500) ang += 0.45; } paint(); }
+      requestAnimationFrame(tick); })();
   }
 
   function bjOk(){ return typeof fPro==='function' && fPro(); }
@@ -123,12 +131,13 @@
   }
 
   /* ---- Home: 3D character card that turns 360 when you drag it ---- */
+  function bjGreet(){ var hr = new Date().getHours(); return hr<12 ? 'Good morning' : hr<17 ? 'Good afternoon' : 'Good evening'; }
   function bjCardHtml(top){
     if(!bjOk()) return ''; var d = bjData(); if(!d) return '';
     var kg = bjNow(d), wk = Math.min(d.wks||0,Math.floor(d.nowWk)+1), pct = d.wks ? Math.round(Math.min(1,d.nowWk/d.wks)*100) : 0;
     return '<div class="bjhome'+(top?' top':'')+'"><i class="bjshine" aria-hidden="true"></i>'
       +'<div class="bjhs"><i class="bjspot" aria-hidden="true"></i><i class="bjplat" aria-hidden="true"></i>'+avImgs(d.g,'bjhav')+'</div>'
-      +'<div class="bjht"><small>Pro+ · Body journey</small><b>'+bjR1(kg)+'<em> kg</em></b><span class="bjbmi">BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · your body today</span>'
+      +'<div class="bjht"><span class="bjhi">'+bjGreet()+(S&&S.name?', <b>'+esc(S.name)+'</b>':'')+'</span><small>Pro+ · Body journey</small><b>'+bjR1(kg)+'<em> kg</em></b><span class="bjbmi">BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · your body today</span>'
       +(d.wks ? '<span class="bjwk">Week '+wk+' of '+d.wks+'</span><i class="bjmini"><em style="width:'+pct+'%"></em></i><span class="bjgl">Goal <b>'+bjR1(d.tw)+' kg</b> by '+bjWkDate(d,d.wks)+'</span>' : '')
       +'<button type="button" class="bjopen" data-bjopen>Open ›</button><em class="bjdrag">↔ Drag the body to turn it</em></div></div>';
   }

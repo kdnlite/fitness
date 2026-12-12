@@ -49,7 +49,7 @@
     var isPro = sb.on && typeof licPlan==='function' && licPlan()==='pro';
     var bjTop = isPro && typeof bjCardHtml==='function' ? bjCardHtml(true) : '';
     var h = '';
-    if(bjTop){ h += bjTop + '<div class="hx-badge xpro hx-badge-solo"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div>'; }
+    if(bjTop){ h += bjTop; }
     else {
     var h = '<div class="hx-hero'+(isPro?' xpro':'')+'"><div class="hx-glow"></div>'+(isPro?'<div class="hx-shine" aria-hidden="true"></div>':'')+'<div class="hx-ht"><div><small>'+greet+(isPro?' · <span class="hx-pp">Pro+ member</span>':'')+'</small><h2>'+esc(d.name)+'</h2><p>'+esc(goalLine(d))+'</p></div><button type="button" class="hx-av" data-av="open" aria-label="Change your photo">'+avHtml()+'<i class="hx-avcam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></i></button></div>';
       h += isPro ? '<div class="hx-badge xpro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div></div>' : '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?'KDN Premium':'KDN Free')+'</div></div>';
@@ -57,7 +57,7 @@
       }
 
     /* subscription timer */
-    h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<em class="hx-ppt">Pro+</em> Your Professional plan':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small)+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
+    h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<span class="hx-badge xpro hx-badge-in"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span>':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small.replace(/^Professional plan · /,''))+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
 
     if(typeof eHomeCard==='function') h += eHomeCard();
     /* main tiles */

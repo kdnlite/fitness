@@ -6030,6 +6030,25 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
 .bjhome .avbox{-webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 75% 85% at 50% 45%,#000 60%,transparent 100%)}
 .bjhome .bjplat{bottom:3%;z-index:0}
 .bjhome .avbox{z-index:1}
+/* v3: greeting, pop-out body, smoother corners, plan card with the Pro+ badge */
+.bjhome.top{margin-top:34px;overflow:visible;border-radius:26px}
+.bjhome.top::before{inset:1.5px;border-radius:24.5px}
+.bjhome.top .bjshine{border-radius:26px}
+.bjhome.top .bjhs{overflow:visible;border-radius:24.5px 0 0 24.5px}
+.bjhome.top .avbox{top:-15%;bottom:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-composite:intersect;transform:perspective(800px) rotateY(var(--tilt,0deg));animation:none}
+.bjhome.top .avim{object-fit:contain;object-position:50% 100%}
+.bjhome.top .bjspot{top:0;border-radius:24.5px 0 0 24.5px;overflow:hidden}
+.bjhi{font-size:13px;color:rgba(255,255,255,.78)}
+.bjhi b{color:#fff;font-weight:700}
+.hx-sub.xpro .hx-badge-in{margin:0 0 6px;font-size:.78rem;padding:5px 12px}
+.hx-sub.xpro .hx-subl>small{display:block}
+#bjav{transform:perspective(900px) rotateY(var(--tilt,0deg));animation:none}
+.bjhome.top .avbox{top:-24%;bottom:2%;left:-22%;right:-22%;-webkit-mask-image:none;mask-image:none}
+.bjhome.top .avim{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 14px 12px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(233,207,156,.18))}
+.bjhome.top .bjplat{bottom:2%;width:70%}
+.bjhome.top .bjht{z-index:3}
+.bjhome.top .avbox{z-index:2}
+.bjstage .avim{filter:drop-shadow(0 18px 16px rgba(0,0,0,.55))}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -9690,7 +9709,7 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
     var isPro = sb.on && typeof licPlan==='function' && licPlan()==='pro';
     var bjTop = isPro && typeof bjCardHtml==='function' ? bjCardHtml(true) : '';
     var h = '';
-    if(bjTop){ h += bjTop + '<div class="hx-badge xpro hx-badge-solo"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div>'; }
+    if(bjTop){ h += bjTop; }
     else {
     var h = '<div class="hx-hero'+(isPro?' xpro':'')+'"><div class="hx-glow"></div>'+(isPro?'<div class="hx-shine" aria-hidden="true"></div>':'')+'<div class="hx-ht"><div><small>'+greet+(isPro?' · <span class="hx-pp">Pro+ member</span>':'')+'</small><h2>'+esc(d.name)+'</h2><p>'+esc(goalLine(d))+'</p></div><button type="button" class="hx-av" data-av="open" aria-label="Change your photo">'+avHtml()+'<i class="hx-avcam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></i></button></div>';
       h += isPro ? '<div class="hx-badge xpro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div></div>' : '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?'KDN Premium':'KDN Free')+'</div></div>';
@@ -9698,7 +9717,7 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
       }
 
     /* subscription timer */
-    h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<em class="hx-ppt">Pro+</em> Your Professional plan':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small)+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
+    h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<span class="hx-badge xpro hx-badge-in"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span>':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small.replace(/^Professional plan · /,''))+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
 
     if(typeof eHomeCard==='function') h += eHomeCard();
     /* main tiles */
@@ -19726,25 +19745,33 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
   /* functions, not vars: the home card is drawn at start-up before this part of the file has run */
   function avB(){ return [20,23,26,29,32,36]; }
   function avStages(){ return {"m":[0,1,3],"f":[0,1,3]}; }   /* stages made so far */
-  function avViews(g){ return ["front","right","back","left"]; }
+  function avDiag(){ return {"m":[],"f":[]}; }   /* stages that also have the 4 three-quarter views */
+  function avViews(g,st){ return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
   function avList(g){ return avStages()[g]; }
   function avSrc(g,st,v){ return 'assets/avatar/b-'+g+'-'+st+'-'+v+'.webp'; }
   function avNear(g,bmi){ var L = avList(g), best = L[0]; L.forEach(function(st){ if(Math.abs(avB()[st]-bmi) < Math.abs(avB()[best]-bmi)) best = st; }); return best; }
   function avImgs(g,id){ var h = '';
-    avList(g).forEach(function(st){ avViews(g).forEach(function(v,vi){ h += '<img class="avim" data-st="'+st+'" data-v="'+vi+'" src="'+avSrc(g,st,v)+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; }); });
+    avList(g).forEach(function(st){ var vs = avViews(g,st); vs.forEach(function(v,vi){ h += '<img class="avim" data-st="'+st+'" data-a="'+(vi*360/vs.length)+'" src="'+avSrc(g,st,v)+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; }); });
     return '<div class="avbox" id="'+id+'">'+h+'</div>'; }
-  function avPaint(box,g,bmi,vi){ if(!box) return; var st = avNear(g,bmi);
-    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ im.style.opacity = (+im.getAttribute('data-st')===st && +im.getAttribute('data-v')===vi) ? 1 : 0; }); }
-  /* drag (or tap) to turn; turns by itself when left alone */
+  /* show the body for this BMI at angle ang (degrees): the two nearest views are blended, so turning is smooth */
+  function avPaint(box,g,bmi,ang){ if(!box) return; var st = avNear(g,bmi), n = avViews(g,st).length, step = 360/n;
+    ang = ((ang%360)+360)%360; var i0 = Math.floor(ang/step), t = (ang-i0*step)/step, a0 = (i0*step)%360, a1 = ((i0+1)*step)%360;
+    t = t<0.4 ? 0 : t>0.6 ? 1 : (t-0.4)*5;   /* hold each view, blend only in the middle */
+    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ var o = 0;
+      if(+im.getAttribute('data-st')===st){ var a = +im.getAttribute('data-a'); if(a===a0) o = 1-t; else if(a===a1) o = t; }
+      im.style.opacity = o; }); }
+  /* touch and drag turns the body the way your finger moves (like a game lobby); it keeps a little spin and slowly turns by itself */
   function avSpin(box,g,getBmi){
-    if(!box) return; var x0 = null, acc = 0, nv = avViews(g).length, vi = 0, last = 0;
-    var turn = function(n){ vi = (vi+n+nv)%nv; avPaint(box,g,getBmi(),vi); if(box.animate) box.animate([{transform:'perspective(700px) rotateY(0deg)'},{transform:'perspective(700px) rotateY('+(n*-22)+'deg) scale(.985)'},{transform:'perspective(700px) rotateY(0deg)'}],{duration:420,easing:'ease-out'}); };
-    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; acc = 0; last = Date.now(); if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
-    box.addEventListener('pointermove',function(e){ if(x0==null) return; acc += e.clientX-x0; x0 = e.clientX; while(acc>40){ turn(-1); acc -= 40; } while(acc<-40){ turn(1); acc += 40; } });
-    box.addEventListener('pointerup',function(){ if(x0!=null && Math.abs(acc)<6 && Date.now()-last<300) turn(1); x0 = null; last = Date.now(); });
+    if(!box) return; var x0 = null, ang = 0, vel = 0, last = 0, lastX = 0, lastT = 0;
+    var paint = function(){ avPaint(box,g,getBmi(),ang); box.style.setProperty('--tilt',(Math.max(-14,Math.min(14,vel*0.6))).toFixed(1)+'deg'); };
+    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; lastX = e.clientX; lastT = performance.now(); vel = 0; last = Date.now(); if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove',function(e){ if(x0==null) return; var now = performance.now(), dx = e.clientX-lastX; ang -= dx*1.1; vel = -dx*1.1/Math.max(8,now-lastT)*16; lastX = e.clientX; lastT = now; paint(); });
+    box.addEventListener('pointerup',function(){ x0 = null; last = Date.now(); });
     box.addEventListener('pointercancel',function(){ x0 = null; });
-    avPaint(box,g,getBmi(),0);
-    var iv = setInterval(function(){ if(!box.isConnected){ clearInterval(iv); return; } if(x0==null && Date.now()-last>3500) turn(1); },2400);
+    paint();
+    (function tick(){ if(!box.isConnected) return;
+      if(x0==null){ if(Math.abs(vel)>0.05){ ang += vel; vel *= 0.94; } else { vel = 0; if(Date.now()-last>2500) ang += 0.45; } paint(); }
+      requestAnimationFrame(tick); })();
   }
 
   function bjOk(){ return typeof fPro==='function' && fPro(); }
@@ -19844,12 +19871,13 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
   }
 
   /* ---- Home: 3D character card that turns 360 when you drag it ---- */
+  function bjGreet(){ var hr = new Date().getHours(); return hr<12 ? 'Good morning' : hr<17 ? 'Good afternoon' : 'Good evening'; }
   function bjCardHtml(top){
     if(!bjOk()) return ''; var d = bjData(); if(!d) return '';
     var kg = bjNow(d), wk = Math.min(d.wks||0,Math.floor(d.nowWk)+1), pct = d.wks ? Math.round(Math.min(1,d.nowWk/d.wks)*100) : 0;
     return '<div class="bjhome'+(top?' top':'')+'"><i class="bjshine" aria-hidden="true"></i>'
       +'<div class="bjhs"><i class="bjspot" aria-hidden="true"></i><i class="bjplat" aria-hidden="true"></i>'+avImgs(d.g,'bjhav')+'</div>'
-      +'<div class="bjht"><small>Pro+ · Body journey</small><b>'+bjR1(kg)+'<em> kg</em></b><span class="bjbmi">BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · your body today</span>'
+      +'<div class="bjht"><span class="bjhi">'+bjGreet()+(S&&S.name?', <b>'+esc(S.name)+'</b>':'')+'</span><small>Pro+ · Body journey</small><b>'+bjR1(kg)+'<em> kg</em></b><span class="bjbmi">BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · your body today</span>'
       +(d.wks ? '<span class="bjwk">Week '+wk+' of '+d.wks+'</span><i class="bjmini"><em style="width:'+pct+'%"></em></i><span class="bjgl">Goal <b>'+bjR1(d.tw)+' kg</b> by '+bjWkDate(d,d.wks)+'</span>' : '')
       +'<button type="button" class="bjopen" data-bjopen>Open ›</button><em class="bjdrag">↔ Drag the body to turn it</em></div></div>';
   }
