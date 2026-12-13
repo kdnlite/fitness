@@ -17,9 +17,7 @@ os.makedirs(os.path.join(ROOT, 'assets/dvid'), exist_ok=True)
 for i in range(0, len(a), 2):
     did, src = a[i], a[i + 1]
     w, h, dur = probe(src); L = min(dur, 8.0) - 1.0; k = w / 1280
-    # Veo's sparkle sits near the bottom-right corner
-    logo = f'delogo=x={round(w - 150 * k)}:y={round(h - 150 * k)}:w={round(60 * k)}:h={round(60 * k)}'
-    fc = (f'[0:v]{logo},split[x][y];[x]trim=0:1,setpts=PTS-STARTPTS[a];[y]trim=1:{L + 1},setpts=PTS-STARTPTS[b];'
+    fc = (f'[0:v]split[x][y];[x]trim=0:1,setpts=PTS-STARTPTS[a];[y]trim=1:{L + 1},setpts=PTS-STARTPTS[b];'
           f'[b][a]xfade=transition=fade:duration=1:offset={L - 1},scale=960:-2,format=yuv420p[v]')
     out = os.path.join(ROOT, 'assets/dvid', did + '.mp4')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-filter_complex', fc, '-map', '[v]', '-an', '-c:v', 'libx264',
