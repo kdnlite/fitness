@@ -104,3 +104,30 @@
   #p-diet .woaddbtn,#p-ex .woaddbtn{box-shadow:0 6px 0 #9C7A36,0 14px 22px rgba(201,164,92,.35),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .18s ease,box-shadow .18s ease}
   #p-diet .woaddbtn:active,#p-ex .woaddbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #9C7A36,0 6px 10px rgba(201,164,92,.25)}
 }
+
+/* ---------- Steps page on phones: same navy and gold as Diet and Workout, with 3D depth ---------- */
+@media (max-width:640px){
+  #p-steps{background:linear-gradient(180deg,#FBF7EE 0%,#F5EEDF 100%)}
+  #p-steps .stx{perspective:900px}
+  #p-steps .mpcard{border:1.5px solid rgba(201,164,92,.55);border-left-width:1.5px;border-radius:22px;background:linear-gradient(160deg,#FFFDF7,#F7EEDB);box-shadow:0 5px 0 rgba(201,164,92,.28),0 18px 30px rgba(14,23,48,.1)}
+  #p-steps .mpcard .btn{box-shadow:0 5px 0 #0A1020,0 12px 20px rgba(14,23,48,.25);transition:transform .15s ease,box-shadow .15s ease}
+  #p-steps .mpcard .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0A1020}
+  #p-steps .stseg{border:1px solid rgba(233,207,156,.35);box-shadow:0 5px 0 #0A1020,0 14px 24px rgba(14,23,48,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+  #p-steps .stseg button.on{box-shadow:0 3px 0 #8A6A2C,inset 0 1px 0 rgba(255,255,255,.55);transform:translateY(-1px)}
+  #p-steps .sthero{position:relative;border-radius:30px;background:radial-gradient(90% 70% at 50% 0%,rgba(233,207,156,.22) 0,rgba(233,207,156,0) 60%),linear-gradient(160deg,#1B2747 0%,#0F1830 55%,#070C18 100%);box-shadow:0 0 0 1.5px rgba(233,207,156,.55),0 8px 0 #6E5320,0 26px 44px rgba(7,12,23,.42),inset 0 1px 0 rgba(255,255,255,.12);transform:rotateX(2deg);transform-origin:50% 100%}
+  #p-steps .sthero.met{box-shadow:0 0 0 2px #E9CF9C,0 8px 0 #6E5320,0 0 40px rgba(233,207,156,.35),0 26px 44px rgba(7,12,23,.42)}
+  #p-steps .string svg{filter:drop-shadow(0 0 10px rgba(233,207,156,.35)) drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+  #p-steps .string::before{content:"";position:absolute;inset:16%;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(255,255,255,.08),rgba(0,0,0,.25) 70%);box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -8px 18px rgba(0,0,0,.35);pointer-events:none}
+  #p-steps .string{position:relative}
+  #p-steps .stcenter b{text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 24px rgba(233,207,156,.25)}
+  #p-steps .stday{background:linear-gradient(180deg,#FFF1C9,#C9A762);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #p-steps .stleft{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 0 rgba(0,0,0,.3)}
+  #p-steps .stnav{box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+  #p-steps .stnav:active{transform:translateY(2px)}
+  #p-steps .stchips>div{background:linear-gradient(170deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(233,207,156,.25);box-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 16px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12);transform:translateZ(0)}
+  #p-steps .stchips>.sk{background:linear-gradient(160deg,rgba(233,207,156,.28),rgba(184,147,74,.12));border-color:rgba(233,207,156,.6)}
+  #p-steps .stchips b{color:#FFF6E0}
+  #p-steps .sttrend,#p-steps .stwk,#p-steps .stmonth,#p-steps .stctl{border-radius:24px;box-shadow:0 0 0 1.5px rgba(233,207,156,.35),0 6px 0 #0A1020,0 18px 30px rgba(14,23,48,.22)}
+  #p-steps .stcal.met{box-shadow:0 3px 0 #8A6A2C,inset 0 1px 0 rgba(255,255,255,.5)}
+  #p-steps .stcal.sel{box-shadow:0 0 0 2px #E9CF9C,0 3px 0 #6E5320}
+}
