@@ -6185,6 +6185,24 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
   #p-diet .tfy h2::after,#p-ex .tfy h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,#C9A45C,#F3DFAE)}
   #p-ex .gw-start{margin:0;border:1.5px solid transparent;background:linear-gradient(150deg,#2B3A5C,#0B1220) padding-box,linear-gradient(135deg,#F3DFAE,#C9A45C 40%,#F6E6C0 65%,#B08A3E) border-box}
 }
+
+/* ---------- 3D depth for Diet and Workout on phones: same colours, fonts and layout, just raised and pressable ---------- */
+@media (max-width:640px){
+  #p-diet .wkstrip,#p-ex .wkstrip{perspective:700px}
+  #p-diet .wkstrip button,#p-ex .wkstrip button{transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 4px 0 rgba(138,106,44,.28),0 8px 14px rgba(14,23,48,.12)}
+  #p-diet .wkstrip button.on,#p-ex .wkstrip button.on{transform:translateY(-3px) rotateX(8deg);box-shadow:0 7px 0 #8A6A2C,0 14px 22px rgba(14,23,48,.32),inset 0 1px 0 rgba(255,255,255,.18)}
+  #p-diet .wkstrip button:active,#p-ex .wkstrip button:active{transform:translateY(2px) rotateX(0deg);box-shadow:0 1px 0 rgba(138,106,44,.3)}
+
+  #p-diet .wohero,#p-ex .wohero{transform:perspective(900px) rotateX(3deg);transform-origin:50% 100%;box-shadow:0 2px 0 rgba(233,207,156,.55),0 22px 34px rgba(14,23,48,.34),inset 0 1px 0 rgba(255,255,255,.12)}
+  #p-diet .wochips span,#p-ex .wochips span{box-shadow:0 3px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+
+  #p-diet .mcard,#p-ex .wolist details.ex{transform:perspective(900px) rotateX(1.5deg);transform-origin:50% 100%;box-shadow:0 4px 0 rgba(201,164,92,.22),0 16px 26px rgba(14,23,48,.12)}
+
+  #p-diet .gr-btn,#p-diet .golinks button{transition:transform .18s ease,box-shadow .18s ease;box-shadow:0 6px 0 #0A1020,0 14px 22px rgba(14,23,48,.26),inset 0 1px 0 rgba(255,255,255,.14)}
+  #p-diet .gr-btn:active,#p-diet .golinks button:active{transform:translateY(4px);box-shadow:0 2px 0 #0A1020,0 6px 10px rgba(14,23,48,.2)}
+  #p-diet .woaddbtn,#p-ex .woaddbtn{box-shadow:0 6px 0 #9C7A36,0 14px 22px rgba(201,164,92,.35),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .18s ease,box-shadow .18s ease}
+  #p-diet .woaddbtn:active,#p-ex .woaddbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #9C7A36,0 6px 10px rgba(201,164,92,.25)}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
