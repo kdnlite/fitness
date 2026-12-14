@@ -19515,8 +19515,17 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
     }
     if(mob && FS.open){ sp = FS.open; FS.sp = sp; $('fightlead').innerHTML = '<button type="button" class="fsback" data-fback>‹ All styles</button><b class="fstitle">'+esc(FT[sp].n)+'</b><span>'+esc(FT[sp].d)+'</span>'; }
     var all = FT[sp].m, list = all.filter(function(m){ return fHas(sp,m[0],g); }), pro = fPro(), total = list.length;
+    if(mob && FS.open && !FS.lv){
+      var LV = ['b','i','a'].map(function(l){ var L = list.filter(function(m){ return m[1]===l; }); return [l,L]; }).filter(function(x){ return x[1].length; });
+      $('fightcount').textContent = 'Pick your level';
+      grid.innerHTML = '<div class="fslist">'+LV.map(function(x){ var pm = x[1][1] || x[1][0];
+        return '<button type="button" class="fsrow" data-flv="'+x[0]+'"><span class="fsimg"><img src="'+fSrc(sp,pm[0],g,'end')+'" alt="" loading="lazy" decoding="async"></span><span class="fstx"><b>'+FLV[x[0]]+'</b><small>'+x[1].length+' moves</small></span><i class="fsgo" aria-hidden="true">›</i></button>'; }).join('')+'</div>';
+      return;
+    }
+    if(mob && FS.open && FS.lv){ list = list.filter(function(m){ return m[1]===FS.lv; }); $('fightlead').innerHTML = '<button type="button" class="fsback" data-flvback>‹ '+esc(FT[sp].n)+' levels</button><b class="fstitle">'+esc(FT[sp].n)+' · '+FLV[FS.lv]+'</b>'; }
     if(!pro) list = sp===fSports()[0] ? list.slice(0,FFREE) : [];
     $('fightcount').textContent = pro ? total+' of '+all.length+' moves ready · more coming soon' : 'Free preview: '+list.length+' moves · all '+fReal().reduce(function(a,x){ return a+FT[x].m.length; },0)+' moves in '+fReal().length+' styles come with the Professional plan';
+    if(mob && FS.open && FS.lv) $('fightcount').textContent = list.length+' '+FLV[FS.lv]+' moves · tap one to learn it';
     var lv = '';
     grid.innerHTML = list.map(function(m){
       var h = '';
@@ -19542,8 +19551,10 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
     o.addEventListener('click',function(e){ if(e.target===o || e.target.closest('[data-yx]')) shut(); });
   }
   document.addEventListener('click',function(e){
-    var fo = e.target.closest && e.target.closest('[data-fopen]'); if(fo){ FS.open = fo.getAttribute('data-fopen'); fRender(); var sc = $('s-fight'); if(sc) sc.scrollIntoView({block:'start'}); window.scrollTo(0,0); return; }
-    if(e.target.closest && e.target.closest('[data-fback]')){ FS.open = ''; fRender(); var fp = $('fightplan'); if(fp) window.scrollTo(0,0); return; }
+    var fo = e.target.closest && e.target.closest('[data-fopen]'); if(fo){ FS.open = fo.getAttribute('data-fopen'); FS.lv = ''; fRender(); var sc = $('s-fight'); if(sc) sc.scrollIntoView({block:'start'}); window.scrollTo(0,0); return; }
+    var fl = e.target.closest && e.target.closest('[data-flv]'); if(fl){ FS.lv = fl.getAttribute('data-flv'); fRender(); window.scrollTo(0,0); return; }
+    if(e.target.closest && e.target.closest('[data-flvback]')){ FS.lv = ''; fRender(); window.scrollTo(0,0); return; }
+    if(e.target.closest && e.target.closest('[data-fback]')){ FS.lv = ''; FS.open = ''; fRender(); var fp = $('fightplan'); if(fp) window.scrollTo(0,0); return; }
     var s = e.target.closest && e.target.closest('#fightsports [data-fs]'); if(s){ FS.sp = s.getAttribute('data-fs'); fRender(); return; }
     var t = e.target.closest && e.target.closest('#fighttabs [data-fg]'); if(t){ FS.g = t.getAttribute('data-fg'); fRender(); return; }
     if(e.target.closest && e.target.closest('[data-fup]')){ fUp(); return; }
