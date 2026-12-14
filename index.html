@@ -6352,6 +6352,46 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
   #s-fight.fopen #fighttabs .tab{flex:1;border:0;border-radius:99px;padding:10px 0;font-weight:800;letter-spacing:.02em;color:rgba(246,227,180,.75);background:transparent;box-shadow:none;transition:transform .15s ease}
   #s-fight.fopen #fighttabs .tab[aria-selected="true"]{color:#1B1406;background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A);box-shadow:0 3px 0 #6E5320,inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(-1px)}
 }
+
+/* Martial arts list on phones: small gap between the plan card and the style buttons */
+@media (max-width:640px){
+  #s-fight.fmob:not(.fopen) #fightplan>*{margin-bottom:0!important}
+  #s-fight.fmob:not(.fopen) #fightgrid{margin-top:0!important;padding-top:0!important}
+  #s-fight.fmob:not(.fopen) .fslh{margin:10px 2px 8px}
+  #s-fight.fmob:not(.fopen) .fslist{gap:8px}
+}
+
+/* ---------- Track page on phones: targets, notes, day card, day chips and tiles as raised 3D buttons ---------- */
+@media (max-width:640px){
+  #stats{gap:12px}
+  #stats .stat{position:relative;border-radius:20px;border:1.5px solid rgba(201,164,92,.5);background:linear-gradient(165deg,#FFFDF7 0%,#F6ECD6 100%);
+    box-shadow:0 5px 0 rgba(201,164,92,.38),0 14px 22px rgba(14,23,48,.1),inset 0 1px 0 #fff;transition:transform .15s ease}
+  #stats .stat small{color:#8A6A2C;letter-spacing:.12em}
+  #stats .stat b{color:#0E1730;text-shadow:0 2px 0 rgba(201,164,92,.25)}
+  #stats .stat span{color:#5b6478}
+  #stats .stat.big{border:1.5px solid rgba(233,207,156,.6);background:radial-gradient(90% 90% at 100% 0%,rgba(233,207,156,.25),rgba(233,207,156,0) 55%),linear-gradient(160deg,#1B2747,#0B1220);
+    box-shadow:0 6px 0 #6E5320,0 18px 28px rgba(7,12,23,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+  #stats .stat.big small{color:#E9CF9C}
+  #stats .stat.big b{background:linear-gradient(180deg,#FFFFFF,#FFF1C9 45%,#E3C27A);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+  #stats .stat.big span{color:rgba(246,227,180,.8)}
+  #notes .note{border-radius:18px;border:1.5px solid rgba(201,164,92,.4);border-left:5px solid #C9A762;background:linear-gradient(165deg,#FFFDF7,#F7EEDB);color:#2a3146;box-shadow:0 4px 0 rgba(201,164,92,.3),0 12px 20px rgba(14,23,48,.08)}
+  #notes .note.ok{border-left-color:#3E9C6B}
+  #p-today .tdhero{border-radius:26px;box-shadow:0 0 0 1.5px rgba(233,207,156,.55),0 7px 0 #0A1020,0 20px 34px rgba(7,12,23,.35),inset 0 1px 0 rgba(255,255,255,.12);transform:perspective(900px) rotateX(2deg);transform-origin:50% 100%}
+  #p-today .tdhero .tdr>*{box-shadow:0 3px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.14)}
+  #p-today .dchips{gap:6px;perspective:600px}
+  #p-today .dchip{border-radius:14px;border:1.5px solid rgba(201,164,92,.45);background:linear-gradient(170deg,#FFFDF7,#F3E7CC);color:#0E1730;
+    box-shadow:0 4px 0 rgba(201,164,92,.45),0 8px 14px rgba(14,23,48,.08),inset 0 1px 0 #fff;transition:transform .15s ease,box-shadow .15s ease}
+  #p-today .dchip:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(201,164,92,.45)}
+  #p-today .dchip.on{color:#FFF1C9;border-color:#E9CF9C;background:linear-gradient(165deg,#1B2747,#0B1220);box-shadow:0 5px 0 #6E5320,0 12px 18px rgba(7,12,23,.3),inset 0 1px 0 rgba(255,255,255,.14);transform:translateY(-2px) rotateX(6deg)}
+  #p-today .tktile{border-radius:22px;border:1.5px solid rgba(201,164,92,.5);background:linear-gradient(165deg,#FFFDF7,#F5EAD2);
+    box-shadow:0 6px 0 rgba(201,164,92,.42),0 16px 24px rgba(14,23,48,.1),inset 0 1px 0 #fff;transition:transform .15s ease,box-shadow .15s ease}
+  #p-today .tktile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(201,164,92,.42)}
+  #p-today .tddbtn{border-radius:22px;border:1.5px solid rgba(201,164,92,.5);background:linear-gradient(165deg,#FFFDF7,#F5EAD2);
+    box-shadow:0 6px 0 rgba(201,164,92,.42),0 16px 24px rgba(14,23,48,.1),inset 0 1px 0 #fff;transition:transform .15s ease,box-shadow .15s ease}
+  #p-today .tddbtn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(201,164,92,.42)}
+  #p-today .golinks button{border-radius:20px;box-shadow:0 6px 0 #0A1020,0 14px 22px rgba(14,23,48,.26),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .15s ease,box-shadow .15s ease}
+  #p-today .golinks button:active{transform:translateY(4px);box-shadow:0 2px 0 #0A1020}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
