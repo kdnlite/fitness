@@ -6,16 +6,43 @@
   function yHas(id,g){ return !!(YPH[id] && YPH[id][g]); }
   function ySrc(id,g,ph){ return 'assets/yoga/'+id+'-'+g+'-'+ph+'.webp'; }
   function yCap(s){ s = String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); }
+  var YGRP = [
+    {k:'stand', n:'Standing poses', d:'Strong legs, steady balance and good posture.', pic:'virabhadrasana2', ids:['tadasana','vrikshasana','trikonasana','virabhadrasana1','virabhadrasana2','virabhadrasana3','utkatasana','padahastasana','parsvakonasana','ardhachandrasana','garudasana','prasarita','natarajasana','parivrttatrikonasana']},
+    {k:'surya', n:'Sun Salutation', d:'The classic flow, step by step. Do the steps in order.', pic:'hastauttanasana', ids:['pranamasana','hastauttanasana','padahastasana','ashwasanchalanasana','adhomukha','ashtanganamaskara','bhujangasana']},
+    {k:'seat', n:'Seated poses and twists', d:'Open the hips, stretch the back and twist gently.', pic:'baddhakonasana', ids:['sukhasana','padmasana','vajrasana','baddhakonasana','paschimottanasana','janusirsasana','gomukhasana','malasana','dandasana','upavisthakonasana','ardhamatsyendrasana','suptamatsyendrasana']},
+    {k:'back', n:'Backbends', d:'Open the chest and strengthen the back.', pic:'dhanurasana', ids:['bhujangasana','urdhvamukha','dhanurasana','ustrasana','setubandhasana','chakrasana','shalabhasana','matsyasana']},
+    {k:'core', n:'Strength and balance', d:'Core, arms and balance poses.', pic:'vasisthasana', ids:['adhomukha','bakasana','navasana','phalakasana','vasisthasana','chaturanga','purvottanasana']},
+    {k:'inv', n:'Inversions', d:'Upside-down poses. Go slowly, and use a wall if you need it.', pic:'sarvangasana', ids:['sarvangasana','halasana','sirsasana','viparitakarani']},
+    {k:'relax', n:'Relax and restore', d:'Calm, gentle poses for the end of the day.', pic:'balasana', ids:['balasana','marjaryasana','bitilasana','shavasana','pawanmuktasana','suptabaddhakonasana','anandabalasana','makarasana']},
+    {k:'med', n:'Meditation and breathing', d:'Guided sessions and breathing practice. Sit tall in a quiet place.', pic:'dhyana', ids:['anulomvilom','kapalbhati','dhyana']}
+  ];
+  window.addEventListener('resize',function(){ var sc = document.getElementById('s-yoga'); if(sc && !sc.hidden) yRender(); });
   function yRender(){
     var g = yG(), grid = $('yogagrid'); if(!grid) return;
     var yh = $('yogahero'); if(yh && typeof yHeroHtml==='function') yh.innerHTML = yHeroHtml();
     var yp = $('yogaplan'); if(yp && typeof ypCardHtml==='function') yp.innerHTML = ypCardHtml();
     var mb = $('medbox'); if(mb && typeof medHtml==='function') mb.innerHTML = medHtml();
     Array.prototype.forEach.call(document.querySelectorAll('#yogatabs [data-yg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-yg')===g); });
-    var list = YOGA.filter(function(y){ return yHas(y[0],g); });
+    var mob = window.innerWidth<=640, scr = $('s-yoga');
+    if(scr){ scr.classList.toggle('ymob',mob); scr.classList.toggle('yopen',mob && !!YG.open); scr.classList.toggle('ymed',mob && YG.open==='med'); }
+    var yl = $('yogalead'); if(!yl && scr){ yl = document.createElement('div'); yl.id = 'yogalead'; scr.insertBefore(yl, $('yogaplan')); }
+    if(yl) yl.innerHTML = '';
+    if(mob && !YG.open){
+      $('yogacount').textContent = '';
+      grid.innerHTML = '<h3 class="fslh">Choose what to practise</h3><div class="fslist">'+YGRP.filter(function(G){ return G.k==='med' || G.ids.some(function(id){ return yHas(id,g); }); }).map(function(G){
+        var L = G.ids.filter(function(id){ return yHas(id,g); }), pic = G.pic && yHas(G.pic,g) ? G.pic : L[0];
+        var art = G.k==='med' ? '<span class="fsimg ymedart">'+(typeof medArt==='function'?medArt('calm'):'')+'</span>' : '<span class="fsimg">'+(pic?'<img src="'+ySrc(pic,g,'end')+'" alt="" loading="lazy" decoding="async">':'')+'</span>';
+        var n = G.k==='med' ? ((typeof MED!=='undefined'?MED.length:0)+' guided sessions'+(L.length?' · '+L.length+' breathing poses':'')) : L.length+' poses';
+        return '<button type="button" class="fsrow" data-yopen="'+G.k+'">'+art+'<span class="fstx"><b>'+esc(G.n)+'</b><small>'+n+'</small></span><i class="fsgo" aria-hidden="true">›</i></button>';
+      }).join('')+'</div>';
+      return;
+    }
+    var YGo = mob ? YGRP.filter(function(G){ return G.k===YG.open; })[0] : null;
+    if(YGo && yl) yl.innerHTML = '<button type="button" class="fsback" data-yback>‹ All yoga</button><b class="fstitle">'+esc(YGo.n)+'</b><span>'+esc(YGo.d)+'</span>';
+    var list = YOGA.filter(function(y){ return yHas(y[0],g) && (!YGo || YGo.ids.indexOf(y[0])>=0); });
     var ypro = typeof fPro==='function' ? fPro() : true, ytot = list.length;
     if(!ypro) list = list.slice(0,2);
-    $('yogacount').textContent = ypro ? ytot+' of '+YOGA.length+' poses ready · more coming soon' : 'Free preview: 2 of '+ytot+' poses · all poses come with the Professional plan';
+    if(YGo){ $('yogacount').textContent = list.length ? list.length+' poses · tap one to see how' : ''; } else $('yogacount').textContent = ypro ? ytot+' of '+YOGA.length+' poses ready · more coming soon' : 'Free preview: 2 of '+ytot+' poses · all poses come with the Professional plan';
     grid.innerHTML = list.map(function(y){
       return '<button type="button" class="ycard" data-yoga="'+y[0]+'"><span class="yimg"><img src="'+ySrc(y[0],g,'start')+'" alt="" loading="lazy" decoding="async"><img class="yend" src="'+ySrc(y[0],g,'end')+'" alt="'+esc(y[1])+'" loading="lazy" decoding="async"></span><span class="ytxt"><b>'+esc(y[1])+'</b><small>'+esc(y[2])+'</small></span></button>';
     }).join('') + (ypro ? '' : '<div class="flock"><b>Unlock all '+ytot+' yoga poses</b><span>Every pose with start and finish photos and steps, Sun Salutation, a yoga plan for your goal, and meditation and breathing sessions, come with the Professional plan.</span><button type="button" class="flockb" data-fup>Upgrade to Professional</button></div>');
@@ -36,6 +63,8 @@
     o.addEventListener('click',function(e){ if(e.target===o || e.target.closest('[data-yx]')) shut(); });
   }
   document.addEventListener('click',function(e){
+    var yo = e.target.closest && e.target.closest('[data-yopen]'); if(yo){ YG.open = yo.getAttribute('data-yopen'); yRender(); window.scrollTo(0,0); return; }
+    if(e.target.closest && e.target.closest('[data-yback]')){ YG.open = ''; yRender(); window.scrollTo(0,0); return; }
     var t = e.target.closest && e.target.closest('#yogatabs [data-yg]'); if(t){ YG.g = t.getAttribute('data-yg'); yRender(); return; }
     var c = e.target.closest && e.target.closest('[data-yoga]'); if(c){ yOpen(c.getAttribute('data-yoga')); }
   });

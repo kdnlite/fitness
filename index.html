@@ -6392,6 +6392,49 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
   #p-today .golinks button{border-radius:20px;box-shadow:0 6px 0 #0A1020,0 14px 22px rgba(14,23,48,.26),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .15s ease,box-shadow .15s ease}
   #p-today .golinks button:active{transform:translateY(4px);box-shadow:0 2px 0 #0A1020}
 }
+
+/* ---------- Yoga on phones: same layout as martial arts ---------- */
+@media (max-width:640px){
+  #s-yoga .fslh{margin:18px 2px 10px;font-size:1.05rem;color:#0E1730;letter-spacing:.01em}
+  #s-yoga .fslist{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+  #s-yoga .fsrow{display:flex;align-items:stretch;gap:0;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#F6E3B4;
+    background:linear-gradient(160deg,#1B2747 0%,#0C1428 100%);box-shadow:0 0 0 1.5px rgba(233,207,156,.45),0 6px 0 #0A1020,0 16px 26px rgba(14,23,48,.25);transition:transform .15s ease,box-shadow .15s ease}
+  #s-yoga .fsrow:active{transform:translateY(4px);box-shadow:0 0 0 1.5px rgba(233,207,156,.45),0 2px 0 #0A1020,0 6px 12px rgba(14,23,48,.2)}
+  #s-yoga .fsimg{flex:none;width:46%;aspect-ratio:4/3;background:#0B1220;position:relative}
+  #s-yoga .fsimg img{width:100%;height:100%;object-fit:cover;display:block}
+  #s-yoga .fsimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,20,40,0) 55%,#0F1830 100%)}
+  #s-yoga .fstx{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 8px 12px 12px;min-width:0}
+  #s-yoga .fstx b{font-size:1.15rem;line-height:1.15;color:#FFF1C9}
+  #s-yoga .fstx small{font-size:.78rem;color:rgba(246,227,180,.72)}
+  #s-yoga .fsgo{align-self:center;flex:none;width:34px;height:34px;margin-right:12px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.2rem;color:#1B1406;
+    background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A);box-shadow:0 3px 0 #6E5320}
+  #s-yoga .fsback{align-self:flex-start;padding:8px 14px;border-radius:99px;border:1.5px solid rgba(201,164,92,.6);background:#FFFDF7;color:#8A6A2C;font:700 .85rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(201,164,92,.35)}
+  #s-yoga .fstitle{font-size:1.5rem;color:#0E1730;margin-top:4px}
+}
+@media (max-width:640px){
+  #s-yoga.ymob #yogahero{display:none}
+  #s-yoga.ymob:not(.yopen) #medbox,#s-yoga.ymob:not(.yopen) #yogatabs,#s-yoga.ymob:not(.yopen) #yogacount{display:none}
+  #s-yoga.ymob.yopen #yogaplan{display:none}
+  #s-yoga.ymob.yopen:not(.ymed) #medbox{display:none}
+  #s-yoga.ymob #yogagrid:has(.fslist){display:block;margin-top:0;padding-top:0}
+  #s-yoga.ymob:not(.yopen) #yogaplan>*{margin-bottom:0!important}
+  #s-yoga.ymob:not(.yopen) .fslh{margin:10px 2px 8px}
+  #s-yoga.ymob:not(.yopen) .fslist{gap:8px}
+  #s-yoga.yopen #yogalead{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+  #s-yoga #yogalead span{color:#4a5368;font-size:.92rem;line-height:1.45}
+  #s-yoga .ymedart{display:block;background:radial-gradient(80% 80% at 50% 30%,#5a6fb0,#1B2747)}
+  #s-yoga .ymedart svg{width:100%;height:100%;display:block}
+  #s-yoga.yopen #yogatabs{display:flex;gap:6px;padding:5px;margin:12px 0 10px;border-radius:99px;border:1px solid rgba(233,207,156,.35);
+    background:linear-gradient(160deg,#1B2747,#0C1428);box-shadow:0 5px 0 #0A1020,0 12px 22px rgba(14,23,48,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+  #s-yoga.yopen #yogatabs .tab{flex:1;border:0;border-radius:99px;padding:10px 0;font-weight:800;letter-spacing:.02em;color:rgba(246,227,180,.75);background:transparent;box-shadow:none}
+  #s-yoga.yopen #yogatabs .tab[aria-selected="true"]{color:#1B1406;background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A);box-shadow:0 3px 0 #6E5320,inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(-1px)}
+}
+@media (max-width:640px){
+  #s-yoga .fstx b{font-size:1.05rem}
+  #s-yoga.ymed #yogalead{margin-bottom:10px}
+  #s-yoga.ymed #yogalead>span{display:none}
+  #s-yoga.ymed #medbox h3{display:none}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -19383,16 +19426,43 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
   function yHas(id,g){ return !!(YPH[id] && YPH[id][g]); }
   function ySrc(id,g,ph){ return 'assets/yoga/'+id+'-'+g+'-'+ph+'.webp'; }
   function yCap(s){ s = String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); }
+  var YGRP = [
+    {k:'stand', n:'Standing poses', d:'Strong legs, steady balance and good posture.', pic:'virabhadrasana2', ids:['tadasana','vrikshasana','trikonasana','virabhadrasana1','virabhadrasana2','virabhadrasana3','utkatasana','padahastasana','parsvakonasana','ardhachandrasana','garudasana','prasarita','natarajasana','parivrttatrikonasana']},
+    {k:'surya', n:'Sun Salutation', d:'The classic flow, step by step. Do the steps in order.', pic:'hastauttanasana', ids:['pranamasana','hastauttanasana','padahastasana','ashwasanchalanasana','adhomukha','ashtanganamaskara','bhujangasana']},
+    {k:'seat', n:'Seated poses and twists', d:'Open the hips, stretch the back and twist gently.', pic:'baddhakonasana', ids:['sukhasana','padmasana','vajrasana','baddhakonasana','paschimottanasana','janusirsasana','gomukhasana','malasana','dandasana','upavisthakonasana','ardhamatsyendrasana','suptamatsyendrasana']},
+    {k:'back', n:'Backbends', d:'Open the chest and strengthen the back.', pic:'dhanurasana', ids:['bhujangasana','urdhvamukha','dhanurasana','ustrasana','setubandhasana','chakrasana','shalabhasana','matsyasana']},
+    {k:'core', n:'Strength and balance', d:'Core, arms and balance poses.', pic:'vasisthasana', ids:['adhomukha','bakasana','navasana','phalakasana','vasisthasana','chaturanga','purvottanasana']},
+    {k:'inv', n:'Inversions', d:'Upside-down poses. Go slowly, and use a wall if you need it.', pic:'sarvangasana', ids:['sarvangasana','halasana','sirsasana','viparitakarani']},
+    {k:'relax', n:'Relax and restore', d:'Calm, gentle poses for the end of the day.', pic:'balasana', ids:['balasana','marjaryasana','bitilasana','shavasana','pawanmuktasana','suptabaddhakonasana','anandabalasana','makarasana']},
+    {k:'med', n:'Meditation and breathing', d:'Guided sessions and breathing practice. Sit tall in a quiet place.', pic:'dhyana', ids:['anulomvilom','kapalbhati','dhyana']}
+  ];
+  window.addEventListener('resize',function(){ var sc = document.getElementById('s-yoga'); if(sc && !sc.hidden) yRender(); });
   function yRender(){
     var g = yG(), grid = $('yogagrid'); if(!grid) return;
     var yh = $('yogahero'); if(yh && typeof yHeroHtml==='function') yh.innerHTML = yHeroHtml();
     var yp = $('yogaplan'); if(yp && typeof ypCardHtml==='function') yp.innerHTML = ypCardHtml();
     var mb = $('medbox'); if(mb && typeof medHtml==='function') mb.innerHTML = medHtml();
     Array.prototype.forEach.call(document.querySelectorAll('#yogatabs [data-yg]'),function(b){ b.setAttribute('aria-selected',b.getAttribute('data-yg')===g); });
-    var list = YOGA.filter(function(y){ return yHas(y[0],g); });
+    var mob = window.innerWidth<=640, scr = $('s-yoga');
+    if(scr){ scr.classList.toggle('ymob',mob); scr.classList.toggle('yopen',mob && !!YG.open); scr.classList.toggle('ymed',mob && YG.open==='med'); }
+    var yl = $('yogalead'); if(!yl && scr){ yl = document.createElement('div'); yl.id = 'yogalead'; scr.insertBefore(yl, $('yogaplan')); }
+    if(yl) yl.innerHTML = '';
+    if(mob && !YG.open){
+      $('yogacount').textContent = '';
+      grid.innerHTML = '<h3 class="fslh">Choose what to practise</h3><div class="fslist">'+YGRP.filter(function(G){ return G.k==='med' || G.ids.some(function(id){ return yHas(id,g); }); }).map(function(G){
+        var L = G.ids.filter(function(id){ return yHas(id,g); }), pic = G.pic && yHas(G.pic,g) ? G.pic : L[0];
+        var art = G.k==='med' ? '<span class="fsimg ymedart">'+(typeof medArt==='function'?medArt('calm'):'')+'</span>' : '<span class="fsimg">'+(pic?'<img src="'+ySrc(pic,g,'end')+'" alt="" loading="lazy" decoding="async">':'')+'</span>';
+        var n = G.k==='med' ? ((typeof MED!=='undefined'?MED.length:0)+' guided sessions'+(L.length?' · '+L.length+' breathing poses':'')) : L.length+' poses';
+        return '<button type="button" class="fsrow" data-yopen="'+G.k+'">'+art+'<span class="fstx"><b>'+esc(G.n)+'</b><small>'+n+'</small></span><i class="fsgo" aria-hidden="true">›</i></button>';
+      }).join('')+'</div>';
+      return;
+    }
+    var YGo = mob ? YGRP.filter(function(G){ return G.k===YG.open; })[0] : null;
+    if(YGo && yl) yl.innerHTML = '<button type="button" class="fsback" data-yback>‹ All yoga</button><b class="fstitle">'+esc(YGo.n)+'</b><span>'+esc(YGo.d)+'</span>';
+    var list = YOGA.filter(function(y){ return yHas(y[0],g) && (!YGo || YGo.ids.indexOf(y[0])>=0); });
     var ypro = typeof fPro==='function' ? fPro() : true, ytot = list.length;
     if(!ypro) list = list.slice(0,2);
-    $('yogacount').textContent = ypro ? ytot+' of '+YOGA.length+' poses ready · more coming soon' : 'Free preview: 2 of '+ytot+' poses · all poses come with the Professional plan';
+    if(YGo){ $('yogacount').textContent = list.length ? list.length+' poses · tap one to see how' : ''; } else $('yogacount').textContent = ypro ? ytot+' of '+YOGA.length+' poses ready · more coming soon' : 'Free preview: 2 of '+ytot+' poses · all poses come with the Professional plan';
     grid.innerHTML = list.map(function(y){
       return '<button type="button" class="ycard" data-yoga="'+y[0]+'"><span class="yimg"><img src="'+ySrc(y[0],g,'start')+'" alt="" loading="lazy" decoding="async"><img class="yend" src="'+ySrc(y[0],g,'end')+'" alt="'+esc(y[1])+'" loading="lazy" decoding="async"></span><span class="ytxt"><b>'+esc(y[1])+'</b><small>'+esc(y[2])+'</small></span></button>';
     }).join('') + (ypro ? '' : '<div class="flock"><b>Unlock all '+ytot+' yoga poses</b><span>Every pose with start and finish photos and steps, Sun Salutation, a yoga plan for your goal, and meditation and breathing sessions, come with the Professional plan.</span><button type="button" class="flockb" data-fup>Upgrade to Professional</button></div>');
@@ -19413,6 +19483,8 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
     o.addEventListener('click',function(e){ if(e.target===o || e.target.closest('[data-yx]')) shut(); });
   }
   document.addEventListener('click',function(e){
+    var yo = e.target.closest && e.target.closest('[data-yopen]'); if(yo){ YG.open = yo.getAttribute('data-yopen'); yRender(); window.scrollTo(0,0); return; }
+    if(e.target.closest && e.target.closest('[data-yback]')){ YG.open = ''; yRender(); window.scrollTo(0,0); return; }
     var t = e.target.closest && e.target.closest('#yogatabs [data-yg]'); if(t){ YG.g = t.getAttribute('data-yg'); yRender(); return; }
     var c = e.target.closest && e.target.closest('[data-yoga]'); if(c){ yOpen(c.getAttribute('data-yoga')); }
   });
