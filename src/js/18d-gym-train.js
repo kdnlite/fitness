@@ -55,22 +55,36 @@
     if(n.ex || n.di || n.yo || n.ma) h += '<div class="tlbar"><span><b>'+tlSelTxt(n)+'</b><small>selected</small></span><button type="button" class="glink" data-g="x-tlclear">Clear</button><button type="button" class="gbtn gold" data-g="x-tlassign">'+(m?'Add to '+esc(m.name.split(' ')[0])+'’s plan':'Assign to a member')+'</button></div>';
     return h;
   }
+  function tlCard(on,act,id,img,title,sub,vk){
+    return '<div class="tlcard'+(on?' on':'')+'"><span class="tlimg">'+img+'<i class="tlck" aria-hidden="true">✓</i></span><b>'+title+'</b><small>'+sub+'</small>'
+      +'<span class="tlact"><button type="button" class="tlbv" data-g="x-tlv" data-id="'+vk+'">View</button><button type="button" class="tlba'+(on?' on':'')+'" data-g="'+act+'" data-id="'+id+'" aria-pressed="'+on+'">'+(on?'✓ Added':'+ Add')+'</button></span></div>';
+  }
+  function tlViewHtml(vk){
+    var st = tlSt(), g = st.g, i = vk.indexOf('|'), seg = vk.slice(0,i), id = vk.slice(i+1), t = '', a = '', b = '', txt = [];
+    if(seg==='ex'){ var e = EXS[id]; if(!e) return ''; t = e.n; var p = tlPh(id,g); if(p){ a = p[0]; b = p[1]; } txt = (e.st||[]).slice(0,2); if(e.need) txt.unshift('Equipment: '+e.need); }
+    else if(seg==='yo'){ var y = YOGA.filter(function(q){ return q[0]===id; })[0]; if(!y) return ''; t = y[1]; a = ySrc(id,g,'start'); b = ySrc(id,g,'end'); txt = [y[2]]; }
+    else if(seg==='ma'){ var sp = id.split(':')[0], mid = id.split(':')[1], m = (FT[sp]&&FT[sp].m||[]).filter(function(q){ return q[0]===mid; })[0]; if(!m) return ''; t = m[2]; a = fSrc(sp,mid,g,'start'); b = fSrc(sp,mid,g,'end'); if(typeof m[3]==='string') txt.push(m[3]); if(typeof m[4]==='string') txt.push(m[4]); }
+    else { var x = tlDishes().filter(function(q){ return q.cat+':'+q.id===id; })[0]; if(!x) return ''; t = x.n; txt = [DIETN[x.d]+' · '+x.k+' kcal · '+x.p+' g protein']; return '<div class="tlvbox"><button type="button" class="tlvx" data-g="x-tlvx" aria-label="Close">×</button><h3>'+esc(t)+'</h3><div class="tlvdish">'+(typeof dishPic==='function'?dishPic(x):'')+'</div>'+txt.map(function(q){ return '<p>'+esc(q)+'</p>'; }).join('')+'</div>'; }
+    var pics = (a ? '<figure><img src="'+a+'" alt=""><figcaption>Start</figcaption></figure>' : '')+(b ? '<figure><img src="'+b+'" alt=""><figcaption>End</figcaption></figure>' : '');
+    if(!pics && seg==='ex'){ var f = (typeof figs==='function') ? figs(id,g) : []; pics = '<figure>'+(f[0]||'')+'<figcaption>Start</figcaption></figure><figure>'+(f[1]||'')+'<figcaption>End</figcaption></figure>'; }
+    return '<div class="tlvbox"><button type="button" class="tlvx" data-g="x-tlvx" aria-label="Close">×</button><h3>'+esc(t)+'</h3><div class="tlvpics">'+pics+'</div>'+txt.filter(Boolean).map(function(q){ return '<p>'+esc(q)+'</p>'; }).join('')+'</div>';
+  }
   function tlListHtml(){
     var st = tlSt();
     if(st.seg==='ex'){
       var ids = tlExIds(), shown = ids.slice(0,st.n);
       var h = '<p class="ghint">'+ids.length+' exercises · tap to select</p><div class="tlgrid">'+shown.map(function(id){ var e = EXS[id], on = !!st.sel[id];
-        return '<button type="button" class="tlcard'+(on?' on':'')+'" data-g="x-tlpick" data-id="'+id+'" aria-pressed="'+on+'"><span class="tlimg">'+tlThumb(id,st.g)+'<i class="tlck" aria-hidden="true">✓</i></span><b>'+esc(e.n)+'</b><small>'+esc(e.mu)+' · '+tlRxTxt(tlRx(id))+'</small></button>'; }).join('')+'</div>';
+        return tlCard(on,'x-tlpick',id,tlThumb(id,st.g),esc(e.n),esc(e.mu)+' · '+tlRxTxt(tlRx(id)),'ex|'+id); }).join('')+'</div>';
       if(ids.length>shown.length) h += '<button type="button" class="gbtn ghost wide" data-g="x-tlmore">Show more ('+(ids.length-shown.length)+' left)</button>';
       return h;
     }
     if(st.seg==='yo'){ var Y = tlYoga(); return '<p class="ghint">'+Y.length+' yoga poses · tap to select</p><div class="tlgrid">'+Y.map(function(y){ var on = !!st.ysel[y[0]];
-      return '<button type="button" class="tlcard'+(on?' on':'')+'" data-g="x-tlyo" data-id="'+y[0]+'" aria-pressed="'+on+'"><span class="tlimg"><img src="'+ySrc(y[0],st.g,'end')+'" alt="" loading="lazy"><i class="tlck" aria-hidden="true">✓</i></span><b>'+esc(y[1].replace(/ \(Surya Namaskar step \d+\)/,''))+'</b><small>'+esc(y[2])+' · hold 30 s</small></button>'; }).join('')+'</div>'; }
+      return tlCard(on,'x-tlyo',y[0],'<img src="'+ySrc(y[0],st.g,'end')+'" alt="" loading="lazy">',esc(y[1].replace(/ \(Surya Namaskar step \d+\)/,'')),esc(y[2])+' · hold 30 s','yo|'+y[0]); }).join('')+'</div>'; }
     if(st.seg==='ma'){ var MV = tlMoves(); return '<p class="ghint">'+MV.length+' '+esc((FT[st.sp]||{n:''}).n)+' moves · tap to select</p><div class="tlgrid">'+MV.map(function(m){ var k = st.sp+':'+m[0], on = !!st.msel[k];
-      return '<button type="button" class="tlcard'+(on?' on':'')+'" data-g="x-tlma" data-id="'+k+'" aria-pressed="'+on+'"><span class="tlimg"><img src="'+fSrc(st.sp,m[0],st.g,'end')+'" alt="" loading="lazy"><i class="tlck" aria-hidden="true">✓</i></span><b>'+esc(m[2])+'</b><small>'+FLV[m[1]]+' · 3 × 10</small></button>'; }).join('')+'</div>'; }
+      return tlCard(on,'x-tlma',k,'<img src="'+fSrc(st.sp,m[0],st.g,'end')+'" alt="" loading="lazy">',esc(m[2]),FLV[m[1]]+' · 3 × 10','ma|'+k); }).join('')+'</div>'; }
     var L = tlDishes();
     return '<p class="ghint">'+L.length+' dishes · tap to select</p><div class="tlgrid">'+L.map(function(x){ var on = !!st.dsel[x.cat+':'+x.id];
-      return '<button type="button" class="tlcard'+(on?' on':'')+'" data-g="x-tldish" data-id="'+x.cat+':'+x.id+'" aria-pressed="'+on+'"><span class="tlimg">'+(typeof dishPic==='function'?dishPic(x):'')+'<i class="tlck" aria-hidden="true">✓</i></span><b>'+esc(x.n)+'</b><small>'+DIETN[x.d]+' · '+x.k+' kcal · '+x.p+' g protein</small></button>'; }).join('')+'</div>';
+      return tlCard(on,'x-tldish',x.cat+':'+x.id,(typeof dishPic==='function'?dishPic(x):''),esc(x.n),DIETN[x.d]+' · '+x.k+' kcal · '+x.p+' g protein','di|'+x.cat+':'+x.id); }).join('')+'</div>';
   }
   function tlPlansHtml(){
     var ms = G.members.filter(function(m){ return m.tp && ((m.tp.ex||[]).length || tlDietN(m.tp) || (m.tp.yoga||[]).length || (m.tp.ma||[]).length); });
@@ -138,6 +152,7 @@
     if(a==='x-tldiet'){ st.diet = v; gRender(); return true; }
     if(a==='x-tlcat'){ st.cat = v; gRender(); return true; }
     if(a==='x-tlmore'){ st.n += 40; var l = $('tl-list'); if(l) l.innerHTML = tlListHtml(); return true; }
+    if(a==='x-tlv'){ var ov = document.getElementById('tlview'); if(!ov){ ov = document.createElement('div'); ov.id = 'tlview'; ov.className = 'tlview'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); document.body.appendChild(ov); ov.addEventListener('click',function(ev){ if(ev.target===ov || ev.target.closest('.tlvx')) ov.remove(); }); } ov.innerHTML = tlViewHtml(id); return true; }
     if(a==='x-tlpick'){ st.sel[id] = !st.sel[id]; gKeep(gRender); return true; }
     if(a==='x-tldish'){ st.dsel[id] = !st.dsel[id]; gKeep(gRender); return true; }
     if(a==='x-tlyo'){ st.ysel[id] = !st.ysel[id]; gKeep(gRender); return true; }
