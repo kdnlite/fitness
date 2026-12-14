@@ -116,3 +116,26 @@ html.dk .medc{color:#F3EBDD}html.dk .medtx small{color:#AEB6C6}
 .medfl{transform-origin:0 48px;animation:medFl 2.4s ease-in-out infinite}
 @keyframes medFl{0%,100%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.94,1.06) rotate(2deg)}}
 @media (prefers-reduced-motion:reduce){.medglow,.medbox,.medtw,.medl,.medr,.medw1,.medw2,.medw3,.medfl{animation:none}}
+
+/* Pro+ hub v2: richer hero, only the two big buttons; on phones the page fits the screen and does not scroll */
+.prhero2{padding:18px 18px 18px;border-radius:28px;background:radial-gradient(90% 120% at 100% 0%,rgba(233,207,156,.32) 0,rgba(233,207,156,0) 55%),radial-gradient(70% 90% at 0% 100%,rgba(34,50,92,.9) 0,rgba(34,50,92,0) 60%),linear-gradient(155deg,#1a1408 0%,#0B1220 50%,#05080F 100%);box-shadow:0 0 0 1.5px rgba(233,207,156,.6),0 7px 0 #6E5320,0 22px 40px rgba(7,12,23,.42),inset 0 1px 0 rgba(255,255,255,.12)}
+.prhero2::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(120deg,#F6E3B4,#B8934A 30%,#6E5320 50%,#E9CF9C 75%,#B8934A);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.prh-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.prh-badge{font:800 10px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:99px;color:#1B1406;background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A);box-shadow:0 3px 0 #6E5320,inset 0 1px 0 rgba(255,255,255,.6)}
+.prh-row{display:flex;align-items:center;gap:14px;margin-top:12px}
+.prh-crown{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;color:#1B1406;background:linear-gradient(145deg,#FFF1C9,#E3C27A 45%,#9C7A36);box-shadow:0 5px 0 #6E5320,0 12px 20px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 6px rgba(110,83,32,.45);transform:perspective(300px) rotateX(10deg)}
+.prhero2 h2{margin:0 0 4px;font-size:clamp(1.9rem,8vw,2.4rem);line-height:1;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.prhero2 p{font-size:.92rem;line-height:1.4}
+.prtx em{font-style:normal;font-size:.86rem;opacity:.8}
+
+@media (max-width:640px){
+  html.pro-lock,html.pro-lock body{overflow:hidden;overscroll-behavior:none}
+  #s-pro #prohub{display:flex;flex-direction:column;min-height:0}
+  #s-pro .prhero2{flex:none;margin-bottom:12px}
+  #s-pro .prgrid{flex:1;min-height:0;margin:0 0 8px;align-items:stretch}
+  #s-pro .prbox{min-height:0}
+  #s-pro .primg{flex:1;min-height:0;aspect-ratio:auto}
+  #s-pro .prtx{flex:none;padding:10px 12px 12px}
+  #s-pro .prtx b{font-size:1.15rem;line-height:1.15}
+  #s-pro .prtx em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem}
+}

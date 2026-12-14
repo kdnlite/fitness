@@ -10,24 +10,27 @@
     var el = $('prohub'); if(!el) return;
     var nm = (S && S.name) ? esc(S.name) : '', hr = new Date().getHours(), greet = hr<12 ? 'Good morning' : hr<17 ? 'Good afternoon' : 'Good evening';
     var nf = fReal().length, nmv = fReal().reduce(function(a,s){ return a+FT[s].m.length; },0), ny = YOGA.filter(function(y){ return YPH[y[0]]; }).length;
-    var h = '<div class="prhero"><div class="hx-glow" aria-hidden="true"></div><div class="hx-shine" aria-hidden="true"></div><small>'+greet+(nm?', '+nm:'')+'</small><h2><span aria-hidden="true">♛</span> Pro+</h2><p>Everything extra in your Professional plan: yoga with meditation, and martial arts with day-by-day plans and guided training.</p></div>';
+    var h = '<div class="prhero prhero2"><div class="hx-glow" aria-hidden="true"></div><div class="hx-shine" aria-hidden="true"></div>'
+      +'<div class="prh-top"><small>'+greet+(nm?', '+nm:'')+'</small><span class="prh-badge">Member</span></div>'
+      +'<div class="prh-row"><span class="prh-crown" aria-hidden="true">♛</span><div><h2>Pro+</h2><p>Yoga, meditation and martial arts with day-by-day plans and guided training.</p></div></div></div>';
     h += '<div class="prgrid">'
-      +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing and meditation sessions</em><i class="prgo">Open ›</i></span></button>'
+      +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing sessions</em><i class="prgo">Open ›</i></span></button>'
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
       +'</div>';
-    if(typeof bjCardHtml==='function') h += bjCardHtml();
-    h += '<div class="prdet"><h3>Yoga + Meditation</h3><ul>'
-      +'<li><b>Yoga plan for your goal</b>Flexibility, stress relief, strength, weight loss or back care. Choose weeks, days and time, and get the exact poses for every day.</li>'
-      +'<li><b>Sun Salutation rounds</b>Surya Namaskar with photos of every step and a round timer.</li>'
-      +'<li><b>Meditation and breathing</b>Calm breathing, box breathing, 4-7-8 for sleep, Anulom Vilom, Bhramari and silent meditation, with a guided breathing circle.</li>'
-      +'<li><b>Guided mode</b>One pose at a time with hold and rest timers.</li></ul>'+proPlanLine('y')+'</div>';
-    h += '<div class="prdet dk"><h3>Martial Arts</h3><ul>'
-      +'<li><b>'+nf+' styles</b>Muay Thai, Kickboxing, Boxing, MMA, Karate, Taekwondo, Jiu-Jitsu, Kung Fu, Krav Maga, Wrestling and Capoeira, Beginner to Advanced.</li>'
-      +'<li><b>Mix plan</b>The best moves of Muay Thai, Kickboxing, Boxing, MMA and Karate in one plan.</li>'
-      +'<li><b>Start and finish photos</b>Every move shown step by step by our KDN models.</li>'
-      +'<li><b>Guided training</b>Warm-up, moves, timed rounds and rest, then cool-down.</li></ul>'+proPlanLine('f')+'</div>';
     el.innerHTML = h;
+    proFit();
   }
+  function proFit(){
+    var el = $('prohub'), sc = $('s-pro'); if(!el || !sc) return;
+    var on = !sc.hidden && window.innerWidth<=640;
+    document.documentElement.classList.toggle('pro-lock',on);
+    if(!on){ el.style.height = ''; return; }
+    var nav = document.querySelector('.bnav'), nb = nav ? nav.getBoundingClientRect().height : 0;
+    var top = el.getBoundingClientRect().top + (window.scrollY||0);
+    el.style.height = Math.max(420, window.innerHeight - top - nb - 14)+'px';
+  }
+  window.addEventListener('resize',function(){ proFit(); });
+  (function(){ var sc = $('s-pro'); if(!sc || !window.MutationObserver) return; new MutationObserver(function(){ if(sc.hidden) document.documentElement.classList.remove('pro-lock'); else { window.scrollTo(0,0); proFit(); } }).observe(sc,{attributes:true,attributeFilter:['hidden']}); })();
   document.addEventListener('click',function(e){
     var b = e.target.closest && e.target.closest('[data-pro]'); if(!b) return;
     var w = b.getAttribute('data-pro');
