@@ -37,6 +37,7 @@
     var fh = $('fighthero'); if(fh) fh.innerHTML = fHeroHtml();
     var mob = window.innerWidth<=640, scr = $('s-fight');
     if(scr) scr.classList.toggle('fmob',mob); if(scr) scr.classList.toggle('fopen',mob && !!FS.open);
+    var lvp = mob && !!FS.open && !FS.lv; if(scr) scr.classList.toggle('flvpage',lvp); document.documentElement.classList.toggle('fight-lock',lvp); if(!lvp) grid.style.height = '';
     if(mob && !FS.open){
       $('fightcount').textContent = '';
       grid.innerHTML = '<h3 class="fslh">Choose a style</h3><div class="fslist">'+fSports().map(function(s){
@@ -53,6 +54,7 @@
       $('fightcount').textContent = 'Pick your level';
       grid.innerHTML = '<div class="fslist">'+LV.map(function(x){ var pm = x[1][1] || x[1][0];
         return '<button type="button" class="fsrow" data-flv="'+x[0]+'"><span class="fsimg"><img src="'+fSrc(sp,pm[0],g,'end')+'" alt="" loading="lazy" decoding="async"></span><span class="fstx"><b>'+FLV[x[0]]+'</b><small>'+x[1].length+' moves</small></span><i class="fsgo" aria-hidden="true">›</i></button>'; }).join('')+'</div>';
+      fLvFit();
       return;
     }
     if(mob && FS.open && FS.lv){ list = list.filter(function(m){ return m[1]===FS.lv; }); $('fightlead').innerHTML = '<button type="button" class="fsback" data-flvback>‹ '+esc(FT[sp].n)+' levels</button><b class="fstitle">'+esc(FT[sp].n)+' · '+FLV[FS.lv]+'</b>'; }
@@ -66,6 +68,9 @@
       return h+'<button type="button" class="ycard" data-fight="'+m[0]+'"><span class="yimg"><img src="'+fSrc(sp,m[0],g,'start')+'" alt="" loading="lazy" decoding="async"><img class="yend" src="'+fSrc(sp,m[0],g,'end')+'" alt="'+esc(m[2])+'" loading="lazy" decoding="async"></span><span class="ytxt"><b>'+esc(m[2])+'</b><small>'+FLV[m[1]]+'</small></span></button>';
     }).join('') + (pro ? '' : '<div class="flock"><b>Unlock all '+total+' '+esc(FT[sp].n)+' moves</b><span>Every martial arts style (Muay Thai, Karate, Boxing, MMA and more), Beginner to Advanced, with start and finish photos and step-by-step practice, comes with the Professional plan.</span><button type="button" class="flockb" data-fup>Upgrade to Professional</button></div>');
   }
+  function fLvFit(){ var grid = $('fightgrid'), scr = $('s-fight'); if(!grid || !scr || !scr.classList.contains('flvpage')) return; window.scrollTo(0,0);
+    requestAnimationFrame(function(){ var nav = document.querySelector('#bnav') || document.querySelector('.bnav'), bot = nav ? nav.getBoundingClientRect().top : window.innerHeight, top = grid.getBoundingClientRect().top; grid.style.height = Math.max(300, bot - top - 12)+'px'; }); setTimeout(function(){ if(!scr.classList.contains('flvpage')) return; var nav = document.querySelector('#bnav') || document.querySelector('.bnav'), bot = nav ? nav.getBoundingClientRect().top : window.innerHeight; grid.style.height = Math.max(300, bot - grid.getBoundingClientRect().top - 12)+'px'; },250); }
+  (function(){ var sc = $('s-fight'); if(!sc || !window.MutationObserver) return; new MutationObserver(function(){ if(sc.hidden) document.documentElement.classList.remove('fight-lock'); else if(sc.classList.contains('flvpage')){ document.documentElement.classList.add('fight-lock'); fLvFit(); } }).observe(sc,{attributes:true,attributeFilter:['hidden']}); })();
   window.addEventListener('resize',function(){ var sc = document.getElementById('s-fight'); if(sc && !sc.hidden) fRender(); });
   function fUp(){ if(typeof payWant!=='undefined') payWant = 'pro'; if(typeof setPlan==='function') setPlan('pro'); show('s-pay'); }
   function fOpen(id,spx){

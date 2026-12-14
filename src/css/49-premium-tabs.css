@@ -192,3 +192,21 @@
   #s-fight .fsback{align-self:flex-start;padding:8px 14px;border-radius:99px;border:1.5px solid rgba(201,164,92,.6);background:#FFFDF7;color:#8A6A2C;font:700 .85rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(201,164,92,.35)}
   #s-fight .fstitle{font-size:1.5rem;color:#0E1730;margin-top:4px}
 }
+
+/* Martial arts level page on phones: three level buttons fill the screen, no scrolling; nicer Women/Men switch */
+@media (max-width:640px){
+  html.fight-lock,html.fight-lock body{overflow:hidden;overscroll-behavior:none}
+  #s-fight.flvpage #fightlead>span,#s-fight.flvpage #fightcount{display:none}
+  #s-fight.fmob.flvpage #fightgrid,#s-fight.fmob.flvpage #fightgrid:has(.fslist){display:flex;flex-direction:column;min-height:0;padding:0;margin:0}
+  #s-fight.flvpage #fightgrid .fslist{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:2px 0 6px}
+  #s-fight.flvpage #fightgrid .fsrow{flex:1;min-height:0}
+  #s-fight.flvpage #fightgrid .fsimg{aspect-ratio:auto;height:100%;width:46%}
+  #s-fight.flvpage #fightgrid .fstx b{font-size:1.12rem;white-space:nowrap}
+  #s-fight.flvpage #fightgrid .fsgo{margin-right:10px;width:30px;height:30px}
+  #s-fight.flvpage #fightgrid .fstx{padding-right:4px}
+  #s-fight.flvpage .fstitle{margin:2px 0 0}
+  #s-fight.fopen #fighttabs{display:flex;gap:6px;padding:5px;margin:12px 0 10px;border-radius:99px;border:1px solid rgba(233,207,156,.35);
+    background:linear-gradient(160deg,#1B2747,#0C1428);box-shadow:0 5px 0 #0A1020,0 12px 22px rgba(14,23,48,.25),inset 0 1px 0 rgba(255,255,255,.08)}
+  #s-fight.fopen #fighttabs .tab{flex:1;border:0;border-radius:99px;padding:10px 0;font-weight:800;letter-spacing:.02em;color:rgba(246,227,180,.75);background:transparent;box-shadow:none;transition:transform .15s ease}
+  #s-fight.fopen #fighttabs .tab[aria-selected="true"]{color:#1B1406;background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A);box-shadow:0 3px 0 #6E5320,inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(-1px)}
+}
