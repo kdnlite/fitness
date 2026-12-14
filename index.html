@@ -6435,6 +6435,36 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
   #s-yoga.ymed #yogalead>span{display:none}
   #s-yoga.ymed #medbox h3{display:none}
 }
+
+/* ---------- Meditation page on phones: night-sky backdrop, gold-edged 3D cards, glowing play buttons ---------- */
+@keyframes medFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes medStars{from{background-position:0 0,0 0}to{background-position:0 -200px,0 -140px}}
+@media (max-width:640px){
+  #s-yoga.ymed #medbox .medsec{position:relative;padding:18px 14px 20px;border-radius:28px;overflow:hidden;isolation:isolate;
+    background:radial-gradient(100% 60% at 50% 0%,rgba(120,140,220,.35),rgba(120,140,220,0) 60%),linear-gradient(170deg,#1B2747 0%,#0E1730 55%,#070C18 100%);
+    box-shadow:0 0 0 1.5px rgba(233,207,156,.5),0 8px 0 #0A1020,0 24px 40px rgba(7,12,23,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+  #s-yoga.ymed #medbox .medsec::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.7;
+    background-image:radial-gradient(1.4px 1.4px at 15% 20%,#fff,transparent 60%),radial-gradient(1px 1px at 65% 45%,#F6E3B4,transparent 60%);
+    background-size:150px 200px,110px 140px;animation:medStars 40s linear infinite}
+  #s-yoga.ymed #medbox .medsec>.hint{color:rgba(246,227,180,.85);margin:0 2px 4px}
+  #s-yoga.ymed .medgrid{gap:14px;perspective:900px}
+  #s-yoga.ymed .medc{border-radius:22px;background:linear-gradient(170deg,#1E2A4A,#111A31);color:#FFF6E0;
+    box-shadow:0 0 0 1.5px rgba(233,207,156,.45),0 6px 0 #05080F,0 16px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1);
+    transform:rotateX(4deg);transform-origin:50% 100%;transition:transform .2s ease,box-shadow .2s ease}
+  #s-yoga.ymed .medc:nth-child(odd){animation:medFloat 6s ease-in-out infinite}
+  #s-yoga.ymed .medc:nth-child(even){animation:medFloat 6s ease-in-out infinite -3s}
+  #s-yoga.ymed .medc:active{transform:rotateX(0) translateY(4px);box-shadow:0 0 0 1.5px rgba(233,207,156,.45),0 2px 0 #05080F,0 6px 12px rgba(0,0,0,.4)}
+  #s-yoga.ymed .medart{border-bottom:1px solid rgba(233,207,156,.35);box-shadow:inset 0 -14px 24px rgba(0,0,0,.25)}
+  #s-yoga.ymed .medart svg{filter:drop-shadow(0 6px 12px rgba(0,0,0,.35)) drop-shadow(0 0 10px rgba(255,255,255,.25))}
+  #s-yoga.ymed .medmin{background:rgba(7,12,24,.6);border:1px solid rgba(233,207,156,.45);color:#F6E3B4}
+  #s-yoga.ymed .medgo{background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A)!important;box-shadow:0 3px 0 #6E5320,0 0 16px rgba(233,207,156,.55)!important}
+  #s-yoga.ymed .medgo svg{fill:#1B1406!important}
+  #s-yoga.ymed .medtx b{color:#FFF1C9}
+  #s-yoga.ymed .medtx small{color:rgba(232,236,244,.72)}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){
+  #s-yoga.ymed .medc,#s-yoga.ymed #medbox .medsec::before{animation:none}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
