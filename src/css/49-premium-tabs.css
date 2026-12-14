@@ -168,3 +168,27 @@
 @media (max-width:640px) and (prefers-reduced-motion:reduce){
   #p-steps .sthero::before,#p-steps .sthero::after,#p-steps #st-ring,#p-steps .stlive i{animation:none}
 }
+
+/* ---------- Martial arts on phones: plan first, then one row per style; tap a style to see its moves ---------- */
+@media (max-width:640px){
+  #s-fight.fmob #fighthero,#s-fight.fmob #fightsports{display:none}
+  #s-fight.fmob:not(.fopen) #fightlead,#s-fight.fmob:not(.fopen) #fighttabs,#s-fight.fmob:not(.fopen) #fightcount{display:none}
+  #s-fight.fmob.fopen #fightplan{display:none}
+  #s-fight.fmob #fightgrid:has(.fslist){display:block}
+  #s-fight .fslh{margin:18px 2px 10px;font-size:1.05rem;color:#0E1730;letter-spacing:.01em}
+  #s-fight .fslist{display:flex;flex-direction:column;gap:12px;padding-bottom:20px}
+  #s-fight .fsrow{display:flex;align-items:stretch;gap:0;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#F6E3B4;
+    background:linear-gradient(160deg,#1B2747 0%,#0C1428 100%);box-shadow:0 0 0 1.5px rgba(233,207,156,.45),0 6px 0 #0A1020,0 16px 26px rgba(14,23,48,.25);transition:transform .15s ease,box-shadow .15s ease}
+  #s-fight .fsrow:active{transform:translateY(4px);box-shadow:0 0 0 1.5px rgba(233,207,156,.45),0 2px 0 #0A1020,0 6px 12px rgba(14,23,48,.2)}
+  #s-fight .fsimg{flex:none;width:46%;aspect-ratio:4/3;background:#0B1220;position:relative}
+  #s-fight .fsimg img{width:100%;height:100%;object-fit:cover;display:block}
+  #s-fight .fsimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,20,40,0) 55%,#0F1830 100%)}
+  #s-fight .fstx{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 8px 12px 12px;min-width:0}
+  #s-fight .fstx b{font-size:1.15rem;line-height:1.15;color:#FFF1C9}
+  #s-fight .fstx small{font-size:.78rem;color:rgba(246,227,180,.72)}
+  #s-fight .fsgo{align-self:center;flex:none;width:34px;height:34px;margin-right:12px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:1.2rem;color:#1B1406;
+    background:linear-gradient(140deg,#FFF1C9,#E3C27A 45%,#B8934A);box-shadow:0 3px 0 #6E5320}
+  #s-fight.fopen #fightlead{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  #s-fight .fsback{align-self:flex-start;padding:8px 14px;border-radius:99px;border:1.5px solid rgba(201,164,92,.6);background:#FFFDF7;color:#8A6A2C;font:700 .85rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 3px 0 rgba(201,164,92,.35)}
+  #s-fight .fstitle{font-size:1.5rem;color:#0E1730;margin-top:4px}
+}
