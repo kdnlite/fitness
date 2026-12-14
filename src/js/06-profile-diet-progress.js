@@ -172,7 +172,6 @@
     fa.forEach(function(a){ var x = DISHMAP[a.it.id]; addK += x.k*(a.it.m||1); addP += x.p*(a.it.m||1); });
     var totK = mp.K+addK, totP = mp.P+addP, nM = mp.slots.length+fa.length;
     var h = '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>'+(isT ? 'Today’s diet for you' : esc(DAYN[sel])+'’s diet')+'</h2></div>';
-    if(typeof grocBtn==='function') h += grocBtn();
     h += '<div class="wkstrip" role="tablist" aria-label="Days of the week">'+DAYN.map(function(n,i){
       var m = mealPlan(d,r,i);
       return '<button type="button" role="tab" data-dd="'+i+'" aria-selected="'+(i===sel)+'" class="'+(i===sel?'on':'')+(i===td?' td':'')+'"><b>'+n.slice(0,3)+'</b><span>'+fmt(Math.round(m.K))+'</span></button>';
@@ -183,6 +182,7 @@
     if(mp.tops.length) h += '<div class="wosum"><small>Protein top-up</small>'+topCards(mp)+'</div>';
     h += '<p class="hint">Open any dish for full nutrition, ingredients, the recipe and other dishes to swap in.</p>';
     h += '<div class="golinks"><button type="button" data-go2="nut"><b>Full nutrients</b><small>Vitamins, minerals, carbs, fat, fibre</small><span aria-hidden="true">›</span></button></div>';
+    if(typeof grocBtn==='function') h += grocBtn();
     h += dietSettingsHtml(d,r);
     h += '<p class="foot wofoot">Each day’s menu is built to land within a few percent of your calories and as close to your protein target as real food allows. Prices are rough and change by city and season.</p>';
     $('p-diet').innerHTML = '<div id="gp-diet">'+(typeof gpDietHtml==='function'?gpDietHtml():'')+'</div>'+h;
