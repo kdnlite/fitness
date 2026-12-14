@@ -20,8 +20,10 @@
   }
   function tlDishes(){
     var st = tlSt(), q = st.q.trim().toLowerCase();
-    return DISHES.filter(function(x){ if(x.cat!==st.cat) return false; if(st.diet==='vegan' && x.d!=='v') return false; if(st.diet==='veg' && x.d==='n') return false; if(st.diet==='nonveg' && x.d!=='n') return false; if(q && x.n.toLowerCase().indexOf(q)<0) return false; return true; })
+    var L = DISHES.filter(function(x){ if(x.cat!==st.cat) return false; if(st.diet==='vegan' && x.d!=='v') return false; if(st.diet==='veg' && x.d==='n') return false; if(st.diet==='nonveg' && x.d!=='n') return false; if(st.diet==='mix' && x.d==='v') return false; if(q && x.n.toLowerCase().indexOf(q)<0) return false; return true; })
       .sort(function(a,b){ return (DPH[a.id]?0:1)-(DPH[b.id]?0:1); });
+    if(st.diet==='mix'){ var V = L.filter(function(x){ return x.d!=='n'; }), N = L.filter(function(x){ return x.d==='n'; }), M = []; for(var i=0;i<Math.max(V.length,N.length);i++){ if(V[i]) M.push(V[i]); if(N[i]) M.push(N[i]); } return M; }
+    return L;
   }
   function tlCnt(o){ return Object.keys(o).filter(function(k){ return o[k]; }).length; }
   function tlSelN(){ var st = tlSt(); return {ex:tlCnt(st.sel), di:tlCnt(st.dsel), yo:tlCnt(st.ysel), ma:tlCnt(st.msel)}; }
@@ -47,7 +49,7 @@
       var sps = tlSports(); if(!st.sp || sps.indexOf(st.sp)<0) st.sp = sps[0]||'';
       h += tlChips('x-tlsp',sps.map(function(x){ return [x,FT[x].n]; }),st.sp);
     } else {
-      h += tlChips('x-tldiet',[['all','All'],['vegan','Vegan'],['veg','Veg'],['nonveg','Non-veg']],st.diet);
+      h += tlChips('x-tldiet',[['all','All'],['vegan','Vegan'],['veg','Veg'],['nonveg','Non-veg'],['mix','Mix (veg + non-veg)']],st.diet);
       h += tlChips('x-tlcat',TLMEAL,st.cat);
     }
     h += '<div id="tl-list">'+tlListHtml()+'</div>';
