@@ -109,6 +109,7 @@
     else if(where==='plan'){ if(S) openPlan('today'); else show('s-intro'); }
     else if(where==='library') show('s-library');
     else if(where==='foods') show('s-foods');
+    else if(where==='music'){ if(typeof kmPage==='function') kmPage(); show('s-music'); }
     else if(where==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
     else if(where==='senior'){ if(typeof snRender==='function') snRender(); show('s-senior'); }
     else if(where==='fight'){ if(typeof fRender==='function') fRender(); show('s-fight'); }
@@ -140,7 +141,7 @@
 
 
   /* ---------- Preview mode (no active plan): menu, library, dishes and gym manager ---------- */
-  var KLOCK = ['plan','ai','steps','sub','sound','about','edit','family','trainer'];
+  var KLOCK = ['plan','ai','steps','sub','sound','about','edit','family','trainer','music'];
   var GYMONLY_HIDE = ['home','plan','ai','steps','library','foods','yoga','senior','fight','health','family','edit','logout'];
   /* screens that belong to the personal app (Individual and Family plans) */
   var PERSONAL = ['s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-ai','s-family','s-health'];

@@ -9,7 +9,7 @@
     if(KM.a) return KM.a;
     var a = new Audio(); a.preload = 'none';
     a.addEventListener('ended',function(){ kmNext(1); });
-    a.addEventListener('play',function(){ kmSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('pause',function(){ kmSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('loadedmetadata',kmNpTick);
+    a.addEventListener('play',function(){ kmSync(); kmPageSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('pause',function(){ kmSync(); kmPageSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('loadedmetadata',kmNpTick);
     a.addEventListener('timeupdate',function(){ kmNpTick(); var b = document.querySelectorAll('.kmbar em'); var p = a.duration ? a.currentTime/a.duration : 0; Array.prototype.forEach.call(b,function(x){ x.style.width = (p*100).toFixed(1)+'%'; }); });
     KM.a = a; return a;
   }
@@ -69,6 +69,22 @@
   function kmNpTick(){ var ov = document.getElementById('kmnp'), a = KM.a; if(!ov || !a) return; var r = ov.querySelector('[data-km="seek"]'), d = a.duration||0;
     if(r && document.activeElement!==r) r.value = d ? Math.round(a.currentTime/d*1000) : 0;
     var c = ov.querySelector('.kmnp-c'); if(c) c.textContent = kmFmt(a.currentTime); var dd = ov.querySelector('.kmnp-d'); if(dd) dd.textContent = d ? kmFmt(d) : '--:--'; }
+
+  function kmPage(){
+    var root = document.getElementById('musicroot'); if(!root) return;
+    var t = kmCur(), on = kmOn(), img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v, L = kmList();
+    var h = '<div class="kmp-hero"><div class="kmp-bg" style="background-image:url('+img+')"></div><div class="kmp-hin">'
+      +'<small class="kmp-k">KDN Music</small><h2>Music library</h2><p>'+KMT.length+' songs for gym, cardio, martial arts, yoga and meditation</p>'
+      +'<div class="kmp-now"><button type="button" class="kmp-cov'+(on?' on':'')+'" data-km="np" aria-label="Open player"><img src="'+img+'" alt=""></button>'
+      +'<div class="kmp-nt"><small>'+(on?'Now playing':'Ready to play')+'</small><b>'+esc(t.n)+'</b><span>'+esc(t.m)+'</span></div>'
+      +'<div class="kmp-nb"><button type="button" class="kmp-play" data-km="toggle" aria-label="'+(on?'Pause':'Play')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmp-nx" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></div></div>'
+      +'<button type="button" class="kmp-open" data-km="np">Open player</button></div></div>';
+    h += '<div class="kmp-pls">'+Object.keys(KMPL).filter(function(k){ return k==='all' || KMT.some(function(x){ return x.pl===k; }); }).map(function(k){ var n = k==='all' ? KMT.length : KMT.filter(function(x){ return x.pl===k; }).length; return '<button type="button" class="'+(KM.pl===k?'on':'')+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+' <i>'+n+'</i></button>'; }).join('')+'</div>';
+    h += '<div class="kmp-grid">'+L.map(function(x,i){ var cur = x.id===t.id; return '<button type="button" class="kmp-card'+(cur?' cur':'')+(cur&&on?' on':'')+'" data-km="pick" data-i="'+i+'"><span class="kmp-art"><img src="assets/music/thumbs/'+x.id+'.webp?v='+x.v+'" alt="" loading="lazy"><span class="kmp-pb" aria-hidden="true">'+kmIco(cur&&on?'pause':'play')+'</span>'+(cur&&on?'<span class="kmp-eq" aria-hidden="true"><i></i><i></i><i></i></span>':'')+'</span><b>'+esc(x.n)+'</b><small>'+esc(x.m)+'</small></button>'; }).join('')+'</div>';
+    h += '<p class="kmp-copy">© '+new Date().getFullYear()+' KDN Creations. All rights reserved.</p>';
+    root.innerHTML = h;
+  }
+  function kmPageSync(){ var s = document.getElementById('s-music'); if(s && !s.hidden) kmPage(); }
   function kmLibHtml(){
     var cur = kmCur(), on = kmOn();
     return '<div class="kmsheet"><button type="button" class="tlvx" data-km="close" aria-label="Close">×</button><small class="kmk">KDN Music</small><h3>Music library</h3>'
@@ -96,8 +112,8 @@
     else if(k==='fwd10'){ if(KM.a && KM.a.duration) KM.a.currentTime = Math.min(KM.a.duration-1,KM.a.currentTime+10); }
     else if(k==='seek') return true;
     else if(k==='close'){ var ov = document.getElementById('kmlib'); if(ov) ov.remove(); }
-    else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; kmLib(); }
+    else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; if(b.closest('#musicroot')) kmPage(); else kmLib(); }
     else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(!(i===KM.i && kmOn())){ KM.i = i; kmPlay(); } var lo = document.getElementById('kmlib'); if(lo) lo.remove(); kmNp(); }
-    kmSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
+    kmSync(); kmPageSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
   }
-  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && e.target.closest('.kmcard')) kmClick(e); });
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('#musicroot'))) kmClick(e); });

@@ -6604,6 +6604,65 @@ html.km-lock,html.km-lock body{overflow:hidden}
 .kmnp-full:active{transform:translateY(3px);box-shadow:0 1px 0 #05080F,0 6px 14px rgba(0,0,0,.4)}
 .kmnp-copy{margin:12px 0 0;text-align:center;font-size:.72rem;letter-spacing:.04em;color:#8E99AE}
 .kmnp-ctl{margin-top:14px}
+/* Music library page (menu) */
+#s-music{padding-bottom:24px}
+.kmp-hero{position:relative;overflow:hidden;border-radius:28px;margin:4px 0 16px;color:#fff;border:1.5px solid rgba(201,167,98,.6);background:#0B1220;
+  box-shadow:0 20px 44px rgba(11,18,32,.35),0 4px 0 #05080F,inset 0 1px 0 rgba(255,255,255,.08)}
+.kmp-bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(30px) saturate(1.3) brightness(.45);transform:scale(1.1)}
+.kmp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(11,18,32,.35),rgba(11,18,32,.85));pointer-events:none}
+.kmp-hin{position:relative;z-index:1;padding:20px 18px 18px}
+.kmp-k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#E9CF9C}
+.kmp-hin h2{margin:4px 0 4px;font-size:1.8rem;background:linear-gradient(90deg,#FFF6DC,#E9CF9C 60%,#C9A762);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kmp-hin>p{margin:0 0 16px;color:#C9D1DF;font-size:.88rem}
+.kmp-now{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(233,207,156,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kmp-cov{flex:none;width:64px;height:64px;padding:0;border:1px solid rgba(233,207,156,.45);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.kmp-cov img{width:100%;height:100%;object-fit:cover;display:block}
+.kmp-cov.on{animation:kmPulse 2s ease-in-out infinite}
+@keyframes kmPulse{50%{box-shadow:0 8px 18px rgba(0,0,0,.45),0 0 0 4px rgba(201,167,98,.35)}}
+.kmp-nt{flex:1;min-width:0}
+.kmp-nt small{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#E9CF9C}
+.kmp-nt b{display:block;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmp-nt span{display:block;font-size:.8rem;color:#A9B3C7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmp-nb{flex:none;display:flex;align-items:center;gap:8px}
+.kmp-nb button{border:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.kmp-nb svg{fill:currentColor}
+.kmp-play{width:48px;height:48px;color:#0B1220;background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);box-shadow:0 4px 0 #8E6F33,0 8px 16px rgba(184,147,74,.4)}
+.kmp-play svg{width:22px;height:22px}
+.kmp-play:active{transform:translateY(3px);box-shadow:0 1px 0 #8E6F33}
+.kmp-nx{width:38px;height:38px;color:#FFF1C9;background:rgba(255,255,255,.1)!important;border:1px solid rgba(233,207,156,.3)!important}
+.kmp-nx svg{width:16px;height:16px}
+.kmp-open{margin-top:12px;width:100%;padding:12px;border-radius:999px;font:inherit;font-weight:700;color:#0B1220;cursor:pointer;border:0;
+  background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);box-shadow:0 4px 0 #8E6F33,0 10px 20px rgba(184,147,74,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.kmp-open:active{transform:translateY(3px);box-shadow:0 1px 0 #8E6F33}
+.kmp-pls{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;margin-bottom:4px}
+.kmp-pls::-webkit-scrollbar{display:none}
+.kmp-pls button{flex:none;font:inherit;font-weight:600;font-size:.86rem;padding:9px 14px;border-radius:999px;cursor:pointer;color:#1B2742;border:1px solid #E3D3AC;
+  background:linear-gradient(180deg,#FFFFFF,#F6EEDB);box-shadow:0 3px 0 #E1CF9F,0 6px 12px rgba(184,147,74,.14),inset 0 1px 0 #fff}
+.kmp-pls button i{font-style:normal;opacity:.6;font-size:.78rem}
+.kmp-pls button.on{color:#FFF1C9;border-color:#C9A762;background:linear-gradient(160deg,#1B2742,#0B1220);box-shadow:0 3px 0 #05080F,0 8px 16px rgba(11,18,32,.3)}
+.kmp-pls button:active{transform:translateY(2px)}
+.kmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:640px){.kmp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:980px){.kmp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kmp-card{display:block;text-align:left;font:inherit;cursor:pointer;padding:8px 8px 12px;border-radius:20px;color:#1B2742;border:1px solid rgba(201,167,98,.35);
+  background:linear-gradient(170deg,#FFFFFF,#FAF4E6);box-shadow:0 12px 24px rgba(27,39,66,.10),0 3px 0 #E6D4A6,inset 0 1px 0 #fff;transition:transform .15s}
+.kmp-card:active{transform:scale(.97)}
+.kmp-card.cur{border-color:#C9A762;box-shadow:0 14px 28px rgba(184,147,74,.25),0 3px 0 #C9A762}
+.kmp-art{position:relative;display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#0B1220;margin-bottom:10px}
+.kmp-art img{width:100%;height:100%;object-fit:cover;display:block}
+.kmp-pb{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#0B1220;
+  background:linear-gradient(150deg,#FFF1C9,#C9A762);box-shadow:0 6px 14px rgba(0,0,0,.45);opacity:.95}
+.kmp-pb svg{width:18px;height:18px;fill:currentColor}
+.kmp-eq{position:absolute;left:8px;bottom:8px;display:flex;align-items:flex-end;gap:2px;height:20px;padding:4px 6px;border-radius:8px;background:rgba(11,18,32,.75)}
+.kmp-eq i{display:block;width:3px;height:40%;background:#E9CF9C;border-radius:2px;animation:kmEq .8s ease-in-out infinite alternate}
+.kmp-eq i:nth-child(2){animation-delay:-.3s}.kmp-eq i:nth-child(3){animation-delay:-.6s}
+.kmp-card b{display:block;padding:0 4px;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmp-card small{display:block;padding:2px 4px 0;font-size:.76rem;color:#6B7690;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmp-copy{margin:20px 0 0;text-align:center;font-size:.74rem;color:#8E99AE}
+html.dk .kmp-card{background:linear-gradient(165deg,#1A2440,#111A2D);border-color:rgba(233,207,156,.2);color:#F3F5FA;box-shadow:0 12px 26px rgba(0,0,0,.4),0 3px 0 #070C17}
+html.dk .kmp-card small{color:#A9B3C7}
+html.dk .kmp-pls button:not(.on){background:linear-gradient(180deg,#1E2A47,#151E33);color:#E8ECF4;border-color:rgba(233,207,156,.2);box-shadow:0 3px 0 #070C17}
+@media (prefers-reduced-motion:reduce){.kmp-cov.on,.kmp-eq i{animation:none}}
 /* Menu pages (Exercise library, Dish guide, My health): premium navy + gold, 3D buttons */
 .mphero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin:4px 0 14px;color:#fff;
   background:linear-gradient(155deg,#16213B 0%,#0B1220 62%,#1a1408 100%);border:1.5px solid rgba(201,167,98,.55);
@@ -6733,6 +6792,7 @@ html.dk .tfy small{color:#E9CF9C!important}
         <button type="button" data-go="yoga"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6M5 9l7 2 7-2M12 13l-4 7M12 13l4 7"/></svg><span><b>Yoga</b><small>Asanas with start and final pose</small></span></button>
         <button type="button" data-go="senior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4.5" r="1.8"/><path d="M11 7v6l-3 7M11 13l3 7M8 10h6M17 9v12"/></svg><span><b>For your family</b><small>Easy exercise and yoga for parents (50+)</small></span></button>
         <button type="button" data-go="fight"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a2 2 0 0 1 4 0v4M11 9a2 2 0 0 1 4 0v2M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 4 0"/></svg><span><b>Martial arts</b><small>Muay Thai, Kickboxing, MMA, Karate and more · Professional</small></span></button>
+        <button type="button" data-go="music"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span><b>Music library</b><small>Workout, yoga and meditation music</small></span></button>
         <button type="button" data-go="foods"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-3-7-2-7 3 0 5 3 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 7c0-2 1-3 3-4"/></svg><span><b>Food guide</b><small>Nutrients in every food</small></span></button>
         <button type="button" data-go="health" id="m-hlt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span><b>My health</b><small>Medicines, reports and period tracker</small></span></button>
         <button type="button" data-go="family" id="m-fam" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/></svg><span><b>Family</b><small>Track your family members</small></span></button>
@@ -7242,6 +7302,8 @@ html.dk .tfy small{color:#E9CF9C!important}
   </section>
 
   <!-- 5. Exercise library -->
+  <section class="screen" id="s-music" hidden><div id="musicroot"></div></section>
+
   <section class="screen" id="s-library" hidden>
     <div class="mphero"><div class="hx-glow"></div><small class="mpk">KDN library</small>
     <h2>Exercise library</h2>
@@ -7358,7 +7420,7 @@ html.dk .tfy small{color:#E9CF9C!important}
   /* Medicines and medical records are on the website only. Google Play treats them as "Medical" apps,
      which need an organization developer account, so the Android app keeps just the period tracker. */
   var HMED = !NATIVE;
-  var screens = ['s-landing','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
+  var screens = ['s-landing','s-music','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
   var curScreen = 's-landing';
   var planDone = false;
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share'];
@@ -10331,7 +10393,7 @@ html.dk .tfy small{color:#E9CF9C!important}
     if(KM.a) return KM.a;
     var a = new Audio(); a.preload = 'none';
     a.addEventListener('ended',function(){ kmNext(1); });
-    a.addEventListener('play',function(){ kmSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('pause',function(){ kmSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('loadedmetadata',kmNpTick);
+    a.addEventListener('play',function(){ kmSync(); kmPageSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('pause',function(){ kmSync(); kmPageSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('loadedmetadata',kmNpTick);
     a.addEventListener('timeupdate',function(){ kmNpTick(); var b = document.querySelectorAll('.kmbar em'); var p = a.duration ? a.currentTime/a.duration : 0; Array.prototype.forEach.call(b,function(x){ x.style.width = (p*100).toFixed(1)+'%'; }); });
     KM.a = a; return a;
   }
@@ -10391,6 +10453,22 @@ html.dk .tfy small{color:#E9CF9C!important}
   function kmNpTick(){ var ov = document.getElementById('kmnp'), a = KM.a; if(!ov || !a) return; var r = ov.querySelector('[data-km="seek"]'), d = a.duration||0;
     if(r && document.activeElement!==r) r.value = d ? Math.round(a.currentTime/d*1000) : 0;
     var c = ov.querySelector('.kmnp-c'); if(c) c.textContent = kmFmt(a.currentTime); var dd = ov.querySelector('.kmnp-d'); if(dd) dd.textContent = d ? kmFmt(d) : '--:--'; }
+
+  function kmPage(){
+    var root = document.getElementById('musicroot'); if(!root) return;
+    var t = kmCur(), on = kmOn(), img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v, L = kmList();
+    var h = '<div class="kmp-hero"><div class="kmp-bg" style="background-image:url('+img+')"></div><div class="kmp-hin">'
+      +'<small class="kmp-k">KDN Music</small><h2>Music library</h2><p>'+KMT.length+' songs for gym, cardio, martial arts, yoga and meditation</p>'
+      +'<div class="kmp-now"><button type="button" class="kmp-cov'+(on?' on':'')+'" data-km="np" aria-label="Open player"><img src="'+img+'" alt=""></button>'
+      +'<div class="kmp-nt"><small>'+(on?'Now playing':'Ready to play')+'</small><b>'+esc(t.n)+'</b><span>'+esc(t.m)+'</span></div>'
+      +'<div class="kmp-nb"><button type="button" class="kmp-play" data-km="toggle" aria-label="'+(on?'Pause':'Play')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmp-nx" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></div></div>'
+      +'<button type="button" class="kmp-open" data-km="np">Open player</button></div></div>';
+    h += '<div class="kmp-pls">'+Object.keys(KMPL).filter(function(k){ return k==='all' || KMT.some(function(x){ return x.pl===k; }); }).map(function(k){ var n = k==='all' ? KMT.length : KMT.filter(function(x){ return x.pl===k; }).length; return '<button type="button" class="'+(KM.pl===k?'on':'')+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+' <i>'+n+'</i></button>'; }).join('')+'</div>';
+    h += '<div class="kmp-grid">'+L.map(function(x,i){ var cur = x.id===t.id; return '<button type="button" class="kmp-card'+(cur?' cur':'')+(cur&&on?' on':'')+'" data-km="pick" data-i="'+i+'"><span class="kmp-art"><img src="assets/music/thumbs/'+x.id+'.webp?v='+x.v+'" alt="" loading="lazy"><span class="kmp-pb" aria-hidden="true">'+kmIco(cur&&on?'pause':'play')+'</span>'+(cur&&on?'<span class="kmp-eq" aria-hidden="true"><i></i><i></i><i></i></span>':'')+'</span><b>'+esc(x.n)+'</b><small>'+esc(x.m)+'</small></button>'; }).join('')+'</div>';
+    h += '<p class="kmp-copy">© '+new Date().getFullYear()+' KDN Creations. All rights reserved.</p>';
+    root.innerHTML = h;
+  }
+  function kmPageSync(){ var s = document.getElementById('s-music'); if(s && !s.hidden) kmPage(); }
   function kmLibHtml(){
     var cur = kmCur(), on = kmOn();
     return '<div class="kmsheet"><button type="button" class="tlvx" data-km="close" aria-label="Close">×</button><small class="kmk">KDN Music</small><h3>Music library</h3>'
@@ -10418,11 +10496,11 @@ html.dk .tfy small{color:#E9CF9C!important}
     else if(k==='fwd10'){ if(KM.a && KM.a.duration) KM.a.currentTime = Math.min(KM.a.duration-1,KM.a.currentTime+10); }
     else if(k==='seek') return true;
     else if(k==='close'){ var ov = document.getElementById('kmlib'); if(ov) ov.remove(); }
-    else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; kmLib(); }
+    else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; if(b.closest('#musicroot')) kmPage(); else kmLib(); }
     else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(!(i===KM.i && kmOn())){ KM.i = i; kmPlay(); } var lo = document.getElementById('kmlib'); if(lo) lo.remove(); kmNp(); }
-    kmSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
+    kmSync(); kmPageSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
   }
-  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && e.target.closest('.kmcard')) kmClick(e); });
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('#musicroot'))) kmClick(e); });
   /* ---------- Dates, step log ---------- */
   function pad(n){return n<10 ? '0'+n : ''+n}
   function dkey(dt){return dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate())}
@@ -11645,7 +11723,7 @@ html.dk .tfy small{color:#E9CF9C!important}
     clearTimeout(toastT); toastT = setTimeout(function(){t.hidden = true},3200);
   }
   /* ---------- Bottom navigation (phone app style) ---------- */
-  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
+  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health','s-music'];
   function syncNav(){
     var on = !!S && NAVSCREENS.indexOf(curScreen)>=0;
     $('bnav').hidden = !on;
@@ -16548,6 +16626,7 @@ html.dk .tfy small{color:#E9CF9C!important}
     else if(where==='plan'){ if(S) openPlan('today'); else show('s-intro'); }
     else if(where==='library') show('s-library');
     else if(where==='foods') show('s-foods');
+    else if(where==='music'){ if(typeof kmPage==='function') kmPage(); show('s-music'); }
     else if(where==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
     else if(where==='senior'){ if(typeof snRender==='function') snRender(); show('s-senior'); }
     else if(where==='fight'){ if(typeof fRender==='function') fRender(); show('s-fight'); }
@@ -16579,7 +16658,7 @@ html.dk .tfy small{color:#E9CF9C!important}
 
 
   /* ---------- Preview mode (no active plan): menu, library, dishes and gym manager ---------- */
-  var KLOCK = ['plan','ai','steps','sub','sound','about','edit','family','trainer'];
+  var KLOCK = ['plan','ai','steps','sub','sound','about','edit','family','trainer','music'];
   var GYMONLY_HIDE = ['home','plan','ai','steps','library','foods','yoga','senior','fight','health','family','edit','logout'];
   /* screens that belong to the personal app (Individual and Family plans) */
   var PERSONAL = ['s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-ai','s-family','s-health'];

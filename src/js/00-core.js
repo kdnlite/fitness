@@ -5,7 +5,7 @@
   /* Medicines and medical records are on the website only. Google Play treats them as "Medical" apps,
      which need an organization developer account, so the Android app keeps just the period tracker. */
   var HMED = !NATIVE;
-  var screens = ['s-landing','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
+  var screens = ['s-landing','s-music','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
   var curScreen = 's-landing';
   var planDone = false;
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share'];
