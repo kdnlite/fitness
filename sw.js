@@ -66,7 +66,7 @@ self.addEventListener('fetch', function (e) {
   var p = url.pathname;
   if (p.indexOf('/api/') === 0 || p.indexOf('/admin') === 0 || p === '/sw.js') return;
   if (p.indexOf('/assets/img/') === 0) { e.respondWith(cacheFirst(req, 'kdn-img')); return; }
-  if (/\.mp4$/.test(p)) return;
+  if (/\.(mp4|mp3)$/.test(p)) return;
   if (p.indexOf('/assets/') === 0) { e.respondWith(staleWhileRevalidate(e, req)); return; }
   if (req.mode === 'navigate' || p === '/' || p === '/index.html' || p === '/kdn-live.js') { e.respondWith(networkFirst(req)); return; }
 });

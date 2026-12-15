@@ -6473,6 +6473,56 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
   #s-fight.fmob.fopen #fightsports .tab{flex:none;white-space:nowrap;padding:9px 14px;border-radius:99px;border:1.5px solid rgba(201,164,92,.5);background:linear-gradient(170deg,#FFFDF7,#F3E7CC);color:#0E1730;font-weight:700;box-shadow:0 3px 0 rgba(201,164,92,.45)}
   #s-fight.fmob.fopen #fightsports .tab[aria-selected="true"]{color:#FFF1C9;border-color:#E9CF9C;background:linear-gradient(165deg,#1B2747,#0B1220);box-shadow:0 4px 0 #6E5320}
 }
+/* KDN Music card (home, same size as the plan card) + library sheet */
+.hx-sub.kmcard{cursor:default;padding:14px 14px 20px 16px;margin-top:12px}
+#home>.hx-sub.xpro+.kmcard{margin-top:12px}
+.kmopen{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.kmart{flex:none;width:50px;height:50px;border-radius:16px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:12px 10px;background:linear-gradient(150deg,#1B2742,#0B1220);border:1px solid rgba(201,167,98,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px rgba(11,18,32,.25)}
+.kmart i{display:block;width:5px;border-radius:2px;background:linear-gradient(#FFF1C9,#C9A762);height:30%}
+.kmart i:nth-child(2){height:70%}.kmart i:nth-child(3){height:45%}.kmart i:nth-child(4){height:85%}
+.kmcard.on .kmart i{animation:kmEq .9s ease-in-out infinite alternate}
+.kmcard.on .kmart i:nth-child(2){animation-delay:-.3s}.kmcard.on .kmart i:nth-child(3){animation-delay:-.6s}.kmcard.on .kmart i:nth-child(4){animation-delay:-.15s}
+@keyframes kmEq{from{height:22%}to{height:95%}}
+.kmtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kmtx small{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9A7A36}
+.kmtx b{font-family:var(--font-display);font-size:1.2rem;color:#1B2742;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmtx .kmmeta{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmbtns{flex:none;display:flex;align-items:center;gap:8px}
+.kmbtns button{display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;border:0;padding:0}
+.kmbtns svg{fill:currentColor}
+.kmplay{width:48px;height:48px;color:#0B1220;background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);box-shadow:0 6px 16px rgba(184,147,74,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.kmplay svg{width:22px;height:22px}
+.kmnext{width:36px;height:36px;color:#9A7A36;background:rgba(201,167,98,.14);border:1px solid rgba(201,167,98,.4)!important}
+.kmnext svg{width:16px;height:16px}
+.kmplay:active,.kmnext:active{transform:scale(.92)}
+.kmbar{position:absolute;left:18px;right:18px;bottom:10px;height:4px;border-radius:2px;background:#EADFC6;overflow:hidden}
+.kmbar em{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8934A,#E9CF9C)}
+.hx-sub.xpro .kmtx small{color:#E9CF9C}
+.hx-sub.xpro .kmtx b{color:#fff}
+.hx-sub.xpro .kmtx .kmmeta{color:#C9D1DF}
+.hx-sub.xpro .kmnext{color:#E9CF9C}
+.hx-sub.xpro .kmbar,html.dk .kmbar{background:rgba(233,207,156,.18)}
+html.dk .kmtx b{color:#E8ECF4}
+.kmsheet{position:relative;width:min(440px,100%);max-height:86vh;display:flex;flex-direction:column;border-radius:26px;padding:22px 18px 16px;background:linear-gradient(160deg,#121B30,#0B1220 70%,#1a1408);border:1.5px solid #C9A762;box-shadow:0 24px 60px rgba(0,0,0,.5);color:#fff}
+.kmk{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9CF9C}
+.kmsheet h3{margin:2px 0 12px;font-family:var(--font-display);font-size:1.5rem;color:#fff}
+.kmpls{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.kmpls::-webkit-scrollbar{display:none}
+.kmpls button{flex:none;font:inherit;font-size:.82rem;padding:7px 13px;border-radius:999px;cursor:pointer;color:#E9CF9C;background:rgba(233,207,156,.08);border:1px solid rgba(233,207,156,.3)}
+.kmpls button.on{color:#0B1220;background:linear-gradient(150deg,#FFF1C9,#C9A762);border-color:transparent;font-weight:600}
+.kmlist{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.kmrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;padding:12px 14px;border-radius:16px;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(233,207,156,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 10px rgba(0,0,0,.25)}
+.kmrow b{display:block;font-size:.98rem}
+.kmrow small{display:block;font-size:.78rem;color:#A9B3C7;margin-top:2px}
+.kmrow.cur{border-color:#C9A762;background:linear-gradient(160deg,rgba(201,167,98,.2),rgba(201,167,98,.05))}
+.kmrow.cur b{color:#FFF1C9}
+.kmeq{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:9px 8px;background:rgba(233,207,156,.1);border:1px solid rgba(233,207,156,.25)}
+.kmeq i{display:block;width:4px;height:40%;border-radius:2px;background:#C9A762}
+.kmeq i:nth-child(2){height:75%}
+.kmrow.on .kmeq i{animation:kmEq .8s ease-in-out infinite alternate}
+.kmrow.on .kmeq i:nth-child(2){animation-delay:-.4s}
+.kmnote{margin:12px 2px 0;font-size:.76rem;color:#8E99AE}
+@media (prefers-reduced-motion:reduce){.kmcard.on .kmart i,.kmrow.on .kmeq i{animation:none}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -10082,6 +10132,81 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
   });
 
 
+  /* ---------- KDN Music: original instrumental tracks made in-house (no third-party music), played in the app ---------- */
+  var KMT = [
+    {id:'gym-power-128', n:'Gym Power', m:'EDM · 128 BPM', pl:'gym'},
+    {id:'iron-will-124', n:'Iron Will', m:'EDM · 124 BPM', pl:'gym'},
+    {id:'cardio-rush-140', n:'Cardio Rush', m:'EDM · 140 BPM', pl:'cardio'},
+    {id:'dojo-drums-100', n:'Dojo Drums', m:'Taiko drums · 100 BPM', pl:'fight'},
+    {id:'lofi-cooldown-84', n:'Lo-fi Cool-down', m:'Lo-fi · 84 BPM', pl:'calm'},
+    {id:'yoga-flow', n:'Yoga Flow', m:'Ambient · bells', pl:'calm'},
+    {id:'meditation-calm', n:'Meditation Calm', m:'Ambient · drone and bells', pl:'calm'}
+  ];
+  var KMPL = {all:'All music', gym:'Gym EDM', cardio:'Cardio', fight:'Martial arts', calm:'Yoga and calm'};
+  var KM = {i:0, pl:'all', a:null};
+  function kmList(){ return KM.pl==='all' ? KMT : KMT.filter(function(t){ return t.pl===KM.pl; }); }
+  function kmAudio(){
+    if(KM.a) return KM.a;
+    var a = new Audio(); a.preload = 'none';
+    a.addEventListener('ended',function(){ kmNext(1); });
+    a.addEventListener('play',kmSync); a.addEventListener('pause',kmSync);
+    a.addEventListener('timeupdate',function(){ var b = document.querySelectorAll('.kmbar em'); var p = a.duration ? a.currentTime/a.duration : 0; Array.prototype.forEach.call(b,function(x){ x.style.width = (p*100).toFixed(1)+'%'; }); });
+    KM.a = a; return a;
+  }
+  function kmCur(){ var L = kmList(); if(KM.i>=L.length) KM.i = 0; return L[KM.i] || KMT[0]; }
+  function kmPlay(){ var a = kmAudio(), t = kmCur(), src = 'assets/music/'+t.id+'.mp3';
+    if(a.getAttribute('data-id')!==t.id){ a.src = src; a.setAttribute('data-id',t.id); }
+    var p = a.play(); if(p && p.catch) p.catch(function(){ if(typeof toast==='function') toast('Tap play again to start the music.'); });
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title:t.n, artist:'KDN Music', album:KMPL[t.pl]||'KDN'}); navigator.mediaSession.setActionHandler('nexttrack',function(){ kmNext(1); }); navigator.mediaSession.setActionHandler('previoustrack',function(){ kmNext(-1); }); }catch(e){} }
+    kmSync(); }
+  function kmToggle(){ var a = kmAudio(); if(a.paused || !a.getAttribute('data-id')) kmPlay(); else a.pause(); }
+  function kmNext(d){ var L = kmList(); KM.i = (KM.i + d + L.length) % L.length; kmPlay(); }
+  function kmOn(){ return !!(KM.a && !KM.a.paused); }
+  function kmSync(){
+    var t = kmCur(), on = kmOn();
+    Array.prototype.forEach.call(document.querySelectorAll('.kmname'),function(x){ x.textContent = t.n; });
+    Array.prototype.forEach.call(document.querySelectorAll('.kmmeta'),function(x){ x.textContent = (on?'Playing · ':'')+t.m; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-km="toggle"]'),function(x){ x.innerHTML = on ? kmIco('pause') : kmIco('play'); x.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.kmcard'),function(x){ x.classList.toggle('on',on); });
+    Array.prototype.forEach.call(document.querySelectorAll('.kmrow'),function(x){ var id = x.getAttribute('data-kmt'); x.classList.toggle('cur',id===t.id); x.classList.toggle('on',id===t.id && on); });
+  }
+  function kmIco(k){
+    if(k==='pause') return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+    if(k==='next') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg>';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+  }
+  function kmHomeCard(pro){
+    var t = kmCur(), on = kmOn();
+    return '<div class="hx-sub kmcard'+(pro?' xpro':'')+(on?' on':'')+'"><button type="button" class="kmopen" data-km="lib" aria-label="Open music library"><span class="kmart" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="kmtx"><small>KDN Music library</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></span></button>'
+      +'<span class="kmbtns"><button type="button" class="kmplay" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnext" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'
+      +'<i class="kmbar"><em></em></i></div>';
+  }
+  function kmLibHtml(){
+    var cur = kmCur(), on = kmOn();
+    return '<div class="kmsheet"><button type="button" class="tlvx" data-km="close" aria-label="Close">×</button><small class="kmk">KDN Music</small><h3>Music library</h3>'
+      +'<div class="kmpls">'+Object.keys(KMPL).map(function(k){ return '<button type="button" class="'+(KM.pl===k?'on':'')+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div>'
+      +'<div class="kmlist">'+kmList().map(function(x,i){ return '<button type="button" class="kmrow'+(x.id===cur.id?' cur':'')+(x.id===cur.id&&on?' on':'')+'" data-km="pick" data-i="'+i+'" data-kmt="'+x.id+'"><span class="kmeq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>'+esc(x.n)+'</b><small>'+esc(x.m)+' · '+esc(KMPL[x.pl])+'</small></span></button>'; }).join('')+'</div>'
+      +'<p class="kmnote">All tracks are original instrumentals made for KDN. Keep the volume safe while you train.</p></div>';
+  }
+  function kmLib(){
+    var ov = document.getElementById('kmlib');
+    if(!ov){ ov = document.createElement('div'); ov.id = 'kmlib'; ov.className = 'tlview kmov'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Music library'); document.body.appendChild(ov);
+      ov.addEventListener('click',function(e){ if(e.target===ov){ ov.remove(); return; } kmClick(e); }); }
+    ov.innerHTML = kmLibHtml();
+  }
+  function kmClick(e){
+    var b = e.target.closest && e.target.closest('[data-km]'); if(!b) return false;
+    var k = b.getAttribute('data-km');
+    if(k==='toggle') kmToggle();
+    else if(k==='next') kmNext(1);
+    else if(k==='lib') kmLib();
+    else if(k==='close'){ var ov = document.getElementById('kmlib'); if(ov) ov.remove(); }
+    else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; kmLib(); }
+    else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(i===KM.i && kmOn()) KM.a.pause(); else { KM.i = i; kmPlay(); } }
+    if(document.getElementById('kmlib') && k!=='close') document.getElementById('kmlib').innerHTML = kmLibHtml();
+    kmSync(); return true;
+  }
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && e.target.closest('.kmcard')) kmClick(e); });
   /* ---------- Dates, step log ---------- */
   function pad(n){return n<10 ? '0'+n : ''+n}
   function dkey(dt){return dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate())}
@@ -10142,6 +10267,7 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
 
     /* subscription timer */
     h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<span class="hx-badge xpro hx-badge-in"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span>':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small.replace(/^Professional plan · /,''))+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
+    if(typeof kmHomeCard==='function') h += kmHomeCard(isPro);
 
     h += '<button type="button" class="hx-protile hx-aitile" data-hm="ai"><span class="hx-prico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>KDN AI</b><small>Ask anything about your diet and training · Hindi & English</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
     if(typeof eHomeCard==='function') h += eHomeCard();

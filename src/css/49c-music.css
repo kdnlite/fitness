@@ -1,0 +1,50 @@
+/* KDN Music card (home, same size as the plan card) + library sheet */
+.hx-sub.kmcard{cursor:default;padding:14px 14px 20px 16px;margin-top:12px}
+#home>.hx-sub.xpro+.kmcard{margin-top:12px}
+.kmopen{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.kmart{flex:none;width:50px;height:50px;border-radius:16px;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:12px 10px;background:linear-gradient(150deg,#1B2742,#0B1220);border:1px solid rgba(201,167,98,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px rgba(11,18,32,.25)}
+.kmart i{display:block;width:5px;border-radius:2px;background:linear-gradient(#FFF1C9,#C9A762);height:30%}
+.kmart i:nth-child(2){height:70%}.kmart i:nth-child(3){height:45%}.kmart i:nth-child(4){height:85%}
+.kmcard.on .kmart i{animation:kmEq .9s ease-in-out infinite alternate}
+.kmcard.on .kmart i:nth-child(2){animation-delay:-.3s}.kmcard.on .kmart i:nth-child(3){animation-delay:-.6s}.kmcard.on .kmart i:nth-child(4){animation-delay:-.15s}
+@keyframes kmEq{from{height:22%}to{height:95%}}
+.kmtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.kmtx small{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#9A7A36}
+.kmtx b{font-family:var(--font-display);font-size:1.2rem;color:#1B2742;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmtx .kmmeta{font-size:.82rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kmbtns{flex:none;display:flex;align-items:center;gap:8px}
+.kmbtns button{display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;border:0;padding:0}
+.kmbtns svg{fill:currentColor}
+.kmplay{width:48px;height:48px;color:#0B1220;background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);box-shadow:0 6px 16px rgba(184,147,74,.4),inset 0 1px 0 rgba(255,255,255,.7)}
+.kmplay svg{width:22px;height:22px}
+.kmnext{width:36px;height:36px;color:#9A7A36;background:rgba(201,167,98,.14);border:1px solid rgba(201,167,98,.4)!important}
+.kmnext svg{width:16px;height:16px}
+.kmplay:active,.kmnext:active{transform:scale(.92)}
+.kmbar{position:absolute;left:18px;right:18px;bottom:10px;height:4px;border-radius:2px;background:#EADFC6;overflow:hidden}
+.kmbar em{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8934A,#E9CF9C)}
+.hx-sub.xpro .kmtx small{color:#E9CF9C}
+.hx-sub.xpro .kmtx b{color:#fff}
+.hx-sub.xpro .kmtx .kmmeta{color:#C9D1DF}
+.hx-sub.xpro .kmnext{color:#E9CF9C}
+.hx-sub.xpro .kmbar,html.dk .kmbar{background:rgba(233,207,156,.18)}
+html.dk .kmtx b{color:#E8ECF4}
+.kmsheet{position:relative;width:min(440px,100%);max-height:86vh;display:flex;flex-direction:column;border-radius:26px;padding:22px 18px 16px;background:linear-gradient(160deg,#121B30,#0B1220 70%,#1a1408);border:1.5px solid #C9A762;box-shadow:0 24px 60px rgba(0,0,0,.5);color:#fff}
+.kmk{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9CF9C}
+.kmsheet h3{margin:2px 0 12px;font-family:var(--font-display);font-size:1.5rem;color:#fff}
+.kmpls{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.kmpls::-webkit-scrollbar{display:none}
+.kmpls button{flex:none;font:inherit;font-size:.82rem;padding:7px 13px;border-radius:999px;cursor:pointer;color:#E9CF9C;background:rgba(233,207,156,.08);border:1px solid rgba(233,207,156,.3)}
+.kmpls button.on{color:#0B1220;background:linear-gradient(150deg,#FFF1C9,#C9A762);border-color:transparent;font-weight:600}
+.kmlist{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.kmrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;padding:12px 14px;border-radius:16px;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(233,207,156,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 10px rgba(0,0,0,.25)}
+.kmrow b{display:block;font-size:.98rem}
+.kmrow small{display:block;font-size:.78rem;color:#A9B3C7;margin-top:2px}
+.kmrow.cur{border-color:#C9A762;background:linear-gradient(160deg,rgba(201,167,98,.2),rgba(201,167,98,.05))}
+.kmrow.cur b{color:#FFF1C9}
+.kmeq{flex:none;width:34px;height:34px;border-radius:11px;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:9px 8px;background:rgba(233,207,156,.1);border:1px solid rgba(233,207,156,.25)}
+.kmeq i{display:block;width:4px;height:40%;border-radius:2px;background:#C9A762}
+.kmeq i:nth-child(2){height:75%}
+.kmrow.on .kmeq i{animation:kmEq .8s ease-in-out infinite alternate}
+.kmrow.on .kmeq i:nth-child(2){animation-delay:-.4s}
+.kmnote{margin:12px 2px 0;font-size:.76rem;color:#8E99AE}
+@media (prefers-reduced-motion:reduce){.kmcard.on .kmart i,.kmrow.on .kmeq i{animation:none}}
