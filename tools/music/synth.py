@@ -12,7 +12,7 @@ def note(n):  # midi -> Hz
 def env(n, a=0.005, d=0.1, s=0.6, r=0.1):
     t = np.arange(n) / SR; L = n / SR
     e = np.ones(n) * s
-    ai = int(a * SR); di = int(d * SR); ri = int(min(r, L * 0.5) * SR)
+    ai = min(int(a * SR), n // 3); di = min(int(d * SR), n // 3); ri = int(min(r, L * 0.3) * SR)
     if ai: e[:ai] = np.linspace(0, 1, ai)
     if di: e[ai:ai + di] = np.linspace(1, s, len(e[ai:ai + di]))
     if ri: e[-ri:] *= np.linspace(1, 0, ri)
@@ -204,6 +204,19 @@ TRACKS = {
   'yoga-flow':        lambda: ambient(57, 3.0, 'yoga-flow', bells=True, drone=False),
   'meditation-calm':  lambda: ambient(50, 4.0, 'meditation', bells=True, drone=True),
   'dojo-drums-100':   lambda: taiko_track(100, 50, 56, 'dojo'),
+  'beast-mode-130':   lambda: edm(130, 55, 72, 'beast-mode', [55, 58, 60, 62, 65, 67, 70], 1.1),
+  'heavy-lift-126':   lambda: edm(126, 45, 64, 'heavy-lift', [45, 48, 50, 52, 55, 57, 60], 0.7),
+  'pump-up-132':      lambda: edm(132, 60, 72, 'pump-up', [60, 63, 65, 67, 70, 72, 75], 1.0, swing=0.05),
+  'sprint-150':       lambda: edm(150, 64, 80, 'sprint', [64, 67, 69, 71, 74, 76, 79], 1.3),
+  'treadmill-run-136':lambda: edm(136, 59, 72, 'treadmill', [59, 62, 64, 66, 69, 71, 74], 1.0),
+  'hiit-blast-145':   lambda: edm(145, 53, 80, 'hiit', [53, 56, 58, 60, 63, 65, 68], 1.2),
+  'fight-night-128':  lambda: edm(128, 50, 72, 'fight-night', [50, 53, 55, 57, 60, 62, 65], 0.9, swing=0.12),
+  'warrior-drums-110':lambda: taiko_track(110, 48, 60, 'warrior'),
+  'shadow-fight-118': lambda: taiko_track(118, 55, 64, 'shadow'),
+  'lofi-stretch-78':  lambda: lofi(78, 65, 44, 'lofi-stretch'),
+  'sunrise-yoga':     lambda: ambient(62, 3.0, 'sunrise', bells=True, drone=False),
+  'deep-breath':      lambda: ambient(53, 3.4, 'deep-breath', bells=False, drone=True),
+  'sleep-calm':       lambda: ambient(48, 4.0, 'sleep', bells=True, drone=True),
 }
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)

@@ -1,14 +1,24 @@
   /* ---------- KDN Music: original instrumental tracks made in-house (no third-party music), played in the app ---------- */
   var KMT = [
-    {id:'gym-power-128', n:'Gym Power', m:'EDM · 128 BPM', pl:'gym'},
-    {id:'iron-will-124', n:'Iron Will', m:'EDM · 124 BPM', pl:'gym'},
-    {id:'cardio-rush-140', n:'Cardio Rush', m:'EDM · 140 BPM', pl:'cardio'},
-    {id:'dojo-drums-100', n:'Dojo Drums', m:'Taiko drums · 100 BPM', pl:'fight'},
-    {id:'lofi-cooldown-84', n:'Lo-fi Cool-down', m:'Lo-fi · 84 BPM', pl:'calm'},
-    {id:'yoga-flow', n:'Yoga Flow', m:'Ambient · bells', pl:'calm'},
-    {id:'meditation-calm', n:'Meditation Calm', m:'Ambient · drone and bells', pl:'calm'}
-  ];
-  var KMPL = {all:'All music', gym:'Gym EDM', cardio:'Cardio', fight:'Martial arts', calm:'Yoga and calm'};
+    ['gym-power-128','Gym Power','EDM · 128 BPM','gym'],['iron-will-124','Iron Will','EDM · 124 BPM','gym'],['beast-mode-130','Beast Mode','EDM · 130 BPM','gym'],
+    ['heavy-lift-126','Heavy Lift','EDM · 126 BPM','gym'],['pump-up-132','Pump Up','EDM · 132 BPM','gym'],
+    ['cardio-rush-140','Cardio Rush','EDM · 140 BPM','cardio'],['sprint-150','Sprint','EDM · 150 BPM','cardio'],['treadmill-run-136','Treadmill Run','EDM · 136 BPM','cardio'],
+    ['hiit-blast-145','HIIT Blast','EDM · 145 BPM','cardio'],
+    ['fight-night-128','Fight Night','EDM · 128 BPM','fight'],['dojo-drums-100','Dojo Drums','Taiko drums · 100 BPM','fight'],['warrior-drums-110','Warrior Drums','Taiko drums · 110 BPM','fight'],
+    ['shadow-fight-118','Shadow Fight','Taiko drums · 118 BPM','fight'],
+    ['lofi-cooldown-84','Lo-fi Cool-down','Lo-fi · 84 BPM','calm'],['lofi-stretch-78','Lo-fi Stretch','Lo-fi · 78 BPM','calm'],
+    ['yoga-flow','Yoga Flow','Ambient · bells','calm'],['sunrise-yoga','Sunrise Yoga','Ambient · bells','calm'],
+    ['meditation-calm','Meditation Calm','Drone and bells','med'],['deep-breath','Deep Breath','Soft drone','med'],['sleep-calm','Sleep Calm','Drone and bells','med'],
+    ['med-rain-calm','Rain Calm','Pad and rain','med'],['med-ocean-breath','Ocean Breath','Pad and waves','med'],['med-tibetan-bowls','Tibetan Bowls','Singing bowls','med'],
+    ['med-om-chant','Om Tone','Deep om drone','med'],['med-bamboo-flute','Bamboo Flute','Flute and pad','med'],['med-night-forest','Night Forest','Rain and flute','med'],
+    ['med-morning-light','Morning Light','Pad and bells','med'],['med-deep-focus','Deep Focus','Focus drone','med'],['med-heart-calm','Heart Calm','Flute and pad','med'],
+    ['med-chakra-tones','Chakra Tones','Om and bowls','med'],['med-cloud-float','Cloud Float','Soft pad','med'],['med-mountain-wind','Mountain Wind','Wind and drone','med'],
+    ['med-temple-bells','Temple Bells','Bells and drone','med'],['med-river-flow','River Flow','Pad and water','med'],['med-inner-peace','Inner Peace','Om, pad and flute','med'],
+    ['med-starlight','Starlight','Pad and bells','med'],['med-gentle-sleep','Gentle Sleep','Sleep drone and waves','med']
+  ].map(function(a){ return {id:a[0], n:a[1], m:a[2], pl:a[3]}; });
+  var KMPL = {all:'All music', med:'Meditation', gym:'Gym EDM', cardio:'Cardio', fight:'Martial arts', calm:'Yoga and lo-fi'};
+  /* thumbnails: assets/music/thumbs/<id>.webp when made; until then the gold equalizer icon shows */
+  var KMIMG = window.KMIMG || {};
   var KM = {i:0, pl:'all', a:null};
   function kmList(){ return KM.pl==='all' ? KMT : KMT.filter(function(t){ return t.pl===KM.pl; }); }
   function kmAudio(){
@@ -43,7 +53,7 @@
   }
   function kmHomeCard(pro){
     var t = kmCur(), on = kmOn();
-    return '<div class="hx-sub kmcard'+(pro?' xpro':'')+(on?' on':'')+'"><button type="button" class="kmopen" data-km="lib" aria-label="Open music library"><span class="kmart" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="kmtx"><small>KDN Music library</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></span></button>'
+    return '<div class="hx-sub kmcard'+(pro?' xpro':'')+(on?' on':'')+'"><button type="button" class="kmopen" data-km="lib" aria-label="Open music library"><span class="kmart'+(KMIMG[t.id]?' img" style="background-image:url(assets/music/thumbs/'+t.id+'.webp)':'')+'" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="kmtx"><small>KDN Music library</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></span></button>'
       +'<span class="kmbtns"><button type="button" class="kmplay" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnext" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'
       +'<i class="kmbar"><em></em></i></div>';
   }
@@ -51,7 +61,7 @@
     var cur = kmCur(), on = kmOn();
     return '<div class="kmsheet"><button type="button" class="tlvx" data-km="close" aria-label="Close">×</button><small class="kmk">KDN Music</small><h3>Music library</h3>'
       +'<div class="kmpls">'+Object.keys(KMPL).map(function(k){ return '<button type="button" class="'+(KM.pl===k?'on':'')+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div>'
-      +'<div class="kmlist">'+kmList().map(function(x,i){ return '<button type="button" class="kmrow'+(x.id===cur.id?' cur':'')+(x.id===cur.id&&on?' on':'')+'" data-km="pick" data-i="'+i+'" data-kmt="'+x.id+'"><span class="kmeq" aria-hidden="true"><i></i><i></i><i></i></span><span><b>'+esc(x.n)+'</b><small>'+esc(x.m)+' · '+esc(KMPL[x.pl])+'</small></span></button>'; }).join('')+'</div>'
+      +'<div class="kmlist">'+kmList().map(function(x,i){ return '<button type="button" class="kmrow'+(x.id===cur.id?' cur':'')+(x.id===cur.id&&on?' on':'')+'" data-km="pick" data-i="'+i+'" data-kmt="'+x.id+'">'+(KMIMG[x.id]?'<img class="kmth" src="assets/music/thumbs/'+x.id+'.webp" alt="" loading="lazy">':'<span class="kmeq" aria-hidden="true"><i></i><i></i><i></i></span>')+'<span><b>'+esc(x.n)+'</b><small>'+esc(x.m)+' · '+esc(KMPL[x.pl])+'</small></span></button>'; }).join('')+'</div>'
       +'<p class="kmnote">All tracks are original instrumentals made for KDN. Keep the volume safe while you train.</p></div>';
   }
   function kmLib(){

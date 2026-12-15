@@ -48,3 +48,16 @@ html.dk .kmtx b{color:#E8ECF4}
 .kmrow.on .kmeq i:nth-child(2){animation-delay:-.4s}
 .kmnote{margin:12px 2px 0;font-size:.76rem;color:#8E99AE}
 @media (prefers-reduced-motion:reduce){.kmcard.on .kmart i,.kmrow.on .kmeq i{animation:none}}
+
+.kmart.img{background-size:cover;background-position:center}
+.kmart.img i{opacity:0}
+.kmcard.on .kmart.img i{opacity:.9}
+.kmth{flex:none;width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid rgba(233,207,156,.35);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.kmrow.on .kmth{box-shadow:0 0 0 2px #C9A762,0 4px 10px rgba(0,0,0,.35)}
+/* Home: tighter spacing between the top cards */
+@media (max-width:640px){
+  #home{gap:9px}
+  #home>.bjhome.top,#home>.bjhome{margin:0}
+  #home>.bjhome.top+.hx-sub,#home>.hx-sub.xpro+*,#home>.hx-sub.xpro+.kmcard,#home>.hx-sub+.kmcard{margin-top:0}
+  #home .hx-protile{margin:0}
+}
