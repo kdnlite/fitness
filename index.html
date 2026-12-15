@@ -6624,6 +6624,44 @@ html.dk .kmtx b{color:#E8ECF4}
 html.dk #s-library .fcard,html.dk #s-health .hh-card,html.dk #s-library .lrow details.ex,html.dk #s-foods .dcard{background:linear-gradient(165deg,#1A2440,#121A2C);border-color:rgba(233,207,156,.18);box-shadow:0 12px 26px rgba(0,0,0,.35),0 3px 0 #070C17}
 html.dk #s-library .cb:not(.on),html.dk #s-foods .cb:not(.on){background:linear-gradient(180deg,#1E2A47,#151E33);color:#E8ECF4;border-color:rgba(233,207,156,.2);box-shadow:0 3px 0 #070C17}
 html.dk #s-foods #foodtabs,html.dk #s-health .hh-seg{background:#121A2C;border-color:rgba(233,207,156,.18)}
+/* Dark theme fixes for Diet, Workout, Track and Steps (phone premium styles were light-only) */
+html.dk body.hasnav #s-result,html.dk #s-result{background:transparent!important;color:#E8ECF4}
+html.dk #s-result h1,html.dk #s-result h2,html.dk #s-result>.lead{color:#F3F5FA}
+html.dk #s-result .hint,html.dk #s-result .fine,html.dk #s-result small.disc,html.dk #s-result .disclaimer{color:#A9B3C7}
+/* day strips */
+html.dk .wkstrip button{background:linear-gradient(180deg,#1E2A47,#141C30)!important;border:1px solid rgba(233,207,156,.18)!important;color:#C9D1DF!important;box-shadow:0 3px 0 #070C17,0 6px 12px rgba(0,0,0,.35)!important}
+html.dk .wkstrip button *{color:inherit!important}
+html.dk .wkstrip button[aria-pressed="true"],html.dk .wkstrip button.on,html.dk .wkstrip button[aria-selected="true"]{background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762)!important;color:#0B1220!important;border-color:#C9A762!important}
+/* meal + exercise cards */
+html.dk #p-diet .mcard,html.dk .wolist .mcard,html.dk .wosum .mcard,html.dk #p-ex .wolist details.ex,html.dk .wolist details.ex{background:linear-gradient(165deg,#1A2440,#111A2D)!important;border:1px solid rgba(233,207,156,.2)!important;box-shadow:0 12px 26px rgba(0,0,0,.4),0 3px 0 #070C17!important;color:#E8ECF4}
+html.dk .mcard h3,html.dk .mcard h4,html.dk .mcard b,html.dk .mcard strong,html.dk .wolist details.ex h4,html.dk .wolist details.ex b,html.dk .wolist details.ex summary,html.dk .mcard .dn,html.dk .mcard .ttl{color:#F3F5FA!important}
+html.dk .mcard small,html.dk .mcard span,html.dk .mcard p,html.dk .wolist details.ex small,html.dk .wolist details.ex p,html.dk .wolist details.ex .sub{color:#A9B3C7}
+html.dk .mcard .mlabel,html.dk .mcard .mk,html.dk .mcard [class*="kick"]{color:#E9CF9C!important}
+html.dk .mcard .pic,html.dk .mcard .dph{background:#0B1220}
+html.dk #p-diet .golinks button{background:linear-gradient(165deg,#1A2440,#111A2D)!important;color:#E8ECF4!important;border-color:rgba(233,207,156,.22)!important}
+html.dk #p-diet .golinks button b{color:#E9CF9C!important}
+html.dk #p-diet .wohero,html.dk #p-ex .wohero{color:#F3F5FA}
+html.dk #p-diet .wohero h3,html.dk #p-ex .wohero h3{color:#F3F5FA!important}
+html.dk #p-ex .gw-start .gw-sp{background:linear-gradient(150deg,#FFF1C9,#C9A762)!important;color:#0B1220!important}
+/* Track (today) */
+html.dk #p-today .tktile,html.dk #p-today .tddbtn,html.dk .tktiles>.tktile,html.dk .tdd>.tddbtn{background:linear-gradient(165deg,#1A2440,#111A2D)!important;border:1px solid rgba(233,207,156,.22)!important;box-shadow:0 12px 26px rgba(0,0,0,.4),0 3px 0 #070C17!important;color:#E8ECF4!important}
+html.dk .tktile b,html.dk .tktile strong,html.dk .tktile h4,html.dk .tddbtn b,html.dk .tddbtn strong,html.dk .tddbtn h4{color:#F3F5FA!important;-webkit-text-fill-color:#F3F5FA}
+html.dk .tktile small,html.dk .tktile span:not([class*="ic"]),html.dk .tddbtn small,html.dk .tddbtn span:not([class*="ic"]):not(.ep){color:#A9B3C7!important}
+html.dk #p-today .dchip{background:linear-gradient(180deg,#1E2A47,#141C30)!important;color:#C9D1DF!important;border-color:rgba(233,207,156,.18)!important}
+html.dk #p-today .dchip.on{background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762)!important;color:#0B1220!important}
+html.dk #p-today .dchip.on *{color:#0B1220!important}
+html.dk #stats .stat.big b{color:#0B1220}
+html.dk #notes .note{background:linear-gradient(165deg,#1A2440,#111A2D)!important;color:#C9D1DF!important;border-color:rgba(233,207,156,.18)!important}
+/* Steps */
+html.dk #p-steps{background:transparent!important;color:#E8ECF4}
+html.dk #p-steps .mpcard{background:linear-gradient(165deg,#1A2440,#111A2D)!important;border:1px solid rgba(233,207,156,.22)!important;box-shadow:0 12px 26px rgba(0,0,0,.4),0 3px 0 #070C17!important;color:#E8ECF4!important}
+html.dk #p-steps .mpcard h3,html.dk #p-steps .mpcard h4,html.dk #p-steps .mpcard b,html.dk #p-steps .mpcard strong{color:#F3F5FA!important}
+html.dk #p-steps .mpcard p,html.dk #p-steps .mpcard summary,html.dk #p-steps .mpcard small{color:#C9D1DF!important}
+html.dk #p-steps .stleft,html.dk #p-steps .stchips b{color:#F3F5FA}
+html.dk #p-steps .stday{background:rgba(233,207,156,.14)!important;color:#E9CF9C!important}
+html.dk #p-steps .stcenter b{color:#FFF1C9}
+html.dk .tfy h2{background:linear-gradient(90deg,#FFF6DC,#E9CF9C 55%,#C9A762)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#E9CF9C!important}
+html.dk .tfy small{color:#E9CF9C!important}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
