@@ -11,7 +11,7 @@
     return base.slice(0,10) + String(10 + Math.floor(Math.random()*90));
   }
   function jKey(){ if(!G.gym.ckey){ var a = new Uint8Array(18); crypto.getRandomValues(a); G.gym.ckey = Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); gSave(); } return G.gym.ckey; }
-  function jLink(){ return 'https://kdnfitness.com/join?c='+encodeURIComponent(G.gym.code||''); }
+  function jLink(){ return 'https://kdnfitness.com/?jg='+encodeURIComponent(G.gym.code||''); }
   function jPost(body){ return fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function jClaim(code,old){
     return jPost({a:'claim',code:code,old:old||'',key:jKey(),name:G.gym.name||'',city:String(G.gym.address||'').split(',').pop().trim().slice(0,60)});
@@ -42,7 +42,7 @@
       return h + jHowHtml();
     }
     jLoad(false);
-    var msg = 'Join '+G.gym.name+' on KDN Fitness: open '+jLink()+' or go to kdnfitness.com/join and enter our gym code '+code+'.';
+    var msg = 'Join '+G.gym.name+' on the KDN Fitness app: open '+jLink()+' and tap Send join request. Or open the KDN app, go to Menu > My gym and enter our gym code '+code+'.';
     h += '<div class="gcard dark jcard"><small class="jlbl">Your gym code</small><div class="jbig">'+esc(code)+'</div>';
     h += '<div class="jqr">'+(qrMake(jLink(),'M')?qrSvg(jLink(),{label:'QR code to join '+G.gym.name}):'')+'</div><p class="ghint cen">Print this QR at the front desk. Scanning it opens the join page with your code filled in.</p>';
     h += '<div class="gtwo"><a class="gbtn gold" href="'+gWa('',msg)+'" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="gbtn ghost" data-g="x-jcopy">Copy link</button></div>';
@@ -86,10 +86,20 @@
     if(a==='x-jadd'){
       var k = r.kind==='trainer' ? 'trainers' : 'members';
       if(k==='members' && G.members.length>=gMax()){ gLimitHit(); return true; }
-      done();
-      gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,'')}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
+      if(k!=='members' || !r.tok) done();
+      gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,''), ptok:(k==='members' && r.tok) ? r.tok : '', rid:(k==='members' && r.tok) ? r.id : 0}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
       var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0;
       return true;
     }
     return true;
+  }
+
+  /* A member who joined from the KDN app: link their app to this member and send the gym details (and any plan) right away */
+  function jApproved(m,rid){
+    if(!m || !m.ptok || !G.gym.code) return;
+    jPost({a:'plan-set',code:G.gym.code,key:jKey(),tok:m.ptok,name:m.name,data:tlData(m)}).then(function(r){
+      if(r.ok){ if(m.tp){ m.tp.sent = true; m.tp.sentAt = Date.now(); } m.linked = Date.now(); gSave(); toast(m.name+' can now open '+G.gym.name+' in their KDN app.');
+        if(rid){ JST.items = (JST.items||[]).filter(function(x){ return String(x.id)!==String(rid); }); G.joinN = JST.items.length; gSave(); jPost({a:'done',code:G.gym.code,key:jKey(),ids:[rid]}).catch(function(){}); } }
+      else toast(r.error==='not owner' ? 'This gym code is not linked to this device. Save your gym code again.' : (r.error||'Could not link the member’s app.'));
+    }).catch(function(){ toast('No internet. The member’s app will link when you save them again online.'); });
   }

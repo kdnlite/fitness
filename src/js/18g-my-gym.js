@@ -1,0 +1,107 @@
+  /* ==== Member app: "My gym" ====
+     A member joins their gym with the gym code (or the QR / WhatsApp link from the gym). The app makes a
+     private token and sends it with the join request. When the gym approves the request in Gym Manager,
+     the gym sends its details, the member's trainer and batch, and the workout and diet plan to that token.
+     This page then shows the member's gym dashboard with two tabs: Workout plan and Diet plan. ==== */
+  var MG = {tab:'ex', info:false, found:null, busy:false, msg:''};
+  function mgTok(){ var a = new Uint8Array(14); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return 'abcdefghijkmnpqrstuvwxyz23456789'.charAt(x%32); }).join('')+'m'; }
+  function mgIc(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; }
+  function mgState(){ var o = gpGet(); if(!o || !o.code || !o.tok) return 'join'; if(o.data) return 'in'; if(o.pending || (o.req && !o.err)) return 'wait'; return o.req ? 'no' : 'join'; }
+  function mgJoinHtml(note){
+    var o = gpGet() || {}, code = MG.code || o.code || '', f = MG.found;
+    var h = '<div class="mg-hero"><span class="mg-k">KDN · My gym</span><h2>Join your gym</h2><p>Enter the code your gym gave you, or scan the QR at the front desk. Your gym approves you, then your trainer, batch, workout and diet show up here.</p></div>';
+    if(note) h += '<div class="mg-note">'+note+'</div>';
+    h += '<div class="mg-card"><label class="mg-l" for="mg-code">Gym code</label><div class="mg-row"><input class="mg-in mg-code" id="mg-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. CURL205" value="'+esc(code)+'"><button type="button" class="mg-btn ghost" data-mg="find">Find</button></div>';
+    if(f) h += '<div class="mg-found">'+mgIc('M5 12l5 5 9-10')+'<span><b>'+esc(f.name)+'</b>'+(f.city?'<small>'+esc(f.city)+'</small>':'')+'</span></div>'
+      +'<label class="mg-l" for="mg-name">Your name</label><input class="mg-in" id="mg-name" maxlength="60" autocomplete="name" value="'+esc(MG.name||'')+'">'
+      +'<label class="mg-l" for="mg-mob">Mobile number</label><input class="mg-in" id="mg-mob" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit number" value="'+esc(MG.mob||'')+'">'
+      +'<button type="button" class="mg-btn gold wide" data-mg="send"'+(MG.busy?' disabled':'')+'>'+(MG.busy?'Sending…':'Send join request')+'</button><p class="mg-fine">Your name and mobile go only to this gym.</p>';
+    if(MG.msg) h += '<div class="mg-err" role="alert">'+esc(MG.msg)+'</div>';
+    return h+'</div>';
+  }
+  function mgWaitHtml(){
+    var o = gpGet();
+    return '<div class="mg-hero"><span class="mg-k">KDN · My gym</span><h2>'+esc(o.gym||'Your gym')+'</h2><p>Request sent'+(o.me?' as '+esc(o.me):'')+'.</p></div>'
+      +'<div class="mg-card mg-wait"><div class="mg-pulse" aria-hidden="true">'+mgIc('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')+'</div><h3>Waiting for your gym to approve</h3><p>Your gym will see your request in KDN Gym Manager. As soon as they approve it, this page opens your gym dashboard by itself.</p>'
+      +'<button type="button" class="mg-btn gold wide" data-mg="check">Check now</button><button type="button" class="mg-btn ghost wide" data-mg="reset">Use a different gym code</button></div>';
+  }
+  function mgInHtml(){
+    var o = gpGet(), d = o.data || {}, me = d.me || {}, inf = d.info || {}, first = String(me.name||o.name||'').split(' ')[0];
+    var card = function(ic,lbl,val,sub,extra){ return '<div class="mg-tile"><i>'+mgIc(ic)+'</i><span><small>'+lbl+'</small><b>'+val+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</span>'+(extra||'')+'</div>'; };
+    var h = '<div class="mg-hero in"><span class="mg-k">My gym</span><h2>'+esc(o.gym||d.gym||'Your gym')+'</h2>'+(inf.tag?'<p class="mg-tag">'+esc(inf.tag)+'</p>':'')+'<p>Welcome'+(first?', '+esc(first):'')+(me.no?' · Member no. '+esc(me.no):'')+'</p>'
+      +'<button type="button" class="mg-about" data-mg="about" aria-expanded="'+(MG.info?'true':'false')+'">'+mgIc('M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')+'About gym</button></div>';
+    if(MG.info){
+      var row = function(ic,t,href){ return href ? '<a class="mg-ir" href="'+href+'" target="_blank" rel="noopener">'+mgIc(ic)+'<span>'+esc(t)+'</span></a>' : '<div class="mg-ir">'+mgIc(ic)+'<span>'+esc(t)+'</span></div>'; };
+      h += '<div class="mg-card mg-info">'+(inf.phone?row('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',inf.phone,'tel:'+String(inf.phone).replace(/[^\d+]/g,'')):'')
+        +(inf.email?row('M3 6h18v12H3zM3 7l9 6 9-6',inf.email,'mailto:'+inf.email):'')
+        +(inf.address?row('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',inf.address,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((o.gym||'')+' '+inf.address)):'')
+        +(inf.hours?row('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',inf.hours):'')
+        +(inf.about?'<p class="mg-ab">'+esc(inf.about)+'</p>':'')
+        +(!inf.phone&&!inf.email&&!inf.address&&!inf.hours&&!inf.about?'<p class="mg-fine">Your gym has not added its contact details yet.</p>':'')+'</div>';
+    }
+    h += '<div class="mg-tiles">'
+      + card('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0','Assigned trainer',me.trainer?esc(me.trainer):'Not assigned yet',me.trainer?'':'Ask at the front desk', me.trainer&&me.tmob?'<a class="mg-call" href="tel:'+esc(String(me.tmob).replace(/[^\d+]/g,''))+'" aria-label="Call '+esc(me.trainer)+'">'+mgIc('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'</a>':'')
+      + card('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','Your batch',me.batch?esc(me.batch):'Any time',d.days?'Train on '+esc(d.days):'')
+      + card('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','Gym timings',inf.hours?esc(inf.hours):'Ask your gym','')
+      + (me.plan||me.next ? card('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8','Membership',me.plan?esc(me.plan):'Member',me.next?'Next fee '+new Date(me.next).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'') : '')
+      + '</div>';
+    var ex = gpExHtml(), di = gpDietHtml();
+    h += '<div class="mg-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(MG.tab==='ex')+'" class="'+(MG.tab==='ex'?'on':'')+'" data-mg="tab" data-v="ex">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'Workout plan</button><button type="button" role="tab" aria-selected="'+(MG.tab==='di')+'" class="'+(MG.tab==='di'?'on':'')+'" data-mg="tab" data-v="di">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'Diet plan</button></div>';
+    h += '<div class="mg-pane">'+(MG.tab==='ex' ? (ex || '<div class="mg-empty">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'<b>No workout yet</b><span>Your trainer will add your exercises here. They show up by themselves.</span></div>')
+      : (di || '<div class="mg-empty">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'<b>No diet plan yet</b><span>Your gym will add your meals here. They show up by themselves.</span></div>'))+'</div>';
+    h += '<p class="mg-fine cen">Updated '+(o.at?new Date(o.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'just now')+' · <button type="button" class="mg-link" data-mg="check">Refresh</button> · <button type="button" class="mg-link" data-mg="leave">Leave this gym</button></p>';
+    return h;
+  }
+  function mgPaint(){
+    var r = $('mygymroot'); if(!r) return;
+    var st = mgState();
+    r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+'</div>';
+  }
+  function mgPage(){ mgPaint(); var o = gpGet(); if(o && o.tok) gpLoad(true); }
+  function mgOpen(){ var b = document.querySelector('[data-go="mygym"]'); if(b) b.click(); }
+  function mgAfterLoad(c){
+    if(c && c.data && !c.seen){ c.seen = Date.now(); gpSet(c); if(typeof toast==='function') toast('Welcome to '+(c.gym||'your gym')+'!'); mgOpen(); }
+    if(typeof curScreen!=='undefined' && curScreen==='s-mygym') mgPaint();
+    var mb = document.querySelector('#m-mygym b'); if(mb) mb.textContent = c && c.data ? (c.gym||'My gym') : 'My gym';
+  }
+  function mgFind(){
+    var inp = $('mg-code'), code = String(inp ? inp.value : '').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    MG.code = code; MG.msg = '';
+    if(code.length<4){ MG.found = null; MG.msg = 'Enter the gym code (4 to 14 letters or numbers).'; mgPaint(); return; }
+    fetch(JAPI+'?code='+encodeURIComponent(code)).then(function(r){ return r.json(); }).then(function(r){
+      if(r.ok){ MG.found = {code:r.code, name:r.name, city:r.city||''}; MG.code = r.code; } else { MG.found = null; MG.msg = r.error||'No gym has this code.'; }
+      mgPaint(); var n = $('mg-name'); if(n && !n.value) n.focus();
+    }).catch(function(){ MG.msg = 'Could not check. Please check your internet.'; mgPaint(); });
+  }
+  function mgSend(){
+    var f = MG.found; if(!f) return;
+    MG.name = ($('mg-name')||{}).value||''; MG.mob = ($('mg-mob')||{}).value||'';
+    if(MG.name.trim().length<2){ MG.msg = 'Please write your name.'; mgPaint(); return; }
+    if(MG.mob.replace(/\D/g,'').length<10){ MG.msg = 'Please write your 10-digit mobile number.'; mgPaint(); return; }
+    var tok = mgTok(); MG.busy = true; MG.msg = ''; mgPaint();
+    fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'join',code:f.code,kind:'member',name:MG.name.trim(),mobile:MG.mob,note:'Joined from the KDN app',tok:tok})}).then(function(r){ return r.json(); }).then(function(r){
+      MG.busy = false;
+      if(r.ok){ gpSet({code:f.code, tok:tok, gym:r.gym||f.name, me:MG.name.trim(), req:Date.now(), pending:true}); MG.found = null; mgPaint(); }
+      else { MG.msg = r.error||'Something went wrong.'; mgPaint(); }
+    }).catch(function(){ MG.busy = false; MG.msg = 'Could not send. Please check your internet.'; mgPaint(); });
+  }
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-mg]'); if(!b) return;
+    var a = b.getAttribute('data-mg');
+    if(a==='find'){ e.preventDefault(); mgFind(); }
+    else if(a==='send'){ e.preventDefault(); mgSend(); }
+    else if(a==='check'){ e.preventDefault(); gpLoad(true); if(typeof toast==='function') toast('Checking with your gym…'); }
+    else if(a==='reset'){ e.preventDefault(); if(confirm('Cancel this request and use a different gym code?')){ gpSet(null); MG.found = null; mgPaint(); } }
+    else if(a==='leave'){ e.preventDefault(); if(confirm('Leave this gym on this phone? Your plans from the gym will be removed from this app.')){ gpSet(null); MG.found = null; mgPaint(); gpPaint(); } }
+    else if(a==='about'){ e.preventDefault(); MG.info = !MG.info; mgPaint(); }
+    else if(a==='tab'){ e.preventDefault(); MG.tab = b.getAttribute('data-v')==='di' ? 'di' : 'ex'; mgPaint(); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target && e.target.id==='mg-code'){ e.preventDefault(); mgFind(); } });
+  /* links: kdnfitness.com/?jg=CODE (from the gym QR or WhatsApp) opens Join with the code filled in; ?mygym=1 opens My gym */
+  (function(){
+    var q = new URLSearchParams(location.search), jg = q.get('jg'), my = q.get('mygym');
+    if(jg){ MG.code = String(jg).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,14); }
+    if(jg || my){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} setTimeout(function(){ mgOpen(); if(jg && mgState()==='join') mgFind(); },1200); }
+    setTimeout(function(){ var o = gpGet(); if(o && o.tok && !o.data) gpLoad(true); mgAfterLoad(gpGet()); },2500);
+    setInterval(function(){ var o = gpGet(); if(o && o.tok && !o.data && !document.hidden) gpLoad(true); },60000);
+  })();

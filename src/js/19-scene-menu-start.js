@@ -109,6 +109,7 @@
     else if(where==='plan'){ if(S) openPlan('today'); else show('s-intro'); }
     else if(where==='library') show('s-library');
     else if(where==='foods') show('s-foods');
+    else if(where==='mygym'){ if(typeof mgPage==='function') mgPage(); show('s-mygym'); }
     else if(where==='music'){ if(typeof kmPage==='function') kmPage(); show('s-music'); }
     else if(where==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
     else if(where==='senior'){ if(typeof snRender==='function') snRender(); show('s-senior'); }

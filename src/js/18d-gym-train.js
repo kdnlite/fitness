@@ -134,7 +134,10 @@
     return h+'</div>';
   }
   function tlSaveNote(m){ var d = $('tl-days'), n = $('tl-note'); if(m.tp){ if(d) m.tp.days = d.value.trim().slice(0,60); if(n) m.tp.note = n.value.trim().slice(0,600); } }
-  function tlData(m){ var t = m.tp; return {gym:G.gym.name||'', by:'', ex:t.ex||[], diet:t.diet||{}, yoga:t.yoga||[], ma:t.ma||[], note:t.note||'', days:t.days||'', at:t.at||Date.now()}; }
+  function tlData(m){ var t = m.tp || {}, g = G.gym, tr = m.trainer ? gFind('trainers',m.trainer) : null;
+    return {gym:g.name||'', by:'', ex:t.ex||[], diet:t.diet||{}, yoga:t.yoga||[], ma:t.ma||[], note:t.note||'', days:t.days||'', at:t.at||Date.now(),
+      info:{phone:g.phone||'', email:g.email||'', address:g.address||'', hours:g.hours||'', about:String(g.about||'').slice(0,600), tag:g.tag||'', site:g.site||''},
+      me:{name:m.name||'', no:m.no||'', plan:(typeof gPlanById==='function' && gPlanById(m.plan)) ? gPlanById(m.plan).name : '', next:m.next||'', batch:m.batch||'', trainer:tr?tr.name:'', tmob:tr&&tr.mobile?String(tr.mobile):''}}; }
   function tlSend(m,b){
     tlSaveNote(m); gSave();
     if(!G.gym.code){ toast('Saved. Get your gym code first to send it to the member’s app.'); gRender(); return; }
@@ -200,8 +203,8 @@
     if(!force && o.fetched && Date.now()-o.fetched < 30*60000) return;
     fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'plan-get',code:o.code,tok:o.tok})}).then(function(r){ return r.json(); }).then(function(r){
       var c = gpGet() || o; c.fetched = Date.now();
-      if(r.ok){ c.gym = r.gym; c.name = r.name; c.data = r.data; c.at = r.at; c.err = ''; } else { c.err = r.error||''; if(r.gone){ c.data = null; } }
-      gpSet(c); gpPaint();
+      if(r.ok){ c.gym = r.gym; c.name = r.name; c.data = r.data; c.at = r.at; c.err = ''; c.pending = false; } else { c.err = r.error||''; c.pending = !!r.pending; if(r.gone){ c.data = null; } }
+      gpSet(c); gpPaint(); if(typeof mgAfterLoad==='function') mgAfterLoad(c);
     }).catch(function(){});
   }
   function gpHas(kind,a,b){ var o = gpGet(); if(!o || !o.data) return false; if(kind==='yo') return (o.data.yoga||[]).some(function(x){ return x.id===a; }); return (o.data.ma||[]).some(function(x){ return x.sp===a && x.id===b; }); }

@@ -589,7 +589,7 @@
       if(isM){
         var fee = parseFloat($('gf-fee').value), next = $('gf-next').value;
         if(!(fee>0)) err = 'Enter the fee amount.'; else if(!gOk(next)) err = 'Choose the next fee date.';
-        o.plan = $('gf-plan').value; o.fee = Math.round(fee); o.next = next; o.trainer = $('gf-trainer') ? $('gf-trainer').value : ''; o.offer = $('gf-offer') ? $('gf-offer').value : ''; zFormRead(o);
+        o.plan = $('gf-plan').value; o.fee = Math.round(fee); o.next = next; o.trainer = $('gf-trainer') ? $('gf-trainer').value : ''; o.offer = $('gf-offer') ? $('gf-offer').value : ''; o.batch = $('gf-batch') ? $('gf-batch').value.trim().slice(0,40) : (o.batch||''); zFormRead(o);
       } else {
         o.role = $('gf-role').value.trim(); o.pay = $('gf-pay').value;
         if(o.pay==='sal'){
@@ -605,9 +605,11 @@
       if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = gLimitTxt(); el2.hidden = false; return; } o.no = no; }
       o.id = gId(); o.paid = []; gList(k).push(o);
       if(isM && gS.leadId){ var ld = (G.leads||[]).filter(function(x){return x.id===gS.leadId})[0]; if(ld){ ld.status = 'joined'; ld.mid = o.id; } }
+      var jrid = 0; if(isM && gS.prefill && gS.prefill.ptok){ o.ptok = gS.prefill.ptok; jrid = gS.prefill.rid||0; }
       gS.leadId = ''; gS.prefill = null;
     }
     gSave(); gS.tmp = {}; gS.ov = {type:'detail',k:k,id:e?e.id:o.id}; gS.del = false; gRender();
+    if(isM && typeof jApproved==='function'){ var jm = e||o; if(jm.ptok && (!e || jm.linked)) jApproved(jm, e ? 0 : jrid); }
     toast(e ? 'Saved.' : name+' added.');
   }
   function gMarkPaid(k,id){

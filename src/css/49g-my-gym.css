@@ -1,0 +1,64 @@
+/* ===== Member app: My gym (join, waiting, gym dashboard with Workout / Diet tabs) ===== */
+.mg{max-width:640px;margin:0 auto;padding:4px 0 24px;display:flex;flex-direction:column;gap:14px}
+.mg-hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;color:#fff;
+  background:radial-gradient(120% 90% at 85% 0%,#3A2C12 0%,#15110A 55%,#0B0A08 100%);border:1.5px solid rgba(232,190,92,.55);
+  box-shadow:0 18px 38px rgba(20,14,0,.3),0 4px 0 #050402,inset 0 1px 0 rgba(255,255,255,.08)}
+.mg-k{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#E8BE5C;font-weight:700}
+.mg-hero h2{margin:6px 0 6px;font-size:clamp(1.5rem,7vw,2rem);line-height:1.15;text-transform:uppercase;letter-spacing:.06em;
+  background:linear-gradient(180deg,#FFF1C8,#D9A93F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mg-hero p{margin:0;color:#D8CDB8;font-size:.92rem;line-height:1.5}
+.mg-hero .mg-tag{color:#E8BE5C;font-size:.85rem;margin-bottom:4px}
+.mg-about{margin-top:14px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(232,190,92,.55);background:rgba(255,255,255,.06);color:#F2D48A;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.mg-about svg,.mg-ir svg,.mg-tile i svg,.mg-tabs svg,.mg-empty svg,.mg-found svg,.mg-pulse svg,.mg-call svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mg-about svg{width:18px;height:18px}
+.mg-card{border-radius:22px;padding:18px;background:#FFFDF7;color:#1E1A12;border:1px solid color-mix(in srgb,#C9A762 35%,transparent);box-shadow:0 10px 24px rgba(40,30,10,.08)}
+.mg-l{display:block;font-size:.8rem;font-weight:700;margin:12px 0 6px;opacity:.8}
+.mg-l:first-child{margin-top:0}
+.mg-row{display:flex;gap:8px}
+.mg-in{width:100%;box-sizing:border-box;height:50px;border-radius:14px;padding:0 14px;font:inherit;font-size:1rem;border:1.5px solid color-mix(in srgb,#C9A762 45%,transparent);background:transparent;color:inherit}
+.mg-in:focus{outline:none;border-color:#C9A762;box-shadow:0 0 0 3px rgba(201,167,98,.2)}
+.mg-code{text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+.mg-btn{height:50px;padding:0 18px;border-radius:16px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;flex:none}
+.mg-btn.gold{border:0;color:#17120A;background:linear-gradient(135deg,#F7E2A6,#D9AE4C 45%,#B8892E);box-shadow:0 5px 0 #7A5A14}
+.mg-btn.gold:active{transform:translateY(3px);box-shadow:0 2px 0 #7A5A14}
+.mg-btn.ghost{border:1.5px solid color-mix(in srgb,#C9A762 60%,transparent);background:transparent;color:inherit}
+.mg-btn.wide{display:block;width:100%;margin-top:14px}
+.mg-btn[disabled]{opacity:.6}
+.mg-found{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(62,155,82,.12);color:inherit}
+.mg-found svg{width:22px;height:22px;color:#2E8B45;flex:none}
+.mg-found small{display:block;opacity:.7}
+.mg-fine{font-size:.8rem;opacity:.7;margin:10px 0 0;line-height:1.5}
+.mg-fine.cen{text-align:center}
+.mg-err{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(194,86,15,.12);color:#A0460B;font-size:.88rem}
+.mg-note{padding:12px 14px;border-radius:14px;background:rgba(194,86,15,.12);color:#A0460B;font-size:.88rem}
+.mg-wait{text-align:center}
+.mg-wait h3{margin:10px 0 6px;font-size:1.15rem}
+.mg-wait p{margin:0;opacity:.75;line-height:1.5;font-size:.92rem}
+.mg-pulse{width:72px;height:72px;margin:4px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C9A762;border:2px solid #C9A762;animation:mgPulse 2s ease-in-out infinite}
+.mg-pulse svg{width:34px;height:34px}
+@keyframes mgPulse{50%{box-shadow:0 0 0 12px rgba(201,167,98,.12)}}
+.mg-info{display:flex;flex-direction:column;gap:2px;padding:8px 16px}
+.mg-ir{display:flex;align-items:center;gap:12px;padding:12px 0;color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,#C9A762 18%,transparent);font-size:.92rem}
+.mg-ir svg{width:20px;height:20px;color:#B8892E;flex:none}
+.mg-ab{margin:10px 0 6px;font-size:.88rem;line-height:1.55;opacity:.85}
+.mg-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mg-tile{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 14px;border-radius:20px;background:#FFFDF7;color:#1E1A12;border:1px solid color-mix(in srgb,#C9A762 35%,transparent);box-shadow:0 8px 20px rgba(40,30,10,.08);min-width:0}
+.mg-tile i{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F7E2A6,#D9AE4C);color:#17120A}
+.mg-tile i svg{width:22px;height:22px}
+.mg-tile small{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65;font-weight:700}
+.mg-tile b{display:block;font-size:1rem;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
+.mg-tile em{display:block;font-style:normal;font-size:.78rem;opacity:.7;margin-top:2px}
+.mg-call{position:absolute;right:12px;top:14px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2E8B45;border:1.5px solid rgba(46,139,69,.5)}
+.mg-call svg{width:18px;height:18px}
+.mg-tabs{position:sticky;top:calc(var(--toph,56px) + 4px);z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:20px;background:#15110A;border:1px solid rgba(232,190,92,.45);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.mg-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:0;border-radius:15px;background:transparent;color:#D8CDB8;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}
+.mg-tabs button svg{width:20px;height:20px}
+.mg-tabs button.on{color:#17120A;background:linear-gradient(135deg,#F7E2A6,#D9AE4C 45%,#B8892E)}
+.mg-pane{min-height:120px}
+.mg-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 18px;border-radius:22px;border:1.5px dashed color-mix(in srgb,#C9A762 50%,transparent)}
+.mg-empty svg{width:34px;height:34px;color:#C9A762}
+.mg-empty span{opacity:.7;font-size:.9rem;line-height:1.5}
+.mg-link{border:0;background:none;padding:0;font:inherit;color:#B8892E;font-weight:700;text-decoration:underline;cursor:pointer}
+html.dk .mg-card,html.dk .mg-tile{background:#14171F;color:#E8ECF4;border-color:rgba(201,167,98,.35)}
+html.dk .mg-err,html.dk .mg-note{color:#FFB074}
+@media (prefers-reduced-motion:reduce){.mg-pulse{animation:none}}

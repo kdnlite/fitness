@@ -161,7 +161,8 @@
   function gFormExtra(d){
     var offers = G.offers.filter(function(o){ return gOfferOn(o) || o.id===d.offer; });
     return '<label class="gl" for="gf-offer">Offer</label><select class="gin" id="gf-offer"><option value="">No offer</option>'+offers.map(function(o){ return '<option value="'+o.id+'"'+(d.offer===o.id?' selected':'')+'>'+esc(o.name)+' · '+gOfferTxt(o)+'</option>'; }).join('')+'</select>'+
-      '<label class="gl" for="gf-trainer">Assigned trainer</label><select class="gin" id="gf-trainer"><option value="">No trainer</option>'+G.trainers.map(function(t){ return '<option value="'+t.id+'"'+(d.trainer===t.id?' selected':'')+'>'+esc(t.name)+(t.role?' · '+esc(t.role):'')+'</option>'; }).join('')+'</select>';
+      '<label class="gl" for="gf-trainer">Assigned trainer</label><select class="gin" id="gf-trainer"><option value="">No trainer</option>'+G.trainers.map(function(t){ return '<option value="'+t.id+'"'+(d.trainer===t.id?' selected':'')+'>'+esc(t.name)+(t.role?' · '+esc(t.role):'')+'</option>'; }).join('')+'</select>'+
+      '<label class="gl" for="gf-batch">Batch timing <small>(optional)</small></label><input class="gin" id="gf-batch" maxlength="40" list="gf-batches" placeholder="e.g. Morning 6 to 7 AM" value="'+esc(d.batch||'')+'" autocomplete="off"><datalist id="gf-batches"><option value="Morning 5 to 6 AM"><option value="Morning 6 to 7 AM"><option value="Morning 7 to 8 AM"><option value="Evening 5 to 6 PM"><option value="Evening 6 to 7 PM"><option value="Evening 7 to 8 PM"><option value="Evening 8 to 9 PM"></datalist>';
   }
   $('gymroot').addEventListener('change',function(ev){
     var t = ev.target; if(t.id!=='gf-plan' && t.id!=='gf-offer') return;
@@ -276,7 +277,7 @@
   /* --- detail page additions --- */
   function gDetailRows(e){
     var vm = gVisitMap(), tr = e.trainer ? gFind('trainers',e.trainer) : null, last = vm.last[e.id];
-    return gRow('Trainer',tr?esc(tr.name):'—')+(e.offer?gRow('Offer',esc((G.offers.filter(function(o){return o.id===e.offer})[0]||{name:'—'}).name)):'')+gRow('Visits this month',String(vm.month[e.id]||0))+gRow('Last visit',last?gFmt(last):'Not yet')+(e.freeze?gRow('Status','<span class="gchip soon">Frozen</span>'):'')+zRows(e);
+    return gRow('Trainer',tr?esc(tr.name):'—')+(e.batch?gRow('Batch',esc(e.batch)):'')+(e.ptok&&e.linked?gRow('KDN app','Linked · gets plans automatically'):'')+(e.offer?gRow('Offer',esc((G.offers.filter(function(o){return o.id===e.offer})[0]||{name:'—'}).name)):'')+gRow('Visits this month',String(vm.month[e.id]||0))+gRow('Last visit',last?gFmt(last):'Not yet')+(e.freeze?gRow('Status','<span class="gchip soon">Frozen</span>'):'')+zRows(e);
   }
   function gProgData(e){ return (e.prog||[]).slice().sort(function(a,b){ return a.d<b.d?-1:1; }); }
   function gWtChart(list){

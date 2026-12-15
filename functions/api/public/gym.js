@@ -5,12 +5,12 @@ import { json, ensureSchema, now, CORS, preflight } from '../../_lib/kdn.js';
 // The owner's device keeps a secret key; only its hash is stored here.
 //   GET  ?code=X                         -> {ok, name, city}            (public lookup)
 //   POST {a:'claim', code, key, name, city, old}  -> {ok}               (owner registers / renames)
-//   POST {a:'join', code, kind, name, mobile, note, website} -> {ok}    (public request)
+//   POST {a:'join', code, kind, name, mobile, note, website, tok} -> {ok}  (public request; tok links the member's app)
 //   POST {a:'list', code, key}           -> {ok, items:[...]}           (owner)
 //   POST {a:'done', code, key, ids:[..]} -> {ok}                        (owner removes handled requests)
 //   POST {a:'plan-set', code, key, tok, name, data} -> {ok}               (owner/trainer sends a member's exercises and diet)
 //   POST {a:'plan-del', code, key, tok} -> {ok}                           (owner removes it)
-//   POST {a:'plan-get', code, tok} -> {ok, gym, name, data, at}           (member app reads its own plan; tok is a random secret per member)
+//   POST {a:'plan-get', code, tok} -> {ok, gym, name, data, at} | {ok:false, pending}  (member app reads its own plan; tok is a random secret per member)
 const CODE = /^[A-Z0-9]{4,14}$/;
 const TOK = /^[a-z0-9]{10,24}$/;
 const clean = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 14);
@@ -72,7 +72,13 @@ export async function onRequestPost({ request, env }) {
     if (!(await limit(db, request, 'gymjoin', 10))) return json({ ok: false, error: 'Too many requests today. Please ask at the gym front desk.' }, 200, CORS);
     const n = await db.prepare('SELECT COUNT(*) AS n FROM gym_requests WHERE code=?').bind(code).first();
     if (n && n.n >= 300) return json({ ok: false, error: 'This gym has many pending requests. Please ask at the front desk.' }, 200, CORS);
-    await db.prepare('INSERT INTO gym_requests (code,kind,name,mobile,note,created_at) VALUES (?,?,?,?,?,?)').bind(code, kind, name, mobile, note || null, t).run();
+    const ins = await db.prepare('INSERT INTO gym_requests (code,kind,name,mobile,note,created_at) VALUES (?,?,?,?,?,?)').bind(code, kind, name, mobile, note || null, t).run();
+    const tok = String(b.tok || ''), rid = ins && ins.meta && ins.meta.last_row_id;
+    if (kind === 'member' && TOK.test(tok) && rid) {
+      const th = await sha('plan:' + tok);
+      await db.prepare('DELETE FROM gym_req_tok WHERE code=? AND tok_hash=?').bind(code, th).run();
+      await db.prepare('INSERT INTO gym_req_tok (id,code,tok,tok_hash) VALUES (?,?,?,?)').bind(rid, code, tok, th).run();
+    }
     return json({ ok: true, gym: g.name }, 200, CORS);
   }
 
@@ -81,10 +87,10 @@ export async function onRequestPost({ request, env }) {
     if (!g) return json({ ok: false, error: 'not owner' }, 200, CORS);
     if (b.a === 'done') {
       const ids = (Array.isArray(b.ids) ? b.ids : []).map(Number).filter((x) => x > 0).slice(0, 100);
-      for (const id of ids) await db.prepare('DELETE FROM gym_requests WHERE id=? AND code=?').bind(id, code).run();
+      for (const id of ids) { await db.prepare('DELETE FROM gym_requests WHERE id=? AND code=?').bind(id, code).run(); await db.prepare('DELETE FROM gym_req_tok WHERE id=? AND code=?').bind(id, code).run(); }
       return json({ ok: true }, 200, CORS);
     }
-    const r = await db.prepare('SELECT id, kind, name, mobile, note, created_at FROM gym_requests WHERE code=? ORDER BY created_at DESC LIMIT 200').bind(code).all();
+    const r = await db.prepare('SELECT q.id, q.kind, q.name, q.mobile, q.note, q.created_at, k.tok FROM gym_requests q LEFT JOIN gym_req_tok k ON k.id=q.id WHERE q.code=? ORDER BY q.created_at DESC LIMIT 200').bind(code).all();
     return json({ ok: true, items: r.results || [] }, 200, CORS);
   }
   if (b.a === 'plan-set' || b.a === 'plan-del') {
@@ -105,7 +111,11 @@ export async function onRequestPost({ request, env }) {
     const tok = String(b.tok || ''); if (!TOK.test(tok)) return json({ ok: false, error: 'Check the link from your gym.' }, 200, CORS);
     if (!(await limit(db, request, 'gymplan', 400))) return json({ ok: false, error: 'Too many checks today. Try again tomorrow.' }, 200, CORS);
     const r = await db.prepare('SELECT p.name, p.data, p.updated_at, g.name AS gym FROM gym_plans p JOIN gym_codes g ON g.code=p.code WHERE p.code=? AND p.tok_hash=?').bind(code, await sha('plan:' + tok)).first();
-    if (!r) return json({ ok: false, gone: true, error: 'Your gym has not sent a plan yet, or this link is old. Ask your gym for a new link.' }, 200, CORS);
+    if (!r) {
+      const pend = await db.prepare('SELECT q.id FROM gym_req_tok k JOIN gym_requests q ON q.id=k.id WHERE k.code=? AND k.tok_hash=?').bind(code, await sha('plan:' + tok)).first();
+      if (pend) return json({ ok: false, pending: true, error: 'Waiting for your gym to approve your request.' }, 200, CORS);
+      return json({ ok: false, gone: true, error: 'Your gym has not sent a plan yet, or this link is old. Ask your gym for a new link.' }, 200, CORS);
+    }
     let data = {}; try { data = JSON.parse(r.data); } catch {}
     return json({ ok: true, gym: r.gym, name: r.name || '', data, at: r.updated_at }, 200, CORS);
   }

@@ -42,7 +42,7 @@
     clearTimeout(toastT); toastT = setTimeout(function(){t.hidden = true},3200);
   }
   /* ---------- Bottom navigation (phone app style) ---------- */
-  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health','s-music'];
+  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health','s-music','s-mygym'];
   function syncNav(){
     var on = !!S && NAVSCREENS.indexOf(curScreen)>=0;
     $('bnav').hidden = !on;

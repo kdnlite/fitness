@@ -7013,6 +7013,70 @@ html.dk .tfy small{color:#E9CF9C!important}
   .gmx-b.ai i svg{stroke:#17120A;fill:#17120A}
   .gmx-b:active{transform:scale(.98)}
 }
+/* ===== Member app: My gym (join, waiting, gym dashboard with Workout / Diet tabs) ===== */
+.mg{max-width:640px;margin:0 auto;padding:4px 0 24px;display:flex;flex-direction:column;gap:14px}
+.mg-hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;color:#fff;
+  background:radial-gradient(120% 90% at 85% 0%,#3A2C12 0%,#15110A 55%,#0B0A08 100%);border:1.5px solid rgba(232,190,92,.55);
+  box-shadow:0 18px 38px rgba(20,14,0,.3),0 4px 0 #050402,inset 0 1px 0 rgba(255,255,255,.08)}
+.mg-k{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#E8BE5C;font-weight:700}
+.mg-hero h2{margin:6px 0 6px;font-size:clamp(1.5rem,7vw,2rem);line-height:1.15;text-transform:uppercase;letter-spacing:.06em;
+  background:linear-gradient(180deg,#FFF1C8,#D9A93F);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mg-hero p{margin:0;color:#D8CDB8;font-size:.92rem;line-height:1.5}
+.mg-hero .mg-tag{color:#E8BE5C;font-size:.85rem;margin-bottom:4px}
+.mg-about{margin-top:14px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(232,190,92,.55);background:rgba(255,255,255,.06);color:#F2D48A;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.mg-about svg,.mg-ir svg,.mg-tile i svg,.mg-tabs svg,.mg-empty svg,.mg-found svg,.mg-pulse svg,.mg-call svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mg-about svg{width:18px;height:18px}
+.mg-card{border-radius:22px;padding:18px;background:#FFFDF7;color:#1E1A12;border:1px solid color-mix(in srgb,#C9A762 35%,transparent);box-shadow:0 10px 24px rgba(40,30,10,.08)}
+.mg-l{display:block;font-size:.8rem;font-weight:700;margin:12px 0 6px;opacity:.8}
+.mg-l:first-child{margin-top:0}
+.mg-row{display:flex;gap:8px}
+.mg-in{width:100%;box-sizing:border-box;height:50px;border-radius:14px;padding:0 14px;font:inherit;font-size:1rem;border:1.5px solid color-mix(in srgb,#C9A762 45%,transparent);background:transparent;color:inherit}
+.mg-in:focus{outline:none;border-color:#C9A762;box-shadow:0 0 0 3px rgba(201,167,98,.2)}
+.mg-code{text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+.mg-btn{height:50px;padding:0 18px;border-radius:16px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;flex:none}
+.mg-btn.gold{border:0;color:#17120A;background:linear-gradient(135deg,#F7E2A6,#D9AE4C 45%,#B8892E);box-shadow:0 5px 0 #7A5A14}
+.mg-btn.gold:active{transform:translateY(3px);box-shadow:0 2px 0 #7A5A14}
+.mg-btn.ghost{border:1.5px solid color-mix(in srgb,#C9A762 60%,transparent);background:transparent;color:inherit}
+.mg-btn.wide{display:block;width:100%;margin-top:14px}
+.mg-btn[disabled]{opacity:.6}
+.mg-found{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(62,155,82,.12);color:inherit}
+.mg-found svg{width:22px;height:22px;color:#2E8B45;flex:none}
+.mg-found small{display:block;opacity:.7}
+.mg-fine{font-size:.8rem;opacity:.7;margin:10px 0 0;line-height:1.5}
+.mg-fine.cen{text-align:center}
+.mg-err{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(194,86,15,.12);color:#A0460B;font-size:.88rem}
+.mg-note{padding:12px 14px;border-radius:14px;background:rgba(194,86,15,.12);color:#A0460B;font-size:.88rem}
+.mg-wait{text-align:center}
+.mg-wait h3{margin:10px 0 6px;font-size:1.15rem}
+.mg-wait p{margin:0;opacity:.75;line-height:1.5;font-size:.92rem}
+.mg-pulse{width:72px;height:72px;margin:4px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#C9A762;border:2px solid #C9A762;animation:mgPulse 2s ease-in-out infinite}
+.mg-pulse svg{width:34px;height:34px}
+@keyframes mgPulse{50%{box-shadow:0 0 0 12px rgba(201,167,98,.12)}}
+.mg-info{display:flex;flex-direction:column;gap:2px;padding:8px 16px}
+.mg-ir{display:flex;align-items:center;gap:12px;padding:12px 0;color:inherit;text-decoration:none;border-bottom:1px solid color-mix(in srgb,#C9A762 18%,transparent);font-size:.92rem}
+.mg-ir svg{width:20px;height:20px;color:#B8892E;flex:none}
+.mg-ab{margin:10px 0 6px;font-size:.88rem;line-height:1.55;opacity:.85}
+.mg-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mg-tile{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 14px;border-radius:20px;background:#FFFDF7;color:#1E1A12;border:1px solid color-mix(in srgb,#C9A762 35%,transparent);box-shadow:0 8px 20px rgba(40,30,10,.08);min-width:0}
+.mg-tile i{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F7E2A6,#D9AE4C);color:#17120A}
+.mg-tile i svg{width:22px;height:22px}
+.mg-tile small{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.65;font-weight:700}
+.mg-tile b{display:block;font-size:1rem;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
+.mg-tile em{display:block;font-style:normal;font-size:.78rem;opacity:.7;margin-top:2px}
+.mg-call{position:absolute;right:12px;top:14px;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2E8B45;border:1.5px solid rgba(46,139,69,.5)}
+.mg-call svg{width:18px;height:18px}
+.mg-tabs{position:sticky;top:calc(var(--toph,56px) + 4px);z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:20px;background:#15110A;border:1px solid rgba(232,190,92,.45);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.mg-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:0;border-radius:15px;background:transparent;color:#D8CDB8;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer}
+.mg-tabs button svg{width:20px;height:20px}
+.mg-tabs button.on{color:#17120A;background:linear-gradient(135deg,#F7E2A6,#D9AE4C 45%,#B8892E)}
+.mg-pane{min-height:120px}
+.mg-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:28px 18px;border-radius:22px;border:1.5px dashed color-mix(in srgb,#C9A762 50%,transparent)}
+.mg-empty svg{width:34px;height:34px;color:#C9A762}
+.mg-empty span{opacity:.7;font-size:.9rem;line-height:1.5}
+.mg-link{border:0;background:none;padding:0;font:inherit;color:#B8892E;font-weight:700;text-decoration:underline;cursor:pointer}
+html.dk .mg-card,html.dk .mg-tile{background:#14171F;color:#E8ECF4;border-color:rgba(201,167,98,.35)}
+html.dk .mg-err,html.dk .mg-note{color:#FFB074}
+@media (prefers-reduced-motion:reduce){.mg-pulse{animation:none}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -7040,6 +7104,7 @@ html.dk .tfy small{color:#E9CF9C!important}
         <button type="button" data-go="yoga"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6M5 9l7 2 7-2M12 13l-4 7M12 13l4 7"/></svg><span><b>Yoga</b><small>Asanas with start and final pose</small></span></button>
         <button type="button" data-go="senior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4.5" r="1.8"/><path d="M11 7v6l-3 7M11 13l3 7M8 10h6M17 9v12"/></svg><span><b>For your family</b><small>Easy exercise and yoga for parents (50+)</small></span></button>
         <button type="button" data-go="fight"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a2 2 0 0 1 4 0v4M11 9a2 2 0 0 1 4 0v2M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 4 0"/></svg><span><b>Martial arts</b><small>Muay Thai, Kickboxing, MMA, Karate and more · Professional</small></span></button>
+        <button type="button" data-go="mygym" id="m-mygym"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span><b>My gym</b><small>Join your gym, see your trainer and plans</small></span></button>
         <button type="button" data-go="music"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span><b>Music library</b><small>Workout, yoga and meditation music</small></span></button>
         <button type="button" data-go="foods"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-3-7-2-7 3 0 5 3 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 7c0-2 1-3 3-4"/></svg><span><b>Food guide</b><small>Nutrients in every food</small></span></button>
         <button type="button" data-go="health" id="m-hlt" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8.5 11.5h2l1-2 1.5 4 1-2h1.5"/></svg><span><b>My health</b><small>Medicines, reports and period tracker</small></span></button>
@@ -7551,6 +7616,7 @@ html.dk .tfy small{color:#E9CF9C!important}
 
   <!-- 5. Exercise library -->
   <section class="screen" id="s-music" hidden><div id="musicroot"></div></section>
+  <section class="screen" id="s-mygym" hidden><div id="mygymroot"></div></section>
 
   <section class="screen" id="s-library" hidden>
     <div class="mphero"><div class="hx-glow"></div><small class="mpk">KDN library</small>
@@ -7668,10 +7734,10 @@ html.dk .tfy small{color:#E9CF9C!important}
   /* Medicines and medical records are on the website only. Google Play treats them as "Medical" apps,
      which need an organization developer account, so the Android app keeps just the period tracker. */
   var HMED = !NATIVE;
-  var screens = ['s-landing','s-music','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
+  var screens = ['s-landing','s-music','s-mygym','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
   var curScreen = 's-landing';
   var planDone = false;
-  var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share'];
+  var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share','s-mygym'];
   var KPREV = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-gym'];
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
   var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
@@ -12000,7 +12066,7 @@ html.dk .tfy small{color:#E9CF9C!important}
     clearTimeout(toastT); toastT = setTimeout(function(){t.hidden = true},3200);
   }
   /* ---------- Bottom navigation (phone app style) ---------- */
-  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health','s-music'];
+  var NAVSCREENS = ['s-home','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health','s-music','s-mygym'];
   function syncNav(){
     var on = !!S && NAVSCREENS.indexOf(curScreen)>=0;
     $('bnav').hidden = !on;
@@ -13433,7 +13499,7 @@ html.dk .tfy small{color:#E9CF9C!important}
       if(isM){
         var fee = parseFloat($('gf-fee').value), next = $('gf-next').value;
         if(!(fee>0)) err = 'Enter the fee amount.'; else if(!gOk(next)) err = 'Choose the next fee date.';
-        o.plan = $('gf-plan').value; o.fee = Math.round(fee); o.next = next; o.trainer = $('gf-trainer') ? $('gf-trainer').value : ''; o.offer = $('gf-offer') ? $('gf-offer').value : ''; zFormRead(o);
+        o.plan = $('gf-plan').value; o.fee = Math.round(fee); o.next = next; o.trainer = $('gf-trainer') ? $('gf-trainer').value : ''; o.offer = $('gf-offer') ? $('gf-offer').value : ''; o.batch = $('gf-batch') ? $('gf-batch').value.trim().slice(0,40) : (o.batch||''); zFormRead(o);
       } else {
         o.role = $('gf-role').value.trim(); o.pay = $('gf-pay').value;
         if(o.pay==='sal'){
@@ -13449,9 +13515,11 @@ html.dk .tfy small{color:#E9CF9C!important}
       if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = gLimitTxt(); el2.hidden = false; return; } o.no = no; }
       o.id = gId(); o.paid = []; gList(k).push(o);
       if(isM && gS.leadId){ var ld = (G.leads||[]).filter(function(x){return x.id===gS.leadId})[0]; if(ld){ ld.status = 'joined'; ld.mid = o.id; } }
+      var jrid = 0; if(isM && gS.prefill && gS.prefill.ptok){ o.ptok = gS.prefill.ptok; jrid = gS.prefill.rid||0; }
       gS.leadId = ''; gS.prefill = null;
     }
     gSave(); gS.tmp = {}; gS.ov = {type:'detail',k:k,id:e?e.id:o.id}; gS.del = false; gRender();
+    if(isM && typeof jApproved==='function'){ var jm = e||o; if(jm.ptok && (!e || jm.linked)) jApproved(jm, e ? 0 : jrid); }
     toast(e ? 'Saved.' : name+' added.');
   }
   function gMarkPaid(k,id){
@@ -14055,7 +14123,8 @@ html.dk .tfy small{color:#E9CF9C!important}
   function gFormExtra(d){
     var offers = G.offers.filter(function(o){ return gOfferOn(o) || o.id===d.offer; });
     return '<label class="gl" for="gf-offer">Offer</label><select class="gin" id="gf-offer"><option value="">No offer</option>'+offers.map(function(o){ return '<option value="'+o.id+'"'+(d.offer===o.id?' selected':'')+'>'+esc(o.name)+' · '+gOfferTxt(o)+'</option>'; }).join('')+'</select>'+
-      '<label class="gl" for="gf-trainer">Assigned trainer</label><select class="gin" id="gf-trainer"><option value="">No trainer</option>'+G.trainers.map(function(t){ return '<option value="'+t.id+'"'+(d.trainer===t.id?' selected':'')+'>'+esc(t.name)+(t.role?' · '+esc(t.role):'')+'</option>'; }).join('')+'</select>';
+      '<label class="gl" for="gf-trainer">Assigned trainer</label><select class="gin" id="gf-trainer"><option value="">No trainer</option>'+G.trainers.map(function(t){ return '<option value="'+t.id+'"'+(d.trainer===t.id?' selected':'')+'>'+esc(t.name)+(t.role?' · '+esc(t.role):'')+'</option>'; }).join('')+'</select>'+
+      '<label class="gl" for="gf-batch">Batch timing <small>(optional)</small></label><input class="gin" id="gf-batch" maxlength="40" list="gf-batches" placeholder="e.g. Morning 6 to 7 AM" value="'+esc(d.batch||'')+'" autocomplete="off"><datalist id="gf-batches"><option value="Morning 5 to 6 AM"><option value="Morning 6 to 7 AM"><option value="Morning 7 to 8 AM"><option value="Evening 5 to 6 PM"><option value="Evening 6 to 7 PM"><option value="Evening 7 to 8 PM"><option value="Evening 8 to 9 PM"></datalist>';
   }
   $('gymroot').addEventListener('change',function(ev){
     var t = ev.target; if(t.id!=='gf-plan' && t.id!=='gf-offer') return;
@@ -14170,7 +14239,7 @@ html.dk .tfy small{color:#E9CF9C!important}
   /* --- detail page additions --- */
   function gDetailRows(e){
     var vm = gVisitMap(), tr = e.trainer ? gFind('trainers',e.trainer) : null, last = vm.last[e.id];
-    return gRow('Trainer',tr?esc(tr.name):'—')+(e.offer?gRow('Offer',esc((G.offers.filter(function(o){return o.id===e.offer})[0]||{name:'—'}).name)):'')+gRow('Visits this month',String(vm.month[e.id]||0))+gRow('Last visit',last?gFmt(last):'Not yet')+(e.freeze?gRow('Status','<span class="gchip soon">Frozen</span>'):'')+zRows(e);
+    return gRow('Trainer',tr?esc(tr.name):'—')+(e.batch?gRow('Batch',esc(e.batch)):'')+(e.ptok&&e.linked?gRow('KDN app','Linked · gets plans automatically'):'')+(e.offer?gRow('Offer',esc((G.offers.filter(function(o){return o.id===e.offer})[0]||{name:'—'}).name)):'')+gRow('Visits this month',String(vm.month[e.id]||0))+gRow('Last visit',last?gFmt(last):'Not yet')+(e.freeze?gRow('Status','<span class="gchip soon">Frozen</span>'):'')+zRows(e);
   }
   function gProgData(e){ return (e.prog||[]).slice().sort(function(a,b){ return a.d<b.d?-1:1; }); }
   function gWtChart(list){
@@ -15851,7 +15920,7 @@ html.dk .tfy small{color:#E9CF9C!important}
     return base.slice(0,10) + String(10 + Math.floor(Math.random()*90));
   }
   function jKey(){ if(!G.gym.ckey){ var a = new Uint8Array(18); crypto.getRandomValues(a); G.gym.ckey = Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); gSave(); } return G.gym.ckey; }
-  function jLink(){ return 'https://kdnfitness.com/join?c='+encodeURIComponent(G.gym.code||''); }
+  function jLink(){ return 'https://kdnfitness.com/?jg='+encodeURIComponent(G.gym.code||''); }
   function jPost(body){ return fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function jClaim(code,old){
     return jPost({a:'claim',code:code,old:old||'',key:jKey(),name:G.gym.name||'',city:String(G.gym.address||'').split(',').pop().trim().slice(0,60)});
@@ -15882,7 +15951,7 @@ html.dk .tfy small{color:#E9CF9C!important}
       return h + jHowHtml();
     }
     jLoad(false);
-    var msg = 'Join '+G.gym.name+' on KDN Fitness: open '+jLink()+' or go to kdnfitness.com/join and enter our gym code '+code+'.';
+    var msg = 'Join '+G.gym.name+' on the KDN Fitness app: open '+jLink()+' and tap Send join request. Or open the KDN app, go to Menu > My gym and enter our gym code '+code+'.';
     h += '<div class="gcard dark jcard"><small class="jlbl">Your gym code</small><div class="jbig">'+esc(code)+'</div>';
     h += '<div class="jqr">'+(qrMake(jLink(),'M')?qrSvg(jLink(),{label:'QR code to join '+G.gym.name}):'')+'</div><p class="ghint cen">Print this QR at the front desk. Scanning it opens the join page with your code filled in.</p>';
     h += '<div class="gtwo"><a class="gbtn gold" href="'+gWa('',msg)+'" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="gbtn ghost" data-g="x-jcopy">Copy link</button></div>';
@@ -15926,12 +15995,22 @@ html.dk .tfy small{color:#E9CF9C!important}
     if(a==='x-jadd'){
       var k = r.kind==='trainer' ? 'trainers' : 'members';
       if(k==='members' && G.members.length>=gMax()){ gLimitHit(); return true; }
-      done();
-      gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,'')}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
+      if(k!=='members' || !r.tok) done();
+      gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,''), ptok:(k==='members' && r.tok) ? r.tok : '', rid:(k==='members' && r.tok) ? r.id : 0}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
       var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0;
       return true;
     }
     return true;
+  }
+
+  /* A member who joined from the KDN app: link their app to this member and send the gym details (and any plan) right away */
+  function jApproved(m,rid){
+    if(!m || !m.ptok || !G.gym.code) return;
+    jPost({a:'plan-set',code:G.gym.code,key:jKey(),tok:m.ptok,name:m.name,data:tlData(m)}).then(function(r){
+      if(r.ok){ if(m.tp){ m.tp.sent = true; m.tp.sentAt = Date.now(); } m.linked = Date.now(); gSave(); toast(m.name+' can now open '+G.gym.name+' in their KDN app.');
+        if(rid){ JST.items = (JST.items||[]).filter(function(x){ return String(x.id)!==String(rid); }); G.joinN = JST.items.length; gSave(); jPost({a:'done',code:G.gym.code,key:jKey(),ids:[rid]}).catch(function(){}); } }
+      else toast(r.error==='not owner' ? 'This gym code is not linked to this device. Save your gym code again.' : (r.error||'Could not link the member’s app.'));
+    }).catch(function(){ toast('No internet. The member’s app will link when you save them again online.'); });
   }
   /* ==== Gym website ====
      Each gym can have its own page at kdnfitness.com/<name> (plans, photos, timings, trainers, a free-trial form)
@@ -16164,7 +16243,10 @@ html.dk .tfy small{color:#E9CF9C!important}
     return h+'</div>';
   }
   function tlSaveNote(m){ var d = $('tl-days'), n = $('tl-note'); if(m.tp){ if(d) m.tp.days = d.value.trim().slice(0,60); if(n) m.tp.note = n.value.trim().slice(0,600); } }
-  function tlData(m){ var t = m.tp; return {gym:G.gym.name||'', by:'', ex:t.ex||[], diet:t.diet||{}, yoga:t.yoga||[], ma:t.ma||[], note:t.note||'', days:t.days||'', at:t.at||Date.now()}; }
+  function tlData(m){ var t = m.tp || {}, g = G.gym, tr = m.trainer ? gFind('trainers',m.trainer) : null;
+    return {gym:g.name||'', by:'', ex:t.ex||[], diet:t.diet||{}, yoga:t.yoga||[], ma:t.ma||[], note:t.note||'', days:t.days||'', at:t.at||Date.now(),
+      info:{phone:g.phone||'', email:g.email||'', address:g.address||'', hours:g.hours||'', about:String(g.about||'').slice(0,600), tag:g.tag||'', site:g.site||''},
+      me:{name:m.name||'', no:m.no||'', plan:(typeof gPlanById==='function' && gPlanById(m.plan)) ? gPlanById(m.plan).name : '', next:m.next||'', batch:m.batch||'', trainer:tr?tr.name:'', tmob:tr&&tr.mobile?String(tr.mobile):''}}; }
   function tlSend(m,b){
     tlSaveNote(m); gSave();
     if(!G.gym.code){ toast('Saved. Get your gym code first to send it to the member’s app.'); gRender(); return; }
@@ -16230,8 +16312,8 @@ html.dk .tfy small{color:#E9CF9C!important}
     if(!force && o.fetched && Date.now()-o.fetched < 30*60000) return;
     fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'plan-get',code:o.code,tok:o.tok})}).then(function(r){ return r.json(); }).then(function(r){
       var c = gpGet() || o; c.fetched = Date.now();
-      if(r.ok){ c.gym = r.gym; c.name = r.name; c.data = r.data; c.at = r.at; c.err = ''; } else { c.err = r.error||''; if(r.gone){ c.data = null; } }
-      gpSet(c); gpPaint();
+      if(r.ok){ c.gym = r.gym; c.name = r.name; c.data = r.data; c.at = r.at; c.err = ''; c.pending = false; } else { c.err = r.error||''; c.pending = !!r.pending; if(r.gone){ c.data = null; } }
+      gpSet(c); gpPaint(); if(typeof mgAfterLoad==='function') mgAfterLoad(c);
     }).catch(function(){});
   }
   function gpHas(kind,a,b){ var o = gpGet(); if(!o || !o.data) return false; if(kind==='yo') return (o.data.yoga||[]).some(function(x){ return x.id===a; }); return (o.data.ma||[]).some(function(x){ return x.sp===a && x.id===b; }); }
@@ -16810,6 +16892,113 @@ html.dk .tfy small{color:#E9CF9C!important}
     var t = e.target; if(!t || t.id!=='y-pimg' || !t.files || !t.files[0]) return;
     var fr = new FileReader(); fr.onload = function(){ var im = new Image(); im.onload = function(){ YPT.img = im; var a = document.getElementById('y-pt1'), b = document.getElementById('y-pt2'); if(a) YPT.t1 = a.value.trim(); if(b) YPT.t2 = b.value.trim(); gRender(); }; im.src = fr.result; }; fr.readAsDataURL(t.files[0]);
   });
+  /* ==== Member app: "My gym" ====
+     A member joins their gym with the gym code (or the QR / WhatsApp link from the gym). The app makes a
+     private token and sends it with the join request. When the gym approves the request in Gym Manager,
+     the gym sends its details, the member's trainer and batch, and the workout and diet plan to that token.
+     This page then shows the member's gym dashboard with two tabs: Workout plan and Diet plan. ==== */
+  var MG = {tab:'ex', info:false, found:null, busy:false, msg:''};
+  function mgTok(){ var a = new Uint8Array(14); crypto.getRandomValues(a); return Array.prototype.map.call(a,function(x){ return 'abcdefghijkmnpqrstuvwxyz23456789'.charAt(x%32); }).join('')+'m'; }
+  function mgIc(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; }
+  function mgState(){ var o = gpGet(); if(!o || !o.code || !o.tok) return 'join'; if(o.data) return 'in'; if(o.pending || (o.req && !o.err)) return 'wait'; return o.req ? 'no' : 'join'; }
+  function mgJoinHtml(note){
+    var o = gpGet() || {}, code = MG.code || o.code || '', f = MG.found;
+    var h = '<div class="mg-hero"><span class="mg-k">KDN · My gym</span><h2>Join your gym</h2><p>Enter the code your gym gave you, or scan the QR at the front desk. Your gym approves you, then your trainer, batch, workout and diet show up here.</p></div>';
+    if(note) h += '<div class="mg-note">'+note+'</div>';
+    h += '<div class="mg-card"><label class="mg-l" for="mg-code">Gym code</label><div class="mg-row"><input class="mg-in mg-code" id="mg-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. CURL205" value="'+esc(code)+'"><button type="button" class="mg-btn ghost" data-mg="find">Find</button></div>';
+    if(f) h += '<div class="mg-found">'+mgIc('M5 12l5 5 9-10')+'<span><b>'+esc(f.name)+'</b>'+(f.city?'<small>'+esc(f.city)+'</small>':'')+'</span></div>'
+      +'<label class="mg-l" for="mg-name">Your name</label><input class="mg-in" id="mg-name" maxlength="60" autocomplete="name" value="'+esc(MG.name||'')+'">'
+      +'<label class="mg-l" for="mg-mob">Mobile number</label><input class="mg-in" id="mg-mob" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit number" value="'+esc(MG.mob||'')+'">'
+      +'<button type="button" class="mg-btn gold wide" data-mg="send"'+(MG.busy?' disabled':'')+'>'+(MG.busy?'Sending…':'Send join request')+'</button><p class="mg-fine">Your name and mobile go only to this gym.</p>';
+    if(MG.msg) h += '<div class="mg-err" role="alert">'+esc(MG.msg)+'</div>';
+    return h+'</div>';
+  }
+  function mgWaitHtml(){
+    var o = gpGet();
+    return '<div class="mg-hero"><span class="mg-k">KDN · My gym</span><h2>'+esc(o.gym||'Your gym')+'</h2><p>Request sent'+(o.me?' as '+esc(o.me):'')+'.</p></div>'
+      +'<div class="mg-card mg-wait"><div class="mg-pulse" aria-hidden="true">'+mgIc('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')+'</div><h3>Waiting for your gym to approve</h3><p>Your gym will see your request in KDN Gym Manager. As soon as they approve it, this page opens your gym dashboard by itself.</p>'
+      +'<button type="button" class="mg-btn gold wide" data-mg="check">Check now</button><button type="button" class="mg-btn ghost wide" data-mg="reset">Use a different gym code</button></div>';
+  }
+  function mgInHtml(){
+    var o = gpGet(), d = o.data || {}, me = d.me || {}, inf = d.info || {}, first = String(me.name||o.name||'').split(' ')[0];
+    var card = function(ic,lbl,val,sub,extra){ return '<div class="mg-tile"><i>'+mgIc(ic)+'</i><span><small>'+lbl+'</small><b>'+val+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</span>'+(extra||'')+'</div>'; };
+    var h = '<div class="mg-hero in"><span class="mg-k">My gym</span><h2>'+esc(o.gym||d.gym||'Your gym')+'</h2>'+(inf.tag?'<p class="mg-tag">'+esc(inf.tag)+'</p>':'')+'<p>Welcome'+(first?', '+esc(first):'')+(me.no?' · Member no. '+esc(me.no):'')+'</p>'
+      +'<button type="button" class="mg-about" data-mg="about" aria-expanded="'+(MG.info?'true':'false')+'">'+mgIc('M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')+'About gym</button></div>';
+    if(MG.info){
+      var row = function(ic,t,href){ return href ? '<a class="mg-ir" href="'+href+'" target="_blank" rel="noopener">'+mgIc(ic)+'<span>'+esc(t)+'</span></a>' : '<div class="mg-ir">'+mgIc(ic)+'<span>'+esc(t)+'</span></div>'; };
+      h += '<div class="mg-card mg-info">'+(inf.phone?row('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',inf.phone,'tel:'+String(inf.phone).replace(/[^\d+]/g,'')):'')
+        +(inf.email?row('M3 6h18v12H3zM3 7l9 6 9-6',inf.email,'mailto:'+inf.email):'')
+        +(inf.address?row('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',inf.address,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((o.gym||'')+' '+inf.address)):'')
+        +(inf.hours?row('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',inf.hours):'')
+        +(inf.about?'<p class="mg-ab">'+esc(inf.about)+'</p>':'')
+        +(!inf.phone&&!inf.email&&!inf.address&&!inf.hours&&!inf.about?'<p class="mg-fine">Your gym has not added its contact details yet.</p>':'')+'</div>';
+    }
+    h += '<div class="mg-tiles">'
+      + card('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0','Assigned trainer',me.trainer?esc(me.trainer):'Not assigned yet',me.trainer?'':'Ask at the front desk', me.trainer&&me.tmob?'<a class="mg-call" href="tel:'+esc(String(me.tmob).replace(/[^\d+]/g,''))+'" aria-label="Call '+esc(me.trainer)+'">'+mgIc('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'</a>':'')
+      + card('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','Your batch',me.batch?esc(me.batch):'Any time',d.days?'Train on '+esc(d.days):'')
+      + card('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','Gym timings',inf.hours?esc(inf.hours):'Ask your gym','')
+      + (me.plan||me.next ? card('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8','Membership',me.plan?esc(me.plan):'Member',me.next?'Next fee '+new Date(me.next).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'') : '')
+      + '</div>';
+    var ex = gpExHtml(), di = gpDietHtml();
+    h += '<div class="mg-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(MG.tab==='ex')+'" class="'+(MG.tab==='ex'?'on':'')+'" data-mg="tab" data-v="ex">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'Workout plan</button><button type="button" role="tab" aria-selected="'+(MG.tab==='di')+'" class="'+(MG.tab==='di'?'on':'')+'" data-mg="tab" data-v="di">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'Diet plan</button></div>';
+    h += '<div class="mg-pane">'+(MG.tab==='ex' ? (ex || '<div class="mg-empty">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'<b>No workout yet</b><span>Your trainer will add your exercises here. They show up by themselves.</span></div>')
+      : (di || '<div class="mg-empty">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'<b>No diet plan yet</b><span>Your gym will add your meals here. They show up by themselves.</span></div>'))+'</div>';
+    h += '<p class="mg-fine cen">Updated '+(o.at?new Date(o.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'just now')+' · <button type="button" class="mg-link" data-mg="check">Refresh</button> · <button type="button" class="mg-link" data-mg="leave">Leave this gym</button></p>';
+    return h;
+  }
+  function mgPaint(){
+    var r = $('mygymroot'); if(!r) return;
+    var st = mgState();
+    r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+'</div>';
+  }
+  function mgPage(){ mgPaint(); var o = gpGet(); if(o && o.tok) gpLoad(true); }
+  function mgOpen(){ var b = document.querySelector('[data-go="mygym"]'); if(b) b.click(); }
+  function mgAfterLoad(c){
+    if(c && c.data && !c.seen){ c.seen = Date.now(); gpSet(c); if(typeof toast==='function') toast('Welcome to '+(c.gym||'your gym')+'!'); mgOpen(); }
+    if(typeof curScreen!=='undefined' && curScreen==='s-mygym') mgPaint();
+    var mb = document.querySelector('#m-mygym b'); if(mb) mb.textContent = c && c.data ? (c.gym||'My gym') : 'My gym';
+  }
+  function mgFind(){
+    var inp = $('mg-code'), code = String(inp ? inp.value : '').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    MG.code = code; MG.msg = '';
+    if(code.length<4){ MG.found = null; MG.msg = 'Enter the gym code (4 to 14 letters or numbers).'; mgPaint(); return; }
+    fetch(JAPI+'?code='+encodeURIComponent(code)).then(function(r){ return r.json(); }).then(function(r){
+      if(r.ok){ MG.found = {code:r.code, name:r.name, city:r.city||''}; MG.code = r.code; } else { MG.found = null; MG.msg = r.error||'No gym has this code.'; }
+      mgPaint(); var n = $('mg-name'); if(n && !n.value) n.focus();
+    }).catch(function(){ MG.msg = 'Could not check. Please check your internet.'; mgPaint(); });
+  }
+  function mgSend(){
+    var f = MG.found; if(!f) return;
+    MG.name = ($('mg-name')||{}).value||''; MG.mob = ($('mg-mob')||{}).value||'';
+    if(MG.name.trim().length<2){ MG.msg = 'Please write your name.'; mgPaint(); return; }
+    if(MG.mob.replace(/\D/g,'').length<10){ MG.msg = 'Please write your 10-digit mobile number.'; mgPaint(); return; }
+    var tok = mgTok(); MG.busy = true; MG.msg = ''; mgPaint();
+    fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'join',code:f.code,kind:'member',name:MG.name.trim(),mobile:MG.mob,note:'Joined from the KDN app',tok:tok})}).then(function(r){ return r.json(); }).then(function(r){
+      MG.busy = false;
+      if(r.ok){ gpSet({code:f.code, tok:tok, gym:r.gym||f.name, me:MG.name.trim(), req:Date.now(), pending:true}); MG.found = null; mgPaint(); }
+      else { MG.msg = r.error||'Something went wrong.'; mgPaint(); }
+    }).catch(function(){ MG.busy = false; MG.msg = 'Could not send. Please check your internet.'; mgPaint(); });
+  }
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-mg]'); if(!b) return;
+    var a = b.getAttribute('data-mg');
+    if(a==='find'){ e.preventDefault(); mgFind(); }
+    else if(a==='send'){ e.preventDefault(); mgSend(); }
+    else if(a==='check'){ e.preventDefault(); gpLoad(true); if(typeof toast==='function') toast('Checking with your gym…'); }
+    else if(a==='reset'){ e.preventDefault(); if(confirm('Cancel this request and use a different gym code?')){ gpSet(null); MG.found = null; mgPaint(); } }
+    else if(a==='leave'){ e.preventDefault(); if(confirm('Leave this gym on this phone? Your plans from the gym will be removed from this app.')){ gpSet(null); MG.found = null; mgPaint(); gpPaint(); } }
+    else if(a==='about'){ e.preventDefault(); MG.info = !MG.info; mgPaint(); }
+    else if(a==='tab'){ e.preventDefault(); MG.tab = b.getAttribute('data-v')==='di' ? 'di' : 'ex'; mgPaint(); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target && e.target.id==='mg-code'){ e.preventDefault(); mgFind(); } });
+  /* links: kdnfitness.com/?jg=CODE (from the gym QR or WhatsApp) opens Join with the code filled in; ?mygym=1 opens My gym */
+  (function(){
+    var q = new URLSearchParams(location.search), jg = q.get('jg'), my = q.get('mygym');
+    if(jg){ MG.code = String(jg).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,14); }
+    if(jg || my){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} setTimeout(function(){ mgOpen(); if(jg && mgState()==='join') mgFind(); },1200); }
+    setTimeout(function(){ var o = gpGet(); if(o && o.tok && !o.data) gpLoad(true); mgAfterLoad(gpGet()); },2500);
+    setInterval(function(){ var o = gpGet(); if(o && o.tok && !o.data && !document.hidden) gpLoad(true); },60000);
+  })();
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */
   var HERO_BG = (function(){
     var s = '<defs><linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FF"/><stop offset="1" stop-color="#DCE7FB"/></linearGradient></defs>';
@@ -16921,6 +17110,7 @@ html.dk .tfy small{color:#E9CF9C!important}
     else if(where==='plan'){ if(S) openPlan('today'); else show('s-intro'); }
     else if(where==='library') show('s-library');
     else if(where==='foods') show('s-foods');
+    else if(where==='mygym'){ if(typeof mgPage==='function') mgPage(); show('s-mygym'); }
     else if(where==='music'){ if(typeof kmPage==='function') kmPage(); show('s-music'); }
     else if(where==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
     else if(where==='senior'){ if(typeof snRender==='function') snRender(); show('s-senior'); }
