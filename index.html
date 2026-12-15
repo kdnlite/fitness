@@ -6548,6 +6548,12 @@ html.dk .kmtx b{color:#E8ECF4}
 .kmcard .kmtx .kmmeta{font-size:.8rem}
 .kmcard .kmbtns{position:relative;z-index:1}
 @media (max-width:360px){.kmcard .kmnext{display:none}}
+/* library sheet: keep header, playlist chips and note full size; only the song list scrolls */
+.kmsheet>*{flex:none}
+.kmsheet .kmlist{flex:1 1 auto;min-height:0;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.kmpls{padding:2px 2px 12px;min-height:46px;align-items:center}
+.kmpls button{white-space:nowrap;line-height:1.2}
+.kmrow{flex:none}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
