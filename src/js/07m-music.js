@@ -62,7 +62,7 @@
     return '<div class="kmsheet"><button type="button" class="tlvx" data-km="close" aria-label="Close">×</button><small class="kmk">KDN Music</small><h3>Music library</h3>'
       +'<div class="kmpls">'+Object.keys(KMPL).map(function(k){ return '<button type="button" class="'+(KM.pl===k?'on':'')+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div>'
       +'<div class="kmlist">'+kmList().map(function(x,i){ return '<button type="button" class="kmrow'+(x.id===cur.id?' cur':'')+(x.id===cur.id&&on?' on':'')+'" data-km="pick" data-i="'+i+'" data-kmt="'+x.id+'">'+(KMIMG[x.id]?'<img class="kmth" src="assets/music/thumbs/'+x.id+'.webp" alt="" loading="lazy">':'<span class="kmeq" aria-hidden="true"><i></i><i></i><i></i></span>')+'<span><b>'+esc(x.n)+'</b><small>'+esc(x.m)+' · '+esc(KMPL[x.pl])+'</small></span></button>'; }).join('')+'</div>'
-      +'<p class="kmnote">All tracks are original instrumentals made for KDN. Keep the volume safe while you train.</p></div>';
+      +'<p class="kmnote">Music made for KDN with AI (Google Gemini). Keep the volume safe while you train.</p></div>';
   }
   function kmLib(){
     var ov = document.getElementById('kmlib');
