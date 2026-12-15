@@ -123,3 +123,9 @@ html.km-lock,html.km-lock body{overflow:hidden}
 .kmnp-skip{width:44px;height:44px;border-radius:50%;background:transparent;color:#E9CF9C;font-family:var(--font-mono);font-size:12px;font-weight:700}
 .kmnp-pn:active,.kmnp-skip:active{transform:scale(.92)}
 @media (prefers-reduced-motion:reduce){#kmnp{animation:none}.kmnp-art img{transition:none}}
+.kmnp-full{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:14px 18px;border-radius:999px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;color:#FFF1C9;
+  background:linear-gradient(160deg,#1B2742,#0B1220);border:1.5px solid rgba(201,167,98,.6);box-shadow:0 4px 0 #05080F,0 12px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+.kmnp-full svg{width:20px;height:20px;fill:none;stroke:#E9CF9C;stroke-width:2.4;stroke-linecap:round}
+.kmnp-full:active{transform:translateY(3px);box-shadow:0 1px 0 #05080F,0 6px 14px rgba(0,0,0,.4)}
+.kmnp-copy{margin:12px 0 0;text-align:center;font-size:.72rem;letter-spacing:.04em;color:#8E99AE}
+.kmnp-ctl{margin-top:14px}

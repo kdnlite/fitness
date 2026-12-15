@@ -53,6 +53,8 @@
       +'<div class="kmnp-tt"><div><h3>'+esc(t.n)+'</h3><p>'+esc(t.m)+' · '+esc(KMPL[t.pl]||'')+'</p></div><button type="button" class="kmnp-lib" data-km="npback" aria-label="Open music library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button></div>'
       +'<div class="kmnp-seek"><input type="range" min="0" max="1000" step="1" value="'+(d?Math.round(c/d*1000):0)+'" aria-label="Seek" data-km="seek"><div class="kmnp-time"><span class="kmnp-c">'+kmFmt(c)+'</span><span class="kmnp-d">'+(d?kmFmt(d):'--:--')+'</span></div></div>'
       +'<div class="kmnp-ctl"><button type="button" class="kmnp-skip" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="kmnp-pn" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="kmnp-play" data-km="toggle" aria-label="'+(on?'Pause':'Play')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnp-pn" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="kmnp-skip" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
+      +'<button type="button" class="kmnp-full" data-km="npback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Go to full music library</button>'
+      +'<p class="kmnp-copy">© '+new Date().getFullYear()+' KDN Creations. All rights reserved.</p>'
       +'</div>';
   }
   function kmNp(){

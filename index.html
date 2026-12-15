@@ -6598,6 +6598,12 @@ html.km-lock,html.km-lock body{overflow:hidden}
 .kmnp-skip{width:44px;height:44px;border-radius:50%;background:transparent;color:#E9CF9C;font-family:var(--font-mono);font-size:12px;font-weight:700}
 .kmnp-pn:active,.kmnp-skip:active{transform:scale(.92)}
 @media (prefers-reduced-motion:reduce){#kmnp{animation:none}.kmnp-art img{transition:none}}
+.kmnp-full{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;padding:14px 18px;border-radius:999px;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;color:#FFF1C9;
+  background:linear-gradient(160deg,#1B2742,#0B1220);border:1.5px solid rgba(201,167,98,.6);box-shadow:0 4px 0 #05080F,0 12px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.1)}
+.kmnp-full svg{width:20px;height:20px;fill:none;stroke:#E9CF9C;stroke-width:2.4;stroke-linecap:round}
+.kmnp-full:active{transform:translateY(3px);box-shadow:0 1px 0 #05080F,0 6px 14px rgba(0,0,0,.4)}
+.kmnp-copy{margin:12px 0 0;text-align:center;font-size:.72rem;letter-spacing:.04em;color:#8E99AE}
+.kmnp-ctl{margin-top:14px}
 /* Menu pages (Exercise library, Dish guide, My health): premium navy + gold, 3D buttons */
 .mphero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin:4px 0 14px;color:#fff;
   background:linear-gradient(155deg,#16213B 0%,#0B1220 62%,#1a1408 100%);border:1.5px solid rgba(201,167,98,.55);
@@ -10369,6 +10375,8 @@ html.dk .tfy small{color:#E9CF9C!important}
       +'<div class="kmnp-tt"><div><h3>'+esc(t.n)+'</h3><p>'+esc(t.m)+' · '+esc(KMPL[t.pl]||'')+'</p></div><button type="button" class="kmnp-lib" data-km="npback" aria-label="Open music library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button></div>'
       +'<div class="kmnp-seek"><input type="range" min="0" max="1000" step="1" value="'+(d?Math.round(c/d*1000):0)+'" aria-label="Seek" data-km="seek"><div class="kmnp-time"><span class="kmnp-c">'+kmFmt(c)+'</span><span class="kmnp-d">'+(d?kmFmt(d):'--:--')+'</span></div></div>'
       +'<div class="kmnp-ctl"><button type="button" class="kmnp-skip" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="kmnp-pn" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="kmnp-play" data-km="toggle" aria-label="'+(on?'Pause':'Play')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnp-pn" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="kmnp-skip" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
+      +'<button type="button" class="kmnp-full" data-km="npback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Go to full music library</button>'
+      +'<p class="kmnp-copy">© '+new Date().getFullYear()+' KDN Creations. All rights reserved.</p>'
       +'</div>';
   }
   function kmNp(){
