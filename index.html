@@ -6560,6 +6560,70 @@ html.dk .kmtx b{color:#E8ECF4}
 #kmlib .kmpls button{flex:0 0 auto;height:36px;padding:0 14px}
 #kmlib .kmlist{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:8px}
 #kmlib .kmrow{flex:0 0 auto;min-height:66px}
+/* Menu pages (Exercise library, Dish guide, My health): premium navy + gold, 3D buttons */
+.mphero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin:4px 0 14px;color:#fff;
+  background:linear-gradient(155deg,#16213B 0%,#0B1220 62%,#1a1408 100%);border:1.5px solid rgba(201,167,98,.55);
+  box-shadow:0 18px 38px rgba(11,18,32,.28),0 4px 0 #070C17,inset 0 1px 0 rgba(255,255,255,.08)}
+.mphero .hx-glow{position:absolute;inset:-40% -20% auto auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(233,207,156,.22),transparent 65%);pointer-events:none}
+.mphero::after{content:"";position:absolute;left:-30%;top:0;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,241,201,.10),transparent);transform:skewX(-18deg);animation:mpSheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes mpSheen{0%,60%{left:-40%}100%{left:130%}}
+.mphero .mpk{position:relative;display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#E9CF9C}
+.mphero h2{position:relative;margin:4px 0 6px;color:#fff;font-size:1.75rem;background:linear-gradient(90deg,#FFF6DC,#E9CF9C 60%,#C9A762);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mphero .lead{position:relative;margin:0;color:#C9D1DF;font-size:.92rem;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.mphero::after{animation:none}}
+
+@media (max-width:640px){
+  /* shared 3D chip buttons */
+  #s-library .cb,#s-foods .cb{border-radius:999px;border:1px solid #E3D3AC;background:linear-gradient(180deg,#FFFFFF,#F6EEDB);color:#1B2742;font-weight:600;
+    box-shadow:0 3px 0 #E1CF9F,0 6px 12px rgba(184,147,74,.14),inset 0 1px 0 #fff;transition:transform .12s,box-shadow .12s}
+  #s-library .cb.on,#s-foods .cb.on{color:#FFF1C9;border-color:#C9A762;background:linear-gradient(160deg,#1B2742,#0B1220);
+    box-shadow:0 3px 0 #05080F,0 8px 16px rgba(11,18,32,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+  #s-library .cb:active,#s-foods .cb:active{transform:translateY(2px);box-shadow:0 1px 0 #E1CF9F,0 3px 6px rgba(184,147,74,.12)}
+  #s-library .cbs,#s-foods .cbs{padding:2px 2px 8px;gap:8px}
+
+  /* Exercise library */
+  #s-library>.hint{margin:0 4px 10px;font-size:.82rem;color:#9A7A36;font-weight:600}
+  #s-library .fcard{border-radius:24px;border:1px solid #E7D7B0;background:linear-gradient(165deg,#FFFDF7,#F7EED9);
+    box-shadow:0 14px 30px rgba(184,147,74,.16),0 3px 0 #E8D8AE,inset 0 1px 0 #fff;padding:16px 14px}
+  #s-library .fl{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:#9A7A36}
+  #s-library .sinp{border-radius:16px;border:1.5px solid #E3D3AC;background:#fff;box-shadow:inset 0 2px 5px rgba(27,39,66,.06);padding:12px 14px}
+  #s-library .sinp:focus{border-color:#C9A762;box-shadow:0 0 0 4px rgba(201,167,98,.18)}
+  #s-library .lgh{margin:18px 4px 8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9A7A36}
+  #s-library .lrow details.ex{border-radius:20px;border:1px solid rgba(201,167,98,.35);background:linear-gradient(165deg,#FFFFFF,#FAF4E6);
+    box-shadow:0 10px 22px rgba(27,39,66,.08),0 3px 0 #EADBB4,inset 0 1px 0 #fff;overflow:hidden;margin-bottom:10px}
+  #s-library .lrow details.ex>summary{padding:12px 14px}
+  #s-library .lrow details.ex[open]{border-color:#C9A762;box-shadow:0 14px 30px rgba(184,147,74,.2),0 3px 0 #D9C38D}
+
+  /* Dish guide */
+  #s-foods #foodtabs{display:flex;gap:6px;padding:5px;border-radius:999px;background:linear-gradient(180deg,#EFE5CC,#F7F0DE);
+    border:1px solid #E3D3AC;box-shadow:inset 0 2px 6px rgba(154,122,54,.18);overflow-x:auto;scrollbar-width:none;margin-bottom:12px}
+  #s-foods #foodtabs::-webkit-scrollbar{display:none}
+  #s-foods #foodtabs .tab{flex:1 0 auto;border:0;border-radius:999px;background:transparent;color:#6B5A33;font-weight:600;padding:9px 14px}
+  #s-foods #foodtabs .tab[aria-selected="true"]{color:#FFF1C9;background:linear-gradient(160deg,#1B2742,#0B1220);
+    box-shadow:0 3px 0 #05080F,0 8px 16px rgba(11,18,32,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+  #s-foods #foodcount{margin:4px 4px 12px;color:#9A7A36;font-weight:600;font-size:.82rem}
+  #s-foods .dcard{border-radius:24px;overflow:hidden;border:1px solid rgba(201,167,98,.4);background:linear-gradient(170deg,#FFFFFF,#FBF6EA);
+    box-shadow:0 16px 32px rgba(27,39,66,.10),0 4px 0 #E6D4A6,inset 0 1px 0 #fff;margin-bottom:16px;transition:transform .15s}
+  #s-foods .dcard>summary:active{transform:scale(.985)}
+  #s-foods .dcard .pic img{transition:transform .4s}
+  #s-foods .dcard[open]{border-color:#C9A762}
+  #s-foods .dcard .body h4{color:#1B2742}
+  #s-foods .dcard .tags span,#s-foods .dcard .tags b{border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+
+  /* My health */
+  #s-health .hh-hero{border:1.5px solid rgba(201,167,98,.55);box-shadow:0 18px 38px rgba(11,18,32,.28),0 4px 0 #070C17,inset 0 1px 0 rgba(255,255,255,.08)}
+  #s-health .hh-seg{padding:5px;border-radius:999px;background:linear-gradient(180deg,#EFE5CC,#F7F0DE);border:1px solid #E3D3AC;box-shadow:inset 0 2px 6px rgba(154,122,54,.18)}
+  #s-health .hh-seg button[aria-selected="true"]{background:linear-gradient(160deg,#1B2742,#0B1220);color:#FFF1C9;box-shadow:0 3px 0 #05080F,0 8px 16px rgba(11,18,32,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+  #s-health .hh-card{border-radius:24px;border:1px solid #E7D7B0;background:linear-gradient(165deg,#FFFDF7,#F7EED9);
+    box-shadow:0 14px 30px rgba(184,147,74,.16),0 3px 0 #E8D8AE,inset 0 1px 0 #fff}
+  #s-health .hh-gold{border:1px solid #C9A762;background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);color:#0B1220;
+    box-shadow:0 4px 0 #9E7E3E,0 10px 20px rgba(184,147,74,.35),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .12s,box-shadow .12s}
+  #s-health .hh-gold:active{transform:translateY(3px);box-shadow:0 1px 0 #9E7E3E,0 4px 10px rgba(184,147,74,.3)}
+}
+/* dark theme */
+html.dk #s-library .fcard,html.dk #s-health .hh-card,html.dk #s-library .lrow details.ex,html.dk #s-foods .dcard{background:linear-gradient(165deg,#1A2440,#121A2C);border-color:rgba(233,207,156,.18);box-shadow:0 12px 26px rgba(0,0,0,.35),0 3px 0 #070C17}
+html.dk #s-library .cb:not(.on),html.dk #s-foods .cb:not(.on){background:linear-gradient(180deg,#1E2A47,#151E33);color:#E8ECF4;border-color:rgba(233,207,156,.2);box-shadow:0 3px 0 #070C17}
+html.dk #s-foods #foodtabs,html.dk #s-health .hh-seg{background:#121A2C;border-color:rgba(233,207,156,.18)}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -7097,16 +7161,18 @@ html.dk .kmtx b{color:#E8ECF4}
 
   <!-- 5. Exercise library -->
   <section class="screen" id="s-library" hidden>
+    <div class="mphero"><div class="hx-glow"></div><small class="mpk">KDN library</small>
     <h2>Exercise library</h2>
-    <p class="lead" id="liblead">Exercises for home, dumbbells and the gym.</p>
+    <p class="lead" id="liblead">Exercises for home, dumbbells and the gym.</p></div>
     <p class="hint" id="libcount"></p>
     <div id="lib" class="screen"></div>
   </section>
 
   <!-- 6. Food guide -->
   <section class="screen" id="s-foods" hidden>
+    <div class="mphero"><div class="hx-glow"></div><small class="mpk">KDN food guide</small>
     <h2>Dish guide</h2>
-    <p class="lead">Every dish in the app, by diet and meal. Open one for nutrition, ingredients and the recipe.</p>
+    <p class="lead">Every dish in the app, by diet and meal. Open one for nutrition, ingredients and the recipe.</p></div>
     <div class="tabs" role="tablist" id="foodtabs">
       <button class="tab" role="tab" data-diet="vegan" aria-selected="false" type="button">Vegan</button>
       <button class="tab" role="tab" data-diet="veg" aria-selected="true" type="button">Vegetarian</button>
