@@ -6536,6 +6536,18 @@ html.dk .kmtx b{color:#E8ECF4}
   #home>.bjhome.top+.hx-sub,#home>.hx-sub.xpro+*,#home>.hx-sub.xpro+.kmcard,#home>.hx-sub+.kmcard{margin-top:0}
   #home .hx-protile{margin:0}
 }
+/* music card: fixed grid layout so the text never shifts or hides under the buttons */
+#home .hx-sub.kmcard{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;transform:none!important;transition:none}
+#home .hx-sub.kmcard:active{transform:none!important}
+.kmcard .kmopen{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;align-items:center;width:100%;min-width:0;overflow:hidden}
+.kmcard .kmart{width:52px;height:52px}
+.kmcard .kmtx{display:block;min-width:0;overflow:hidden}
+.kmcard .kmtx>*{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.25}
+.kmcard .kmtx small{font-size:10px;letter-spacing:.1em;margin-bottom:3px}
+.kmcard .kmtx b{font-size:1.12rem;margin-bottom:2px}
+.kmcard .kmtx .kmmeta{font-size:.8rem}
+.kmcard .kmbtns{position:relative;z-index:1}
+@media (max-width:360px){.kmcard .kmnext{display:none}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -10165,7 +10177,7 @@ html.dk .kmtx b{color:#E8ECF4}
   ].map(function(a){ return {id:a[0], n:a[1], m:a[2], pl:a[3]}; });
   var KMPL = {all:'All music', med:'Meditation', gym:'Gym EDM', cardio:'Cardio', fight:'Martial arts', calm:'Yoga and lo-fi'};
   /* thumbnails: assets/music/thumbs/<id>.webp when made; until then the gold equalizer icon shows */
-  var KMIMG = window.KMIMG || {};
+  var KMIMG = {}; ["beast-mode-130", "cardio-rush-140", "deep-breath", "dojo-drums-100", "fight-night-128", "gym-power-128", "heavy-lift-126", "hiit-blast-145", "iron-will-124", "lofi-cooldown-84", "lofi-stretch-78", "meditation-calm", "pump-up-132", "shadow-fight-118", "sleep-calm", "sprint-150", "sunrise-yoga", "treadmill-run-136", "warrior-drums-110", "yoga-flow"].forEach(function(k){ KMIMG[k] = 1; });
   var KM = {i:0, pl:'all', a:null};
   function kmList(){ return KM.pl==='all' ? KMT : KMT.filter(function(t){ return t.pl===KM.pl; }); }
   function kmAudio(){

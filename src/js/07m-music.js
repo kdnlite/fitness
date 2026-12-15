@@ -18,7 +18,7 @@
   ].map(function(a){ return {id:a[0], n:a[1], m:a[2], pl:a[3]}; });
   var KMPL = {all:'All music', med:'Meditation', gym:'Gym EDM', cardio:'Cardio', fight:'Martial arts', calm:'Yoga and lo-fi'};
   /* thumbnails: assets/music/thumbs/<id>.webp when made; until then the gold equalizer icon shows */
-  var KMIMG = window.KMIMG || {};
+  var KMIMG = {}; ["beast-mode-130", "cardio-rush-140", "deep-breath", "dojo-drums-100", "fight-night-128", "gym-power-128", "heavy-lift-126", "hiit-blast-145", "iron-will-124", "lofi-cooldown-84", "lofi-stretch-78", "meditation-calm", "pump-up-132", "shadow-fight-118", "sleep-calm", "sprint-150", "sunrise-yoga", "treadmill-run-136", "warrior-drums-110", "yoga-flow"].forEach(function(k){ KMIMG[k] = 1; });
   var KM = {i:0, pl:'all', a:null};
   function kmList(){ return KM.pl==='all' ? KMT : KMT.filter(function(t){ return t.pl===KM.pl; }); }
   function kmAudio(){
