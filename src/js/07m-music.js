@@ -25,6 +25,9 @@
   function kmSync(){
     var t = kmCur(), on = kmOn();
     Array.prototype.forEach.call(document.querySelectorAll('.kmname'),function(x){ x.textContent = t.n; });
+    var im = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
+    Array.prototype.forEach.call(document.querySelectorAll('.kmbig-art img'),function(x){ if(x.getAttribute('src')!==im) x.setAttribute('src',im); });
+    Array.prototype.forEach.call(document.querySelectorAll('.kmbig-bg,.kmart.img'),function(x){ x.style.backgroundImage = 'url('+im+')'; });
     Array.prototype.forEach.call(document.querySelectorAll('.kmmeta'),function(x){ x.textContent = (on?'Playing · ':'')+t.m; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-km="toggle"]'),function(x){ x.innerHTML = on ? kmIco('pause') : kmIco('play'); x.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmcard'),function(x){ x.classList.toggle('on',on); });
@@ -36,8 +39,14 @@
     if(k==='next') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
   }
-  function kmHomeCard(pro){
+  function kmHomeCard(pro,big){
     var t = kmCur(), on = kmOn();
+    if(big){ var img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
+      return '<div class="hx-sub kmcard kmbig xpro'+(on?' on':'')+'"><i class="kmbig-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
+        +'<button type="button" class="kmbig-art" data-km="np" aria-label="Open now playing"><img src="'+img+'" alt=""></button>'
+        +'<div class="kmbig-r"><button type="button" class="kmbig-tx" data-km="np"><small>KDN Music library</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></button>'
+        +'<span class="kmbtns"><button type="button" class="kmplay" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnext" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="kmbig-lib" data-km="lib">Library</button></span></div>'
+        +'<i class="kmbar"><em></em></i></div>'; }
     return '<div class="hx-sub kmcard'+(pro?' xpro':'')+(on?' on':'')+'"><button type="button" class="kmopen" data-km="np" aria-label="Open now playing"><span class="kmart'+(KMIMG[t.id]?' img" style="background-image:url(assets/music/thumbs/'+t.id+'.webp?v='+t.v+')':'')+'" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="kmtx"><small>KDN Music library</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></span></button>'
       +'<span class="kmbtns"><button type="button" class="kmplay" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnext" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'
       +'<i class="kmbar"><em></em></i></div>';

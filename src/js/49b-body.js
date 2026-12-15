@@ -240,7 +240,9 @@
       +'<div class="bjhs"><i class="bjspot" aria-hidden="true"></i><i class="bjplat" aria-hidden="true"></i>'+avImgs(d.g,'bjhav',bjBmi(d,kg),d.h)+'</div>'
       +'<div class="bjht"><span class="bjhi">'+bjGreet()+(S&&S.name?', <b>'+esc(S.name)+'</b>':'')+'</span><small>Pro+ · Body journey</small><b>'+bjR1(kg)+'<em> kg</em></b><span class="bjbmi">BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · your body today</span>'
       +(d.wks ? '<span class="bjwk">Week '+wk+' of '+d.wks+'</span><i class="bjmini"><em style="width:'+pct+'%"></em></i><span class="bjgl">Goal <b>'+bjR1(d.tw)+' kg</b> by '+bjWkDate(d,d.wks)+'</span>' : '')
-      +'<button type="button" class="bjopen" data-bjopen>Open ›</button><em class="bjdrag">↔ Drag the body to turn it</em></div></div>';
+      +'<button type="button" class="bjopen" data-bjopen>Open ›</button><em class="bjdrag">↔ Drag the body to turn it</em></div>'
+      +(top && typeof hmSubTxt==='function' ? (function(){ var sb = hmSubTxt(); return sb.on ? '<button type="button" class="bjplan" data-hm="sub"><span class="bjpb"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span><span class="bjpt">'+esc(sb.small.replace(/^Professional plan · /,''))+'</span><span class="bjpgo" aria-hidden="true">›</span><i class="bjpbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i></button>' : ''; })() : '')
+      +'</div>';
   }
   /* Track tab ("Your plan"): the body sits where the profile photo was */
   function bjMiniHtml(){ if(!bjOk()) return ''; var d = bjData(); if(!d) return '';
