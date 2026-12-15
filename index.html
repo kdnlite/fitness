@@ -6835,6 +6835,25 @@ html.dk .kmp-pls button:not(.on){background:linear-gradient(180deg,#1E2A47,#151E
   .glk-camsw.on .glk-camsw-ic svg{stroke:#FF6B6B}
   .glk-camsw.none{opacity:.75}
 }
+/* Gym Manager (phone/tablet): proper music card on the dashboard */
+@media (max-width:1023px){
+  .ghome>.hx-sub.kmcard{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;
+    min-height:92px;height:auto!important;margin:12px 0 14px!important;padding:14px 14px 20px!important;border-radius:22px;overflow:hidden;color:#fff;
+    background:linear-gradient(160deg,#16213B,#0B1220 65%,#1a1408)!important;border:1.5px solid rgba(201,167,98,.55)!important;
+    box-shadow:0 14px 30px rgba(11,18,32,.28),0 4px 0 #05080F,inset 0 1px 0 rgba(255,255,255,.08)!important;transform:none!important}
+  .ghome>.kmcard .kmopen{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:12px;align-items:center;min-width:0}
+  .ghome>.kmcard .kmart{width:62px!important;height:62px!important;border-radius:16px;background-size:cover;background-position:center}
+  .ghome>.kmcard .kmtx{display:block;min-width:0}
+  .ghome>.kmcard .kmtx>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+  .ghome>.kmcard .kmtx small{font-size:10px;letter-spacing:.12em;color:#E9CF9C;margin-bottom:3px}
+  .ghome>.kmcard .kmtx b{font-size:1.1rem;color:#fff}
+  .ghome>.kmcard .kmtx .kmmeta{font-size:.78rem;color:#C9D1DF}
+  .ghome>.kmcard .kmbtns{display:flex;align-items:center;gap:8px}
+  .ghome>.kmcard .kmbtns>button{flex:none}
+  .ghome>.kmcard .kmplay{width:48px;height:48px}
+  .ghome>.kmcard .kmnext{width:38px;height:38px;color:#E9CF9C}
+  .ghome>.kmcard .kmbar{left:16px;right:16px;bottom:9px;background:rgba(233,207,156,.18)}
+}
 /* Menu pages (Exercise library, Dish guide, My health): premium navy + gold, 3D buttons */
 .mphero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin:4px 0 14px;color:#fff;
   background:linear-gradient(155deg,#16213B 0%,#0B1220 62%,#1a1408 100%);border:1.5px solid rgba(201,167,98,.55);
