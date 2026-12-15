@@ -365,6 +365,8 @@
     var h = gCamOn(g) ? '<div class="glogin lock v2 cam"'+gBg(g.bg)+'><div class="glk-photo">'+gCamHtml(g)+'</div><div class="glk glk-side">'
           : g.bg ? '<div class="glogin lock v2"'+gBg(g.bg)+'><div class="glk-photo"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div><div class="glk glk-side">'
                  : '<div class="glogin lock"><div class="gshade lk"></div><div class="glk">';
+    var camN = gCams(g).length, camOn = gCamOn(g);
+    if(g.bg || camN) h += '<button type="button" class="glk-camsw'+(camOn?' on':'')+(camN?'':' none')+'" data-g="camtoggle" role="switch" aria-checked="'+(camOn?'true':'false')+'" aria-label="CCTV on the PIN page"><i class="glk-camsw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></i><span><b>CCTV</b><small>'+(camN ? (camOn?'On · live cameras':'Off · cover photo') : 'Add camera links first')+'</small></span><em class="glk-tg" aria-hidden="true"><i></i></em></button>';
     h += '<div class="glk-clock"><b id="glk-time">'+gClockTxt(d)+'</b><span id="glk-date">'+d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+'</span></div>';
     h += '<div class="glk-brand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo xl" src="'+g.logo+'" alt="">':'<span class="gl-logo xl ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<h1>'+esc(g.name)+'</h1>';
     if(g.phone) h += '<p class="glk-ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'+esc(g.phone)+'</p>';
@@ -702,6 +704,7 @@
     if(a==='ginfo-x'){ gInfoPop(false); return; }
     if(a==='pin-eye'){ var pi = $('gl-pin'); if(pi){ var shw = pi.type==='password'; pi.type = shw ? 'text' : 'password'; b.setAttribute('aria-pressed',shw); b.setAttribute('aria-label',shw?'Hide PIN':'Show PIN'); b.classList.toggle('on',shw); } return; }
     if(a==='cctv'){ gCamPop(true); return; }
+    if(a==='camtoggle'){ if(!gCams(G.gym).length){ if(typeof toast==='function') toast('Add your CCTV camera links in Gym profile first.'); return; } gCamSwitch(!gCamOn(G.gym)); return; }
     if(a==='cctv-x'){ gCamPop(false); return; }
     if(a.indexOf('cam-')===0 && gCamClick(a,b)) return;
     if(a==='cov'){ var cv = b.getAttribute('data-v'); gS.tmp.cover = cv; Array.prototype.forEach.call(b.parentNode.children,function(x){ var on = x===b; x.classList.toggle('on',on); x.setAttribute('aria-checked',on); }); var cf = document.querySelector('.gcamf'); if(cf){ cf.hidden = cv!=='cam'; if(cv==='cam'){ var ci = $('gs-cam0'); if(ci) ci.focus(); } } return; }

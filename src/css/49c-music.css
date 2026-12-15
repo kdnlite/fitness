@@ -306,7 +306,7 @@ html.dk .kmp-pls button:not(.on){background:linear-gradient(180deg,#1E2A47,#151E
   .gside:hover{transform:translateY(-2px)}
   .gside:active{transform:translateY(3px);box-shadow:0 1px 0 #05080F,0 6px 14px rgba(11,18,32,.3)}
   .gside-l{left:16px;top:18px;height:150px}
-  .gside-r{right:16px;top:120px;height:150px}
+  .gside-r{right:16px;top:18px;height:150px}
   /* profile panel */
   .gtop.hasbg.v2 .gtin{display:flex!important;flex-direction:column;justify-content:center;padding:28px 30px!important}
   .gtop.hasbg.v2 .gtin::after{right:-70px;bottom:-70px}
@@ -341,3 +341,22 @@ html.dk .kmp-pls button:not(.on){background:linear-gradient(180deg,#1E2A47,#151E
   .gside-r{right:-70px}
 }
 @media (min-width:1200px){ .gside-l{left:-38px} .gside-r{right:-38px} }
+/* PIN page (tablet / desktop): CCTV on/off switch */
+.glk-camsw{display:none}
+@media (min-width:700px){
+  .glogin.lock .glk-camsw{display:flex;align-items:center;gap:12px;width:100%;max-width:320px;margin:0 auto 18px;padding:10px 12px;border-radius:18px;cursor:pointer;font:inherit;text-align:left;color:#fff;
+    background:linear-gradient(165deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(233,207,156,.35);box-shadow:0 4px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+  .glk-camsw:active{transform:translateY(2px)}
+  .glk-camsw-ic{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(233,207,156,.12);border:1px solid rgba(233,207,156,.35)}
+  .glk-camsw-ic svg{width:20px;height:20px;fill:none;stroke:#E9CF9C;stroke-width:2.2;stroke-linejoin:round}
+  .glk-camsw span{flex:1;min-width:0}
+  .glk-camsw b{display:block;font-size:.95rem;letter-spacing:.06em}
+  .glk-camsw small{display:block;font-size:.76rem;color:#A9B3C7}
+  .glk-tg{flex:none;position:relative;width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(233,207,156,.3);transition:background .2s}
+  .glk-tg i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#C9D1DF;box-shadow:0 2px 6px rgba(0,0,0,.4);transition:transform .2s,background .2s}
+  .glk-camsw.on .glk-tg{background:linear-gradient(150deg,#E9CF9C,#C9A762)}
+  .glk-camsw.on .glk-tg i{transform:translateX(20px);background:#0B1220}
+  .glk-camsw.on .glk-camsw-ic{background:rgba(229,57,53,.18);border-color:rgba(229,57,53,.5)}
+  .glk-camsw.on .glk-camsw-ic svg{stroke:#FF6B6B}
+  .glk-camsw.none{opacity:.75}
+}
