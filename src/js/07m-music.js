@@ -96,16 +96,18 @@
   function kmPageSync(){ var s = document.getElementById('s-music'); if(s && !s.hidden) kmPage(); kmPanelSync(); }
 
   /* Gym Manager on desktop: detailed player in the dashboard header */
+  var KMWAVE = (function(){ var h = ''; for(var i=0;i<48;i++){ var v = 25+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))); h += '<i style="--h:'+v+'%;--d:'+(-(i%9)*0.13).toFixed(2)+'s"></i>'; } return h; })();
   function kmPanelInner(){
     var t = kmCur(), on = kmOn(), a = KM.a, d = a && a.duration ? a.duration : 0, c = a ? a.currentTime : 0, img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v, L = kmList();
     var nx = []; for(var i=1;i<=3 && i<L.length;i++) nx.push(L[(KM.i+i)%L.length]);
     return '<i class="kmpn-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
       +'<button type="button" class="kmpn-art'+(on?' on':'')+'" data-km="np" aria-label="Open player"><img src="'+img+'" alt=""></button>'
-      +'<div class="kmpn-mid"><small class="kmpn-k">KDN Music · '+esc(KMPL[KM.pl]||'All music')+'</small><h3>'+esc(t.n)+'</h3><p>'+esc(t.m)+' · '+esc(KMPL[t.pl]||'')+'</p>'
+      +'<div class="kmpn-mid"><h3>'+esc(t.n)+'</h3><p>'+esc(t.m)+' · '+esc(KMPL[t.pl]||'')+'</p>'
+      +'<div class="kmpn-wave'+(on?' on':'')+'" aria-hidden="true">'+KMWAVE+'</div>'
       +'<div class="kmnp-seek kmpn-seek"><input type="range" min="0" max="1000" value="'+(d?Math.round(c/d*1000):0)+'" aria-label="Seek" data-km="seek"><div class="kmnp-time"><span class="kmnp-c">'+kmFmt(c)+'</span><span class="kmnp-d">'+(d?kmFmt(d):'--:--')+'</span></div></div>'
       +'<div class="kmpn-ctl"><button type="button" class="kmnp-skip" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="kmnp-pn" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="kmnp-play" data-km="toggle" aria-label="'+(on?'Pause':'Play')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnp-pn" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="kmnp-skip" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
       +'<div class="kmpn-pls">'+Object.keys(KMPL).filter(function(k){ return k==='all' || KMT.some(function(x){ return x.pl===k; }); }).map(function(k){ return '<button type="button" class="'+(KM.pl===k?'on':'')+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div></div>'
-      +'<div class="kmpn-next"><small>Up next</small>'+nx.map(function(x){ var i = L.indexOf(x); return '<button type="button" class="kmpn-row" data-km="pick" data-i="'+i+'"><img src="assets/music/thumbs/'+x.id+'.webp?v='+x.v+'" alt="" loading="lazy"><span><b>'+esc(x.n)+'</b><em>'+esc(x.m)+'</em></span></button>'; }).join('')
+      +'<div class="kmpn-next"><small>Up next · '+esc(KMPL[KM.pl]||'All music')+'</small>'+nx.map(function(x){ var i = L.indexOf(x); return '<button type="button" class="kmpn-row" data-km="pick" data-i="'+i+'"><img src="assets/music/thumbs/'+x.id+'.webp?v='+x.v+'" alt="" loading="lazy"><span><b>'+esc(x.n)+'</b><em>'+esc(x.m)+'</em></span></button>'; }).join('')
       +'<button type="button" class="kmpn-lib" data-km="lib">Open full music library ›</button><p class="kmpn-copy">© '+new Date().getFullYear()+' KDN Creations</p></div>';
   }
   function kmPanelHtml(){ return '<div class="kmpanel" id="kmpanel">'+kmPanelInner()+'</div>'; }

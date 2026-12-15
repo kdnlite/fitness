@@ -258,3 +258,39 @@ html.dk .kmp-pls button:not(.on){background:linear-gradient(180deg,#1E2A47,#151E
   .ghome>.kmcard{display:none}
 }
 @media (min-width:1024px) and (max-width:1279px){ .gtop.hasbg.v2 .kmpanel{grid-template-columns:auto minmax(0,1fr)} .kmpn-next{display:none} .kmpn-art{width:170px;height:170px} }
+/* v2: brighter player, waveform, playlist grid, nicer gym profile side */
+.gkick{display:none}
+@media (min-width:1024px){
+  .gtop.hasbg.v2 .kmpanel{z-index:2;grid-template-columns:auto minmax(0,1fr) minmax(230px,.8fr)}
+  .kmpn-bg{filter:blur(34px) saturate(1.35) brightness(.7)}
+  .kmpanel::after{background:linear-gradient(100deg,rgba(7,12,23,.15),rgba(7,12,23,.55))}
+  .kmpn-mid h3{margin-top:0}
+  .kmpn-wave{display:flex;align-items:center;gap:3px;height:38px;margin-top:12px}
+  .kmpn-wave i{flex:1;height:18%;border-radius:2px;background:linear-gradient(180deg,#FFF1C9,#C9A762);opacity:.55;transition:height .3s}
+  .kmpn-wave.on i{height:var(--h);opacity:.95;animation:kmWave 1s ease-in-out infinite alternate;animation-delay:var(--d)}
+  @keyframes kmWave{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+  .kmpn-seek{margin-top:8px}
+  .kmpn-pls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex-wrap:wrap;overflow:visible;margin-top:14px}
+  .kmpn-pls button{flex:none;padding:8px 6px;border-radius:12px;font-size:.76rem;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#FFF1C9;
+    background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(233,207,156,.35);box-shadow:0 3px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+  .kmpn-pls button:hover{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06))}
+  .kmpn-pls button.on{color:#0B1220;background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);border-color:#C9A762;box-shadow:0 3px 0 #8E6F33,0 6px 14px rgba(184,147,74,.35)}
+  .kmpn-pls button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+  /* gym profile side */
+  .gtop.hasbg.v2 .gtin{position:relative;z-index:2;overflow:hidden;border-right:1px solid rgba(233,207,156,.25);
+    background:radial-gradient(120% 90% at 0% 0%,rgba(233,207,156,.28),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(201,167,98,.16),transparent 60%),
+      repeating-linear-gradient(135deg,rgba(233,207,156,.035) 0 2px,transparent 2px 14px),linear-gradient(165deg,#1A1408,#0B0B0D 60%,#070709)!important}
+  .gtop.hasbg.v2 .gtin::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(233,207,156,.18);box-shadow:0 0 0 22px rgba(233,207,156,.04),0 0 0 44px rgba(233,207,156,.025);pointer-events:none}
+  .gtop.hasbg.v2 .gbrand{position:relative;z-index:1}
+  .gtop.v2 .gl-logo.sm{width:104px;height:104px;border:3px solid transparent;background:linear-gradient(#0B0B0D,#0B0B0D) padding-box,linear-gradient(150deg,#FFF1C9,#C9A762 50%,#6E5320) border-box;box-shadow:0 0 0 6px rgba(201,167,98,.12),0 18px 36px rgba(0,0,0,.6),0 0 40px rgba(233,207,156,.25)}
+  .gtop.v2 .gl-logo.sm.ph{display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;color:#E9CF9C}
+  .gtop.hasbg.v2 .gkick{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#C9A762;margin-bottom:6px}
+  .gtop.hasbg.v2 .gbrand h1{background:linear-gradient(90deg,#FFF6DC,#E9CF9C 55%,#C9A762);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;letter-spacing:-.01em}
+  .gtop.hasbg.v2 .gbrand p{display:inline-flex!important;align-items:center;margin:10px 8px 0 0!important;padding:6px 14px;border-radius:999px;font-size:.86rem!important;color:#F3E6C3;background:rgba(255,255,255,.06);border:1px solid rgba(233,207,156,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .gtop.hasbg.v2 .gbrand p.gph{color:#0B0B0D!important;background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);border-color:transparent;box-shadow:0 3px 0 #8E6F33}
+  .gtop.hasbg.v2 .gtin .giconb{background:rgba(255,255,255,.06);border:1px solid rgba(233,207,156,.35)}
+}
+@media (prefers-reduced-motion:reduce){.kmpn-wave.on i{animation:none}}
+@media (min-width:1024px){
+  .kmpn-pls button{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15;min-height:40px;padding:6px 4px!important;font-size:.74rem!important;display:flex;align-items:center;justify-content:center}
+}

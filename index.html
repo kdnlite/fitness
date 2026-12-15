@@ -6733,6 +6733,42 @@ html.dk .kmp-pls button:not(.on){background:linear-gradient(180deg,#1E2A47,#151E
   .ghome>.kmcard{display:none}
 }
 @media (min-width:1024px) and (max-width:1279px){ .gtop.hasbg.v2 .kmpanel{grid-template-columns:auto minmax(0,1fr)} .kmpn-next{display:none} .kmpn-art{width:170px;height:170px} }
+/* v2: brighter player, waveform, playlist grid, nicer gym profile side */
+.gkick{display:none}
+@media (min-width:1024px){
+  .gtop.hasbg.v2 .kmpanel{z-index:2;grid-template-columns:auto minmax(0,1fr) minmax(230px,.8fr)}
+  .kmpn-bg{filter:blur(34px) saturate(1.35) brightness(.7)}
+  .kmpanel::after{background:linear-gradient(100deg,rgba(7,12,23,.15),rgba(7,12,23,.55))}
+  .kmpn-mid h3{margin-top:0}
+  .kmpn-wave{display:flex;align-items:center;gap:3px;height:38px;margin-top:12px}
+  .kmpn-wave i{flex:1;height:18%;border-radius:2px;background:linear-gradient(180deg,#FFF1C9,#C9A762);opacity:.55;transition:height .3s}
+  .kmpn-wave.on i{height:var(--h);opacity:.95;animation:kmWave 1s ease-in-out infinite alternate;animation-delay:var(--d)}
+  @keyframes kmWave{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+  .kmpn-seek{margin-top:8px}
+  .kmpn-pls{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;flex-wrap:wrap;overflow:visible;margin-top:14px}
+  .kmpn-pls button{flex:none;padding:8px 6px;border-radius:12px;font-size:.76rem;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#FFF1C9;
+    background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(233,207,156,.35);box-shadow:0 3px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+  .kmpn-pls button:hover{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.06))}
+  .kmpn-pls button.on{color:#0B1220;background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);border-color:#C9A762;box-shadow:0 3px 0 #8E6F33,0 6px 14px rgba(184,147,74,.35)}
+  .kmpn-pls button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+  /* gym profile side */
+  .gtop.hasbg.v2 .gtin{position:relative;z-index:2;overflow:hidden;border-right:1px solid rgba(233,207,156,.25);
+    background:radial-gradient(120% 90% at 0% 0%,rgba(233,207,156,.28),transparent 55%),radial-gradient(90% 70% at 100% 100%,rgba(201,167,98,.16),transparent 60%),
+      repeating-linear-gradient(135deg,rgba(233,207,156,.035) 0 2px,transparent 2px 14px),linear-gradient(165deg,#1A1408,#0B0B0D 60%,#070709)!important}
+  .gtop.hasbg.v2 .gtin::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(233,207,156,.18);box-shadow:0 0 0 22px rgba(233,207,156,.04),0 0 0 44px rgba(233,207,156,.025);pointer-events:none}
+  .gtop.hasbg.v2 .gbrand{position:relative;z-index:1}
+  .gtop.v2 .gl-logo.sm{width:104px;height:104px;border:3px solid transparent;background:linear-gradient(#0B0B0D,#0B0B0D) padding-box,linear-gradient(150deg,#FFF1C9,#C9A762 50%,#6E5320) border-box;box-shadow:0 0 0 6px rgba(201,167,98,.12),0 18px 36px rgba(0,0,0,.6),0 0 40px rgba(233,207,156,.25)}
+  .gtop.v2 .gl-logo.sm.ph{display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;color:#E9CF9C}
+  .gtop.hasbg.v2 .gkick{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#C9A762;margin-bottom:6px}
+  .gtop.hasbg.v2 .gbrand h1{background:linear-gradient(90deg,#FFF6DC,#E9CF9C 55%,#C9A762);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;letter-spacing:-.01em}
+  .gtop.hasbg.v2 .gbrand p{display:inline-flex!important;align-items:center;margin:10px 8px 0 0!important;padding:6px 14px;border-radius:999px;font-size:.86rem!important;color:#F3E6C3;background:rgba(255,255,255,.06);border:1px solid rgba(233,207,156,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .gtop.hasbg.v2 .gbrand p.gph{color:#0B0B0D!important;background:linear-gradient(150deg,#FFF1C9,#E9CF9C 45%,#C9A762);border-color:transparent;box-shadow:0 3px 0 #8E6F33}
+  .gtop.hasbg.v2 .gtin .giconb{background:rgba(255,255,255,.06);border:1px solid rgba(233,207,156,.35)}
+}
+@media (prefers-reduced-motion:reduce){.kmpn-wave.on i{animation:none}}
+@media (min-width:1024px){
+  .kmpn-pls button{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15;min-height:40px;padding:6px 4px!important;font-size:.74rem!important;display:flex;align-items:center;justify-content:center}
+}
 /* Menu pages (Exercise library, Dish guide, My health): premium navy + gold, 3D buttons */
 .mphero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin:4px 0 14px;color:#fff;
   background:linear-gradient(155deg,#16213B 0%,#0B1220 62%,#1a1408 100%);border:1.5px solid rgba(201,167,98,.55);
@@ -10550,16 +10586,18 @@ html.dk .tfy small{color:#E9CF9C!important}
   function kmPageSync(){ var s = document.getElementById('s-music'); if(s && !s.hidden) kmPage(); kmPanelSync(); }
 
   /* Gym Manager on desktop: detailed player in the dashboard header */
+  var KMWAVE = (function(){ var h = ''; for(var i=0;i<48;i++){ var v = 25+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))); h += '<i style="--h:'+v+'%;--d:'+(-(i%9)*0.13).toFixed(2)+'s"></i>'; } return h; })();
   function kmPanelInner(){
     var t = kmCur(), on = kmOn(), a = KM.a, d = a && a.duration ? a.duration : 0, c = a ? a.currentTime : 0, img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v, L = kmList();
     var nx = []; for(var i=1;i<=3 && i<L.length;i++) nx.push(L[(KM.i+i)%L.length]);
     return '<i class="kmpn-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
       +'<button type="button" class="kmpn-art'+(on?' on':'')+'" data-km="np" aria-label="Open player"><img src="'+img+'" alt=""></button>'
-      +'<div class="kmpn-mid"><small class="kmpn-k">KDN Music · '+esc(KMPL[KM.pl]||'All music')+'</small><h3>'+esc(t.n)+'</h3><p>'+esc(t.m)+' · '+esc(KMPL[t.pl]||'')+'</p>'
+      +'<div class="kmpn-mid"><h3>'+esc(t.n)+'</h3><p>'+esc(t.m)+' · '+esc(KMPL[t.pl]||'')+'</p>'
+      +'<div class="kmpn-wave'+(on?' on':'')+'" aria-hidden="true">'+KMWAVE+'</div>'
       +'<div class="kmnp-seek kmpn-seek"><input type="range" min="0" max="1000" value="'+(d?Math.round(c/d*1000):0)+'" aria-label="Seek" data-km="seek"><div class="kmnp-time"><span class="kmnp-c">'+kmFmt(c)+'</span><span class="kmnp-d">'+(d?kmFmt(d):'--:--')+'</span></div></div>'
       +'<div class="kmpn-ctl"><button type="button" class="kmnp-skip" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="kmnp-pn" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="kmnp-play" data-km="toggle" aria-label="'+(on?'Pause':'Play')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnp-pn" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="kmnp-skip" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
       +'<div class="kmpn-pls">'+Object.keys(KMPL).filter(function(k){ return k==='all' || KMT.some(function(x){ return x.pl===k; }); }).map(function(k){ return '<button type="button" class="'+(KM.pl===k?'on':'')+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div></div>'
-      +'<div class="kmpn-next"><small>Up next</small>'+nx.map(function(x){ var i = L.indexOf(x); return '<button type="button" class="kmpn-row" data-km="pick" data-i="'+i+'"><img src="assets/music/thumbs/'+x.id+'.webp?v='+x.v+'" alt="" loading="lazy"><span><b>'+esc(x.n)+'</b><em>'+esc(x.m)+'</em></span></button>'; }).join('')
+      +'<div class="kmpn-next"><small>Up next · '+esc(KMPL[KM.pl]||'All music')+'</small>'+nx.map(function(x){ var i = L.indexOf(x); return '<button type="button" class="kmpn-row" data-km="pick" data-i="'+i+'"><img src="assets/music/thumbs/'+x.id+'.webp?v='+x.v+'" alt="" loading="lazy"><span><b>'+esc(x.n)+'</b><em>'+esc(x.m)+'</em></span></button>'; }).join('')
       +'<button type="button" class="kmpn-lib" data-km="lib">Open full music library ›</button><p class="kmpn-copy">© '+new Date().getFullYear()+' KDN Creations</p></div>';
   }
   function kmPanelHtml(){ return '<div class="kmpanel" id="kmpanel">'+kmPanelInner()+'</div>'; }
@@ -13102,7 +13140,7 @@ html.dk .tfy small{color:#E9CF9C!important}
   function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='profile') return k==='profile'; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
-    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>'+(typeof kmPanelHtml==='function'?kmPanelHtml():''):'<div class="gshade"></div>')+'<div class="ghfx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b class="sw"></b><span class="dust"></span><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em></div><div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div>'+gHdInfo(g)+'<div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
+    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>'+(typeof kmPanelHtml==='function'?kmPanelHtml():''):'<div class="gshade"></div>')+'<div class="ghfx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b class="sw"></b><span class="dust"></span><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em></div><div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><small class="gkick">KDN Gym Manager</small><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div>'+gHdInfo(g)+'<div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
     h += '<nav class="gnav" aria-label="Gym sections"><i class="gnav-ind" aria-hidden="true"></i>'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
