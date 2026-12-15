@@ -11,7 +11,7 @@ os.makedirs('assets/music/thumbs', exist_ok=True)
 out = []
 for tid, title, meta, pl, f in L:
     mp4 = os.path.join(src, f); mp3 = f'assets/music/{tid}.mp3'; th = f'assets/music/thumbs/{tid}.webp'
-    if os.path.exists(mp4):
+    if os.path.exists(mp4) and not (os.path.exists(mp3) and os.path.exists(th) and os.path.getmtime(mp3) >= os.path.getmtime(mp4)):
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',mp4,'-vn','-codec:a','libmp3lame','-b:a','112k',mp3],check=True)
         subprocess.run(['ffmpeg','-y','-loglevel','error','-ss','1','-i',mp4,'-frames:v','1','-vf','crop=min(iw\\,ih):min(iw\\,ih),scale=360:360','-quality','82',th],check=True)
     if os.path.exists(mp3) and os.path.exists(th):
