@@ -79,7 +79,6 @@
     else if(k==='close'){ var ov = document.getElementById('kmlib'); if(ov) ov.remove(); }
     else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; kmLib(); }
     else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(i===KM.i && kmOn()) KM.a.pause(); else { KM.i = i; kmPlay(); } }
-    if(document.getElementById('kmlib') && k!=='close') document.getElementById('kmlib').innerHTML = kmLibHtml();
     kmSync(); return true;
   }
   document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && e.target.closest('.kmcard')) kmClick(e); });
