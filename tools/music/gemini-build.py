@@ -10,6 +10,9 @@ for tid, title, meta, pl, f in L:
     if os.path.exists(mp4):
         subprocess.run(['ffmpeg','-y','-loglevel','error','-i',mp4,'-vn','-codec:a','libmp3lame','-b:a','128k',mp3],check=True)
         subprocess.run(['ffmpeg','-y','-loglevel','error','-ss','1','-i',mp4,'-frames:v','1','-vf','crop=min(iw\\,ih):min(iw\\,ih),scale=360:360','-quality','82',th],check=True)
-    if os.path.exists(mp3) and os.path.exists(th): out.append([tid, title, meta, pl])
+    if os.path.exists(mp3) and os.path.exists(th):
+        import hashlib
+        v = hashlib.md5(open(mp3,'rb').read()+open(th,'rb').read()).hexdigest()[:8]
+        out.append([tid, title, meta, pl, v])
 open('src/js/07l-music-data.js','w').write('  /* Music library: tracks made with Google Gemini (names and cover art from Gemini). Built by tools/music/gemini-build.py */\n  var KMG = '+json.dumps(out, ensure_ascii=False)+';\n')
 print(len(out), 'tracks')
