@@ -3,7 +3,7 @@
 
 export const SLUG = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/;
 // Paths the main site uses, plus words that would confuse people. A slug may not end in "admin".
-export const RESERVED = new Set(('index gym gyms join calculators calculator contact refer refund terms privacy delete-account blog assets app apps desktop admin api db ' +
+export const RESERVED = new Set(('index get gym gyms join calculators calculator contact refer refund terms privacy delete-account blog assets app apps desktop admin api db ' +
   'functions src tools gymsite sitemap robots sw kdn-live email-worker www kdn kdnfitness fitness login logout signup register about help support pricing ' +
   'plans plan home shop store pay payment checkout account accounts settings dashboard static cdn mail email blog-post news offers offer careers jobs ' +
   'download downloads android ios play appstore legal policy policies cookie cookies test demo').split(' '));

@@ -11,6 +11,9 @@
     var o = gpGet() || {}, code = MG.code || o.code || '', f = MG.found;
     var h = '<div class="mg-hero"><span class="mg-k">KDN · My gym</span><h2>Join your gym</h2><p>Enter the code your gym gave you, or scan the QR at the front desk. Your gym approves you, then your trainer, batch, workout and diet show up here.</p></div>';
     if(note) h += '<div class="mg-note">'+note+'</div>';
+    h += '<div class="mg-card mg-lc"><h3>I have a code from my gym</h3><p class="mg-fine" style="margin-top:0">Your gym sends it on WhatsApp, like CURL205-K3M9X2P7QA.</p><label class="mg-l" for="mg-lc">Your login code</label><div class="mg-row"><input class="mg-in mg-code" id="mg-lc" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GYMCODE-XXXXXXXXXX" value="'+esc(MG.lc||'')+'"><button type="button" class="mg-btn ghost" data-mg="paste">Paste</button></div>'
+      +'<button type="button" class="mg-btn gold wide" data-mg="login"'+(MG.lbusy?' disabled':'')+'>'+(MG.lbusy?'Checking…':'Log in to my gym')+'</button>'+(MG.lmsg?'<div class="mg-err" role="alert">'+esc(MG.lmsg)+'</div>':'')+'</div>'
+      +'<p class="mg-or"><span>No code yet? Send a join request</span></p>';
     h += '<div class="mg-card"><label class="mg-l" for="mg-code">Gym code</label><div class="mg-row"><input class="mg-in mg-code" id="mg-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. CURL205" value="'+esc(code)+'"><button type="button" class="mg-btn ghost" data-mg="find">Find</button></div>';
     if(f) h += '<div class="mg-found">'+mgIc('M5 12l5 5 9-10')+'<span><b>'+esc(f.name)+'</b>'+(f.city?'<small>'+esc(f.city)+'</small>':'')+'</span></div>'
       +'<label class="mg-l" for="mg-name">Your name</label><input class="mg-in" id="mg-name" maxlength="60" autocomplete="name" value="'+esc(MG.name||'')+'">'
@@ -64,6 +67,19 @@
     if(typeof curScreen!=='undefined' && curScreen==='s-mygym') mgPaint();
     var mb = document.querySelector('#m-mygym b'); if(mb) mb.textContent = c && c.data ? (c.gym||'My gym') : 'My gym';
   }
+  /* login code = GYMCODE-KEY (the key is the member's private token the gym made when it sent the invite) */
+  function mgLogin(v){
+    var inp = $('mg-lc'), raw = String(v || (inp ? inp.value : '') || '').trim(), m = raw.match(/([A-Za-z0-9]{4,14})\s*[-.]\s*([A-Za-z0-9]{10,24})/);
+    MG.lc = raw.toUpperCase(); MG.lmsg = '';
+    if(!m){ MG.lmsg = 'Check the code. It looks like CURL205-K3M9X2P7QA.'; mgPaint(); return; }
+    var code = m[1].toUpperCase(), tok = m[2].toLowerCase(); MG.lbusy = true; mgPaint();
+    fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'plan-get',code:code,tok:tok})}).then(function(r){ return r.json(); }).then(function(r){
+      MG.lbusy = false;
+      if(r.ok){ gpSet({code:code, tok:tok, gym:r.gym, name:r.name, data:r.data, at:r.at, fetched:Date.now(), err:''}); MG.lc = ''; gpPaint(); mgAfterLoad(gpGet()); mgPaint(); if(typeof toast==='function') toast('Welcome to '+(r.gym||'your gym')+'!'); }
+      else if(r.pending){ gpSet({code:code, tok:tok, req:Date.now(), pending:true}); mgPaint(); }
+      else { MG.lmsg = 'This code is not active yet. Ask your gym to send the app invite again.'; mgPaint(); }
+    }).catch(function(){ MG.lbusy = false; MG.lmsg = 'Could not check. Please check your internet.'; mgPaint(); });
+  }
   function mgFind(){
     var inp = $('mg-code'), code = String(inp ? inp.value : '').toUpperCase().replace(/[^A-Z0-9]/g,'');
     MG.code = code; MG.msg = '';
@@ -93,13 +109,16 @@
     else if(a==='check'){ e.preventDefault(); gpLoad(true); if(typeof toast==='function') toast('Checking with your gym…'); }
     else if(a==='reset'){ e.preventDefault(); if(confirm('Cancel this request and use a different gym code?')){ gpSet(null); MG.found = null; mgPaint(); } }
     else if(a==='leave'){ e.preventDefault(); if(confirm('Leave this gym on this phone? Your plans from the gym will be removed from this app.')){ gpSet(null); MG.found = null; mgPaint(); gpPaint(); } }
+    else if(a==='paste'){ e.preventDefault(); try{ navigator.clipboard.readText().then(function(t){ var m = String(t||'').match(/[A-Za-z0-9]{4,14}-[A-Za-z0-9]{10,24}/); MG.lc = m ? m[0].toUpperCase() : String(t||'').trim().slice(0,40); mgPaint(); }).catch(function(){ toast('Long-press the box and tap Paste.'); }); }catch(x){ toast('Long-press the box and tap Paste.'); } }
+    else if(a==='login'){ e.preventDefault(); mgLogin(); }
     else if(a==='about'){ e.preventDefault(); MG.info = !MG.info; mgPaint(); }
     else if(a==='tab'){ e.preventDefault(); MG.tab = b.getAttribute('data-v')==='di' ? 'di' : 'ex'; mgPaint(); }
   });
-  document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target && e.target.id==='mg-code'){ e.preventDefault(); mgFind(); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter' && e.target && e.target.id==='mg-code'){ e.preventDefault(); mgFind(); } if(e.key==='Enter' && e.target && e.target.id==='mg-lc'){ e.preventDefault(); mgLogin(); } });
   /* links: kdnfitness.com/?jg=CODE (from the gym QR or WhatsApp) opens Join with the code filled in; ?mygym=1 opens My gym */
   (function(){
-    var q = new URLSearchParams(location.search), jg = q.get('jg'), my = q.get('mygym');
+    var q = new URLSearchParams(location.search), jg = q.get('jg'), my = q.get('mygym'), lc = q.get('lc');
+    if(lc){ MG.lc = String(lc).toUpperCase().slice(0,40); my = '1'; setTimeout(function(){ mgLogin(MG.lc); },1500); }
     if(jg){ MG.code = String(jg).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,14); }
     if(jg || my){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} setTimeout(function(){ mgOpen(); if(jg && mgState()==='join') mgFind(); },1200); }
     setTimeout(function(){ var o = gpGet(); if(o && o.tok && !o.data) gpLoad(true); mgAfterLoad(gpGet()); },2500);

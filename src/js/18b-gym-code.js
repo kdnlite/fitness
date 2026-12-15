@@ -65,6 +65,7 @@
   }
   function jAct(a,b,id){
     if(a.indexOf('x-j')!==0) return false;
+    if(a==='x-jinv'){ var im = gFind('members',id); if(im) jInvite(im); return true; }
     if(a==='x-jsave'){
       var inp = $('j-code'), code = String(inp ? inp.value : '').toUpperCase().replace(/[^A-Z0-9]/g,'');
       if(code.length<4 || code.length>14){ toast('Use 4 to 14 letters or numbers.'); return true; }
@@ -87,7 +88,7 @@
       var k = r.kind==='trainer' ? 'trainers' : 'members';
       if(k==='members' && G.members.length>=gMax()){ gLimitHit(); return true; }
       if(k!=='members' || !r.tok) done();
-      gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,''), ptok:(k==='members' && r.tok) ? r.tok : '', rid:(k==='members' && r.tok) ? r.id : 0}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
+      gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,''), ptok:(k==='members' && r.tok) ? r.tok : '', rid:(k==='members' && r.tok) ? r.id : 0, wa:((r.note||'').match(/WhatsApp: \+?(?:91)?(\d{10})/)||[0,''])[1], addr:((r.note||'').match(/Address: ([^·]+)/)||[0,''])[1].trim()}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
       var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0;
       return true;
     }
@@ -102,4 +103,22 @@
         if(rid){ JST.items = (JST.items||[]).filter(function(x){ return String(x.id)!==String(rid); }); G.joinN = JST.items.length; gSave(); jPost({a:'done',code:G.gym.code,key:jKey(),ids:[rid]}).catch(function(){}); } }
       else toast(r.error==='not owner' ? 'This gym code is not linked to this device. Save your gym code again.' : (r.error||'Could not link the member’s app.'));
     }).catch(function(){ toast('No internet. The member’s app will link when you save them again online.'); });
+  }
+
+  /* App invite on WhatsApp: greeting + app link + the member's own login code (gym code + private key).
+     The member installs the KDN Fitness app, taps "Join my gym with a code", types the code and is in. */
+  function jLoginCode(m){
+    if(!m.ptok){ var a = new Uint8Array(10); crypto.getRandomValues(a); m.ptok = Array.prototype.map.call(a,function(x){ return 'abcdefghijkmnpqrstuvwxyz23456789'.charAt(x%32); }).join(''); gSave(); }
+    return (G.gym.code+'-'+m.ptok).toUpperCase();
+  }
+  function jInvite(m){
+    if(!G.gym.code){ toast('First make your gym code in Gym code and join requests.'); return; }
+    var lc = jLoginCode(m), link = 'https://kdnfitness.com/get?c='+encodeURIComponent(lc), num = String(m.wa||m.mobile||'').replace(/\D/g,'');
+    var msg = 'Hello '+String(m.name||'').split(' ')[0]+', welcome to '+G.gym.name+'!\n\n1. Install the KDN Fitness app: '+link+'\n2. Open it, tap "Join my gym with a code" and enter your code: '+lc+'\n\nYour trainer, batch, workout and diet plan from '+G.gym.name+' will be waiting there.';
+    if(num.length===10) num = '91'+num;
+    window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+    jPost({a:'plan-set',code:G.gym.code,key:jKey(),tok:m.ptok,name:m.name,data:tlData(m)}).then(function(r){
+      if(r.ok){ m.linked = m.linked || Date.now(); m.invited = Date.now(); gSave(); gKeep(gRender); }
+      else toast(r.error==='not owner' ? 'This gym code is not linked to this device. Save your gym code again.' : (r.error||'Could not set up the app login.'));
+    }).catch(function(){ toast('No internet. The code works once you are online and send the invite again.'); });
   }
