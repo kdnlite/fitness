@@ -241,22 +241,23 @@
     if(typeof gAiHtml==='function') h += gAiHtml();
     h += '<div class="gsec gsec-td"><h3>Today</h3>'+(rows.length ? '<div class="gtdl">'+rows.slice(0,4).join('')+'</div>' : '<div class="gtd ok"><span class="gtd-i"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="gtd-t"><b>All clear</b><small>Nothing needs you right now</small></span></div>')+'</div>';
     h += '<div class="gsec gsec-qa"><h3>Quick actions</h3><div class="gqa">'+[['tab','att','Check in','M5 12l5 5 9-10'],['add','members','Add member','M12 5v14M5 12h14'],['b-new','','Make bill','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],['tab','leads','Enquiry','M4 6h16v10H8l-4 4zM8 10h8']].map(function(x){ return '<button type="button" data-g="'+x[0]+'"'+(x[0]==='add'?' data-k="'+x[1]+'"':x[1]?' data-t="'+x[1]+'"':'')+'><span><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><small>'+x[2]+'</small></button>'; }).join('')+'</div></div>';
-    h += '<button type="button" class="gfm-add" data-g="add" data-k="members"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/></svg>Add member</button>';
+    h += '';
     h += '<button type="button" class="gall" data-g="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>All sections</button></div>';
     return h;
   }
-  /* phone home: dark premium hero, 2 glass cards, AI orb, banner and big Add member (desktop keeps its own layout) */
+  /* phone home: big music player, CCTV and the gym's own AI assistant (desktop keeps its own layout) */
   function gSoftHtml(inn,due){
-    var g = G.gym, m = G.members.length, mk = gMk(), f = gFin(mk), d = new Date(), pd = new Date(d.getFullYear(),d.getMonth()-1,1);
-    var pmk = pd.getFullYear()+'-'+('0'+(pd.getMonth()+1)).slice(-2), pf = gFin(pmk), nj = G.members.filter(function(x){ return String(x.join||'').slice(0,7)===mk; }).length;
-    var ch = pf.col>0 ? Math.round((f.col-pf.col)*100/pf.col) : null, img = g.bg || 'assets/gym-arrive-1280.webp';
-    var ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
-    var up = function(t,good){ return '<small class="'+(good?'up':'flat')+'">'+(good?'▲ ':'')+t+'</small>'; };
-    return '<div class="gfm-hero"><img src="'+esc(img)+'" alt="" decoding="async"><i class="gfm-arc" aria-hidden="true"></i><div class="gfm-tx"><small>'+gGreet()+'</small><h2>Gym owner</h2><p>Here’s your gym at a glance</p></div></div>'
-      +'<div class="gfm-cards"><button type="button" class="gfm-c" data-g="tab" data-t="members">'+ic('M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16.5 11a3 3 0 1 0-1-5.8M18 14.5a5.5 5.5 0 0 1 3.5 5.5')+'<span><em>Total members</em><b>'+m+'</b>'+up(nj?'+'+nj+' this month':inn+' in today',!!nj)+'</span></button>'
-      +'<button type="button" class="gfm-c" data-g="tab" data-t="money">'+ic('M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v5c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 11v5c0 1.7 3.6 3 8 3s8-1.3 8-3v-5')+'<span><em>Monthly revenue</em><b>'+gMoney(f.col)+'</b>'+(ch!==null?up((ch>=0?'+':'')+ch+'% vs last month',ch>=0):up(due.length?due.length+' fee'+(due.length===1?'':'s')+' due':'this month',false))+'</span></button></div>'
-      +'<div class="gfm-orb"><i class="gfm-wave l" aria-hidden="true"></i><button type="button" class="gfm-mic" data-gfm="ai" aria-label="Tap and speak to KDN AI">'+ic('M5 9v6M8 7v10M16 7v10M19 9v6M8 12h8')+'</button><i class="gfm-wave r" aria-hidden="true"></i><small>Tap and speak to KDN AI</small></div>'
-      +'<button type="button" class="gfm-ban" data-g="drawer"><span><b>Manage your gym <em>effortlessly</em></b><small>Members · Plans · Payments · Reports</small></span><i class="gfm-crown" aria-hidden="true">'+ic('M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5zM5 19h14')+'</i><i class="gfm-go" aria-hidden="true">'+ic('M5 12h14M13 6l6 6-6 6')+'</i></button>';
+    var g = G.gym, ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
+    var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn(), mus = '';
+    if(t){ var img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
+      mus = '<div class="gmx'+(on?' on':'')+'"><i class="kmbig-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
+        +'<div class="gmx-top"><button type="button" class="kmbig-art" data-km="np" aria-label="Open now playing"><img src="'+img+'" alt=""></button>'
+        +'<button type="button" class="gmx-tx" data-km="np"><small>KDN Music</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></button></div>'
+        +'<div class="gmx-ctl"><button type="button" class="gmx-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmx-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmx-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></div>'
+        +'<button type="button" class="gmx-lib" data-km="lib">'+ic('M4 6h16M4 12h16M4 18h10')+'All songs and playlists</button></div>'; }
+    var cams = typeof gCams==='function' ? gCams(g).length : 0;
+    return mus+'<div class="gmx-two"><button type="button" class="gmx-b" data-g="tab" data-t="cctv"><i>'+ic('M3 6h13v12H3zM16 10l5-3v10l-5-3')+'</i><b>CCTV</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
+      +'<button type="button" class="gmx-b ai" data-gfm="ai"><i>'+ic('M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z')+'</i><b>'+esc(g.name)+' Assistant</b><small>Your AI assistant · tap and speak</small></button></div>';
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([
