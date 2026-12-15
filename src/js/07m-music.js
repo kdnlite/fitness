@@ -1,6 +1,6 @@
   /* ---------- KDN Music: original instrumental tracks made in-house (no third-party music), played in the app ---------- */
   var KMT = KMG.map(function(a){ return {id:a[0], n:a[1], m:a[2], pl:a[3], v:a[4]||''}; });
-  var KMPL = {all:'All music', med:'Meditation', gym:'Gym EDM', cardio:'Cardio', fight:'Martial arts', calm:'Yoga and lo-fi'};
+  var KMPL = {all:'All music', gym:'Gym EDM', cardio:'Cardio', fight:'Martial arts', yoga:'Yoga', med:'Meditation', calm:'Lo-fi & chill', sleep:'Sleep'};
   /* thumbnails: assets/music/thumbs/<id>.webp when made; until then the gold equalizer icon shows */
   var KMIMG = {}; KMT.forEach(function(t){ KMIMG[t.id] = 1; });
   var KM = {i:0, pl:'all', a:null};

@@ -1,0 +1,842 @@
+{
+"gym-01": [
+"Big-room progressive house",
+"gym"
+],
+"gym-02": [
+"Peak-time techno",
+"gym"
+],
+"gym-03": [
+"Heavy dubstep",
+"gym"
+],
+"gym-04": [
+"Melodic dubstep",
+"gym"
+],
+"gym-05": [
+"Electro house",
+"gym"
+],
+"gym-06": [
+"Future bass",
+"gym"
+],
+"gym-07": [
+"Hardstyle",
+"gym"
+],
+"gym-08": [
+"Trap workout beat",
+"gym"
+],
+"gym-09": [
+"Phonk drift beat",
+"gym"
+],
+"gym-10": [
+"Bass house",
+"gym"
+],
+"gym-11": [
+"Industrial techno",
+"gym"
+],
+"gym-12": [
+"Big beat breakbeat",
+"gym"
+],
+"gym-13": [
+"Drumstep",
+"gym"
+],
+"gym-14": [
+"Tech house",
+"gym"
+],
+"gym-15": [
+"Midtempo bass",
+"gym"
+],
+"gym-16": [
+"Epic orchestral EDM hybrid",
+"gym"
+],
+"gym-17": [
+"Hard trance",
+"gym"
+],
+"gym-18": [
+"Moombahton",
+"gym"
+],
+"gym-19": [
+"Synthwave workout",
+"gym"
+],
+"gym-20": [
+"Riddim dubstep",
+"gym"
+],
+"gym-21": [
+"Electro swing workout",
+"gym"
+],
+"gym-22": [
+"Psytrance",
+"gym"
+],
+"gym-23": [
+"Hip hop boom bap lifting beat",
+"gym"
+],
+"gym-24": [
+"Rock electronic hybrid",
+"gym"
+],
+"gym-25": [
+"Uplifting trance",
+"gym"
+],
+"gym-26": [
+"Jersey club",
+"gym"
+],
+"gym-27": [
+"UK garage",
+"gym"
+],
+"gym-28": [
+"Glitch hop",
+"gym"
+],
+"gym-29": [
+"Hardcore techno",
+"gym"
+],
+"gym-30": [
+"Dark synthpop",
+"gym"
+],
+"cardio-01": [
+"Liquid drum and bass",
+"cardio"
+],
+"cardio-02": [
+"Running house",
+"cardio"
+],
+"cardio-03": [
+"Eurodance",
+"cardio"
+],
+"cardio-04": [
+"Progressive trance",
+"cardio"
+],
+"cardio-05": [
+"Neurofunk drum and bass",
+"cardio"
+],
+"cardio-06": [
+"Disco house",
+"cardio"
+],
+"cardio-07": [
+"Happy hardcore",
+"cardio"
+],
+"cardio-08": [
+"Tropical house cardio",
+"cardio"
+],
+"cardio-09": [
+"Nu disco",
+"cardio"
+],
+"cardio-10": [
+"Jump up drum and bass",
+"cardio"
+],
+"cardio-11": [
+"Speed garage",
+"cardio"
+],
+"cardio-12": [
+"Electropop running beat",
+"cardio"
+],
+"cardio-13": [
+"Afro house",
+"cardio"
+],
+"cardio-14": [
+"Breakbeat",
+"cardio"
+],
+"cardio-15": [
+"Bhangra electronic fusion",
+"cardio"
+],
+"cardio-16": [
+"Latin house",
+"cardio"
+],
+"cardio-17": [
+"Jungle",
+"cardio"
+],
+"cardio-18": [
+"Melodic techno",
+"cardio"
+],
+"cardio-19": [
+"French house",
+"cardio"
+],
+"cardio-20": [
+"Dance pop",
+"cardio"
+],
+"cardio-21": [
+"Trance running anthem",
+"cardio"
+],
+"cardio-22": [
+"Funky house",
+"cardio"
+],
+"cardio-23": [
+"Big room cardio",
+"cardio"
+],
+"cardio-24": [
+"Electro funk",
+"cardio"
+],
+"cardio-25": [
+"Footwork",
+"cardio"
+],
+"cardio-26": [
+"Hi-NRG",
+"cardio"
+],
+"cardio-27": [
+"Indie dance",
+"cardio"
+],
+"cardio-28": [
+"Amapiano",
+"cardio"
+],
+"cardio-29": [
+"Sprint DnB",
+"cardio"
+],
+"cardio-30": [
+"Cycling class beat",
+"cardio"
+],
+"fight-01": [
+"Japanese taiko drums",
+"fight"
+],
+"fight-02": [
+"Chinese kung fu orchestral",
+"fight"
+],
+"fight-03": [
+"Cinematic boxing training",
+"fight"
+],
+"fight-04": [
+"Hybrid trailer music",
+"fight"
+],
+"fight-05": [
+"Thai Muay Thai fight music",
+"fight"
+],
+"fight-06": [
+"Samurai trap",
+"fight"
+],
+"fight-07": [
+"Epic war drums with choir-like pads (no ",
+"fight"
+],
+"fight-08": [
+"Dark cinematic MMA walkout beat",
+"fight"
+],
+"fight-09": [
+"Indian kalaripayattu drums",
+"fight"
+],
+"fight-10": [
+"Brazilian capoeira berimbau with modern ",
+"fight"
+],
+"fight-11": [
+"Korean taekwondo energy",
+"fight"
+],
+"fight-12": [
+"Ninja stealth track",
+"fight"
+],
+"fight-13": [
+"Krav maga intense industrial beat",
+"fight"
+],
+"fight-14": [
+"Wrestling arena rock",
+"fight"
+],
+"fight-15": [
+"Karate kata focus",
+"fight"
+],
+"fight-16": [
+"Shaolin temple",
+"fight"
+],
+"fight-17": [
+"Cyberpunk fight music",
+"fight"
+],
+"fight-18": [
+"Rocky-style training montage",
+"fight"
+],
+"fight-19": [
+"Kickboxing drum and bass",
+"fight"
+],
+"fight-20": [
+"Epic fantasy battle orchestra",
+"fight"
+],
+"fight-21": [
+"Tribal African drums",
+"fight"
+],
+"fight-22": [
+"Sumo stomp",
+"fight"
+],
+"fight-23": [
+"Fight club phonk",
+"fight"
+],
+"fight-24": [
+"Heavy metal workout instrumental",
+"fight"
+],
+"fight-25": [
+"Jiu-jitsu flow",
+"fight"
+],
+"fight-26": [
+"Mongolian-inspired drums and throat-like",
+"fight"
+],
+"fight-27": [
+"Shadow boxing hip hop",
+"fight"
+],
+"fight-28": [
+"Dragon dance drums and cymbals",
+"fight"
+],
+"fight-29": [
+"Gladiator arena orchestra",
+"fight"
+],
+"fight-30": [
+"Final round cinematic climax",
+"fight"
+],
+"yoga-01": [
+"Handpan and kalimba flow",
+"yoga"
+],
+"yoga-02": [
+"Indian bansuri and tanpura",
+"yoga"
+],
+"yoga-03": [
+"Sitar and soft tabla",
+"yoga"
+],
+"yoga-04": [
+"Ambient downtempo with hang drum",
+"yoga"
+],
+"yoga-05": [
+"Slow vinyasa beat",
+"yoga"
+],
+"yoga-06": [
+"Harp and strings",
+"yoga"
+],
+"yoga-07": [
+"Nature yoga with birds and soft guitar",
+"yoga"
+],
+"yoga-08": [
+"Tibetan bowls and pads",
+"yoga"
+],
+"yoga-09": [
+"Piano and cello",
+"yoga"
+],
+"yoga-10": [
+"Celtic flute and harp",
+"yoga"
+],
+"yoga-11": [
+"Japanese koto and soft pads",
+"yoga"
+],
+"yoga-12": [
+"Desert oud and frame drum",
+"yoga"
+],
+"yoga-13": [
+"Acoustic guitar fingerstyle",
+"yoga"
+],
+"yoga-14": [
+"Shruti box drone with soft chimes",
+"yoga"
+],
+"yoga-15": [
+"Balinese gamelan",
+"yoga"
+],
+"yoga-16": [
+"Kundalini-style drone with soft percussi",
+"yoga"
+],
+"yoga-17": [
+"Sound bath with crystal bowls",
+"yoga"
+],
+"yoga-18": [
+"Native-style flute and soft drums",
+"yoga"
+],
+"yoga-19": [
+"Ambient electronic yoga",
+"yoga"
+],
+"yoga-20": [
+"Morning sun salutation",
+"yoga"
+],
+"yoga-21": [
+"Rain and soft piano yoga",
+"yoga"
+],
+"yoga-22": [
+"Ocean waves with harp",
+"yoga"
+],
+"yoga-23": [
+"Forest stream and flute",
+"yoga"
+],
+"yoga-24": [
+"Mantra-like instrumental drone (no voice",
+"yoga"
+],
+"yoga-25": [
+"Soft santoor and pads",
+"yoga"
+],
+"yoga-26": [
+"Chill organic house",
+"yoga"
+],
+"yoga-27": [
+"Restorative yoga",
+"yoga"
+],
+"yoga-28": [
+"Hatha yoga",
+"yoga"
+],
+"yoga-29": [
+"Yin yoga",
+"yoga"
+],
+"yoga-30": [
+"Evening wind-down yoga",
+"yoga"
+],
+"calm-01": [
+"Lo-fi hip hop",
+"calm"
+],
+"calm-02": [
+"Chillhop",
+"calm"
+],
+"calm-03": [
+"Lo-fi rainy night",
+"calm"
+],
+"calm-04": [
+"Jazz lo-fi",
+"calm"
+],
+"calm-05": [
+"Chill beats",
+"calm"
+],
+"calm-06": [
+"Lo-fi with Indian sitar samples feel",
+"calm"
+],
+"calm-07": [
+"Bedroom pop instrumental",
+"calm"
+],
+"calm-08": [
+"Downtempo chill",
+"calm"
+],
+"calm-09": [
+"Lo-fi cafe",
+"calm"
+],
+"calm-10": [
+"Chillwave",
+"calm"
+],
+"calm-11": [
+"Neo soul instrumental",
+"calm"
+],
+"calm-12": [
+"Lo-fi anime-style piano",
+"calm"
+],
+"calm-13": [
+"Ambient chill",
+"calm"
+],
+"calm-14": [
+"Lo-fi study beat",
+"calm"
+],
+"calm-15": [
+"Chill R&B instrumental",
+"calm"
+],
+"calm-16": [
+"Lo-fi sunset",
+"calm"
+],
+"calm-17": [
+"Jazzhop with upright bass",
+"calm"
+],
+"calm-18": [
+"Lo-fi winter",
+"calm"
+],
+"calm-19": [
+"Chill trap",
+"calm"
+],
+"calm-20": [
+"Lo-fi beach",
+"calm"
+],
+"calm-21": [
+"Cool-down stretch beat",
+"calm"
+],
+"calm-22": [
+"Lo-fi with flute melody",
+"calm"
+],
+"calm-23": [
+"Smooth jazz chill",
+"calm"
+],
+"calm-24": [
+"Lo-fi city night drive",
+"calm"
+],
+"calm-25": [
+"Chill house",
+"calm"
+],
+"calm-26": [
+"Lo-fi morning coffee",
+"calm"
+],
+"calm-27": [
+"Boom bap chill",
+"calm"
+],
+"calm-28": [
+"Lo-fi with harp arpeggios",
+"calm"
+],
+"calm-29": [
+"Mellow guitar lofi",
+"calm"
+],
+"calm-30": [
+"Lo-fi dreamy synths",
+"calm"
+],
+"med-01": [
+"Deep meditation pads and singing bowls",
+"med"
+],
+"med-02": [
+"Breathing meditation",
+"med"
+],
+"med-03": [
+"Rain meditation with piano",
+"med"
+],
+"med-04": [
+"Ocean breath meditation",
+"med"
+],
+"med-05": [
+"Om drone with Tibetan bowls (no voice)",
+"med"
+],
+"med-06": [
+"Bamboo flute meditation",
+"med"
+],
+"med-07": [
+"Night forest meditation",
+"med"
+],
+"med-08": [
+"Morning light meditation",
+"med"
+],
+"med-09": [
+"Deep focus ambient",
+"med"
+],
+"med-10": [
+"Heart chakra meditation",
+"med"
+],
+"med-11": [
+"Chakra tones",
+"med"
+],
+"med-12": [
+"Floating clouds ambient",
+"med"
+],
+"med-13": [
+"Mountain wind and bowls",
+"med"
+],
+"med-14": [
+"Temple bells meditation",
+"med"
+],
+"med-15": [
+"River flow meditation",
+"med"
+],
+"med-16": [
+"Inner peace",
+"med"
+],
+"med-17": [
+"Starlight cosmic meditation",
+"med"
+],
+"med-18": [
+"Body scan meditation",
+"med"
+],
+"med-19": [
+"Mindfulness bells",
+"med"
+],
+"med-20": [
+"Loving kindness meditation",
+"med"
+],
+"med-21": [
+"Gratitude meditation",
+"med"
+],
+"med-22": [
+"Chakra 528 Hz healing tone ambient",
+"med"
+],
+"med-23": [
+"Zen garden",
+"med"
+],
+"med-24": [
+"Himalayan sunrise meditation",
+"med"
+],
+"med-25": [
+"Guided-style ambient bed (no voice)",
+"med"
+],
+"med-26": [
+"Deep theta drone",
+"med"
+],
+"med-27": [
+"Waterfall meditation",
+"med"
+],
+"med-28": [
+"Desert night meditation",
+"med"
+],
+"med-29": [
+"Snowfall meditation",
+"med"
+],
+"med-30": [
+"Candle flame meditation",
+"med"
+],
+"sleep-01": [
+"Sleep music",
+"sleep"
+],
+"sleep-02": [
+"Ocean waves lullaby",
+"sleep"
+],
+"sleep-03": [
+"Rain on roof sleep sounds with soft synt",
+"sleep"
+],
+"sleep-04": [
+"Deep delta sleep drone",
+"sleep"
+],
+"sleep-05": [
+"Music box lullaby",
+"sleep"
+],
+"sleep-06": [
+"Dreamy ambient sleep",
+"sleep"
+],
+"sleep-07": [
+"Soft harp sleep",
+"sleep"
+],
+"sleep-08": [
+"Cello and pads",
+"sleep"
+],
+"sleep-09": [
+"Gentle thunderstorm and piano",
+"sleep"
+],
+"sleep-10": [
+"Brown noise with soft warm tones",
+"sleep"
+],
+"sleep-11": [
+"Night sky ambient",
+"sleep"
+],
+"sleep-12": [
+"Sleep guitar",
+"sleep"
+],
+"sleep-13": [
+"Celestial sleep pads",
+"sleep"
+],
+"sleep-14": [
+"Cozy fireplace crackle and piano",
+"sleep"
+],
+"sleep-15": [
+"Underwater ambient",
+"sleep"
+],
+"sleep-16": [
+"Slow strings",
+"sleep"
+],
+"sleep-17": [
+"Forest night sleep",
+"sleep"
+],
+"sleep-18": [
+"Lullaby piano in soft reverb",
+"sleep"
+],
+"sleep-19": [
+"Floating dream ambient",
+"sleep"
+],
+"sleep-20": [
+"Calm wind chimes",
+"sleep"
+],
+"sleep-21": [
+"Soft Rhodes sleep",
+"sleep"
+],
+"sleep-22": [
+"Moonlight piano",
+"sleep"
+],
+"sleep-23": [
+"Peaceful lake at night",
+"sleep"
+],
+"sleep-24": [
+"Deep relaxation drone",
+"sleep"
+],
+"sleep-25": [
+"Sleepy lo-fi",
+"sleep"
+],
+"sleep-26": [
+"Snow night ambient",
+"sleep"
+],
+"sleep-27": [
+"Gentle rain and cello",
+"sleep"
+],
+"sleep-28": [
+"Warm pad sleep",
+"sleep"
+],
+"sleep-29": [
+"Night train ambience with soft keys",
+"sleep"
+],
+"sleep-30": [
+"Slow motion dream piano",
+"sleep"
+]
+}
