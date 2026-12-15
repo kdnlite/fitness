@@ -252,3 +252,10 @@
   if(window.ResizeObserver){ var gRO = new ResizeObserver(function(){ clearTimeout(gRO.t); gRO.t = setTimeout(gTopH,40); }), gROseen = null;
     setInterval(function(){ var t = document.querySelector('#gymroot .gtop'); if(t && t!==gROseen){ gROseen = t; gRO.observe(t); } },700); }
   document.addEventListener('load',function(e){ if(e.target && e.target.closest && e.target.closest('#gymroot .gtop')) setTimeout(gTopH,30); },true);
+
+/* phone home orb: open KDN AI and start listening */
+document.addEventListener('click',function(e){
+  var b = e.target.closest && e.target.closest('[data-gfm="ai"]'); if(!b) return;
+  e.preventDefault(); gAiPop(true);
+  setTimeout(function(){ var m = document.querySelector('.gai-sheet .gai-mic'); if(m) gAiMic(m); },300);
+});
