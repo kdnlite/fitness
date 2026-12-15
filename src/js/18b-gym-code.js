@@ -11,7 +11,7 @@
     return base.slice(0,10) + String(10 + Math.floor(Math.random()*90));
   }
   function jKey(){ if(!G.gym.ckey){ var a = new Uint8Array(18); crypto.getRandomValues(a); G.gym.ckey = Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); gSave(); } return G.gym.ckey; }
-  function jLink(){ return 'https://kdnfitness.com/?jg='+encodeURIComponent(G.gym.code||''); }
+  function jLink(){ return G.gym.site ? 'https://kdnfitness.com/'+G.gym.site+'?join=1' : 'https://kdnfitness.com/join?c='+encodeURIComponent(G.gym.code||''); }
   function jPost(body){ return fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function jClaim(code,old){
     return jPost({a:'claim',code:code,old:old||'',key:jKey(),name:G.gym.name||'',city:String(G.gym.address||'').split(',').pop().trim().slice(0,60)});
@@ -42,9 +42,9 @@
       return h + jHowHtml();
     }
     jLoad(false);
-    var msg = 'Join '+G.gym.name+' on the KDN Fitness app: open '+jLink()+' and tap Send join request. Or open the KDN app, go to Menu > My gym and enter our gym code '+code+'.';
+    var msg = 'Join '+G.gym.name+': open '+jLink()+' , fill your name, address and WhatsApp number and tap Send join request. Our gym code is '+code+'.';
     h += '<div class="gcard dark jcard"><small class="jlbl">Your gym code</small><div class="jbig">'+esc(code)+'</div>';
-    h += '<div class="jqr">'+(qrMake(jLink(),'M')?qrSvg(jLink(),{label:'QR code to join '+G.gym.name}):'')+'</div><p class="ghint cen">Print this QR at the front desk. Scanning it opens the join page with your code filled in.</p>';
+    h += '<div class="jqr">'+(qrMake(jLink(),'M')?qrSvg(jLink(),{label:'QR code to join '+G.gym.name}):'')+'</div><p class="ghint cen">'+(G.gym.site?'Print this QR at the front desk. Scanning it opens your gym website with the join form: name, address, mobile and WhatsApp number.':'Print this QR at the front desk. Scanning it opens the join page with your code filled in. Make your gym website to get the join form on your own page.')+'</p>';
     h += '<div class="gtwo"><a class="gbtn gold" href="'+gWa('',msg)+'" target="_blank" rel="noopener">Share on WhatsApp</a><button type="button" class="gbtn ghost" data-g="x-jcopy">Copy link</button></div>';
     h += '<details class="jedit"><summary>Change code</summary><input class="gin jin" id="j-code" maxlength="14" value="'+esc(code)+'" autocapitalize="characters" spellcheck="false"><button type="button" class="gbtn ghost wide" data-g="x-jsave">Save new code</button><p class="ghint">The old code stops working. Pending requests move to the new code.</p></details></div>';
     var it = JST.items;
@@ -55,7 +55,7 @@
     else h += it.map(function(r){
       var tr = r.kind==='trainer', when = new Date(r.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
       return '<div class="jreq">'+gAvatar({name:r.name},'sm')+'<span class="gn"><b>'+esc(r.name)+'</b><small>'+(tr?'Trainer':'Member')+' · '+esc(r.mobile)+' · '+when+'</small>'+(r.note?'<small class="jnote">'+esc(r.note)+'</small>':'')+'</span>'+
-        '<span class="jact"><button type="button" class="gbtn gold sm" data-g="x-jadd" data-id="'+r.id+'">Add as '+(tr?'trainer':'member')+'</button><a class="gbtn ghost sm" href="'+gWa(r.mobile,'Hello '+r.name+', this is '+G.gym.name+'. We got your request on KDN.')+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="gbtn ghost sm" data-g="x-jdel" data-id="'+r.id+'" aria-label="Remove request from '+esc(r.name)+'">Remove</button></span></div>';
+        '<span class="jact"><button type="button" class="gbtn gold sm" data-g="x-jadd" data-id="'+r.id+'">Add as '+(tr?'trainer':'member')+'</button><a class="gbtn ghost sm" href="'+gWa(((r.note||'').match(/WhatsApp: ([\d+]{10,15})/)||[0,r.mobile])[1],'Hello '+r.name+', this is '+G.gym.name+'. We got your request on KDN.')+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="gbtn ghost sm" data-g="x-jdel" data-id="'+r.id+'" aria-label="Remove request from '+esc(r.name)+'">Remove</button></span></div>';
     }).join('');
     h += '</div>';
     return h + jHowHtml();

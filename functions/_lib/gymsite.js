@@ -104,7 +104,7 @@ export function renderPage(page, code, origin, photos) {
   const cta = [];
   if (d.wa) cta.push('<a class="b gold" href="https://wa.me/' + waNum(d.wa) + '?text=' + encodeURIComponent('Hi ' + d.name + ', I saw your website. I want to know about membership.') + '" target="_blank" rel="noopener">' + ic('wa') + 'WhatsApp us</a>');
   if (d.phone) cta.push('<a class="b ghost" href="tel:' + esc(tel(d.phone)) + '">' + ic('call') + 'Call now</a>');
-  if (d.join && code) cta.push('<a class="b ghost" href="' + esc(joinUrl) + '">' + ic('join') + 'Join online</a>');
+  if (d.join && code) cta.push('<a class="b ghost" href="#join">' + ic('join') + 'Join online</a>');
   const ld = { '@context': 'https://schema.org', '@type': 'HealthClub', name: d.name, url: canon, description: desc };
   if (d.address) ld.address = d.address; if (d.phone) ld.telephone = tel(d.phone); if (has(d.cover)) ld.image = origin + img(d.cover);
   let h = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
@@ -138,7 +138,7 @@ export function renderPage(page, code, origin, photos) {
   if (d.phone || d.wa) h += '<div class="vc">' + ic('call') + '<div><b>Contact</b><p>' + (d.phone ? '<a href="tel:' + esc(tel(d.phone)) + '">' + esc(d.phone) + '</a>' : '') + (d.wa && d.wa !== d.phone ? '<br>WhatsApp: ' + esc(d.wa) : '') + '</p></div></div>';
   if (d.insta) h += '<div class="vc">' + ic('ig') + '<div><b>Instagram</b><p><a href="https://instagram.com/' + esc(d.insta) + '" target="_blank" rel="noopener">@' + esc(d.insta) + '</a></p></div></div>';
   h += '</div></section>';
-  if (code) h += '<section class="sec rv" id="enq"><div class="enq"><div><h2>Book a free trial</h2><p>Leave your name and number. The gym will call you back.</p></div><form id="ef"><input name="name" required maxlength="60" placeholder="Your name" autocomplete="name"><input name="mobile" required inputmode="tel" maxlength="15" placeholder="Mobile number" autocomplete="tel"><input name="note" maxlength="200" placeholder="Message (optional)"><input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="b gold wide" type="submit">Request a call back</button><p class="fm" role="status"></p></form></div></section>';
+  if (code) h += '<section class="sec rv" id="join"><div class="enq"><div><span class="jk">Join ' + esc(d.name) + '</span><h2>Become a member</h2><p>Fill in your details and send. Your request goes straight to ' + esc(d.name) + ', and the gym will contact you on WhatsApp.</p></div>'+ '<form id="ef" novalidate><div class="jdone" hidden><div class="jtick">' + ic('check') + '</div><h3>Request submitted</h3><p>Your request has been sent to <b>' + esc(d.name) + '</b>. They will contact you soon on WhatsApp.</p></div>'+ '<label>Full name<input name="name" required maxlength="60" placeholder="Your name" autocomplete="name"></label>'+ '<label>Address<input name="addr" maxlength="120" placeholder="House, area, city" autocomplete="street-address"></label>'+ '<label>Mobile number<input name="mobile" required type="tel" inputmode="tel" maxlength="15" placeholder="10-digit number" autocomplete="tel"></label>'+ '<label class="jchk"><input type="checkbox" name="same" checked> My WhatsApp number is the same</label>'+ '<label class="jwa" hidden>WhatsApp number<input name="wa" type="tel" inputmode="tel" maxlength="15" placeholder="WhatsApp number"></label>'+ '<div class="jtwo"><label>I am interested in<select name="plan">' + (d.plans.length ? d.plans.map((p) => '<option>' + esc(p.n) + (p.p ? ' · ' + esc(p.p) : '') + '</option>').join('') : '<option>Monthly membership</option>') + '<option>Personal training</option><option>Free trial first</option><option>Not sure yet</option>' + '</select></label>'+ '<label>Preferred time<select name="slot"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label></div>'+ '<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="b gold wide" type="submit">Send join request</button><p class="fm" role="status"></p></form></div></section>';
   h += '</main><footer><p>© ' + new Date().getFullYear() + ' ' + esc(d.name) + '</p><a href="https://kdnfitness.com/gym" target="_blank" rel="noopener">Website by <b>KDN Gym Manager</b></a></footer>';
   if (cta.length) h += '<div class="dock">' + cta.slice(0, 2).join('') + '</div>';
   h += '<div class="lb" id="lb" hidden><button type="button" class="lbx" aria-label="Close">×</button><img alt=""></div>';
@@ -218,6 +218,17 @@ h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08
 @media (min-width:800px){.enq{grid-template-columns:1fr 1.1fr;align-items:center}}
 .enq h2:after{display:none}.enq p{color:#C8CFDC;margin:8px 0 0}
 #ef{display:flex;flex-direction:column;gap:10px}
+#ef [hidden]{display:none!important}
+#ef label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#C8CFDC}
+#ef .jchk{flex-direction:row;align-items:center;gap:10px;font-size:14px}
+#ef .jchk input{width:20px;height:20px;padding:0}
+#ef .jtwo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ef select{width:100%;padding:14px 12px;border-radius:13px;border:1px solid rgba(255,255,255,.14);background:rgba(10,13,20,.6);color:#fff;font:inherit;font-size:16px}
+.jk{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#ACC;margin-bottom:6px}
+.jdone{text-align:center;padding:10px 4px}.jdone h3{margin:12px 0 6px;font-size:1.4rem;color:#fff}.jdone p{margin:0;color:#C8CFDC}
+.jtick{width:70px;height:70px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1F7A4A;box-shadow:0 0 0 8px rgba(91,214,154,.15)}.jtick svg{width:36px;height:36px;color:#fff;stroke-width:3}
+#join{scroll-margin-top:84px}
+#join.hl .enq{box-shadow:0 0 0 2px #ACC,0 20px 60px rgba(0,0,0,.4)}
 #ef input{width:100%;padding:14px 16px;border-radius:13px;border:1px solid rgba(255,255,255,.14);background:rgba(10,13,20,.6);color:#fff;font:inherit;font-size:16px}
 #ef input:focus{outline:2px solid #ACC;outline-offset:1px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
@@ -241,11 +252,15 @@ var dock=document.querySelector('.dock');if(dock){var t=function(){dock.classLis
 var lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.querySelectorAll('.gi').forEach(function(b){b.addEventListener('click',function(){li.src=b.querySelector('img').src;lb.hidden=false;});});
 lb.addEventListener('click',function(e){if(e.target!==li)lb.hidden=true;});addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true;});
-var f=document.getElementById('ef');if(f){f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.fm'),bt=f.querySelector('button');m.className='fm';
-var mob=f.mobile.value.replace(/[^\\d+]/g,'');if(f.name.value.trim().length<2){m.textContent='Please write your name.';m.className='fm err';return;}
+var f=document.getElementById('ef');if(f){var wa=f.querySelector('.jwa');f.same.addEventListener('change',function(){wa.hidden=f.same.checked;});
+if(/[?&]join=1/.test(location.search)){var js=document.getElementById('join');setTimeout(function(){js.scrollIntoView({behavior:'smooth',block:'start'});js.classList.add('hl');setTimeout(function(){f.name.focus();},600);},400);}
+f.addEventListener('submit',function(e){e.preventDefault();var m=f.querySelector('.fm'),bt=f.querySelector('button[type=submit]');m.className='fm';
+var mob=f.mobile.value.replace(/[^\\d+]/g,''),w=f.same.checked?mob:f.wa.value.replace(/[^\\d+]/g,'');if(f.name.value.trim().length<2){m.textContent='Please write your name.';m.className='fm err';return;}
 if(mob.replace(/\\D/g,'').length<10){m.textContent='Please write your 10-digit mobile number.';m.className='fm err';return;}
+if(w.replace(/\\D/g,'').length<10){m.textContent='Please write your 10-digit WhatsApp number.';m.className='fm err';return;}
+var note=['WhatsApp: '+w,f.addr.value.trim()?'Address: '+f.addr.value.trim():'','Wants: '+f.plan.value,'Time: '+f.slot.value].filter(Boolean).join(' · ');
 bt.disabled=true;m.textContent='Sending…';
-fetch('/api/public/gym',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'join',code:C,kind:'member',name:f.name.value.trim(),mobile:mob,note:('Website enquiry. '+f.note.value.trim()).trim(),website:f.website.value})})
-.then(function(r){return r.json();}).then(function(r){bt.disabled=false;if(r.ok){f.reset();m.textContent='Thank you! The gym will call you soon.';m.className='fm ok';}else{m.textContent=r.error||'Could not send. Please call the gym.';m.className='fm err';}})
+fetch('/api/public/gym',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'join',code:C,kind:'member',name:f.name.value.trim(),mobile:mob,note:note,website:f.website.value})})
+.then(function(r){return r.json();}).then(function(r){bt.disabled=false;if(r.ok){Array.prototype.forEach.call(f.children,function(x){if(!x.classList.contains('jdone'))x.hidden=true;});f.querySelector('.jdone').hidden=false;f.closest('.enq').scrollIntoView({behavior:'smooth',block:'center'});}else{m.textContent=r.error||'Could not send. Please call the gym.';m.className='fm err';}})
 .catch(function(){bt.disabled=false;m.textContent='No internet. Please try again.';m.className='fm err';});});}
 `;

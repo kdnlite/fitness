@@ -28,6 +28,8 @@
 <label>I am joining as</label><div class="seg" id="j-kind"><button type="button" data-v="member" aria-pressed="true">Member</button><button type="button" data-v="trainer" aria-pressed="false">Trainer</button></div>
 <div class="g2"><div><label for="j-n">Your name</label><input id="j-n" maxlength="60" autocomplete="name"></div>
 <div><label for="j-m">Mobile number</label><input id="j-m" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit number"></div></div>
+<label for="j-a">Address (optional)</label><input id="j-a" maxlength="120" autocomplete="street-address" placeholder="House, area, city">
+<label for="j-w">WhatsApp number</label><input id="j-w" type="tel" inputmode="numeric" maxlength="14" placeholder="Leave empty if same as mobile">
 <label for="j-note">Anything for the gym? (optional)</label><input id="j-note" maxlength="300" placeholder="e.g. Morning batch, weight loss">
 <div class="hp" aria-hidden="true"><input id="j-x" tabindex="-1" autocomplete="off"></div>
 <div class="row" style="margin-top:16px"><button class="btn" type="submit" id="j-b">Send request</button></div>
@@ -59,12 +61,12 @@
   document.querySelectorAll('#j-kind button').forEach(function(b){b.addEventListener('click',function(){kind=b.dataset.v;document.querySelectorAll('#j-kind button').forEach(function(x){x.setAttribute('aria-pressed',x===b)})})});
   $('jf').addEventListener('submit',function(e){e.preventDefault();if(!found){find();return}
     var tok='';if(kind==='member'){var ar=new Uint8Array(14);crypto.getRandomValues(ar);tok=Array.prototype.map.call(ar,function(x){return 'abcdefghijkmnpqrstuvwxyz23456789'.charAt(x%32)}).join('')+'m'}
-    var d={a:'join',code:found,kind:kind,name:$('j-n').value,mobile:$('j-m').value,note:$('j-note').value,website:$('j-x').value,tok:tok};
+    var d={a:'join',code:found,kind:kind,name:$('j-n').value,mobile:$('j-m').value,note:['WhatsApp: '+(($('j-w').value.replace(/[^\d+]/g,''))||$('j-m').value.replace(/[^\d+]/g,'')),$('j-a').value.trim()?'Address: '+$('j-a').value.trim():'',$('j-note').value.trim()].filter(Boolean).join(' · '),website:$('j-x').value,tok:tok};
     if(d.name.trim().length<2){say('j-o',false,'Please write your name.');return}
     if(d.mobile.replace(/\D/g,'').length<10){say('j-o',false,'Please write your 10-digit mobile number.');return}
     $('j-b').disabled=true;$('j-b').textContent='Sending…';
     fetch('/api/public/gym',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
-      if(r.ok){$('j-more').hidden=true;if(tok){try{localStorage.setItem('kdn.gp.v1',JSON.stringify({code:found,tok:tok,gym:r.gym||'',me:d.name.trim(),req:Date.now(),pending:true}))}catch(x){}}say('j-o',true,'Request sent to '+String(r.gym||'your gym').replace(/[<>&]/g,'')+'. '+(tok?'Open My gym in the KDN app on this phone. It opens your gym dashboard as soon as the gym approves you.':'The gym will add you and share your trainer access.'));if(tok)$('j-o').insertAdjacentHTML('beforeend','<div class="row" style="margin-top:12px"><a class="btn" href="/?mygym=1">Open My gym</a></div>')}
+      if(r.ok){$('j-more').hidden=true;if(tok){try{localStorage.setItem('kdn.gp.v1',JSON.stringify({code:found,tok:tok,gym:r.gym||'',me:d.name.trim(),req:Date.now(),pending:true}))}catch(x){}}say('j-o',true,'Request sent to '+String(r.gym||'your gym').replace(/[<>&]/g,'')+'. Your request has been submitted. The gym will contact you on WhatsApp.'+(tok?' You can also open My gym in the KDN app on this phone: it opens your gym dashboard as soon as the gym approves you.':''));if(tok)$('j-o').insertAdjacentHTML('beforeend','<div class="row" style="margin-top:12px"><a class="btn" href="/?mygym=1">Open My gym</a></div>')}
       else say('j-o',false,r.error||'Something went wrong.')
     }).catch(function(){say('j-o',false,'Could not send. Please check your internet.')}).then(function(){$('j-b').disabled=false;$('j-b').textContent='Send request'})});
 })();
