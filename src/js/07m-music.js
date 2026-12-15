@@ -9,8 +9,8 @@
     if(KM.a) return KM.a;
     var a = new Audio(); a.preload = 'none';
     a.addEventListener('ended',function(){ kmNext(1); });
-    a.addEventListener('play',kmSync); a.addEventListener('pause',kmSync);
-    a.addEventListener('timeupdate',function(){ var b = document.querySelectorAll('.kmbar em'); var p = a.duration ? a.currentTime/a.duration : 0; Array.prototype.forEach.call(b,function(x){ x.style.width = (p*100).toFixed(1)+'%'; }); });
+    a.addEventListener('play',function(){ kmSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('pause',function(){ kmSync(); var o = document.getElementById('kmnp'); if(o) o.innerHTML = kmNpHtml(); }); a.addEventListener('loadedmetadata',kmNpTick);
+    a.addEventListener('timeupdate',function(){ kmNpTick(); var b = document.querySelectorAll('.kmbar em'); var p = a.duration ? a.currentTime/a.duration : 0; Array.prototype.forEach.call(b,function(x){ x.style.width = (p*100).toFixed(1)+'%'; }); });
     KM.a = a; return a;
   }
   function kmCur(){ var L = kmList(); if(KM.i>=L.length) KM.i = 0; return L[KM.i] || KMT[0]; }
@@ -32,15 +32,41 @@
   }
   function kmIco(k){
     if(k==='pause') return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+    if(k==='prev') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5l-9 7 9 7z"/><rect x="5" y="5" width="3" height="14" rx="1"/></svg>';
     if(k==='next') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l9 7-9 7z"/><rect x="16" y="5" width="3" height="14" rx="1"/></svg>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
   }
   function kmHomeCard(pro){
     var t = kmCur(), on = kmOn();
-    return '<div class="hx-sub kmcard'+(pro?' xpro':'')+(on?' on':'')+'"><button type="button" class="kmopen" data-km="lib" aria-label="Open music library"><span class="kmart'+(KMIMG[t.id]?' img" style="background-image:url(assets/music/thumbs/'+t.id+'.webp?v='+t.v+')':'')+'" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="kmtx"><small>KDN Music library</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></span></button>'
+    return '<div class="hx-sub kmcard'+(pro?' xpro':'')+(on?' on':'')+'"><button type="button" class="kmopen" data-km="np" aria-label="Open now playing"><span class="kmart'+(KMIMG[t.id]?' img" style="background-image:url(assets/music/thumbs/'+t.id+'.webp?v='+t.v+')':'')+'" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="kmtx"><small>KDN Music library</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></span></button>'
       +'<span class="kmbtns"><button type="button" class="kmplay" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnext" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'
       +'<i class="kmbar"><em></em></i></div>';
   }
+
+  function kmFmt(x){ x = Math.max(0,Math.floor(x||0)); return Math.floor(x/60)+':'+('0'+(x%60)).slice(-2); }
+  function kmNpHtml(){
+    var t = kmCur(), on = kmOn(), a = KM.a, d = a && a.duration ? a.duration : 0, c = a ? a.currentTime : 0;
+    var img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
+    return '<div class="kmnp-bg" style="background-image:url('+img+')"></div><div class="kmnp-in">'
+      +'<div class="kmnp-top"><button type="button" class="kmnp-ic" data-km="npback" aria-label="Back to music library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span><small>Playing from</small><b>'+esc(KMPL[KM.pl]||'All music')+'</b></span><button type="button" class="kmnp-ic" data-km="npclose" aria-label="Close player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>'
+      +'<div class="kmnp-art'+(on?' on':'')+'"><img src="'+img+'" alt=""></div>'
+      +'<div class="kmnp-tt"><div><h3>'+esc(t.n)+'</h3><p>'+esc(t.m)+' · '+esc(KMPL[t.pl]||'')+'</p></div><button type="button" class="kmnp-lib" data-km="npback" aria-label="Open music library"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button></div>'
+      +'<div class="kmnp-seek"><input type="range" min="0" max="1000" step="1" value="'+(d?Math.round(c/d*1000):0)+'" aria-label="Seek" data-km="seek"><div class="kmnp-time"><span class="kmnp-c">'+kmFmt(c)+'</span><span class="kmnp-d">'+(d?kmFmt(d):'--:--')+'</span></div></div>'
+      +'<div class="kmnp-ctl"><button type="button" class="kmnp-skip" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="kmnp-pn" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="kmnp-play" data-km="toggle" aria-label="'+(on?'Pause':'Play')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="kmnp-pn" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="kmnp-skip" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
+      +'</div>';
+  }
+  function kmNp(){
+    var ov = document.getElementById('kmnp');
+    if(!ov){ ov = document.createElement('div'); ov.id = 'kmnp'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Now playing'); document.body.appendChild(ov);
+      ov.addEventListener('click',function(e){ kmClick(e); });
+      ov.addEventListener('input',function(e){ if(e.target.getAttribute('data-km')==='seek' && KM.a && KM.a.duration){ KM.a.currentTime = e.target.value/1000*KM.a.duration; } });
+      document.documentElement.classList.add('km-lock'); }
+    ov.innerHTML = kmNpHtml();
+  }
+  function kmNpClose(){ var ov = document.getElementById('kmnp'); if(ov) ov.remove(); document.documentElement.classList.remove('km-lock'); }
+  function kmNpTick(){ var ov = document.getElementById('kmnp'), a = KM.a; if(!ov || !a) return; var r = ov.querySelector('[data-km="seek"]'), d = a.duration||0;
+    if(r && document.activeElement!==r) r.value = d ? Math.round(a.currentTime/d*1000) : 0;
+    var c = ov.querySelector('.kmnp-c'); if(c) c.textContent = kmFmt(a.currentTime); var dd = ov.querySelector('.kmnp-d'); if(dd) dd.textContent = d ? kmFmt(d) : '--:--'; }
   function kmLibHtml(){
     var cur = kmCur(), on = kmOn();
     return '<div class="kmsheet"><button type="button" class="tlvx" data-km="close" aria-label="Close">×</button><small class="kmk">KDN Music</small><h3>Music library</h3>'
@@ -60,9 +86,16 @@
     if(k==='toggle') kmToggle();
     else if(k==='next') kmNext(1);
     else if(k==='lib') kmLib();
+    else if(k==='np') kmNp();
+    else if(k==='npback'){ kmNpClose(); kmLib(); }
+    else if(k==='npclose') kmNpClose();
+    else if(k==='prev'){ if(KM.a && KM.a.currentTime>4){ KM.a.currentTime = 0; } else kmNext(-1); }
+    else if(k==='back10'){ if(KM.a) KM.a.currentTime = Math.max(0,KM.a.currentTime-10); }
+    else if(k==='fwd10'){ if(KM.a && KM.a.duration) KM.a.currentTime = Math.min(KM.a.duration-1,KM.a.currentTime+10); }
+    else if(k==='seek') return true;
     else if(k==='close'){ var ov = document.getElementById('kmlib'); if(ov) ov.remove(); }
     else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; kmLib(); }
-    else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(i===KM.i && kmOn()) KM.a.pause(); else { KM.i = i; kmPlay(); } }
-    kmSync(); return true;
+    else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(!(i===KM.i && kmOn())){ KM.i = i; kmPlay(); } var lo = document.getElementById('kmlib'); if(lo) lo.remove(); kmNp(); }
+    kmSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
   }
   document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && e.target.closest('.kmcard')) kmClick(e); });
