@@ -6769,6 +6769,53 @@ html.dk .kmp-pls button:not(.on){background:linear-gradient(180deg,#1E2A47,#151E
 @media (min-width:1024px){
   .kmpn-pls button{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15;min-height:40px;padding:6px 4px!important;font-size:.74rem!important;display:flex;align-items:center;justify-content:center}
 }
+/* Gym desktop header v3: side Menu / Lock buttons, redesigned gym profile panel */
+.gside{display:none}
+@media (min-width:1024px){
+  .gdash.gdbg{position:relative}
+  .gdash.gdbg>.gtop.hasbg.v2{margin-left:84px!important;margin-right:84px!important}
+  .gdash.gdbg .gtop.hasbg.v2 .gtin .gmenu,.gdash.gdbg .gtop.hasbg.v2 .gtin .gtb{display:none!important}
+  .gside{display:flex;position:absolute;z-index:5;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:58px;padding:16px 0;border-radius:20px;cursor:pointer;font:inherit;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:#FFF1C9;background:linear-gradient(165deg,#1B2742,#0B1220);border:1.5px solid rgba(201,167,98,.6);box-shadow:0 4px 0 #05080F,0 14px 28px rgba(11,18,32,.35),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .12s,box-shadow .12s}
+  .gside svg{width:24px;height:24px;fill:none;stroke:#E9CF9C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .gside:hover{transform:translateY(-2px)}
+  .gside:active{transform:translateY(3px);box-shadow:0 1px 0 #05080F,0 6px 14px rgba(11,18,32,.3)}
+  .gside-l{left:16px;top:18px;height:150px}
+  .gside-r{right:16px;top:120px;height:150px}
+  /* profile panel */
+  .gtop.hasbg.v2 .gtin{display:flex!important;flex-direction:column;justify-content:center;padding:28px 30px!important}
+  .gtop.hasbg.v2 .gtin::after{right:-70px;bottom:-70px}
+  .gtop.hasbg.v2 .gbrand{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:18px;row-gap:18px;align-items:center}
+  .gtop.hasbg.v2 .gbrand>.gl-logo{grid-row:1;grid-column:1;width:92px!important;height:92px!important}
+  .gtop.hasbg.v2 .gbrand>div{display:contents}
+  .gtop.hasbg.v2 .gkick{grid-row:1;grid-column:2;align-self:center;margin:0!important;padding:8px 14px;border-radius:999px;justify-self:start;border:1px solid rgba(233,207,156,.35);background:rgba(233,207,156,.08);font-size:10px!important}
+  .gtop.hasbg.v2 .gbrand h1{grid-row:2;grid-column:1/-1;margin:0;font-size:clamp(2rem,2.8vw,2.9rem)!important;line-height:1.05;text-transform:capitalize;-webkit-line-clamp:2}
+  .gtop.hasbg.v2 .gbrand h1::after{content:"";display:block;width:64px;height:3px;margin-top:14px;border-radius:2px;background:linear-gradient(90deg,#E9CF9C,transparent)}
+  .gtop.hasbg.v2 .gbrand p{grid-column:1/-1;display:flex!important;align-items:center;gap:12px;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;font-size:.95rem!important;color:#E8DCC0!important;white-space:normal}
+  .gtop.hasbg.v2 .gbrand p.gtag{color:#C9D1DF!important;font-style:italic}
+  .gtop.hasbg.v2 .gbrand p.gadr::before,.gtop.hasbg.v2 .gbrand p.gph::before{content:"";flex:none;width:34px;height:34px;border-radius:50%;background-color:rgba(233,207,156,.12);border:1px solid rgba(233,207,156,.35);
+    background-repeat:no-repeat;background-position:center;background-size:16px}
+  .gtop.hasbg.v2 .gbrand p.gadr::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9CF9C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E")}
+  .gtop.hasbg.v2 .gbrand p.gph::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E9CF9C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
+  .gtop.hasbg.v2 .gbrand p.gph{color:#FFF1C9!important;font-weight:800;letter-spacing:.06em;font-family:var(--font-mono)}
+  .gtop.hasbg.v2 .gbrand p.gadr{margin-top:4px!important}
+  .gtop.hasbg.v2 .ghdi,.gtop.hasbg.v2 .ghinfo{display:none}
+}
+@media (min-width:1024px){
+  .gtop.hasbg.v2 .gbrand p{flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;width:auto}
+  .gdash.gdbg>.gtop.hasbg.v2{grid-template-columns:minmax(280px,.72fr) minmax(0,1.6fr)!important}
+}
+@media (min-width:1200px){
+  .gdash.gdbg>.gtop.hasbg.v2{margin-left:16px!important;margin-right:16px!important}
+  .gside-l{left:-52px}
+  .gside-r{right:-52px}
+}
+@media (min-width:1200px){
+  .gdash.gdbg>.gtop.hasbg.v2{margin-left:0!important;margin-right:0!important}
+  .gside-l{left:-70px}
+  .gside-r{right:-70px}
+}
+@media (min-width:1200px){ .gside-l{left:-38px} .gside-r{right:-38px} }
 /* Menu pages (Exercise library, Dish guide, My health): premium navy + gold, 3D buttons */
 .mphero{position:relative;overflow:hidden;border-radius:26px;padding:20px 18px 18px;margin:4px 0 14px;color:#fff;
   background:linear-gradient(155deg,#16213B 0%,#0B1220 62%,#1a1408 100%);border:1.5px solid rgba(201,167,98,.55);
@@ -13140,7 +13187,7 @@ html.dk .tfy small{color:#E9CF9C!important}
   function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='profile') return k==='profile'; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
-    var h = '<div class="gdash"><div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>'+(typeof kmPanelHtml==='function'?kmPanelHtml():''):'<div class="gshade"></div>')+'<div class="ghfx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b class="sw"></b><span class="dust"></span><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em></div><div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><small class="gkick">KDN Gym Manager</small><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div>'+gHdInfo(g)+'<div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
+    var h = '<div class="gdash'+(g.bg?' gdbg':'')+'">'+(g.bg?'<button type="button" class="gside gside-l" data-g="drawer" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menu</span></button><button type="button" class="gside gside-r" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button>':'')+'<div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>'+(typeof kmPanelHtml==='function'?kmPanelHtml():''):'<div class="gshade"></div>')+'<div class="ghfx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b class="sw"></b><span class="dust"></span><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em></div><div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><small class="gkick">KDN Gym Manager</small><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div>'+gHdInfo(g)+'<div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
     h += '<nav class="gnav" aria-label="Gym sections"><i class="gnav-ind" aria-hidden="true"></i>'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
