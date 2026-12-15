@@ -237,12 +237,22 @@
     if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) rows.push(row('backup','M12 4v11M7 11l5 5 5-5M5 20h14','Back up your data',G.lastBackup?'Last backup '+gDiff(gToday(),gD(G.lastBackup))+' days ago':'No backup saved yet'));
     if(typeof jLoad==='function' && G.gym.code) jLoad(false);
     var st = function(nm,l,t,cls){ return '<button type="button" class="gst '+(cls||'')+'" data-g="tab" data-t="'+t+'"><b>'+nm+'</b><span>'+l+'</span></button>'; };
-    var h = '<div class="ghome">'+gHeroHtml()+(typeof kmHomeCard==='function' ? kmHomeCard(true) : '')+'<div class="gstats">'+st(G.members.length,'Members','members')+st(inn,'In today','att')+st(feeSoon,'Fees due',feeSoon?'rem':'members',feeSoon?'warn':'')+st(G.trainers.length+G.employees.length,'Staff','trainers')+'</div>';
+    var h = '<div class="ghome">'+gSoftHtml(inn,due)+gHeroHtml()+(typeof kmHomeCard==='function' ? kmHomeCard(true) : '')+'<div class="gstats">'+st(G.members.length,'Members','members')+st(inn,'In today','att')+st(feeSoon,'Fees due',feeSoon?'rem':'members',feeSoon?'warn':'')+st(G.trainers.length+G.employees.length,'Staff','trainers')+'</div>';
     if(typeof gAiHtml==='function') h += gAiHtml();
     h += '<div class="gsec gsec-td"><h3>Today</h3>'+(rows.length ? '<div class="gtdl">'+rows.slice(0,4).join('')+'</div>' : '<div class="gtd ok"><span class="gtd-i"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="gtd-t"><b>All clear</b><small>Nothing needs you right now</small></span></div>')+'</div>';
     h += '<div class="gsec gsec-qa"><h3>Quick actions</h3><div class="gqa">'+[['tab','att','Check in','M5 12l5 5 9-10'],['add','members','Add member','M12 5v14M5 12h14'],['b-new','','Make bill','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],['tab','leads','Enquiry','M4 6h16v10H8l-4 4zM8 10h8']].map(function(x){ return '<button type="button" data-g="'+x[0]+'"'+(x[0]==='add'?' data-k="'+x[1]+'"':x[1]?' data-t="'+x[1]+'"':'')+'><span><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><small>'+x[2]+'</small></button>'; }).join('')+'</div></div>';
+    h += '<button type="button" class="gsf-ci" data-g="tab" data-t="att"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Check in member</button>';
     h += '<button type="button" class="gall" data-g="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>All sections</button></div>';
     return h;
+  }
+  /* phone home: soft 3D summary card + 4 big buttons (desktop keeps its own layout) */
+  function gSoftHtml(inn,due){
+    var m = G.members.length, pct = m ? Math.min(100,Math.round(inn*100/m)) : 0, amt = due.reduce(function(t,x){ return t+(x.fee||0); },0);
+    var b = function(attrs,l,d){ return '<button type="button" class="gsf-b" '+attrs+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg><span>'+l+'</span></button>'; };
+    return '<div class="gsf-card"><button type="button" class="gsf-ring" data-g="tab" data-t="att" style="--p:'+pct+'" aria-label="'+inn+' checked in today"><i><b>'+inn+'</b><small>in today</small></i></button>'
+      +'<div class="gsf-nums"><button type="button" data-g="tab" data-t="members"><b>'+m+'</b><small>member'+(m===1?'':'s')+'</small></button>'
+      +'<button type="button" class="'+(due.length?'warn':'')+'" data-g="tab" data-t="'+(due.length?'rem':'members')+'"><b>'+(due.length?gMoney(amt):'All paid')+'</b><small>'+(due.length?due.length+' fee'+(due.length===1?'':'s')+' due':'no fees due')+'</small></button></div></div>'
+      +'<div class="gsf-row">'+b('data-g="add" data-k="members"','Member','M12 5v14M5 12h14')+b('data-g="b-new"','Bill','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6')+b('data-g="tab" data-t="leads"','Enquiry','M4 6h16v10H8l-4 4zM8 10h8')+b('data-g="tab" data-t="cctv"','CCTV','M3 6h13v12H3zM16 10l5-3v10l-5-3')+'</div>';
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([

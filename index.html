@@ -6956,6 +6956,57 @@ html.dk #p-steps .stday{background:rgba(233,207,156,.14)!important;color:#E9CF9C
 html.dk #p-steps .stcenter b{color:#FFF1C9}
 html.dk .tfy h2{background:linear-gradient(90deg,#FFF6DC,#E9CF9C 55%,#C9A762)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#E9CF9C!important}
 html.dk .tfy small{color:#E9CF9C!important}
+/* ===== Gym Manager phone home: soft 3D (neumorphic) layout ===== */
+.gsf-card,.gsf-row,.gsf-ci{display:none}
+@media (max-width:1023px){
+  body.gymmode{--sf-hi:color-mix(in srgb,var(--gbg) 82%,#fff);--sf-lo:color-mix(in srgb,var(--gbg) 55%,#000);--sf-in:color-mix(in srgb,var(--gbg) 70%,#000)}
+  body.gymmode[data-gt="light"]{--sf-hi:#FFFFFF;--sf-lo:color-mix(in srgb,var(--gbg) 80%,#8a7650);--sf-in:color-mix(in srgb,var(--gbg) 88%,#8a7650)}
+  .ghome{gap:16px}
+  .ghome>.gstats,.ghome>.gsec-qa,.ghome>.gall,.ghome>.ghero{display:none!important}
+  .ghome>.gsec-td:has(.gtd.ok){display:none}
+  .ghome>.gsf-card{order:1}.ghome>.gsf-row{order:2}.ghome>.kmcard{order:3}.ghome>.gsec-ai{order:4}.ghome>.gsec-td{order:5}.ghome>.gsf-ci{order:6}
+  .gsf-card{display:flex;align-items:center;gap:clamp(14px,5vw,22px);padding:clamp(16px,5vw,22px);border-radius:30px;background:var(--gbg);
+    box-shadow:8px 8px 18px var(--sf-lo),-8px -8px 18px var(--sf-hi)}
+  .gsf-ring{flex:none;width:clamp(104px,32vw,132px);aspect-ratio:1;border:0;border-radius:50%;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    background:var(--gbg);box-shadow:inset 6px 6px 12px var(--sf-lo),inset -6px -6px 12px var(--sf-hi);color:inherit;font:inherit}
+  .gsf-ring i{width:78%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;
+    background:radial-gradient(circle,var(--gbg) 0 62%,transparent 63%),conic-gradient(var(--gold) calc(var(--p)*1%),var(--sf-in) 0)}
+  .gsf-ring b{font-size:clamp(1.5rem,7vw,1.9rem);line-height:1;font-weight:800}
+  .gsf-ring small{font-size:.68rem;opacity:.7;margin-top:2px}
+  .gsf-nums{display:flex;flex-direction:column;gap:12px;min-width:0}
+  .gsf-nums button{border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer;min-width:0}
+  .gsf-nums b{display:block;font-size:clamp(1.15rem,5.4vw,1.4rem);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gsf-nums small{display:block;font-size:.78rem;opacity:.7}
+  .gsf-nums .warn b{color:#C2560F}
+  body.gymmode:not([data-gt="light"]) .gsf-nums .warn b{color:#FFB074}
+  .gsf-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3.2vw,14px)}
+  .gsf-b{aspect-ratio:1;border:0;border-radius:22px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;
+    background:var(--gbg);color:inherit;font:inherit;font-size:clamp(.66rem,2.9vw,.76rem);font-weight:700;
+    box-shadow:6px 6px 14px var(--sf-lo),-6px -6px 14px var(--sf-hi);transition:box-shadow .2s,transform .2s}
+  .gsf-b:active{box-shadow:inset 5px 5px 10px var(--sf-lo),inset -5px -5px 10px var(--sf-hi);transform:scale(.97)}
+  .gsf-b svg,.gsf-ci svg{width:clamp(20px,6vw,24px);height:clamp(20px,6vw,24px);fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gsf-b span{white-space:nowrap}
+  .ghome>.hx-sub.kmcard{margin:0!important;border-radius:24px}
+  .gsf-ci{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border:0;border-radius:22px;cursor:pointer;
+    background:#1E1A12;color:#F6E3B0;font:inherit;font-size:1rem;font-weight:800;box-shadow:8px 8px 18px var(--sf-lo),-8px -8px 18px var(--sf-hi)}
+  .gsf-ci svg{stroke:#F3D78E}
+  body.gymmode:not([data-gt="light"]) .gsf-ci{background:var(--gold);color:#16120A}
+  body.gymmode:not([data-gt="light"]) .gsf-ci svg{stroke:#16120A}
+  .gsf-ci:active{transform:scale(.98)}
+  /* music + AI cards in the same soft style */
+  body.gymmode .ghome>.hx-sub.kmcard{background:var(--gbg)!important;border:0!important;color:inherit;padding:12px 12px 18px!important;min-height:0;
+    box-shadow:8px 8px 18px var(--sf-lo),-8px -8px 18px var(--sf-hi)!important}
+  body.gymmode .ghome>.kmcard .kmart{width:56px!important;height:56px!important;border-radius:16px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+  body.gymmode .ghome>.kmcard .kmopen{grid-template-columns:56px minmax(0,1fr)}
+  body.gymmode .ghome>.kmcard .kmtx small{color:var(--gold);opacity:.9}
+  body.gymmode .ghome>.kmcard .kmtx b{color:inherit}
+  body.gymmode .ghome>.kmcard .kmtx .kmmeta{color:inherit;opacity:.65}
+  body.gymmode .ghome>.kmcard .kmnext{color:var(--gold);background:var(--gbg);border:0;box-shadow:4px 4px 9px var(--sf-lo),-4px -4px 9px var(--sf-hi)}
+  body.gymmode .ghome>.kmcard .kmbar{background:var(--sf-in)}
+  body.gymmode .ghome>.gsec-ai .gai{background:var(--gbg)!important;border:0!important;border-radius:26px;box-shadow:8px 8px 18px var(--sf-lo),-8px -8px 18px var(--sf-hi)!important}
+  body.gymmode .ghome>.gsec-ai .gai-f{background:var(--gbg)!important;border:0!important;box-shadow:inset 4px 4px 9px var(--sf-lo),inset -4px -4px 9px var(--sf-hi)!important}
+  body.gymmode .ghome>.gsec-td .gtd{background:var(--gbg)!important;border:0!important;box-shadow:6px 6px 14px var(--sf-lo),-6px -6px 14px var(--sf-hi)!important}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -14074,12 +14125,22 @@ html.dk .tfy small{color:#E9CF9C!important}
     if(G.members.length>=3 && (!G.lastBackup || gDiff(gToday(),gD(G.lastBackup))>=30)) rows.push(row('backup','M12 4v11M7 11l5 5 5-5M5 20h14','Back up your data',G.lastBackup?'Last backup '+gDiff(gToday(),gD(G.lastBackup))+' days ago':'No backup saved yet'));
     if(typeof jLoad==='function' && G.gym.code) jLoad(false);
     var st = function(nm,l,t,cls){ return '<button type="button" class="gst '+(cls||'')+'" data-g="tab" data-t="'+t+'"><b>'+nm+'</b><span>'+l+'</span></button>'; };
-    var h = '<div class="ghome">'+gHeroHtml()+(typeof kmHomeCard==='function' ? kmHomeCard(true) : '')+'<div class="gstats">'+st(G.members.length,'Members','members')+st(inn,'In today','att')+st(feeSoon,'Fees due',feeSoon?'rem':'members',feeSoon?'warn':'')+st(G.trainers.length+G.employees.length,'Staff','trainers')+'</div>';
+    var h = '<div class="ghome">'+gSoftHtml(inn,due)+gHeroHtml()+(typeof kmHomeCard==='function' ? kmHomeCard(true) : '')+'<div class="gstats">'+st(G.members.length,'Members','members')+st(inn,'In today','att')+st(feeSoon,'Fees due',feeSoon?'rem':'members',feeSoon?'warn':'')+st(G.trainers.length+G.employees.length,'Staff','trainers')+'</div>';
     if(typeof gAiHtml==='function') h += gAiHtml();
     h += '<div class="gsec gsec-td"><h3>Today</h3>'+(rows.length ? '<div class="gtdl">'+rows.slice(0,4).join('')+'</div>' : '<div class="gtd ok"><span class="gtd-i"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><span class="gtd-t"><b>All clear</b><small>Nothing needs you right now</small></span></div>')+'</div>';
     h += '<div class="gsec gsec-qa"><h3>Quick actions</h3><div class="gqa">'+[['tab','att','Check in','M5 12l5 5 9-10'],['add','members','Add member','M12 5v14M5 12h14'],['b-new','','Make bill','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6'],['tab','leads','Enquiry','M4 6h16v10H8l-4 4zM8 10h8']].map(function(x){ return '<button type="button" data-g="'+x[0]+'"'+(x[0]==='add'?' data-k="'+x[1]+'"':x[1]?' data-t="'+x[1]+'"':'')+'><span><svg viewBox="0 0 24 24"><path d="'+x[3]+'"/></svg></span><small>'+x[2]+'</small></button>'; }).join('')+'</div></div>';
+    h += '<button type="button" class="gsf-ci" data-g="tab" data-t="att"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Check in member</button>';
     h += '<button type="button" class="gall" data-g="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>All sections</button></div>';
     return h;
+  }
+  /* phone home: soft 3D summary card + 4 big buttons (desktop keeps its own layout) */
+  function gSoftHtml(inn,due){
+    var m = G.members.length, pct = m ? Math.min(100,Math.round(inn*100/m)) : 0, amt = due.reduce(function(t,x){ return t+(x.fee||0); },0);
+    var b = function(attrs,l,d){ return '<button type="button" class="gsf-b" '+attrs+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg><span>'+l+'</span></button>'; };
+    return '<div class="gsf-card"><button type="button" class="gsf-ring" data-g="tab" data-t="att" style="--p:'+pct+'" aria-label="'+inn+' checked in today"><i><b>'+inn+'</b><small>in today</small></i></button>'
+      +'<div class="gsf-nums"><button type="button" data-g="tab" data-t="members"><b>'+m+'</b><small>member'+(m===1?'':'s')+'</small></button>'
+      +'<button type="button" class="'+(due.length?'warn':'')+'" data-g="tab" data-t="'+(due.length?'rem':'members')+'"><b>'+(due.length?gMoney(amt):'All paid')+'</b><small>'+(due.length?due.length+' fee'+(due.length===1?'':'s')+' due':'no fees due')+'</small></button></div></div>'
+      +'<div class="gsf-row">'+b('data-g="add" data-k="members"','Member','M12 5v14M5 12h14')+b('data-g="b-new"','Bill','M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6')+b('data-g="tab" data-t="leads"','Enquiry','M4 6h16v10H8l-4 4zM8 10h8')+b('data-g="tab" data-t="cctv"','CCTV','M3 6h13v12H3zM16 10l5-3v10l-5-3')+'</div>';
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([
