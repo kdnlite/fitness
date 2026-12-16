@@ -139,10 +139,10 @@
     else if(k==='fwd10'){ if(KM.a && KM.a.duration) KM.a.currentTime = Math.min(KM.a.duration-1,KM.a.currentTime+10); }
     else if(k==='seek') return true;
     else if(k==='close'){ var ov = document.getElementById('kmlib'); if(ov) ov.remove(); }
-    else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; if(b.closest('#musicroot')) kmPage(); else if(b.closest('#kmpanel')) kmPanelSync(); else kmLib(); }
+    else if(k==='pl'){ KM.pl = b.getAttribute('data-pl'); KM.i = 0; if(b.closest('.gmx')){ kmPlay(); Array.prototype.forEach.call(document.querySelectorAll('.gmx [data-pl]'),function(x){ var on = x.getAttribute('data-pl')===KM.pl; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); }); } else if(b.closest('#musicroot')) kmPage(); else if(b.closest('#kmpanel')) kmPanelSync(); else kmLib(); }
     else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(!(i===KM.i && kmOn())){ KM.i = i; kmPlay(); } var lo = document.getElementById('kmlib'); if(lo) lo.remove(); if(!b.closest('#kmpanel')) kmNp(); }
     kmSync(); kmPageSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
   }
-  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('#musicroot'))) kmClick(e); });
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('.gmx') || e.target.closest('#musicroot'))) kmClick(e); });
   document.addEventListener('click',function(e){ var p = e.target.closest && e.target.closest('#kmpanel'); if(p){ e.stopPropagation(); kmClick(e); } },true);
   document.addEventListener('input',function(e){ if(e.target.closest && e.target.closest('#kmpanel') && e.target.getAttribute('data-km')==='seek' && KM.a && KM.a.duration){ KM.a.currentTime = e.target.value/1000*KM.a.duration; } },true);

@@ -249,16 +249,20 @@
   /* phone home: big music player, CCTV and the gym's own AI assistant (desktop keeps its own layout) */
   function gSoftHtml(inn,due){
     var g = G.gym, ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
-    var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn(), mus = '';
+    var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn(), mus = '', d = new Date();
+    var hi = '<div class="gmx-hi"><span>'+gGreet()+'</span><b>'+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+'</b></div>';
     if(t){ var img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
+      var pls = Object.keys(KMPL).filter(function(k){ return k==='all' || KMT.some(function(x){ return x.pl===k; }); });
       mus = '<div class="gmx'+(on?' on':'')+'"><i class="kmbig-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
-        +'<div class="gmx-top"><button type="button" class="kmbig-art" data-km="np" aria-label="Open now playing"><img src="'+img+'" alt=""></button>'
-        +'<button type="button" class="gmx-tx" data-km="np"><small>KDN Music</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></button></div>'
-        +'<div class="gmx-ctl"><button type="button" class="gmx-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmx-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmx-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></div>'
-        +'<button type="button" class="gmx-lib" data-km="lib">'+ic('M4 6h16M4 12h16M4 18h10')+'All songs and playlists</button></div>'; }
+        +'<div class="gmx-hd"><span><i class="gmx-eq" aria-hidden="true"><b></b><b></b><b></b></i>KDN Music</span><button type="button" class="gmx-ib" data-km="lib" aria-label="All songs and playlists">'+ic('M4 6h16M4 12h16M4 18h10')+'</button></div>'
+        +'<button type="button" class="kmbig-art" data-km="np" aria-label="Open now playing"><img src="'+img+'" alt=""></button>'
+        +'<button type="button" class="gmx-tx" data-km="np"><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></button>'
+        +'<i class="kmbar" aria-hidden="true"><em></em></i>'
+        +'<div class="gmx-ctl"><button type="button" class="gmx-k" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="gmx-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmx-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmx-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="gmx-k" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
+        +'<div class="gmx-pl" role="group" aria-label="Playlists">'+pls.map(function(k){ var o = k===(KM.pl||'all'); return '<button type="button" class="'+(o?'on':'')+'" aria-pressed="'+o+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div></div>'; }
     var cams = typeof gCams==='function' ? gCams(g).length : 0;
-    return mus+'<div class="gmx-two"><button type="button" class="gmx-b" data-g="tab" data-t="cctv"><i>'+ic('M3 6h13v12H3zM16 10l5-3v10l-5-3')+'</i><b>CCTV</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
-      +'<button type="button" class="gmx-b ai" data-gfm="ai"><i>'+ic('M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z')+'</i><b>'+esc(g.name)+' Assistant</b><small>Your AI assistant · tap and speak</small></button></div>';
+    return hi+mus+'<div class="gmx-two"><button type="button" class="gmx-b cam" data-g="tab" data-t="cctv"><span class="gmx-live'+(cams?' on':'')+'">'+(cams?'LIVE':'OFF')+'</span><i class="gmx-ico">'+ic('M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5')+'</i><b>CCTV</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
+      +'<button type="button" class="gmx-b ai" data-gfm="ai"><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z')+'</i><b>'+esc(g.name)+' Assistant</b><small>Your AI assistant · tap and speak</small></button></div>';
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([
