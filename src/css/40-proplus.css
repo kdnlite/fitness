@@ -139,3 +139,14 @@ html.dk .medc{color:#F3EBDD}html.dk .medtx small{color:#AEB6C6}
   #s-pro .prtx b{font-size:1.15rem;line-height:1.15}
   #s-pro .prtx em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem}
 }
+/* thin Pro+ bar under the header */
+.prthin{display:flex;align-items:center;gap:12px;padding:9px 12px;margin-bottom:12px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#1a1408,#0B1220 55%,#17223a);box-shadow:0 0 0 1px rgba(233,207,156,.45),0 10px 22px -12px rgba(0,0,0,.5)}
+.prt-crown{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;color:#1B1406;background:linear-gradient(145deg,#FFF1C9,#E3C27A 45%,#9C7A36)}
+.prt-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.prt-tx b{font-size:1rem;color:#F1DCAE}
+.prt-tx small{font-size:.74rem;color:#C9D1DF}
+@media (max-width:640px){
+  #s-pro #prohub{height:auto!important}
+  #s-pro .prgrid{flex:none}
+  #s-pro .prbox{height:100%}
+}

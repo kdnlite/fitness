@@ -45,13 +45,13 @@
       var T = NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
       if(T){
         var v = kcPick(KCV.nat||[],lang,g), pitch = v && v.gender ? 1 : (g==='f' ? 1.18 : 0.82);
-        var o = {text:text,lang:lang,rate:hi?0.92:0.95,pitch:pitch,volume:1,category:'playback'}; if(v) o.voice = v.i;
+        var o = {text:text,lang:lang,rate:hi?0.98:1.04,pitch:pitch,volume:1,category:'playback'}; if(v) o.voice = v.i;
         T.speak(o).then(fin,fin); return;
       }
       if(!window.speechSynthesis){ setTimeout(fin, 400+text.length*55); return; }
       try{
         var u = new SpeechSynthesisUtterance(text), w = kcPick(KCV.list,lang,g);
-        u.lang = lang; if(w) u.voice = w.v; u.rate = hi ? 0.92 : 0.96; u.pitch = w && w.gender ? 1 : (g==='f' ? 1.2 : 0.8);
+        u.lang = lang; if(w) u.voice = w.v; u.rate = hi ? 1 : 1.05; u.pitch = w && w.gender ? 1 : (g==='f' ? 1.2 : 0.8);
         u.onend = fin; u.onerror = fin;
         speechSynthesis.speak(u);
       }catch(e){ fin(); }
@@ -160,7 +160,7 @@
     .then(function(){ return x.ok ? null : kcSay(kcT('enOnly'),'hi-IN'); })
     .then(function(){
       var p = Promise.resolve();
-      x.st.forEach(function(s,k){ p = p.then(kcHold).then(function(){ KC.step = k; kcRender(); return kcSay(s, x.stLang); }).then(function(){ return kcWait(500); }); });
+      x.st.forEach(function(s,k){ p = p.then(kcHold).then(function(){ KC.step = k; kcRender(); return kcSay(s, x.stLang); }).then(function(){ return kcWait(150); }); });
       return p;
     })
     .then(function(){ KC.step = x.st.length; if(!x.mi) return null; return x.ok ? kcSay(kcT('care')+x.mi, x.stLang) : kcSay(kcT('care'),'hi-IN').then(function(){ return kcSay(x.mi,'en-IN'); }); })

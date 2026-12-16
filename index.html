@@ -5662,6 +5662,17 @@ html.dk .medc{color:#F3EBDD}html.dk .medtx small{color:#AEB6C6}
   #s-pro .prtx b{font-size:1.15rem;line-height:1.15}
   #s-pro .prtx em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.8rem}
 }
+/* thin Pro+ bar under the header */
+.prthin{display:flex;align-items:center;gap:12px;padding:9px 12px;margin-bottom:12px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#1a1408,#0B1220 55%,#17223a);box-shadow:0 0 0 1px rgba(233,207,156,.45),0 10px 22px -12px rgba(0,0,0,.5)}
+.prt-crown{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:19px;color:#1B1406;background:linear-gradient(145deg,#FFF1C9,#E3C27A 45%,#9C7A36)}
+.prt-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.prt-tx b{font-size:1rem;color:#F1DCAE}
+.prt-tx small{font-size:.74rem;color:#C9D1DF}
+@media (max-width:640px){
+  #s-pro #prohub{height:auto!important}
+  #s-pro .prgrid{flex:none}
+  #s-pro .prbox{height:100%}
+}
 /* Gym Manager: exercise and diet library + "From your gym" in the member app */
 .gseg.three{grid-template-columns:repeat(3,1fr)}
 .tlchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px 0}
@@ -19715,13 +19726,13 @@ body.kios.kios-gym .accard{margin-top:0}
       var T = NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
       if(T){
         var v = kcPick(KCV.nat||[],lang,g), pitch = v && v.gender ? 1 : (g==='f' ? 1.18 : 0.82);
-        var o = {text:text,lang:lang,rate:hi?0.92:0.95,pitch:pitch,volume:1,category:'playback'}; if(v) o.voice = v.i;
+        var o = {text:text,lang:lang,rate:hi?0.98:1.04,pitch:pitch,volume:1,category:'playback'}; if(v) o.voice = v.i;
         T.speak(o).then(fin,fin); return;
       }
       if(!window.speechSynthesis){ setTimeout(fin, 400+text.length*55); return; }
       try{
         var u = new SpeechSynthesisUtterance(text), w = kcPick(KCV.list,lang,g);
-        u.lang = lang; if(w) u.voice = w.v; u.rate = hi ? 0.92 : 0.96; u.pitch = w && w.gender ? 1 : (g==='f' ? 1.2 : 0.8);
+        u.lang = lang; if(w) u.voice = w.v; u.rate = hi ? 1 : 1.05; u.pitch = w && w.gender ? 1 : (g==='f' ? 1.2 : 0.8);
         u.onend = fin; u.onerror = fin;
         speechSynthesis.speak(u);
       }catch(e){ fin(); }
@@ -19830,7 +19841,7 @@ body.kios.kios-gym .accard{margin-top:0}
     .then(function(){ return x.ok ? null : kcSay(kcT('enOnly'),'hi-IN'); })
     .then(function(){
       var p = Promise.resolve();
-      x.st.forEach(function(s,k){ p = p.then(kcHold).then(function(){ KC.step = k; kcRender(); return kcSay(s, x.stLang); }).then(function(){ return kcWait(500); }); });
+      x.st.forEach(function(s,k){ p = p.then(kcHold).then(function(){ KC.step = k; kcRender(); return kcSay(s, x.stLang); }).then(function(){ return kcWait(150); }); });
       return p;
     })
     .then(function(){ KC.step = x.st.length; if(!x.mi) return null; return x.ok ? kcSay(kcT('care')+x.mi, x.stLang) : kcSay(kcT('care'),'hi-IN').then(function(){ return kcSay(x.mi,'en-IN'); }); })
@@ -21827,9 +21838,7 @@ document.addEventListener('click',function(e){
     var el = $('prohub'); if(!el) return;
     var nm = (S && S.name) ? esc(S.name) : '', hr = new Date().getHours(), greet = hr<12 ? 'Good morning' : hr<17 ? 'Good afternoon' : 'Good evening';
     var nf = fReal().length, nmv = fReal().reduce(function(a,s){ return a+FT[s].m.length; },0), ny = YOGA.filter(function(y){ return YPH[y[0]]; }).length;
-    var h = '<div class="prhero prhero2"><div class="hx-glow" aria-hidden="true"></div><div class="hx-shine" aria-hidden="true"></div>'
-      +'<div class="prh-top"><small>'+greet+(nm?', '+nm:'')+'</small><span class="prh-badge">Member</span></div>'
-      +'<div class="prh-row"><span class="prh-crown" aria-hidden="true">♛</span><div><h2>Pro+</h2><p>Yoga, meditation and martial arts with day-by-day plans and guided training.</p></div></div></div>';
+    var h = '<div class="prthin"><span class="prt-crown" aria-hidden="true">♛</span><div class="prt-tx"><b>Pro+ Membership</b><small>Yoga · Meditation · Martial arts · Guided training</small></div><span class="prh-badge">Member</span></div>';
     h += '<div class="prgrid">'
       +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing sessions</em><i class="prgo">Open ›</i></span></button>'
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
@@ -21852,12 +21861,13 @@ document.addEventListener('click',function(e){
   }
   function proFit(){
     var el = $('prohub'), sc = $('s-pro'); if(!el || !sc) return;
-    var on = !sc.hidden && window.innerWidth<=640;
-    document.documentElement.classList.toggle('pro-lock',on);
-    if(!on){ el.style.height = ''; return; }
+    document.documentElement.classList.remove('pro-lock');
+    var g = el.querySelector('.prgrid'); if(!g) return;
+    el.style.height = '';
+    if(sc.hidden || window.innerWidth>640){ g.style.height = ''; return; }
     var nav = document.querySelector('.bnav'), nb = nav ? nav.getBoundingClientRect().height : 0;
-    var top = el.getBoundingClientRect().top + (window.scrollY||0);
-    el.style.height = Math.max(420, window.innerHeight - top - nb - 14)+'px';
+    var top = g.getBoundingClientRect().top + (window.scrollY||0);
+    g.style.height = Math.max(380, window.innerHeight - top - nb - 16)+'px';
   }
   window.addEventListener('resize',function(){ proFit(); });
   (function(){ var sc = $('s-pro'); if(!sc || !window.MutationObserver) return; new MutationObserver(function(){ if(sc.hidden) document.documentElement.classList.remove('pro-lock'); else { window.scrollTo(0,0); proFit(); } }).observe(sc,{attributes:true,attributeFilter:['hidden']}); })();

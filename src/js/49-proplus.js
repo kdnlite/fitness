@@ -10,9 +10,7 @@
     var el = $('prohub'); if(!el) return;
     var nm = (S && S.name) ? esc(S.name) : '', hr = new Date().getHours(), greet = hr<12 ? 'Good morning' : hr<17 ? 'Good afternoon' : 'Good evening';
     var nf = fReal().length, nmv = fReal().reduce(function(a,s){ return a+FT[s].m.length; },0), ny = YOGA.filter(function(y){ return YPH[y[0]]; }).length;
-    var h = '<div class="prhero prhero2"><div class="hx-glow" aria-hidden="true"></div><div class="hx-shine" aria-hidden="true"></div>'
-      +'<div class="prh-top"><small>'+greet+(nm?', '+nm:'')+'</small><span class="prh-badge">Member</span></div>'
-      +'<div class="prh-row"><span class="prh-crown" aria-hidden="true">♛</span><div><h2>Pro+</h2><p>Yoga, meditation and martial arts with day-by-day plans and guided training.</p></div></div></div>';
+    var h = '<div class="prthin"><span class="prt-crown" aria-hidden="true">♛</span><div class="prt-tx"><b>Pro+ Membership</b><small>Yoga · Meditation · Martial arts · Guided training</small></div><span class="prh-badge">Member</span></div>';
     h += '<div class="prgrid">'
       +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing sessions</em><i class="prgo">Open ›</i></span></button>'
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
@@ -35,12 +33,13 @@
   }
   function proFit(){
     var el = $('prohub'), sc = $('s-pro'); if(!el || !sc) return;
-    var on = !sc.hidden && window.innerWidth<=640;
-    document.documentElement.classList.toggle('pro-lock',on);
-    if(!on){ el.style.height = ''; return; }
+    document.documentElement.classList.remove('pro-lock');
+    var g = el.querySelector('.prgrid'); if(!g) return;
+    el.style.height = '';
+    if(sc.hidden || window.innerWidth>640){ g.style.height = ''; return; }
     var nav = document.querySelector('.bnav'), nb = nav ? nav.getBoundingClientRect().height : 0;
-    var top = el.getBoundingClientRect().top + (window.scrollY||0);
-    el.style.height = Math.max(420, window.innerHeight - top - nb - 14)+'px';
+    var top = g.getBoundingClientRect().top + (window.scrollY||0);
+    g.style.height = Math.max(380, window.innerHeight - top - nb - 16)+'px';
   }
   window.addEventListener('resize',function(){ proFit(); });
   (function(){ var sc = $('s-pro'); if(!sc || !window.MutationObserver) return; new MutationObserver(function(){ if(sc.hidden) document.documentElement.classList.remove('pro-lock'); else { window.scrollTo(0,0); proFit(); } }).observe(sc,{attributes:true,attributeFilter:['hidden']}); })();
