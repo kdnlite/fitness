@@ -211,7 +211,7 @@
   function gpExHtml(){
     var o = gpGet(); if(!o || !o.data) return ''; var d = o.data, ex = (d.ex||[]).filter(function(it){ return EXS[it.id]; }), yo = (d.yoga||[]).filter(function(it){ return YPH[it.id]; }), ma = (d.ma||[]).filter(function(it){ return FT[it.sp]; });
     if(!ex.length && !yo.length && !ma.length) return '';
-    var g = fG(), cnt = [ex.length?ex.length+' exercises':'', yo.length?yo.length+' yoga':'', ma.length?ma.length+' martial arts':''].filter(Boolean).join(' · ');
+    var g = (function(){ try{ return fG(); }catch(e){ return (typeof fg==='function' && fg()==='f') ? 'f' : 'm'; } })(), cnt = [ex.length?ex.length+' exercises':'', yo.length?yo.length+' yoga':'', ma.length?ma.length+' martial arts':''].filter(Boolean).join(' · ');
     var h = '<div class="gpcard"><div class="gph"><span class="gpbadge">From your gym</span><b>'+esc(o.gym||'Your gym')+'</b><small>'+(d.days?'Train on '+esc(d.days)+' · ':'')+cnt+'</small></div>'+(d.note?'<p class="gpnote">'+esc(d.note)+'</p>':'');
     h += ex.map(function(it){ return exItem(it.id,it,false); }).join('');
     if(yo.length) h += '<h4 class="gpmeal">Yoga</h4><div class="gpgrid">'+yo.map(function(it){ var y = YOGA.filter(function(x){ return x[0]===it.id; })[0], yg = yHas(it.id,g) ? g : (g==='f'?'m':'f'); return '<button type="button" class="gpit" data-yoga="'+it.id+'"><img src="'+ySrc(it.id,yg,'end')+'" alt="" loading="lazy"><b>'+esc(y?y[1].replace(/ \(Surya Namaskar step \d+\)/,''):it.id)+'</b><small>Hold '+it.t+' s</small></button>'; }).join('')+'</div>';

@@ -209,6 +209,7 @@
   document.addEventListener('click',function(ev){
     var b = ev.target.closest && ev.target.closest('[data-e]'); if(!b || !S) return;
     var a = b.getAttribute('data-e');
+    if(typeof isMem==='function' && isMem() && !/^(score|wa\+|wa-)$/.test(a)){ ev.preventDefault(); kMemLock('streak'); return; }
     if(a==='wa+') waterAdd(1);
     else if(a==='wa-') waterAdd(-1);
     else if(a==='score'){ buzz(); eScoreSheet(); }

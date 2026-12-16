@@ -279,6 +279,7 @@
     if(raw) aiAsk(raw); else aiConfused();
   }
   function openAI(){
+    if(typeof isMem==='function' && isMem()){ kMemLock('s-ai'); return; }
     show('s-ai');
     if(!$('ai-log').children.length){ AI.hi = AI.lang==='hi-IN';
       aiSay('Hi'+first(true)+', I’m KDN AI. Tap the mic and just talk to me, like “my weight is 56 kg” or “make me a diet”.','नमस्ते'+(first()?' '+first():'')+', मैं KDN AI हूँ। माइक दबाइए और आराम से बोलिए, जैसे “मेरा वजन 56 किलो है” या “मेरे लिए डाइट बना दो”।',{fast:true,quiet:true}); }

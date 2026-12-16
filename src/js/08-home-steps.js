@@ -52,7 +52,7 @@
     if(bjTop){ h += bjTop; }
     else {
     var h = '<div class="hx-hero'+(isPro?' xpro':'')+'"><div class="hx-glow"></div>'+(isPro?'<div class="hx-shine" aria-hidden="true"></div>':'')+'<div class="hx-ht"><div><small>'+greet+(isPro?' · <span class="hx-pp">Pro+ member</span>':'')+'</small><h2>'+esc(d.name)+'</h2><p>'+esc(goalLine(d))+'</p></div><button type="button" class="hx-av" data-av="open" aria-label="Change your photo">'+avHtml()+'<i class="hx-avcam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></i></button></div>';
-      h += isPro ? '<div class="hx-badge xpro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div></div>' : '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?'KDN Premium':'KDN Free')+'</div></div>';
+      h += isPro ? '<div class="hx-badge xpro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div></div>' : '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?((typeof isMem==='function'&&isMem())?'Gym member · '+esc((gpGet()||{}).gym||'your gym'):'KDN Premium'):'KDN Free')+'</div></div>';
   
       }
 

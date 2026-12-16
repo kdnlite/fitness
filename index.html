@@ -7107,6 +7107,18 @@ html.dk .tfy small{color:#E9CF9C!important}
 html.dk .mg-card,html.dk .mg-tile{background:#14171F;color:#E8ECF4;border-color:rgba(201,167,98,.35)}
 html.dk .mg-err,html.dk .mg-note{color:#FFB074}
 @media (prefers-reduced-motion:reduce){.mg-pulse{animation:none}}
+/* gym member: upgrade sheet + empty plan */
+.kml{position:fixed;inset:0;z-index:9500;background:rgba(6,5,3,.6);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:stIn .25s ease}
+.kml-c{width:100%;max-width:440px;border-radius:26px;padding:24px 20px 18px;background:#15110A;color:#F4EBD8;border:1.5px solid rgba(232,190,92,.55);box-shadow:0 30px 60px rgba(0,0,0,.6);text-align:center}
+.kml-ic{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F7E2A6,#D9AE4C)}
+.kml-ic svg{width:30px;height:30px;fill:none;stroke:#17120A;stroke-width:2;stroke-linecap:round}
+.kml-c h3{margin:0 0 8px;font-size:1.3rem;color:#fff}
+.kml-c p{margin:0 0 10px;color:#D8CDB8;line-height:1.5;font-size:.93rem}
+.kml-c p b{color:#F2D48A}
+.kml-b{display:block;width:100%;height:50px;margin-top:10px;border-radius:16px;border:1.5px solid rgba(232,190,92,.5);background:transparent;color:#F2D48A;font:inherit;font-weight:800;cursor:pointer}
+.kml-b.gold{border:0;color:#17120A;background:linear-gradient(135deg,#F7E2A6,#D9AE4C 45%,#B8892E);box-shadow:0 5px 0 #7A5A14}
+.mem-sub{margin:6px 0 0;opacity:.8;font-size:.9rem}
+.mem-empty{margin:4px 0 14px}
 /* ===== First-open chooser ===== */
 html.st-lock,html.st-lock body{overflow:hidden}
 .kstart{position:fixed;inset:0;z-index:9000;overflow-y:auto;background:radial-gradient(120% 70% at 50% 0%,#2A2010,#0A0907 60%);color:#fff;
@@ -7797,6 +7809,8 @@ html.st-lock,html.st-lock body{overflow:hidden}
   var planDone = false;
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share','s-mygym'];
   var KPREV = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-gym'];
+  /* screens a gym member (approved by their gym, no paid plan) cannot open: they ask to upgrade */
+  var MEMLOCK = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-ai','s-family','s-health','s-trainer'];
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
   var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
   if(APPK==='desk') APPK = '';   /* KDN Fitness for Windows shows the full website */
@@ -7812,6 +7826,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
   function show(id){
     if(APPK==='gym' && (id==='s-landing' || (typeof PERSONAL!=='undefined' && PERSONAL && PERSONAL.indexOf(id)>=0))) id = 's-gym';
     if(APPK==='fit' && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-landing'; }
+    if(typeof isMem==='function' && isMem() && MEMLOCK.indexOf(id)>=0){ if(typeof kMemLock==='function') kMemLock(id); return; }
     if(OPENSCR.indexOf(id)<0 && KPREV.indexOf(id)<0 && typeof licensed==='function' && !licensed()){ id = 's-pay'; payGateNote(); }
     if(typeof licensed==='function' && licensed()){
       /* Gym plan opens only the Gym Manager. Individual and Family plans never see the Gym Manager. */
@@ -9931,6 +9946,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     extraTips = extra || [];
     var o = S, wp = weekPlan(o), td = todayDow(), sel = (exSel===null ? td : exSel), d = wp.days[sel];
     var dt = new Date(); dt.setDate(dt.getDate()+(sel-td));
+    if(typeof isMem==='function' && isMem()){ $('p-ex').innerHTML = memPlanHtml('ex'); return; }
     var cx = (o.custom && o.custom.ex && o.custom.ex[sel]) || [];
     var nEx = d.items.length + exAdds(sel).length, rest = !nEx;
     var h = '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>'+(sel===td ? 'Today’s workout for you' : esc(DAYN[sel])+'’s workout')+'</h2></div>';
@@ -10130,6 +10146,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
   function renderDiet(d,r){
     var td = todayDow(), sel = (dietSel===null ? td : dietSel), isT = sel===td;
     var dt = new Date(); dt.setDate(dt.getDate()+(sel-td));
+    if(typeof isMem==='function' && isMem()){ $('p-diet').innerHTML = memPlanHtml('diet',r); return; }
     var mp = mealPlan(d,r,sel), fa = fdAdds(sel), addK = 0, addP = 0;
     fa.forEach(function(a){ var x = DISHMAP[a.it.id]; addK += x.k*(a.it.m||1); addP += x.p*(a.it.m||1); });
     var totK = mp.K+addK, totP = mp.P+addP, nM = mp.slots.length+fa.length;
@@ -10956,7 +10973,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     if(bjTop){ h += bjTop; }
     else {
     var h = '<div class="hx-hero'+(isPro?' xpro':'')+'"><div class="hx-glow"></div>'+(isPro?'<div class="hx-shine" aria-hidden="true"></div>':'')+'<div class="hx-ht"><div><small>'+greet+(isPro?' · <span class="hx-pp">Pro+ member</span>':'')+'</small><h2>'+esc(d.name)+'</h2><p>'+esc(goalLine(d))+'</p></div><button type="button" class="hx-av" data-av="open" aria-label="Change your photo">'+avHtml()+'<i class="hx-avcam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></svg></i></button></div>';
-      h += isPro ? '<div class="hx-badge xpro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div></div>' : '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?'KDN Premium':'KDN Free')+'</div></div>';
+      h += isPro ? '<div class="hx-badge xpro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div></div>' : '<div class="hx-badge'+(sb.on?'':' off')+'"><span>✦</span>'+(sb.on?((typeof isMem==='function'&&isMem())?'Gym member · '+esc((gpGet()||{}).gym||'your gym'):'KDN Premium'):'KDN Free')+'</div></div>';
   
       }
 
@@ -12130,7 +12147,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     $('bnav').hidden = !on;
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
-    var bp = $('bn-pro'); if(bp) bp.hidden = !(typeof fPro==='function' && fPro());
+    var bp = $('bn-pro'); if(bp) bp.hidden = !((typeof fPro==='function' && fPro()) || (typeof isMem==='function' && isMem()));
     var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){
       var a = b.getAttribute('data-nav')===key;
@@ -12277,7 +12294,12 @@ html.st-lock,html.st-lock body{overflow:hidden}
   function licGet(){ try{ var t = localStorage.getItem(LICKEY); var o = t ? JSON.parse(t) : null; return (o && o.end>0 && o.start>0) ? o : null; }catch(e){ return null; } }
   function licSet(o){ if(o && (o.plan==='gymp' || o.plan==='gyme')){ o.tier = o.plan==='gyme' ? 'elite' : 'pro'; o.plan = 'gym'; } try{ localStorage.setItem(LICKEY,JSON.stringify(o)); }catch(e){} }
   var licMem = null; /* fallback when storage is blocked */
-  function lic(){ var l = licGet() || licMem; if(l && (l.plan==='gymp' || l.plan==='gyme')){ l.tier = l.plan==='gyme' ? 'elite' : 'pro'; l.plan = 'gym'; } return l; }
+  function lic(){ var l = licGet() || licMem; if(l && (l.plan==='gymp' || l.plan==='gyme')){ l.tier = l.plan==='gyme' ? 'elite' : 'pro'; l.plan = 'gym'; }
+    /* A member whose gym approved them gets the fitness app on the gym's "member plan" (no payment). A paid plan always wins. */
+    if(!(l && Date.now() < l.end)){ var m = memLic(); if(m) return m; }
+    return l; }
+  function memLic(){ try{ var o = typeof gpGet==='function' ? gpGet() : null; if(o && o.data){ var st = o.seen || o.req || o.fetched || Date.now(); return {plan:'mem', start:st, end:Math.max(st,Date.now())+365*86400000, virt:true, gym:o.gym||''}; } }catch(e){} return null; }
+  function isMem(){ var l = lic(); return !!(l && l.plan==='mem'); }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */
   var payPlan = 'ind', payWant = '', payFrom = '', PAYHERO = null;
@@ -12288,7 +12310,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     if(planKey(k)==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks Gym Manager for 1, 3, 6 or 12 months: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders, with a plan for every size of gym.'; }
     else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
   }
-  var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym'};
+  var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym',mem:'Gym member'};
   /* Gym Manager has three tiers on the same Gym license: Basic, Pro and Elite (stored as lic.tier) */
   var GYMTIERS = {gym:{k:'basic',n:'Gym Basic',max:600},gymp:{k:'pro',n:'Gym Pro',max:1500},gyme:{k:'elite',n:'Gym Elite',max:0}};
   function planKey(k){ return /^gym/.test(String(k||'')) ? 'gym' : k; }
@@ -12298,7 +12320,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
   function gymHasWebsite(){ return gymTier()!=='basic'; }
   function licPlan(){ var l = lic(); return l && PLANNAME[l.plan] ? l.plan : 'ind'; }
   function planOn(p){ return licensed() && licPlan()===p; }
-  function healthOn(){ return licensed() && licPlan()!=='gym' && (HMED || hPeople().length>0); }
+  function healthOn(){ return licensed() && licPlan()!=='gym' && licPlan()!=='mem' && (HMED || hPeople().length>0); }
   function licOf(p){ return lic(); }
   function licSetPlan(p,l){ var c = lic(); if(!l.plan) l.plan = p; if(!c){ /* fresh login: start in the light theme; they can change it later */ try{ localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.glight','1'); }catch(e){} try{ kThemeApply(); }catch(e){} } if(!c || c.end<l.end){ licSet(l); licMem = l; } }
   function licSwitch(p){ var l = lic(); if(!l || !PLANNAME[p]) return; l.plan = p; licSet(l); licMem = l; kWasOn = null; tickLic(); }
@@ -12689,6 +12711,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     if(raw) aiAsk(raw); else aiConfused();
   }
   function openAI(){
+    if(typeof isMem==='function' && isMem()){ kMemLock('s-ai'); return; }
     show('s-ai');
     if(!$('ai-log').children.length){ AI.hi = AI.lang==='hi-IN';
       aiSay('Hi'+first(true)+', I’m KDN AI. Tap the mic and just talk to me, like “my weight is 56 kg” or “make me a diet”.','नमस्ते'+(first()?' '+first():'')+', मैं KDN AI हूँ। माइक दबाइए और आराम से बोलिए, जैसे “मेरा वजन 56 किलो है” या “मेरे लिए डाइट बना दो”।',{fast:true,quiet:true}); }
@@ -16402,7 +16425,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
   function gpExHtml(){
     var o = gpGet(); if(!o || !o.data) return ''; var d = o.data, ex = (d.ex||[]).filter(function(it){ return EXS[it.id]; }), yo = (d.yoga||[]).filter(function(it){ return YPH[it.id]; }), ma = (d.ma||[]).filter(function(it){ return FT[it.sp]; });
     if(!ex.length && !yo.length && !ma.length) return '';
-    var g = fG(), cnt = [ex.length?ex.length+' exercises':'', yo.length?yo.length+' yoga':'', ma.length?ma.length+' martial arts':''].filter(Boolean).join(' · ');
+    var g = (function(){ try{ return fG(); }catch(e){ return (typeof fg==='function' && fg()==='f') ? 'f' : 'm'; } })(), cnt = [ex.length?ex.length+' exercises':'', yo.length?yo.length+' yoga':'', ma.length?ma.length+' martial arts':''].filter(Boolean).join(' · ');
     var h = '<div class="gpcard"><div class="gph"><span class="gpbadge">From your gym</span><b>'+esc(o.gym||'Your gym')+'</b><small>'+(d.days?'Train on '+esc(d.days)+' · ':'')+cnt+'</small></div>'+(d.note?'<p class="gpnote">'+esc(d.note)+'</p>':'');
     h += ex.map(function(it){ return exItem(it.id,it,false); }).join('');
     if(yo.length) h += '<h4 class="gpmeal">Yoga</h4><div class="gpgrid">'+yo.map(function(it){ var y = YOGA.filter(function(x){ return x[0]===it.id; })[0], yg = yHas(it.id,g) ? g : (g==='f'?'m':'f'); return '<button type="button" class="gpit" data-yoga="'+it.id+'"><img src="'+ySrc(it.id,yg,'end')+'" alt="" loading="lazy"><b>'+esc(y?y[1].replace(/ \(Surya Namaskar step \d+\)/,''):it.id)+'</b><small>Hold '+it.t+' s</small></button>'; }).join('')+'</div>';
@@ -17028,6 +17051,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     h += '<div class="mg-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(MG.tab==='ex')+'" class="'+(MG.tab==='ex'?'on':'')+'" data-mg="tab" data-v="ex">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'Workout plan</button><button type="button" role="tab" aria-selected="'+(MG.tab==='di')+'" class="'+(MG.tab==='di'?'on':'')+'" data-mg="tab" data-v="di">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'Diet plan</button></div>';
     h += '<div class="mg-pane">'+(MG.tab==='ex' ? (ex || '<div class="mg-empty">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'<b>No workout yet</b><span>Your trainer will add your exercises here. They show up by themselves.</span></div>')
       : (di || '<div class="mg-empty">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'<b>No diet plan yet</b><span>Your gym will add your meals here. They show up by themselves.</span></div>'))+'</div>';
+    h += '<button type="button" class="mg-btn gold wide" data-mg="app">'+(typeof S!=='undefined' && S ? 'Open my fitness app' : 'Set up my fitness app')+'</button><p class="mg-fine cen" style="margin-top:6px">Home, steps, track and music are free with your gym. Your workout and diet come from your trainer.</p>';
     h += '<p class="mg-fine cen">Updated '+(o.at?new Date(o.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'just now')+' · <button type="button" class="mg-link" data-mg="check">Refresh</button> · <button type="button" class="mg-link" data-mg="leave">Leave this gym</button></p>';
     return h;
   }
@@ -17087,6 +17111,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
     else if(a==='leave'){ e.preventDefault(); if(confirm('Leave this gym on this phone? Your plans from the gym will be removed from this app.')){ gpSet(null); MG.found = null; mgPaint(); gpPaint(); } }
     else if(a==='paste'){ e.preventDefault(); try{ navigator.clipboard.readText().then(function(t){ var m = String(t||'').match(/[A-Za-z0-9]{4,14}-[A-Za-z0-9]{10,24}/); MG.lc = m ? m[0].toUpperCase() : String(t||'').trim().slice(0,40); mgPaint(); }).catch(function(){ toast('Long-press the box and tap Paste.'); }); }catch(x){ toast('Long-press the box and tap Paste.'); } }
     else if(a==='login'){ e.preventDefault(); mgLogin(); }
+    else if(a==='app'){ e.preventDefault(); if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else { show('s-intro'); } window.scrollTo(0,0); }
     else if(a==='about'){ e.preventDefault(); MG.info = !MG.info; mgPaint(); }
     else if(a==='tab'){ e.preventDefault(); MG.tab = b.getAttribute('data-v')==='di' ? 'di' : 'ex'; mgPaint(); }
   });
@@ -17100,6 +17125,31 @@ html.st-lock,html.st-lock body{overflow:hidden}
     setTimeout(function(){ var o = gpGet(); if(o && o.tok && !o.data) gpLoad(true); mgAfterLoad(gpGet()); },2500);
     setInterval(function(){ var o = gpGet(); if(o && o.tok && !o.data && !document.hidden) gpLoad(true); },60000);
   })();
+
+  /* ==== Gym member plan (approved by the gym, no paid plan) ====
+     The fitness app works as usual (home, steps, track, music), but the workout and diet show only what the
+     trainer chose. Pro+, KDN AI, family, yoga, martial arts, dish guide and exercise library ask to upgrade. ==== */
+  var MEMNAME = {'s-library':'The exercise library','s-foods':'The dish guide','s-yoga':'Yoga','s-senior':'Senior fitness','s-fight':'Martial arts','s-pro':'Pro+','s-ai':'KDN AI','s-family':'The family tracker','s-health':'My health','s-trainer':'Trainer tools','streak':'Badges, challenges and reminders'};
+  function kMemLock(id){
+    var o = gpGet() || {}, gym = o.gym || 'your gym', what = MEMNAME[id] || 'This feature';
+    var old = document.getElementById('kmemlock'); if(old) old.remove();
+    var d = document.createElement('div'); d.id = 'kmemlock'; d.className = 'kml'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Upgrade needed');
+    d.innerHTML = '<div class="kml-c"><div class="kml-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>'
+      +'<h3>Upgrade to unlock</h3><p>Right now you are using <b>'+esc(gym)+'’s member plan</b>. '+esc(what)+' is not part of it.</p>'
+      +'<p>To get it, take the <b>Individual</b> or <b>Pro+</b> plan separately. Anything your trainer adds for you (workout, diet, yoga) still shows up free.</p>'
+      +'<button type="button" class="kml-b gold" data-kml="plans">See plans</button><button type="button" class="kml-b" data-kml="x">Not now</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click',function(e){ var b = e.target.closest('[data-kml]'); if(e.target===d || (b && b.getAttribute('data-kml')==='x')){ d.remove(); return; } if(b){ d.remove(); payWant = ''; show('s-pay'); } });
+  }
+  function memPlanHtml(kind,r){
+    var o = gpGet() || {}, d = o.data || {}, gym = o.gym || 'your gym', dt = new Date();
+    var h = '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>'+(kind==='ex' ? 'Your workout from '+esc(gym) : 'Your diet from '+esc(gym))+'</h2></div>';
+    if(kind==='diet' && r) h += '<div class="wohero"><small>Your daily target</small><h3>'+fmt(Math.round(r.target))+' kcal'+(r.protein?' · '+Math.round(r.protein)+' g protein':'')+'</h3><p class="mem-sub">Your trainer plans your meals around this.</p></div>';
+    if(kind==='ex' && (d.days || (d.me && d.me.trainer))) h += '<div class="wohero"><small>'+(d.me && d.me.trainer ? 'Trainer · '+esc(d.me.trainer) : 'Your plan')+'</small><h3>'+(d.days ? 'Train on '+esc(d.days) : 'Your trainer’s plan')+'</h3>'+(d.me && d.me.batch ? '<p class="mem-sub">Batch: '+esc(d.me.batch)+'</p>' : '')+'</div>';
+    var body = kind==='ex' ? gpExHtml() : gpDietHtml();
+    h += body || '<div class="mg-empty mem-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(kind==='ex'?'M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12':'M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'"/></svg><b>'+(kind==='ex'?'No workout yet':'No diet plan yet')+'</b><span>'+(kind==='ex'?'Your trainer at '+esc(gym)+' will add your exercises here. They show up by themselves.':'Your trainer at '+esc(gym)+' will add your meals here. They show up by themselves.')+'</span></div>';
+    return h+'<p class="foot wofoot">Plans come from '+esc(gym)+'. Ask your trainer to change anything.</p>';
+  }
   /* ==== First open: three big picture buttons ====
      1. Get fit for yourself  -> personal plans
      2. I own a gym           -> KDN Gym Manager
@@ -18810,6 +18860,7 @@ html.st-lock,html.st-lock body{overflow:hidden}
   document.addEventListener('click',function(ev){
     var b = ev.target.closest && ev.target.closest('[data-e]'); if(!b || !S) return;
     var a = b.getAttribute('data-e');
+    if(typeof isMem==='function' && isMem() && !/^(score|wa\+|wa-)$/.test(a)){ ev.preventDefault(); kMemLock('streak'); return; }
     if(a==='wa+') waterAdd(1);
     else if(a==='wa-') waterAdd(-1);
     else if(a==='score'){ buzz(); eScoreSheet(); }

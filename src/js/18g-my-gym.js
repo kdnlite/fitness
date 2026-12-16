@@ -52,6 +52,7 @@
     h += '<div class="mg-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(MG.tab==='ex')+'" class="'+(MG.tab==='ex'?'on':'')+'" data-mg="tab" data-v="ex">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'Workout plan</button><button type="button" role="tab" aria-selected="'+(MG.tab==='di')+'" class="'+(MG.tab==='di'?'on':'')+'" data-mg="tab" data-v="di">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'Diet plan</button></div>';
     h += '<div class="mg-pane">'+(MG.tab==='ex' ? (ex || '<div class="mg-empty">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'<b>No workout yet</b><span>Your trainer will add your exercises here. They show up by themselves.</span></div>')
       : (di || '<div class="mg-empty">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'<b>No diet plan yet</b><span>Your gym will add your meals here. They show up by themselves.</span></div>'))+'</div>';
+    h += '<button type="button" class="mg-btn gold wide" data-mg="app">'+(typeof S!=='undefined' && S ? 'Open my fitness app' : 'Set up my fitness app')+'</button><p class="mg-fine cen" style="margin-top:6px">Home, steps, track and music are free with your gym. Your workout and diet come from your trainer.</p>';
     h += '<p class="mg-fine cen">Updated '+(o.at?new Date(o.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'just now')+' · <button type="button" class="mg-link" data-mg="check">Refresh</button> · <button type="button" class="mg-link" data-mg="leave">Leave this gym</button></p>';
     return h;
   }
@@ -111,6 +112,7 @@
     else if(a==='leave'){ e.preventDefault(); if(confirm('Leave this gym on this phone? Your plans from the gym will be removed from this app.')){ gpSet(null); MG.found = null; mgPaint(); gpPaint(); } }
     else if(a==='paste'){ e.preventDefault(); try{ navigator.clipboard.readText().then(function(t){ var m = String(t||'').match(/[A-Za-z0-9]{4,14}-[A-Za-z0-9]{10,24}/); MG.lc = m ? m[0].toUpperCase() : String(t||'').trim().slice(0,40); mgPaint(); }).catch(function(){ toast('Long-press the box and tap Paste.'); }); }catch(x){ toast('Long-press the box and tap Paste.'); } }
     else if(a==='login'){ e.preventDefault(); mgLogin(); }
+    else if(a==='app'){ e.preventDefault(); if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else { show('s-intro'); } window.scrollTo(0,0); }
     else if(a==='about'){ e.preventDefault(); MG.info = !MG.info; mgPaint(); }
     else if(a==='tab'){ e.preventDefault(); MG.tab = b.getAttribute('data-v')==='di' ? 'di' : 'ex'; mgPaint(); }
   });
@@ -124,3 +126,28 @@
     setTimeout(function(){ var o = gpGet(); if(o && o.tok && !o.data) gpLoad(true); mgAfterLoad(gpGet()); },2500);
     setInterval(function(){ var o = gpGet(); if(o && o.tok && !o.data && !document.hidden) gpLoad(true); },60000);
   })();
+
+  /* ==== Gym member plan (approved by the gym, no paid plan) ====
+     The fitness app works as usual (home, steps, track, music), but the workout and diet show only what the
+     trainer chose. Pro+, KDN AI, family, yoga, martial arts, dish guide and exercise library ask to upgrade. ==== */
+  var MEMNAME = {'s-library':'The exercise library','s-foods':'The dish guide','s-yoga':'Yoga','s-senior':'Senior fitness','s-fight':'Martial arts','s-pro':'Pro+','s-ai':'KDN AI','s-family':'The family tracker','s-health':'My health','s-trainer':'Trainer tools','streak':'Badges, challenges and reminders'};
+  function kMemLock(id){
+    var o = gpGet() || {}, gym = o.gym || 'your gym', what = MEMNAME[id] || 'This feature';
+    var old = document.getElementById('kmemlock'); if(old) old.remove();
+    var d = document.createElement('div'); d.id = 'kmemlock'; d.className = 'kml'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Upgrade needed');
+    d.innerHTML = '<div class="kml-c"><div class="kml-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>'
+      +'<h3>Upgrade to unlock</h3><p>Right now you are using <b>'+esc(gym)+'’s member plan</b>. '+esc(what)+' is not part of it.</p>'
+      +'<p>To get it, take the <b>Individual</b> or <b>Pro+</b> plan separately. Anything your trainer adds for you (workout, diet, yoga) still shows up free.</p>'
+      +'<button type="button" class="kml-b gold" data-kml="plans">See plans</button><button type="button" class="kml-b" data-kml="x">Not now</button></div>';
+    document.body.appendChild(d);
+    d.addEventListener('click',function(e){ var b = e.target.closest('[data-kml]'); if(e.target===d || (b && b.getAttribute('data-kml')==='x')){ d.remove(); return; } if(b){ d.remove(); payWant = ''; show('s-pay'); } });
+  }
+  function memPlanHtml(kind,r){
+    var o = gpGet() || {}, d = o.data || {}, gym = o.gym || 'your gym', dt = new Date();
+    var h = '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>'+(kind==='ex' ? 'Your workout from '+esc(gym) : 'Your diet from '+esc(gym))+'</h2></div>';
+    if(kind==='diet' && r) h += '<div class="wohero"><small>Your daily target</small><h3>'+fmt(Math.round(r.target))+' kcal'+(r.protein?' · '+Math.round(r.protein)+' g protein':'')+'</h3><p class="mem-sub">Your trainer plans your meals around this.</p></div>';
+    if(kind==='ex' && (d.days || (d.me && d.me.trainer))) h += '<div class="wohero"><small>'+(d.me && d.me.trainer ? 'Trainer · '+esc(d.me.trainer) : 'Your plan')+'</small><h3>'+(d.days ? 'Train on '+esc(d.days) : 'Your trainer’s plan')+'</h3>'+(d.me && d.me.batch ? '<p class="mem-sub">Batch: '+esc(d.me.batch)+'</p>' : '')+'</div>';
+    var body = kind==='ex' ? gpExHtml() : gpDietHtml();
+    h += body || '<div class="mg-empty mem-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(kind==='ex'?'M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12':'M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'"/></svg><b>'+(kind==='ex'?'No workout yet':'No diet plan yet')+'</b><span>'+(kind==='ex'?'Your trainer at '+esc(gym)+' will add your exercises here. They show up by themselves.':'Your trainer at '+esc(gym)+' will add your meals here. They show up by themselves.')+'</span></div>';
+    return h+'<p class="foot wofoot">Plans come from '+esc(gym)+'. Ask your trainer to change anything.</p>';
+  }

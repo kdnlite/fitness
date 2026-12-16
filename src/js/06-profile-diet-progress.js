@@ -168,6 +168,7 @@
   function renderDiet(d,r){
     var td = todayDow(), sel = (dietSel===null ? td : dietSel), isT = sel===td;
     var dt = new Date(); dt.setDate(dt.getDate()+(sel-td));
+    if(typeof isMem==='function' && isMem()){ $('p-diet').innerHTML = memPlanHtml('diet',r); return; }
     var mp = mealPlan(d,r,sel), fa = fdAdds(sel), addK = 0, addP = 0;
     fa.forEach(function(a){ var x = DISHMAP[a.it.id]; addK += x.k*(a.it.m||1); addP += x.p*(a.it.m||1); });
     var totK = mp.K+addK, totP = mp.P+addP, nM = mp.slots.length+fa.length;

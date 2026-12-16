@@ -107,6 +107,7 @@
     extraTips = extra || [];
     var o = S, wp = weekPlan(o), td = todayDow(), sel = (exSel===null ? td : exSel), d = wp.days[sel];
     var dt = new Date(); dt.setDate(dt.getDate()+(sel-td));
+    if(typeof isMem==='function' && isMem()){ $('p-ex').innerHTML = memPlanHtml('ex'); return; }
     var cx = (o.custom && o.custom.ex && o.custom.ex[sel]) || [];
     var nEx = d.items.length + exAdds(sel).length, rest = !nEx;
     var h = '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>'+(sel===td ? 'Today’s workout for you' : esc(DAYN[sel])+'’s workout')+'</h2></div>';

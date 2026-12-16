@@ -48,7 +48,7 @@
     $('bnav').hidden = !on;
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
-    var bp = $('bn-pro'); if(bp) bp.hidden = !(typeof fPro==='function' && fPro());
+    var bp = $('bn-pro'); if(bp) bp.hidden = !((typeof fPro==='function' && fPro()) || (typeof isMem==='function' && isMem()));
     var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){
       var a = b.getAttribute('data-nav')===key;

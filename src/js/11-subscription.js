@@ -5,7 +5,12 @@
   function licGet(){ try{ var t = localStorage.getItem(LICKEY); var o = t ? JSON.parse(t) : null; return (o && o.end>0 && o.start>0) ? o : null; }catch(e){ return null; } }
   function licSet(o){ if(o && (o.plan==='gymp' || o.plan==='gyme')){ o.tier = o.plan==='gyme' ? 'elite' : 'pro'; o.plan = 'gym'; } try{ localStorage.setItem(LICKEY,JSON.stringify(o)); }catch(e){} }
   var licMem = null; /* fallback when storage is blocked */
-  function lic(){ var l = licGet() || licMem; if(l && (l.plan==='gymp' || l.plan==='gyme')){ l.tier = l.plan==='gyme' ? 'elite' : 'pro'; l.plan = 'gym'; } return l; }
+  function lic(){ var l = licGet() || licMem; if(l && (l.plan==='gymp' || l.plan==='gyme')){ l.tier = l.plan==='gyme' ? 'elite' : 'pro'; l.plan = 'gym'; }
+    /* A member whose gym approved them gets the fitness app on the gym's "member plan" (no payment). A paid plan always wins. */
+    if(!(l && Date.now() < l.end)){ var m = memLic(); if(m) return m; }
+    return l; }
+  function memLic(){ try{ var o = typeof gpGet==='function' ? gpGet() : null; if(o && o.data){ var st = o.seen || o.req || o.fetched || Date.now(); return {plan:'mem', start:st, end:Math.max(st,Date.now())+365*86400000, virt:true, gym:o.gym||''}; } }catch(e){} return null; }
+  function isMem(){ var l = lic(); return !!(l && l.plan==='mem'); }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */
   var payPlan = 'ind', payWant = '', payFrom = '', PAYHERO = null;
@@ -16,7 +21,7 @@
     if(planKey(k)==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks Gym Manager for 1, 3, 6 or 12 months: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders, with a plan for every size of gym.'; }
     else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
   }
-  var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym'};
+  var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym',mem:'Gym member'};
   /* Gym Manager has three tiers on the same Gym license: Basic, Pro and Elite (stored as lic.tier) */
   var GYMTIERS = {gym:{k:'basic',n:'Gym Basic',max:600},gymp:{k:'pro',n:'Gym Pro',max:1500},gyme:{k:'elite',n:'Gym Elite',max:0}};
   function planKey(k){ return /^gym/.test(String(k||'')) ? 'gym' : k; }
@@ -26,7 +31,7 @@
   function gymHasWebsite(){ return gymTier()!=='basic'; }
   function licPlan(){ var l = lic(); return l && PLANNAME[l.plan] ? l.plan : 'ind'; }
   function planOn(p){ return licensed() && licPlan()===p; }
-  function healthOn(){ return licensed() && licPlan()!=='gym' && (HMED || hPeople().length>0); }
+  function healthOn(){ return licensed() && licPlan()!=='gym' && licPlan()!=='mem' && (HMED || hPeople().length>0); }
   function licOf(p){ return lic(); }
   function licSetPlan(p,l){ var c = lic(); if(!l.plan) l.plan = p; if(!c){ /* fresh login: start in the light theme; they can change it later */ try{ localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.glight','1'); }catch(e){} try{ kThemeApply(); }catch(e){} } if(!c || c.end<l.end){ licSet(l); licMem = l; } }
   function licSwitch(p){ var l = lic(); if(!l || !PLANNAME[p]) return; l.plan = p; licSet(l); licMem = l; kWasOn = null; tickLic(); }
