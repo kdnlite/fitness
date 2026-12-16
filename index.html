@@ -5982,6 +5982,61 @@ html.dk .ydq{border-color:rgba(255,255,255,.08)}
 .snphoto{margin:-22px -20px 16px;aspect-ratio:3/2;overflow:hidden;border-radius:24px 24px 0 0;position:relative}
 .snphoto img{width:100%;height:100%;object-fit:cover;display:block}
 .snphoto::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(to bottom,rgba(47,93,80,0),#2f5d50)}
+/* care guide */
+.sncare{margin:22px 0 10px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid rgba(63,122,100,.22);box-shadow:0 12px 30px rgba(47,93,80,.12)}
+.snc-top{display:flex;gap:14px;align-items:stretch;padding:16px;background:linear-gradient(135deg,#2f5d50,#3f7a64 60%,#7d8f4e);color:#fff}
+.snc-top img{width:96px;height:96px;object-fit:cover;border-radius:16px;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.snc-tx small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.snc-tx h3{margin:4px 0 6px;font-size:20px;line-height:1.2;color:#fff}
+.snc-tx p{margin:0;font-size:14px;line-height:1.45;opacity:.95}
+.snc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 4px}
+.snc-chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;border:1px solid rgba(63,122,100,.3);background:rgba(63,122,100,.08);color:#24493f;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.snc-chip span{font-size:16px}
+.snc-list{padding:8px 12px 6px}
+.snc-item{border-radius:16px;margin:6px 0;background:#f6f8f5;border:1px solid rgba(63,122,100,.12);transition:box-shadow .3s}
+.snc-item.hl{box-shadow:0 0 0 3px rgba(201,162,78,.6)}
+.snc-item summary{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;list-style:none;font-size:16px}
+.snc-item summary::-webkit-details-marker{display:none}
+.snc-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:18px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.snc-item summary b{flex:1}
+.snc-item summary i{font-style:normal;font-size:22px;opacity:.5;transition:transform .2s}
+.snc-item[open] summary i{transform:rotate(90deg)}
+.snc-item p{margin:0;padding:0 16px 14px 58px;font-size:15px;line-height:1.55;color:#33413c}
+.snc-item.dr{background:#fff4f1;border-color:rgba(179,38,30,.2)}
+.snc-note{margin:4px 16px 16px;font-size:12.5px;opacity:.7}
+html.dk .sncare{background:#131C30;border-color:rgba(233,207,156,.2)}
+html.dk .snc-item{background:#0f1729;border-color:rgba(255,255,255,.08)}
+html.dk .snc-item p{color:#cbd3df}
+html.dk .snc-chip{color:#d8e8de;background:rgba(63,122,100,.25)}
+html.dk .snc-ic{background:#1b2742}
+html.dk .snc-item.dr{background:#2a1716}
+/* share with your parents */
+.parshare{margin:0 0 16px;padding:14px;border-radius:22px;background:linear-gradient(160deg,#FFFDF7,#F5EEDB);border:1.5px solid #E7D7B0;box-shadow:0 10px 24px rgba(154,122,54,.14)}
+.ps-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.ps-top img{width:92px;height:72px;object-fit:cover;border-radius:14px;flex:none}
+.ps-top small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a2a;font-weight:700}
+.ps-top b{display:block;font-size:18px;margin:2px 0 4px;color:#1B2742}
+.ps-top p{margin:0;font-size:13.5px;line-height:1.4;color:#4a4f58}
+.ps-code{display:flex;flex-direction:column;align-items:center;padding:12px;border-radius:16px;background:#1B2742;color:#fff;margin-bottom:10px}
+.ps-code small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ps-code b{font:800 28px/1.2 var(--font-mono,monospace);letter-spacing:.08em;color:#F6E3B4;margin:4px 0}
+.ps-code span{font-size:13px;opacity:.8}
+.ps-btns{display:flex;gap:8px}.ps-btns .btn{flex:1}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.ps-devs{list-style:none;margin:10px 0 0;padding:0}
+.ps-devs li{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:12px;background:#fff;margin-top:6px;font-size:14px}
+.ps-msg{margin:10px 2px 0;font-size:13px;line-height:1.45;color:#4a4f58}.ps-msg.bad{color:#B3261E;font-weight:600}
+.par-have{display:block;width:100%;margin:-4px 0 14px;padding:10px;border:1.5px dashed rgba(63,122,100,.5);border-radius:14px;background:transparent;color:#2f5d50;font:inherit;font-weight:700;cursor:pointer}
+.parbar{display:flex;gap:12px;align-items:center;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:rgba(63,122,100,.1);border:1px solid rgba(63,122,100,.25)}
+.parbar span{font-size:24px}.parbar b{display:block}.parbar small{font-size:13px;opacity:.75}
+.mbox.parask{text-align:center}
+.mbox.parask .par-img{width:100%;max-height:170px;object-fit:cover;border-radius:16px;margin-bottom:10px}
+.mbox.parask label{display:block;text-align:left;font-weight:700;font-size:14px;margin:10px 0 4px}
+.mbox.parask input{width:100%;box-sizing:border-box;font:700 20px var(--font-mono,monospace);letter-spacing:.08em;text-align:center;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:inherit}
+html.dk .parshare{background:linear-gradient(160deg,#1A2440,#121A2C);border-color:rgba(233,207,156,.25)}
+html.dk .ps-top b{color:#F1DCAE} html.dk .ps-top p,html.dk .ps-msg{color:#C9D1DF}
+html.dk .ps-devs li{background:#0f1729}
+.ps-top>div{text-align:left}
 /* Tablets and small laptops: use the screen width instead of a narrow phone column */
 @media (min-width:820px){
   body:not(.onland):not(.gymmode) .wrap,
@@ -7825,6 +7880,7 @@ body.kios.kios-gym .accard{margin-top:0}
 
   <section class="screen" id="s-senior" hidden>
     <div class="snhero"><div class="snphoto"><img src="assets/img/family-portrait-1-768.webp" srcset="assets/img/family-portrait-1-768.webp 768w, assets/img/family-portrait-1.webp 1536w" sizes="(max-width:700px) 92vw, 640px" alt="A family of four in workout clothes, the parents standing behind their son and daughter" loading="lazy" width="1536" height="1024"></div><small>For your parents · age 50 and above</small><h2>For your family</h2><p>You train hard, now help your mom and dad stay fit too. Gentle exercises and yoga they can do at home with a chair and a mat: a daily easy workout, help for knee, back, neck or shoulder pain, and better balance.</p></div>
+    <div id="snshare"></div>
     <div class="cbs" id="sngrp"></div>
     <div class="tabs" role="tablist" id="sntabs">
       <button class="tab" role="tab" data-sng="f" aria-selected="false" type="button">Women</button>
@@ -7833,6 +7889,7 @@ body.kios.kios-gym .accard{margin-top:0}
     <p class="snnote" id="snnote"></p>
     <p class="hint" id="sncount"></p>
     <div class="ygrid" id="sngrid"></div>
+    <div id="sncare"></div>
     <p class="foot">These exercises are for general fitness and are not medical treatment. If pain is strong, new or getting worse, see a doctor or physiotherapist.</p>
   </section>
 
@@ -17486,6 +17543,7 @@ body.kios.kios-gym .accard{margin-top:0}
       + c('self','assets/gym-train-1280.webp','For you','Get fit for yourself','Workouts, diet, steps and AI coach')
       + c('owner','assets/gym-owner-1280.webp','Gym owner','I manage a gym','Get KDN Gym Manager for your gym')
       + c('gym','assets/gym-arrive-1280.webp','Gym member','Join my gym with a code','Enter the code your gym sent you')
+      + c('par','assets/img/family-portrait-1-768.webp','Parents','My child shared KDN with me','Enter the parents’ code from your son or daughter')
       + '</div>';
   }
   function stClose(){ try{ localStorage.setItem(STKEY,String(Date.now())); }catch(e){} var o = document.getElementById('kstart'); if(o){ o.classList.add('out'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },300); } document.documentElement.classList.remove('st-lock'); }
@@ -17498,6 +17556,7 @@ body.kios.kios-gym .accard{margin-top:0}
       stClose();
       if(a==='self'){ if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else if(typeof openPlans==='function') openPlans(); else show('s-landing'); }
       else if(a==='owner'){ show('s-gym'); }
+      else if(a==='par'){ if(typeof parAsk==='function') parAsk(); }
       else { var mb = document.querySelector('[data-go="mygym"]'); if(mb) mb.click(); setTimeout(function(){ var i = document.getElementById('mg-lc'); if(i) i.focus(); },400); }
       window.scrollTo(0,0);
     });
@@ -17507,7 +17566,7 @@ body.kios.kios-gym .accard{margin-top:0}
     if(force){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} stOpen(); return; }
     var app = NATIVE || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     var seen = false; try{ seen = !!localStorage.getItem(STKEY); }catch(e){}
-    if(!app || seen || APPK==='gym' || q.get('lc') || q.get('jg') || q.get('mygym')) return;
+    if(!app || seen || APPK==='gym' || q.get('lc') || q.get('jg') || q.get('mygym') || q.get('pc')) return;
     if((typeof licensed==='function' && licensed()) || (typeof gpGet==='function' && gpGet()) || (typeof S!=='undefined' && S)) return;
     stOpen();
   },900);
@@ -21345,6 +21404,204 @@ document.addEventListener('click',function(e){
     var d = e.target.closest && e.target.closest('[data-sn]'); if(d){ snOpen(d.getAttribute('data-sn')); }
   });
   (function(){ if(!Object.keys(SPH).length){ var b = document.querySelector('[data-go="senior"]'); if(b) b.hidden = true; } })();
+  /* ==== FOR YOUR FAMILY: CARE GUIDE ==== a short, friendly guide under each pain tab: home care without medicine,
+     heat or cold, daily habits, food and water, what to avoid and when to see a doctor. Free for everyone. */
+  var SNCARE = {
+    daily:{t:'Healthy habits after 50', p:'Small things done every day matter more than a hard workout once a week.', pic:'armraise',
+      s:[
+        ['💧','Water','About 8 to 10 glasses (2 to 2.5 litres) a day for most people, more in summer. Sip through the day instead of drinking a lot at once. People with heart or kidney problems should drink the amount their doctor says.'],
+        ['🚶','Walk every day','Aim for 30 minutes of easy walking on most days, in one go or in three walks of 10 minutes after meals. A walk after dinner also helps blood sugar.'],
+        ['😴','Sleep','7 to 8 hours a night. Keep the same sleep and wake time, keep tea and coffee to the morning and put the phone away 30 minutes before bed.'],
+        ['🥗','Food','Half the plate vegetables and salad, a quarter dal, paneer, curd, eggs or fish, a quarter roti or rice. Less sugar, less fried food and less salt for blood pressure.'],
+        ['🦴','Strong bones','Milk, curd, paneer, ragi and green leaves for calcium. 15 to 20 minutes of morning sun on the arms and face for vitamin D, or a supplement if the doctor advises.'],
+        ['🧘','Stay calm and social','Talk to friends, go to the temple or the park, play with grandchildren. A few minutes of slow breathing each day lowers stress and blood pressure.'],
+        ['🩺','Yearly check-up','Once a year: blood pressure, sugar, cholesterol, thyroid, vitamin D and B12, eyes and a dental check.']
+      ]},
+    knee:{t:'Knee pain: care at home', p:'Most everyday knee pain gets better with the right movement, a little heat or cold, and less load on the knee.', pic:'kneeext',
+      s:[
+        ['🔥','Heat or cold?','Warm compress (hot water bag or a warm towel) for 15 to 20 minutes for stiffness and morning pain. Cold pack (ice wrapped in a cloth, never on bare skin) for 10 to 15 minutes if the knee is swollen or warm after walking.'],
+        ['🏠','Home care','Light oil massage around the knee, not on a swollen spot. A knee cap or crepe bandage for long walks. Keep the legs up on a pillow for 15 minutes in the evening if the knee swells.'],
+        ['🪑','Daily habits','Use a western toilet or a commode chair. Sit on a chair instead of the floor, and avoid sitting cross-legged or squatting for long. Use the handrail on stairs and go one step at a time.'],
+        ['👟','Shoes and weight','Soft, cushioned shoes with a firm back. Every 1 kg of weight you lose takes about 4 kg of load off the knee when you walk.'],
+        ['🥛','Food','Plenty of water, vegetables and protein to keep the leg muscles strong. Haldi doodh (turmeric milk) is a comforting habit, but it does not replace exercise or the doctor’s advice.'],
+        ['🚫','Avoid','Deep squats, kneeling on a hard floor, jumping, running downhill and long standing without a break.'],
+        ['🩺','See a doctor if','The knee is very swollen, red or hot, you cannot put weight on it, it locks or gives way, there is fever, or the pain is not better after 2 weeks.']
+      ]},
+    back:{t:'Back pain: care at home', p:'Gentle movement heals most back pain faster than bed rest.', pic:'chaircatcow',
+      s:[
+        ['🔥','Heat or cold?','Cold pack wrapped in a cloth for 10 to 15 minutes in the first 2 days after a strain. After that, a warm compress or hot water bag for 15 to 20 minutes relaxes tight muscles.'],
+        ['🚶','Keep moving','Short walks of 5 to 10 minutes a few times a day. Do not lie in bed all day, it makes the back stiffer.'],
+        ['🪑','Sitting','Sit back in the chair with a small cushion or rolled towel behind the lower back and feet flat on the floor. Get up and walk for a minute every 30 minutes.'],
+        ['🛏️','Sleeping','A firm mattress. Sleep on the side with a pillow between the knees, or on the back with a pillow under the knees. Roll to the side and push up with the arms to get out of bed.'],
+        ['🏋️','Lifting','Bend the knees, not the back. Hold things close to the body, do not twist while lifting, and share heavy bags like buckets and shopping.'],
+        ['🚫','Avoid','Bending forward to touch the floor with straight legs, sudden twists and lifting heavy things above the head.'],
+        ['🩺','See a doctor if','Pain goes down the leg below the knee, there is numbness or weakness in a leg, trouble passing urine or stool, fever, weight loss, or pain after a fall.']
+      ]},
+    neck:{t:'Neck pain: care at home', p:'Most neck pain comes from posture and stress, and settles with small changes.', pic:'seatedtwist',
+      s:[
+        ['🔥','Heat','A warm towel or hot water bag on the neck and shoulders for 15 minutes relaxes tight muscles, especially in the evening.'],
+        ['📱','Phone and TV','Hold the phone at eye level instead of looking down. Keep the TV straight in front of you, not to one side.'],
+        ['🛏️','Pillow','One pillow that keeps the neck in line with the body, not two stacked pillows. Avoid sleeping on the stomach.'],
+        ['🧘','Relax','Drop the shoulders away from the ears a few times an hour. Slow breathing for 2 minutes helps tension in the neck.'],
+        ['🚫','Avoid','Rolling the head in full circles, cracking the neck and carrying heavy bags on one shoulder.'],
+        ['🩺','See a doctor if','Pain or tingling runs down the arm, the hands feel weak, there is dizziness, a bad headache, fever, or pain after a fall or accident.']
+      ]},
+    shoulder:{t:'Shoulder pain: care at home', p:'A stiff shoulder needs gentle daily movement. Resting it completely makes it stiffer.', pic:'armcircle',
+      s:[
+        ['🔥','Heat or cold?','Warm compress for 15 minutes before the exercises to loosen the joint. Cold pack in a cloth for 10 minutes after, if it aches.'],
+        ['🙆','Move a little every day','Small arm swings and the exercises above, below the point of pain. Go a little higher each week.'],
+        ['🛏️','Sleeping','Do not sleep on the painful side. Hug a pillow to support the arm when lying on the other side.'],
+        ['👜','Daily habits','Keep things you use often on lower shelves. Carry bags in both hands or close to the body.'],
+        ['🚫','Avoid','Lifting heavy things above the head, hanging from bars and sudden jerks of the arm.'],
+        ['🩺','See a doctor if','You cannot lift the arm at all, the pain started after a fall, there is swelling or redness, or pain in the left shoulder with chest pain or breathlessness (get help at once).']
+      ]},
+    balance:{t:'Stay steady: prevent falls', p:'Falls are the biggest cause of injury after 60. A safe home and strong legs prevent most of them.', pic:'heeltoe',
+      s:[
+        ['🏠','Safe home','Good light at night, especially to the bathroom. Remove loose rugs and wires from the floor. Non-slip mats in the bathroom.'],
+        ['🛁','Bathroom','A grab bar near the toilet and in the bathing area. A plastic stool to sit while bathing.'],
+        ['👟','Footwear','Slippers with a back strap and a non-slip sole. Avoid walking in socks on smooth floors.'],
+        ['🧍','Get up slowly','Sit on the side of the bed for a minute before standing, especially at night, so you do not feel dizzy.'],
+        ['👓','Eyes and medicines','Check the eyes every year. Some sleeping, blood pressure and sugar medicines can cause dizziness, so ask the doctor if you feel unsteady.'],
+        ['🩺','See a doctor if','You have had a fall, often feel dizzy or faint, or feel unsteady when walking.']
+      ]}
+  };
+  SNCARE.yoga = {t:'Gentle yoga: good to know', p:'Yoga after 50 is about comfort and breath, not flexibility.', pic:'tadasana50',
+    s:[
+      ['⏰','Best time','Morning before breakfast or evening, 2 hours after a meal.'],
+      ['🌬️','Breath','Breathe slowly through the nose. Never hold the breath in a pose.'],
+      ['🪑','Use support','A chair, a wall or a cushion is always fine. Skip any pose that hurts.'],
+      ['🚫','Avoid','Headstands, deep backbends and fast breathing (kapalbhati) if you have high blood pressure, heart problems, glaucoma or recent surgery.']
+    ]};
+  function snCareHtml(grp){
+    var c = SNCARE[grp]; if(!c) return '';
+    var g = snG(), pic = c.pic && snHas(c.pic,g) ? snSrc(c.pic,g,'end') : '';
+    return '<section class="sncare" aria-label="'+esc(c.t)+'">'
+      +'<div class="snc-top">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div class="snc-tx"><small>Care guide · no medicine</small><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></div></div>'
+      +'<div class="snc-chips">'+c.s.map(function(x,i){ return '<button type="button" class="snc-chip" data-snc="'+i+'"><span aria-hidden="true">'+x[0]+'</span>'+esc(x[1])+'</button>'; }).join('')+'</div>'
+      +'<div class="snc-list">'+c.s.map(function(x,i){ var dr = /doctor/i.test(x[1]); return '<details class="snc-item'+(dr?' dr':'')+'" id="snc-'+i+'"'+(i===0?' open':'')+'><summary><span class="snc-ic" aria-hidden="true">'+x[0]+'</span><b>'+esc(x[1])+'</b><i aria-hidden="true">›</i></summary><p>'+esc(x[2])+'</p></details>'; }).join('')+'</div>'
+      +'<p class="snc-note">This guide is general information, not medical advice. For strong, new or long-lasting pain, see a doctor or physiotherapist.</p>'
+      +'</section>';
+  }
+  function snCareRender(){ var el = $('sncare'); if(el) el.innerHTML = snCareHtml(SN.grp); }
+  var _snRender0 = snRender; snRender = function(){ _snRender0(); snCareRender(); if(typeof snShareRender==='function') snShareRender(); };
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-snc]'); if(!b) return;
+    var d = $('snc-'+b.getAttribute('data-snc')); if(!d) return;
+    d.open = true; d.scrollIntoView({behavior:'smooth',block:'center'}); d.classList.add('hl'); setTimeout(function(){ d.classList.remove('hl'); },1200);
+  });
+  /* ==== FOR YOUR FAMILY: CARE GUIDE END ==== */
+  /* ==== SHARE WITH YOUR PARENTS ====
+     A Professional or Family plan owner gets one parents' code in "For your family".
+     The code opens For your family (gentle exercises, yoga and the care guide) on up to 2 of the parents' phones
+     for as long as the owner's plan runs. Parents enter it from the first-open screen, from For your family, or by a link ?pc=CODE. */
+  var PARKEY = 'kdn.par.v1', DEVKEY = 'kdn.dev.v1';
+  var PARAPI = (window.Capacitor || !/^https?:$/.test(location.protocol) ? 'https://kdnfitness.com' : '') + '/api/public/family';
+  var PAROK = ['s-senior','s-music','s-about','s-pay'];
+  PLANNAME.par = 'Parents';
+  function parGet(){ try{ return JSON.parse(localStorage.getItem(PARKEY)||'null'); }catch(e){ return null; } }
+  function parSet(o){ try{ if(o) localStorage.setItem(PARKEY,JSON.stringify(o)); else localStorage.removeItem(PARKEY); }catch(e){} }
+  function devId(){ var d = ''; try{ d = localStorage.getItem(DEVKEY)||''; }catch(e){} if(!d){ d = Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); try{ localStorage.setItem(DEVKEY,d); }catch(e){} } return d; }
+  function parLic(){ var p = parGet(); if(p && p.until > Date.now()) return {plan:'par', start:p.at||Date.now(), end:p.until, virt:true}; return null; }
+  function isPar(){ var l = lic(); return !!(l && l.plan==='par'); }
+  var _memLic0 = memLic; memLic = function(){ return _memLic0() || parLic(); };
+  var _snOk0 = snOk; snOk = function(){ return _snOk0() || isPar(); };
+  var _show0 = show; show = function(id){
+    if(isPar() && PAROK.indexOf(id)<0){ if(typeof snRender==='function') snRender(); id = 's-senior'; }
+    return _show0.apply(this,[id].concat([].slice.call(arguments,1)));
+  };
+  function parApi(b){ return fetch(PARAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json(); }); }
+  function parOpen(){ if(typeof snRender==='function') snRender(); show('s-senior'); window.scrollTo(0,0); }
+  function parJoin(code,msgEl,done){
+    parApi({action:'join',code:code,dev:devId(),label:/iphone|ipad/i.test(navigator.userAgent)?'iPhone':/android/i.test(navigator.userAgent)?'Android phone':'Computer'}).then(function(r){
+      if(!r || !r.ok){ if(msgEl){ msgEl.hidden = false; msgEl.textContent = (r && r.reason) || 'Could not check the code. Try again.'; } return; }
+      parSet({code:r.code,until:r.until,by:r.by||'',at:Date.now(),chk:Date.now()});
+      if(typeof kWasOn!=='undefined') kWasOn = null; if(typeof tickLic==='function') tickLic();
+      toast(r.by ? r.by+' shared KDN with you. Welcome!' : 'Welcome to KDN For your family!');
+      if(done) done(); parOpen();
+    }).catch(function(){ if(msgEl){ msgEl.hidden = false; msgEl.textContent = 'No internet. Connect and try again.'; } });
+  }
+  /* parents: enter the code */
+  function parAsk(pre){
+    var m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
+    m.innerHTML = '<div class="mbox parask"><img class="par-img" src="assets/img/family-portrait-1-768.webp" alt=""><h3>Your child shared KDN with you</h3><p>Enter the parents’ code they sent you. It opens gentle exercises, yoga and care tips for knee, back, neck and shoulder pain.</p>'
+      +'<label for="par-c">Parents’ code</label><input id="par-c" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="PAR-AB12CD" maxlength="10" value="'+esc(pre||'')+'">'
+      +'<p class="ac-msg bad" id="par-m" hidden></p><div class="nav"><button class="btn ghost" type="button" data-pa="no">Cancel</button><button class="btn" type="button" data-pa="ok">Open</button></div></div>';
+    document.body.appendChild(m);
+    var shut = function(){ m.remove(); };
+    m.addEventListener('click',function(e){
+      var b = e.target.closest('[data-pa]'); if(!b){ if(e.target===m) shut(); return; }
+      if(b.getAttribute('data-pa')==='no'){ shut(); return; }
+      var c = $('par-c').value.trim().toUpperCase().replace(/\s+/g,''); if(/^[A-Z0-9]{6}$/.test(c)) c = 'PAR-'+c;
+      if(!/^PAR-[A-Z0-9]{6}$/.test(c)){ var e2 = $('par-m'); e2.hidden = false; e2.textContent = 'The code looks like PAR-AB12CD.'; return; }
+      b.disabled = true; b.textContent = 'Checking…';
+      parJoin(c,$('par-m'),shut);
+      setTimeout(function(){ b.disabled = false; b.textContent = 'Open'; },2500);
+    });
+    setTimeout(function(){ try{ $('par-c').focus(); }catch(e){} },60);
+  }
+  /* owner: the share card in For your family */
+  var PSH = {code:'',devs:[],err:'',busy:false};
+  function parAcct(){ var l = lic(); var a = (typeof acGet==='function' && acGet()) || null; return a && a.kdn ? a : null; }
+  function snShareRender(){
+    var el = $('snshare'); if(!el) return;
+    var ph = $('par-have'), pl0 = typeof licPlan==='function' ? licPlan() : '';
+    if(ph) ph.hidden = isPar() || (typeof licensed==='function' && licensed() && (pl0==='pro' || pl0==='fam'));
+    if(isPar()){ var p = parGet(); el.innerHTML = '<div class="parbar"><span aria-hidden="true">💚</span><div><b>'+(p && p.by ? esc(p.by)+' shared this with you' : 'Shared with you by your family')+'</b><small>Tap any exercise to see how to do it.</small></div></div>'; return; }
+    var pl = typeof licPlan==='function' ? licPlan() : '', ok = typeof licensed==='function' && licensed() && (pl==='pro' || pl==='fam');
+    var h = '<div class="parshare"><div class="ps-top"><img src="assets/img/family-portrait-1-768.webp" alt=""><div><small>'+(ok?'Included in your plan':'Professional and Family plans')+'</small><b>Share with your parents</b><p>Give mom and dad their own KDN on their phones: gentle exercises, yoga and care tips. One code, up to 2 phones, free with your plan.</p></div></div>';
+    if(!ok) h += '<button type="button" class="btn wide" data-snup>See plans</button>';
+    else if(!parAcct()) h += '<p class="ps-msg">To share, log in with the email and KDN ID from your KDN welcome email.</p><button type="button" class="btn wide" data-ps="login">Log in</button>';
+    else if(!PSH.code) h += '<button type="button" class="btn wide" data-ps="get"'+(PSH.busy?' disabled':'')+'>'+(PSH.busy?'Getting your code…':'Get the parents’ code')+'</button>'+(PSH.err?'<p class="ps-msg bad">'+esc(PSH.err)+'</p>':'');
+    else {
+      var live = PSH.devs.length;
+      h += '<div class="ps-code"><small>Parents’ code</small><b>'+esc(PSH.code)+'</b><span>'+live+' of 2 phones used</span></div>'
+        +'<div class="ps-btns"><button type="button" class="btn wa" data-ps="wa">Send on WhatsApp</button><button type="button" class="btn ghost" data-ps="copy">Copy</button></div>'
+        +(live ? '<ul class="ps-devs">'+PSH.devs.map(function(d){ return '<li><span>📱 '+esc(d.label||'Phone')+'</span><button type="button" class="linkbtn" data-ps="rm" data-dev="'+esc(d.id)+'">Remove</button></li>'; }).join('')+'</ul>' : '')
+        +'<p class="ps-msg">Your parents open KDN, choose “My child shared KDN with me” and type this code. It works as long as your plan is active.</p>';
+    }
+    el.innerHTML = h + '</div>';
+  }
+  function parLink(){ return 'https://kdnfitness.com/?pc='+encodeURIComponent(PSH.code); }
+  function psLoad(act,dev){
+    var a = parAcct(); if(!a) return;
+    PSH.busy = true; PSH.err = ''; snShareRender();
+    parApi({action:act||'code',email:a.email||'',kdn:a.kdn,dev:dev||''}).then(function(r){
+      PSH.busy = false;
+      if(!r || !r.ok){ PSH.err = (r && r.reason) || 'Could not get the code. Try again.'; }
+      else { PSH.code = r.code; PSH.devs = r.devices || []; }
+      snShareRender();
+    }).catch(function(){ PSH.busy = false; PSH.err = 'No internet. Connect and try again.'; snShareRender(); });
+  }
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-ps]'); if(!b) return;
+    var a = b.getAttribute('data-ps');
+    if(a==='get') psLoad('code');
+    else if(a==='rm'){ if(confirmDel(b)) psLoad('remove',b.getAttribute('data-dev')); }
+    else if(a==='login'){ show('s-pay'); setTimeout(function(){ var f = $('ac-form'); if(f){ f.scrollIntoView({behavior:'smooth',block:'center'}); try{ $('ac-em').focus(); }catch(x){} } },300); }
+    else if(a==='copy'){ try{ navigator.clipboard.writeText(PSH.code); toast('Code copied.'); }catch(x){ toast(PSH.code); } }
+    else if(a==='wa'){
+      var nm = (typeof S!=='undefined' && S && S.name) ? String(S.name).split(' ')[0] : '';
+      var t = 'Namaste! 🙏 I got KDN Fitness for you too: gentle exercises, yoga and tips for knee, back and neck pain, made for parents.\n\n1. Open this link: '+parLink()+'\n2. Or install the KDN Fitness app, tap “My child shared KDN with me” and enter this code: '+PSH.code+'\n\n'+(nm?'– '+nm:'');
+      window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+    }
+  });
+  function confirmDel(b){ if(b.getAttribute('data-sure')){ return true; } b.setAttribute('data-sure','1'); b.textContent = 'Tap again to remove'; setTimeout(function(){ if(b.isConnected){ b.removeAttribute('data-sure'); b.textContent = 'Remove'; } },3000); return false; }
+  var _kLogout1 = kLogout; kLogout = function(x){ parSet(null); return _kLogout1(x); };
+  /* the parent's phone checks the code once a day (plan renewed, ended, or this phone removed) */
+  setTimeout(function(){
+    var q = new URLSearchParams(location.search), pc = q.get('pc');
+    if(pc){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} if(!isPar()) parAsk(pc.toUpperCase()); else parOpen(); return; }
+    var p = parGet(); if(!p) return;
+    if(isPar() && !(typeof S!=='undefined' && S)) parOpen();
+    if(p.chk && Date.now()-p.chk < 12*3600000) return;
+    parApi({action:'join',code:p.code,dev:devId()}).then(function(r){
+      if(r && r.ok){ p.until = r.until; p.by = r.by||p.by; p.chk = Date.now(); parSet(p); }
+      else if(r && r.reason){ parSet(null); toast(r.reason); if(typeof tickLic==='function') tickLic(); }
+    }).catch(function(){});
+  },1200);
+  /* For your family: a link for parents who got a code */
+  (function(){ var h = document.querySelector('#s-senior .snhero'); if(!h || $('par-have')) return; var a = document.createElement('button'); a.type = 'button'; a.id = 'par-have'; a.className = 'par-have'; a.textContent = 'Got a parents’ code? Enter it here'; a.addEventListener('click',function(){ parAsk(); }); h.parentNode.insertBefore(a,h.nextSibling); })();
+  /* ==== SHARE WITH YOUR PARENTS END ==== */
   /* ---------- Home photo: your own photo (gallery or camera), a cute animal, or the KDN athlete ---------- */
   /* functions, not vars: home is drawn on start-up before this part of the file has run */
   function avKey(){ return 'kdn.avatar.v1'; }

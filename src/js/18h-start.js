@@ -10,6 +10,7 @@
       + c('self','assets/gym-train-1280.webp','For you','Get fit for yourself','Workouts, diet, steps and AI coach')
       + c('owner','assets/gym-owner-1280.webp','Gym owner','I manage a gym','Get KDN Gym Manager for your gym')
       + c('gym','assets/gym-arrive-1280.webp','Gym member','Join my gym with a code','Enter the code your gym sent you')
+      + c('par','assets/img/family-portrait-1-768.webp','Parents','My child shared KDN with me','Enter the parents’ code from your son or daughter')
       + '</div>';
   }
   function stClose(){ try{ localStorage.setItem(STKEY,String(Date.now())); }catch(e){} var o = document.getElementById('kstart'); if(o){ o.classList.add('out'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },300); } document.documentElement.classList.remove('st-lock'); }
@@ -22,6 +23,7 @@
       stClose();
       if(a==='self'){ if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else if(typeof openPlans==='function') openPlans(); else show('s-landing'); }
       else if(a==='owner'){ show('s-gym'); }
+      else if(a==='par'){ if(typeof parAsk==='function') parAsk(); }
       else { var mb = document.querySelector('[data-go="mygym"]'); if(mb) mb.click(); setTimeout(function(){ var i = document.getElementById('mg-lc'); if(i) i.focus(); },400); }
       window.scrollTo(0,0);
     });
@@ -31,7 +33,7 @@
     if(force){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} stOpen(); return; }
     var app = NATIVE || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
     var seen = false; try{ seen = !!localStorage.getItem(STKEY); }catch(e){}
-    if(!app || seen || APPK==='gym' || q.get('lc') || q.get('jg') || q.get('mygym')) return;
+    if(!app || seen || APPK==='gym' || q.get('lc') || q.get('jg') || q.get('mygym') || q.get('pc')) return;
     if((typeof licensed==='function' && licensed()) || (typeof gpGet==='function' && gpGet()) || (typeof S!=='undefined' && S)) return;
     stOpen();
   },900);
