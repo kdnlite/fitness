@@ -25,7 +25,7 @@ for i in range(0, len(a), 3):
     if eid not in IDS: sys.exit(f'Unknown exercise id "{eid}"')
     if g not in ('m', 'f'): sys.exit('Gender must be m or f')
     out = os.path.join(ROOT, 'assets/vid', g, eid + '.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26',
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', src, '-an', '-c:v', 'libx264', '-vf', "scale='min(960,iw)':-2:flags=lanczos", '-preset', 'veryfast', '-crf', '21',
                     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], check=True)
     v[g][eid] = v[g].get(eid, 0) + 1
     print(f'{IDS[eid]} ({g}): {os.path.getsize(out) // 1024} KB')
