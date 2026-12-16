@@ -6151,6 +6151,16 @@ html.dk body:not(.onland) .hd,html.dk body:not(.onland) .hd.sc,html.dk body:not(
 .bjkdn{display:block;margin-top:6px;font-style:normal;font-size:12px;text-decoration:underline;color:#9A7A36;cursor:pointer}
 #p-diet>div:empty,#p-ex>div:empty{display:none}
 #s-result #p-diet>.tfy,#s-result #p-ex .tfy{margin-top:-14px}
+/* Track: the 3D model stands on the plan card itself, like on Home (no frame) */
+.planhero.lux.luxpro{grid-template-columns:minmax(0,1fr) 132px}
+.planhero.lux .ph-art.bjmini3{width:132px;height:100%;min-height:240px;aspect-ratio:auto;align-self:stretch;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;margin:-6px -8px 0 0}
+.planhero.lux .bjmini3 .avbox{inset:0 -10% 14px -10%}
+.planhero.lux .bjmini3::after{content:"";position:absolute;left:14%;right:14%;bottom:6px;height:14px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(233,207,156,.35) 0,rgba(233,207,156,.08) 55%,transparent 72%);z-index:0;pointer-events:none}
+.planhero.lux .bjmini3 .avim{filter:drop-shadow(0 10px 10px rgba(0,0,0,.55))}
+.planhero.lux .bjm3t{bottom:-10px}
+#s-result .planhero.lux .ph-art.bjmini3,html.dk #s-result .planhero.lux .ph-art.bjmini3{border:0!important;box-shadow:none!important;background:none!important}
+.planhero.lux.luxpro .hx-badge.xpro{max-width:none;width:max-content;white-space:nowrap;position:relative;z-index:4}
+.planhero.lux.luxpro .ph-t small{white-space:nowrap}
 /* ---------- Premium Diet and Workout tabs on phones: big real photos, navy and gold ---------- */
 @media (max-width:640px){
   /* title */
