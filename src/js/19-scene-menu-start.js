@@ -124,6 +124,7 @@
     else if(where==='trainer') show('s-trainer');
     else if(where==='edit'){ if(S) editSaved(); else { show('s-form'); goStep(cur) } }
     else if(where==='logout'){ askLogout(); return; }
+    else if(where==='delacct'){ acDelAsk(); return; }
     else if(where==='steps'){ if(S) openPlan('steps'); else show('s-intro'); }
     Array.prototype.forEach.call(mlist.querySelectorAll('button'),function(b){
       if(b.getAttribute('data-go')===where) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');

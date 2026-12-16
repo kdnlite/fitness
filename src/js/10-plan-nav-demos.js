@@ -34,7 +34,7 @@
     $('home').innerHTML = '';
     syncAuth(); renderWelcome(); renderLibrary(); setFoodDiet((typeof S!=='undefined' && S && S.diet) ? S.diet : 'veg');
     if(typeof kLogout==='function') kLogout('fit'); else go('home');
-    toast('Logged out. Enter your coupon code to log in again.');
+    toast(window.KDN_IOS ? 'Logged out. Log in with your email and KDN ID to come back.' : 'Logged out. Enter your coupon code to log in again.');
   });
   var toastT = null;
   function toast(msg){

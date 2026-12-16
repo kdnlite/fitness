@@ -22,7 +22,10 @@ json.dump(c,open('capacitor.config.json','w'),indent=2)
 p=json.load(open('package.json'))
 d=p['dependencies']
 d.pop('@capacitor/android',None)
-d.pop('@capgo/capacitor-health',None)   # steps from Apple Health come later; keeps the first review simple
+if app=='gym':
+    d.pop('@capgo/capacitor-health',None)   # Gym Manager does not read steps
+else:
+    d['@capgo/native-purchases']='8.11.2'   # Apple In-App Purchase (StoreKit 2) for the fitness plans
 d['@capacitor/ios']=d.get('@capacitor/core','^8.0.0')
 json.dump(p,open('package.json','w'),indent=2)
 PY
@@ -59,6 +62,22 @@ set_s CFBundleVersion "$VC"
 set_s NSMicrophoneUsageDescription "KDN uses the microphone only when you tap the mic to log food or talk to KDN AI by voice."
 set_s NSSpeechRecognitionUsageDescription "KDN turns what you say into text so you can log food and ask KDN AI by voice."
 set_s NSPhotoLibraryAddUsageDescription "KDN saves your progress report or gym report to your photos when you ask it to."
+if [ "$APP" != gym ]; then
+  set_s NSHealthShareUsageDescription "KDN reads your step count from Apple Health to show your daily steps and step goal."
+  set_s NSHealthUpdateUsageDescription "KDN does not write to Apple Health. This text is required by iOS for the Health permission screen."
+  set_s NSMotionUsageDescription "KDN counts your steps with the phone's motion sensor while you walk."
+  # HealthKit entitlement for Apple Health steps
+  cat > ios/App/App/App.entitlements <<'ENT'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>com.apple.developer.healthkit</key><true/>
+<key>com.apple.developer.healthkit.access</key><array/>
+</dict></plist>
+ENT
+  perl -pi -e 's#(INFOPLIST_FILE = App/Info.plist;)#$1\n\t\t\t\tCODE_SIGN_ENTITLEMENTS = App/App.entitlements;#' ios/App/App.xcodeproj/project.pbxproj
+  grep -c CODE_SIGN_ENTITLEMENTS ios/App/App.xcodeproj/project.pbxproj
+fi
 $PB -c "Set :ITSAppUsesNonExemptEncryption false" "$PL" 2>/dev/null || $PB -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PL"
 $PB -c "Print" "$PL" | head -60
 

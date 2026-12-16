@@ -39,7 +39,7 @@
   /* Log out = this device forgets the plan. It stays logged out until a coupon (or payment) is entered again. Saved data is kept. */
   function kLogout(scope){
     try{ localStorage.removeItem(LICKEY); }catch(e){} licMem = null;
-    payWant = scope==='gym' ? 'gym' : ''; payNoteTxt = 'You are logged out. Enter your coupon code or pick a plan to log in again.';
+    payWant = scope==='gym' ? 'gym' : ''; payNoteTxt = window.KDN_IOS ? 'You are logged out. Log in with your email and KDN ID, or pick a plan.' : 'You are logged out. Enter your coupon code or pick a plan to log in again.';
     kWasOn = null; tickLic(); show('s-pay');
   }
   function two(n){ return n<10 ? '0'+n : ''+n; }
@@ -58,7 +58,7 @@
   var payTimer = null, payBusy = false, doneTimer = null, payNoteTxt = '';
   function payGateNote(){
     var l = lic();
-    payNoteTxt = l ? 'Your 30-day coupon access ended on '+untilTxt(l)+'. Apply a coupon again or buy the 3-month plan to continue.' : 'Please unlock KDN Fitness Tracker to continue.';
+    payNoteTxt = l ? (l.acct ? 'Your plan ended on '+untilTxt(l)+'. Pick a plan to continue.' : window.KDN_IOS ? 'Your access ended on '+untilTxt(l)+'. Pick a plan to continue.' : 'Your 30-day coupon access ended on '+untilTxt(l)+'. Apply a coupon again or buy the 3-month plan to continue.') : 'Please unlock KDN Fitness Tracker to continue.';
   }
   function paySetMode(m){ /* 'buy' | 'active' | 'done' */
     $('pay-buy').hidden = (m!=='buy'); $('pay-active').hidden = (m!=='active'); $('pay-done').hidden = (m!=='done');
@@ -80,7 +80,7 @@
       paySetMode('active');
       payPlan = licPlan(); payHero(payWant||payPlan); if(payPlan==='gym') payPlan = gymTier()==='elite'?'gyme':gymTier()==='pro'?'gymp':'gym';
       var pn = planKey(payPlan)==='gym' ? gymTierName() : PLANNAME[payPlan]+' plan';
-      $('act-title').textContent = 'Coupon active · '+pn;
+      $('act-title').textContent = (l.acct||window.KDN_IOS ? 'Plan active · ' : 'Coupon active · ')+pn;
       $('act-sub').textContent = 'Full access to '+pn+' until '+untilTxt(l)+'.'+(planKey(payPlan)==='gym' && gymTier()!=='elite' ? ' Need more members or the gym website? Pick a bigger Gym plan below.' : '');
       var isG = planKey(payPlan)==='gym';
       $('act-up').hidden = !!payWant || (isG ? gymTier()==='elite' : false);

@@ -1,0 +1,22 @@
+/* Account log in card, App Store purchase screen (iPhone) and delete account */
+.accard{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:10px;margin-top:16px;box-shadow:0 12px 30px rgba(20,32,43,.06)}
+.accard .ac-h{font-size:17px}
+.accard .ac-p{margin:0;color:var(--muted,#5b6470);font-size:14px}
+.accard label{font-weight:700;font-size:14px;margin-top:4px}
+.accard input{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:inherit;width:100%;box-sizing:border-box}
+.accard .btn{margin-top:6px}
+.ac-msg{margin:0;font-size:14px}.ac-msg.bad{color:#B3261E;font-weight:600}
+.accard .linkbtn{align-self:center;background:none;border:0;color:inherit;text-decoration:underline;font:inherit;font-size:14px;padding:6px;cursor:pointer;opacity:.8}
+html.dk .accard{background:#131C30;box-shadow:none}
+html.dk.gk .accard{background:#121212}
+.iaplegal{margin:16px 4px 8px;font-size:12.5px;line-height:1.5;opacity:.75;text-align:center}
+.iaplegal p{margin:0 0 6px}.iaplegal a{color:inherit}
+.mbox.iapask label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+.mbox.iapask input{font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;width:100%;box-sizing:border-box;background:transparent;color:inherit}
+.mbox.iapask .nav{margin-top:16px}
+/* iPhone app: only Apple purchases. No coupons, trainer codes or website discounts. */
+body.kios #coupon-form,body.kios #tr-form,body.kios #pay-buy .or,body.kios #s-pay .offbadge,body.kios #pc-was,body.kios #pc-save{display:none!important}
+body.kios #durpick button em{font-style:normal}
+/* iPhone app, gym plans: log in only */
+body.kios.kios-gym #pay-buy .plansel,body.kios.kios-gym #durpick,body.kios.kios-gym #pay-buy .pricecard,body.kios.kios-gym #iap-legal{display:none!important}
+body.kios.kios-gym .accard{margin-top:0}

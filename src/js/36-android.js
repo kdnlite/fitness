@@ -1,4 +1,5 @@
   /* ==== KDN ANDROID EXTRAS START ==== Health Connect steps and the home screen widget (app only) */
+  var HCNAME = window.KDN_IOS ? 'Apple Health' : 'Health Connect';
   function hcP(){ return NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Health; }
   function hcOf(){ if(!S) return {}; if(!S.hc || typeof S.hc!=='object') S.hc = {}; return S.hc; }
   /* read daily step totals for the last 30 days; keep the higher of Health Connect and KDN's own count */
@@ -10,7 +11,7 @@
       if(!a || !a.available){ st.err = 'na'; throw new Error('na'); }
       return ask ? H.requestAuthorization({read:['steps']}) : H.checkAuthorization({read:['steps']});
     }).then(function(r){
-      if(!r || (r.readAuthorized||[]).indexOf('steps')<0){ st.on = false; st.err = 'denied'; lsSet(S); throw new Error('denied'); }
+      if(!window.KDN_IOS && (!r || (r.readAuthorized||[]).indexOf('steps')<0)){ st.on = false; st.err = 'denied'; lsSet(S); throw new Error('denied'); }
       st.on = true; st.err = '';
       var end = new Date(), start = new Date(); start.setDate(start.getDate()-29); start.setHours(0,0,0,0);
       return H.queryAggregated({dataType:'steps',startDate:start.toISOString(),endDate:end.toISOString(),bucket:'day',aggregation:'sum'});
@@ -26,7 +27,7 @@
       return true;
     }).catch(function(e){
       var m = String(e && (e.message||e));
-      if(ask){ if(/na/.test(m)) toast('Health Connect is not on this phone. Install “Health Connect by Android” from the Play Store, then try again.'); else if(/denied/.test(m)) toast('Steps permission was not given. You can turn it on in Health Connect settings.'); else toast('Could not read steps from Health Connect.'); }
+      if(ask){ if(window.KDN_IOS) toast(/na/.test(m) ? 'Apple Health is not available on this device.' : 'Could not read steps. Allow KDN in the Health app: Sharing › Apps › KDN Fitness.'); else if(/na/.test(m)) toast('Health Connect is not on this phone. Install “Health Connect by Android” from the Play Store, then try again.'); else if(/denied/.test(m)) toast('Steps permission was not given. You can turn it on in Health Connect settings.'); else toast('Could not read steps from Health Connect.'); }
       if(curScreen==='s-result' && curTab==='steps') renderSteps();
       return false;
     }).then(function(x){ hcSync.busy = null; return x; });
@@ -36,8 +37,8 @@
   function hcCard(){
     if(!hcP() || !S) return '';
     var st = hcOf();
-    if(st.on) return '<div class="hc on"><span class="hc-ic">'+kIco('<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>')+'</span><span class="hc-tx"><b>All-day steps from Health Connect</b><small>Updated '+(st.at?hcAgo(st.at):'—')+'</small></span><button type="button" class="hh-btn" data-hc="sync">Sync</button></div>';
-    return '<div class="hc"><span class="hc-ic">'+kIco('<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>')+'</span><span class="hc-tx"><b>Count steps all day</b><small>Use your phone’s own step counter (and watch) through Health Connect. KDN only reads your step count.</small></span><button type="button" class="hh-gold" data-hc="on">Connect</button></div>'+(st.err==='na'?'<p class="hint">Health Connect is not installed. Get “Health Connect by Android” from the Play Store.</p>':'');
+    if(st.on) return '<div class="hc on"><span class="hc-ic">'+kIco('<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>')+'</span><span class="hc-tx"><b>All-day steps from '+HCNAME+'</b><small>Updated '+(st.at?hcAgo(st.at):'—')+'</small></span><button type="button" class="hh-btn" data-hc="sync">Sync</button></div>';
+    return '<div class="hc"><span class="hc-ic">'+kIco('<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>')+'</span><span class="hc-tx"><b>Count steps all day</b><small>Use your phone’s own step counter (and watch) through '+HCNAME+'. KDN only reads your step count.</small></span><button type="button" class="hh-gold" data-hc="on">Connect</button></div>'+(st.err==='na'?'<p class="hint">Health Connect is not installed. Get “Health Connect by Android” from the Play Store.</p>':'');
   }
   document.addEventListener('click',function(ev){
     var b = ev.target.closest && ev.target.closest('[data-hc]'); if(!b || !S) return;
