@@ -17,8 +17,21 @@
       +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing sessions</em><i class="prgo">Open ›</i></span></button>'
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
       +'</div>';
+    h += proCoachHtml();
     el.innerHTML = h;
     proFit();
+  }
+  /* KDN Coach: today's workout taught out loud (32d-coach.js) */
+  function proCoachHtml(){
+    var items = (typeof gwItems==='function' && S) ? gwItems() : [], g = fg(), it = items[0], pic = '';
+    if(it){ var P = (typeof ephOf==='function') ? ephOf(it.id) : null; if(P && P.length) pic = P[0]; }
+    var hi = kcPref().lang==='hi';
+    return '<button type="button" class="prcoach" data-coach="1">'
+      +'<span class="pcimg">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<i class="pcplay" aria-hidden="true">▶</i></span>'
+      +'<span class="pctx"><small>Pro+ · '+(hi?'नया':'New')+'</small><b>KDN Coach</b>'
+      +'<em>'+(items.length ? (hi ? 'आज की '+items.length+' एक्सरसाइज़, आवाज़ में समझा कर, करके दिखा कर और गिन कर।' : 'Today’s '+items.length+' exercises, explained out loud, shown and counted with you.') : (hi ? 'आज आराम का दिन है।' : 'Today is a rest day.'))+'</em>'
+      +'<span class="pcmeta">🔊 '+(g==='f'?(hi?'महिला आवाज़':'Female voice'):(hi?'पुरुष आवाज़':'Male voice'))+' · '+(hi?'हिंदी / English':'English / हिंदी')+'</span>'
+      +'<i class="pcgo">'+(hi?'शुरू करें ›':'Start ›')+'</i></span></button>';
   }
   function proFit(){
     var el = $('prohub'), sc = $('s-pro'); if(!el || !sc) return;

@@ -7169,6 +7169,57 @@ body.kios #durpick button em{font-style:normal}
 /* iPhone app, gym plans: log in only */
 body.kios.kios-gym #pay-buy .plansel,body.kios.kios-gym #durpick,body.kios.kios-gym #pay-buy .pricecard,body.kios.kios-gym #iap-legal{display:none!important}
 body.kios.kios-gym .accard{margin-top:0}
+/* KDN Coach: Pro+ card and the full-screen voice coach */
+.prcoach{display:flex;gap:14px;align-items:stretch;width:100%;margin-top:14px;padding:12px;border:0;border-radius:24px;cursor:pointer;text-align:left;font:inherit;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#2a3c64 0%,#0B1220 60%);box-shadow:0 0 0 1px rgba(233,207,156,.35),0 18px 36px rgba(7,12,23,.28)}
+.prcoach:active{transform:scale(.985)}
+.pcimg{position:relative;flex:none;width:104px;min-height:116px;border-radius:18px;overflow:hidden;background:#1b2742}
+.pcimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pcplay{position:absolute;inset:auto 8px 8px auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.8rem;color:#1B2742;background:linear-gradient(150deg,#F6E3B4,#C9A762);padding-left:2px;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.pctx{display:flex;flex-direction:column;gap:4px;min-width:0;padding:4px 2px}
+.pctx small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#E9CF9C}
+.pctx b{font-size:1.25rem}
+.pctx em{font-style:normal;font-size:.9rem;opacity:.85;line-height:1.35}
+.pcmeta{font-size:.78rem;color:#E9CF9C;opacity:.9}
+.pcgo{align-self:flex-start;margin-top:auto;font-style:normal;font-weight:800;font-size:.92rem;padding:8px 18px;border-radius:20px;color:#1B2742;background:linear-gradient(150deg,#F6E3B4,#C9A762)}
+.kc{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#070B14;color:#fff;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s;padding:max(10px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+.kc.open{opacity:1;transform:none}
+.kc[hidden]{display:none}
+.kc-top{display:flex;align-items:center;gap:8px}
+.kc-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.kc-pr{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+.kc-pr small{font-size:.78rem;opacity:.75}
+.kc-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.kc-bar i{display:block;height:100%;background:linear-gradient(90deg,#C9A762,#F6E3B4);border-radius:9px;transition:width .4s}
+.kc-chip{min-width:40px;height:36px;padding:0 10px;border-radius:18px;border:1px solid rgba(233,207,156,.4);background:transparent;color:#F6E3B4;font:inherit;font-weight:700;cursor:pointer}
+.kc-stage{position:relative;flex:1 1 auto;min-height:0;margin:12px 0 8px;border-radius:26px;overflow:hidden;background:#111a2c}
+.kc-fig{position:absolute;inset:0}
+.kc-fig video,.kc-fig img{width:100%;height:100%;object-fit:cover;display:block}
+.kc-fig.ph img,.kc-fig.draw span{position:absolute;inset:0;transition:opacity .5s}
+.kc-fig.ph img.b,.kc-fig.draw span.b{opacity:0}
+.kc-fig.ph.alt img.b,.kc-fig.draw.alt span.b{opacity:1}
+.kc-fig.draw{display:grid;place-items:center;background:#fff}
+.kc-fig.draw svg{width:80%;height:80%}
+.kc-ph-tag{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:14px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(7,11,20,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kc-ph-tag.ph-set{background:#1f7a4d}.kc-ph-tag.ph-rest{background:#2B3A5C}.kc-ph-tag.ph-watch{background:#8a5a12}
+.kc-big{position:absolute;right:12px;bottom:12px;min-width:112px;padding:10px 16px;border-radius:22px;text-align:center;background:rgba(7,11,20,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(233,207,156,.3)}
+.kc-big b{display:block;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums;color:#F6E3B4}
+.kc-big small{font-size:.8rem;opacity:.8}
+.kc-mid h2{margin:0;font-size:1.35rem}
+.kc-mu{margin:2px 0 8px;font-size:.86rem;opacity:.7}
+.kc-steps{display:flex;gap:6px;margin-bottom:8px}
+.kc-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800;background:rgba(255,255,255,.08);color:rgba(255,255,255,.6)}
+.kc-dot.done{background:rgba(201,167,98,.25);color:#F6E3B4}
+.kc-dot.on{background:linear-gradient(150deg,#F6E3B4,#C9A762);color:#1B2742;transform:scale(1.12)}
+.kc-cap{margin:0;min-height:4.2em;font-size:1.06rem;line-height:1.4;font-weight:600}
+.kc-foot{display:flex;gap:10px;align-items:center;margin-top:6px}
+.kc-b{height:52px;min-width:56px;padding:0 16px;border-radius:26px;border:0;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+.kc-b:disabled{opacity:.35}
+.kc-b.main{flex:1;background:linear-gradient(150deg,#F6E3B4,#C9A762);color:#1B2742}
+.kc-done{margin:auto;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:340px;width:100%}
+.kc-trophy{font-size:4rem}
+.kc-done h2{margin:0;font-size:1.8rem}.kc-done p{margin:0;opacity:.8}
+.kc-done .kc-b{width:100%;margin-top:14px}
+@media (min-width:900px){.kc{padding:20px calc(50vw - 300px)}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -19579,6 +19630,335 @@ body.kios.kios-gym .accard{margin-top:0}
   document.addEventListener('click',function(ev){ var b = ev.target.closest && ev.target.closest('[data-gwstart]'); if(!b || !S) return; gwOpen(); });
   function gwStartBtn(){ return '<button type="button" class="gw-start" data-gwstart="1"><span class="gw-sp" aria-hidden="true">▶</span><span><b>Start guided workout</b><small>One exercise at a time with set and rest timers</small></span></button>'; }
   /* ==== KDN GUIDED WORKOUT END ==== */
+  /* ==== KDN COACH: HINDI SCRIPTS ==== spoken Hindi for the exercise coach. id -> {n name, m muscles, st steps, mi mistake}.
+     Exercises not listed here are explained with a Hindi intro and the English steps. */
+  var HICO = {
+    squat:{n:'स्क्वैट',m:'जांघें, हिप्स और कोर',st:['पैर कंधों जितने खोल कर खड़े हो जाइए, पंजे थोड़े बाहर की तरफ़, छाती ऊपर।','हिप्स को पीछे धकेलिए और घुटने मोड़िए, जैसे कुर्सी पर बैठ रहे हों।','तब तक नीचे जाइए जब तक जांघें ज़मीन के लगभग बराबर न हो जाएँ, घुटने पंजों की सीध में रहें।','एड़ियों से ज़ोर लगा कर खड़े होइए और ऊपर हिप्स को टाइट कीजिए।'],mi:'घुटने अंदर की तरफ़ न मुड़ें और एड़ियाँ ज़मीन से न उठें।'},
+    pushup:{n:'पुश-अप',m:'छाती, कंधे और ट्राइसेप्स',st:['हाथ कंधों से थोड़े चौड़े रखिए। सिर से एड़ी तक शरीर एक सीधी लाइन में।','पेट और हिप्स को टाइट कर लीजिए।','कोहनियाँ शरीर से लगभग पैंतालीस डिग्री पर मोड़िए और छाती को ज़मीन के बिल्कुल पास तक ले जाइए।','ज़मीन को धक्का दीजिए और बाहें सीधी होने तक ऊपर आइए।'],mi:'कमर नीचे न लटके, हिप्स ऊपर न उठें, और कोहनियाँ बहुत बाहर न फैलें।'},
+    lunge:{n:'लंज',m:'जांघें, हिप्स और बैलेंस',st:['सीधे खड़े होइए, हाथ कमर पर।','एक बड़ा क़दम आगे रखिए और पैर ज़मीन पर जमा दीजिए।','नीचे जाइए जब तक दोनों घुटने लगभग नब्बे डिग्री पर न हों, पीछे वाला घुटना ज़मीन से ज़रा ऊपर।','आगे वाली एड़ी से धक्का दे कर वापस खड़े होइए, फिर दूसरे पैर से कीजिए।'],mi:'आगे वाला घुटना पंजों से आगे न जाए और शरीर आगे न झुके।'},
+    plank:{n:'प्लैंक',m:'कोर, कंधे और हिप्स',st:['कोहनियों के बल आइए, कोहनियाँ कंधों के नीचे, पैर पीछे सीधे और पंजों पर।','सिर से एड़ी तक शरीर एक सीधी लाइन में रखिए।','पेट और हिप्स टाइट कीजिए और नज़र ज़मीन पर रखिए।','आराम से साँस लेते रहिए और बताए गए समय तक होल्ड कीजिए।'],mi:'हिप्स न नीचे लटकें, न बहुत ऊपर उठें।'},
+    bridge:{n:'ग्लूट ब्रिज',m:'हिप्स, हैमस्ट्रिंग और कमर',st:['पीठ के बल लेट जाइए, घुटने मुड़े हुए, पैर ज़मीन पर, हिप्स जितनी दूरी पर।','हाथ बगल में ज़मीन पर रखिए।','एड़ियों से धक्का दे कर हिप्स ऊपर उठाइए, कंधों से घुटनों तक एक लाइन बन जाए।','ऊपर एक सेकंड हिप्स टाइट रखिए, फिर धीरे से नीचे आइए।'],mi:'कमर को मोड़ कर ऊपर न उठाइए, ज़ोर हिप्स से लगना चाहिए।'},
+    jacks:{n:'जंपिंग जैक',m:'दिल, पैर और कंधे',st:['पैर साथ में और हाथ बगल में रख कर खड़े होइए।','कूद कर पैर खोलिए और साथ में हाथ सिर के ऊपर ले जाइए।','कूद कर वापस शुरू की पोज़ीशन में आइए और एक जैसी रफ़्तार रखिए।','पंजों पर हल्के से उतरिए।'],mi:'पूरे तलवे पर धम से न उतरें और घुटने लॉक न करें।'},
+    burpee:{n:'बर्पी',m:'पूरा शरीर और दिल',st:['पैर कंधों जितने खोल कर खड़े होइए।','नीचे बैठिए और हाथ ज़मीन पर रखिए।','कूद कर या एक-एक पैर से पीछे जा कर प्लैंक में आइए।','पैर वापस अंदर लाइए, फिर हाथ ऊपर करके कूदिए।'],mi:'प्लैंक में कमर न लटके और जल्दबाज़ी में पीठ गोल न हो।'},
+    climber:{n:'माउंटेन क्लाइंबर',m:'कोर, कंधे और दिल',st:['हाई प्लैंक में आइए, हाथ कंधों के नीचे।','एक घुटना छाती की तरफ़ लाइए।','तेज़ी से पैर बदलिए, जैसे एक जगह दौड़ रहे हों।','हिप्स नीचे और पेट टाइट रखिए।'],mi:'हिप्स ऊपर-नीचे न उछलें।'},
+    highknees:{n:'हाई नीज़',m:'दिल, हिप्स और कोर',st:['सीधे खड़े होइए, पैर हिप्स जितने खुले।','एक घुटना हिप्स की ऊँचाई तक उठाइए और उल्टा हाथ साथ में चलाइए।','तेज़ी से पैर बदलिए, जैसे एक जगह दौड़ रहे हों।','पंजों पर रहिए और छाती ऊपर रखिए।'],mi:'पीछे न झुकें और घुटने नीचे न रह जाएँ।'},
+    wallsit:{n:'वॉल सिट',m:'जांघें और हिप्स',st:['दीवार से पीठ सटा कर खड़े होइए, पैर दीवार से लगभग दो फ़ुट आगे।','नीचे खिसकिए जब तक जांघें ज़मीन के बराबर न हो जाएँ और घुटने टखनों के ऊपर हों।','पीठ और सिर दीवार पर रखिए, हाथ जांघों पर मत टिकाइए।','बताए गए समय तक रुकिए और आराम से साँस लीजिए।'],mi:'घुटने पंजों से आगे न जाएँ और हाथों से जांघों को न दबाएँ।'},
+    crunch:{n:'क्रंच',m:'पेट का ऊपरी हिस्सा',st:['पीठ के बल लेटिए, घुटने मुड़े, पैर ज़मीन पर। उँगलियाँ सिर के पीछे रखिए।','पेट टाइट कीजिए और कंधे ज़मीन से उठाइए।','ऊपर एक सेकंड रुकिए, गर्दन को हाथों से मत खींचिए।','धीरे से नीचे आइए, सिर ज़मीन पर पूरा मत टिकाइए।'],mi:'हाथों से गर्दन न खींचें।'},
+    legraise:{n:'लेग रेज़',m:'पेट का निचला हिस्सा',st:['पीठ के बल लेटिए, पैर सीधे, हाथ हिप्स के नीचे।','कमर का निचला हिस्सा ज़मीन से दबा कर रखिए।','दोनों पैर साथ में ऊपर सीधे तक उठाइए।','धीरे से नीचे लाइए, ज़मीन से ज़रा ऊपर रोकिए, और फिर दोहराइए।'],mi:'पैर नीचे आते समय कमर ज़मीन से न उठे।'},
+    superman:{n:'सुपरमैन',m:'कमर, हिप्स और कंधे',st:['पेट के बल लेटिए, हाथ आगे फैलाए, पैर सीधे।','हाथ, छाती और पैर ज़मीन से थोड़ा ऊपर उठाइए।','हिप्स टाइट रखिए और नज़र ज़मीन पर, ताकि गर्दन सीधी रहे।','एक सेकंड रुकिए और धीरे से नीचे आइए।'],mi:'सिर बहुत ऊपर उठा कर गर्दन पर ज़ोर न डालें।'},
+    birddog:{n:'बर्ड डॉग',m:'कोर, कमर और हिप्स',st:['हाथों और घुटनों पर आइए, हाथ कंधों के नीचे, घुटने हिप्स के नीचे।','पेट टाइट कीजिए और पीठ सीधी रखिए।','एक हाथ आगे और उल्टा पैर पीछे फैलाइए, दोनों शरीर की सीध में।','एक सेकंड रुकिए, वापस आइए और साइड बदलिए।'],mi:'हिप्स न घूमें और कमर न मुड़े।'},
+    russiantwist:{n:'रशियन ट्विस्ट',m:'पेट के साइड',st:['घुटने मोड़ कर बैठिए और छाती ऊपर रखते हुए थोड़ा पीछे झुकिए।','धड़ घुमा कर एक हिप के पास ज़मीन छुइए, फिर दूसरी तरफ़।','हर रेप में ज़ोर लगाते समय साँस छोड़िए, वापस आते समय साँस लीजिए।'],mi:'सिर्फ़ हाथ न हिलाइए, पूरा धड़ घूमना चाहिए।'},
+    bicyclecrunch:{n:'बाइसिकल क्रंच',m:'पेट और साइड',st:['पीठ के बल लेटिए, हाथ सिर के पीछे, पैर ऊपर उठे।','एक कोहनी उल्टे घुटने की तरफ़ लाइए और दूसरा पैर सीधा कीजिए, फिर बदलिए।','ज़ोर लगाते समय साँस छोड़िए, वापस आते समय साँस लीजिए।'],mi:'गर्दन को हाथों से न खींचें।'},
+    stepup:{n:'स्टेप-अप',m:'जांघें, हिप्स और बैलेंस',st:['घुटने की ऊँचाई की मज़बूत सीढ़ी या बॉक्स के सामने खड़े होइए।','एक पूरा पैर उस पर रखिए।','उसी एड़ी से धक्का दे कर ऊपर सीधे खड़े होइए।','धीरे से नीचे उतरिए। एक पैर के सारे रेप्स करके फिर पैर बदलिए।'],mi:'पीछे वाले पैर से धक्का न दें, ज़ोर आगे वाले पैर से लगे।'},
+    calf:{n:'काफ़ रेज़',m:'पिंडलियाँ',st:['पैर हिप्स जितने खोल कर खड़े होइए, बैलेंस के लिए दीवार पकड़ लीजिए।','जितना हो सके पंजों पर ऊपर उठिए।','ऊपर एक सेकंड रुकिए।','एड़ियाँ धीरे से नीचे लाइए।'],mi:'टखने बाहर की तरफ़ न मुड़ें।'},
+    row:{n:'डम्बल रो',m:'पीठ, कंधों का पिछला हिस्सा और बाइसेप्स',st:['दोनों हाथों में डम्बल लीजिए। हिप्स पीछे करके पीठ सीधी रखते हुए आगे झुकिए, घुटने थोड़े मुड़े।','डम्बल कंधों के नीचे लटकने दीजिए।','कोहनियाँ हिप्स की तरफ़ पीछे खींचिए और कंधों की हड्डियाँ आपस में दबाइए।','धीरे से नीचे लाइए जब तक बाहें सीधी न हों।'],mi:'पीठ गोल न हो और झटके से वज़न न उठाइए।'},
+    curl:{n:'बाइसेप कर्ल',m:'बाइसेप्स',st:['दोनों हाथों में डम्बल ले कर खड़े होइए, बाहें बगल में, हथेलियाँ आगे।','कोहनियाँ पसलियों से सटा कर रखिए।','वज़न को कंधों की तरफ़ ऊपर लाइए।','ऊपर दबाइए, फिर दो-तीन सेकंड में धीरे से नीचे लाइए।'],mi:'शरीर झुला कर वज़न न उठाइए।'},
+    hammercurl:{n:'हैमर कर्ल',m:'बाइसेप्स और कलाई',st:['दोनों हाथों में डम्बल लीजिए, हथेलियाँ जांघों की तरफ़।','हथेलियाँ अंदर की तरफ़ रखते हुए वज़न ऊपर लाइए, फिर धीरे से नीचे।','ज़ोर लगाते समय साँस छोड़िए, वापस आते समय साँस लीजिए।'],mi:'शरीर न झुलाइए।'},
+    ohpress:{n:'शोल्डर प्रेस',m:'कंधे और ट्राइसेप्स',st:['पैर हिप्स जितने खोल कर खड़े होइए, डम्बल कंधों पर, हथेलियाँ आगे।','पेट टाइट कीजिए और पसलियाँ नीचे रखिए।','वज़न सीधे ऊपर दबाइए जब तक बाहें कानों के पास सीधी न हों।','कंट्रोल के साथ वापस कंधों तक लाइए।'],mi:'पीछे झुक कर कमर न मोड़ें।'},
+    bench:{n:'बेंच प्रेस',m:'छाती, कंधे और ट्राइसेप्स',st:['सपाट बेंच पर लेटिए, पैर ज़मीन पर, आँखें रॉड के नीचे।','रॉड कंधों से थोड़ा चौड़ा पकड़िए और छाती के ऊपर ले आइए।','कोहनियाँ लगभग पैंतालीस डिग्री पर रखते हुए रॉड को छाती के बीच तक लाइए।','बाहें सीधी होने तक ऊपर दबाइए। भारी वज़न पर किसी को साथ रखिए।'],mi:'रॉड को छाती पर उछालिए मत और हिप्स बेंच से न उठाइए।'},
+    deadlift:{n:'डेडलिफ़्ट',m:'हैमस्ट्रिंग, हिप्स और पीठ',st:['पैर हिप्स जितने खोल कर खड़े होइए, रॉड पैरों के बीच के ऊपर।','हिप्स पीछे करके झुकिए, रॉड को पैरों के ठीक बाहर पकड़िए, पीठ सीधी।','ज़मीन को धक्का दे कर खड़े होइए, रॉड पैरों के पास रहे।','हिप्स पीछे करते हुए रॉड नीचे लाइए। पहले हल्के वज़न से तरीका सीखिए।'],mi:'पीठ गोल न हो और रॉड को झटके से न उठाइए।'},
+    rdl:{n:'रोमानियन डेडलिफ़्ट',m:'हैमस्ट्रिंग, हिप्स और कमर',st:['पैर हिप्स जितने खोल कर खड़े होइए, वज़न जांघों के सामने।','घुटने हल्के मुड़े और पीठ सीधी रखिए।','हिप्स पीछे धकेलिए और वज़न पैरों के साथ पिंडलियों के बीच तक ले जाइए।','हिप्स टाइट करके वापस सीधे खड़े होइए।'],mi:'पीठ गोल न हो, और नीचे बैठिए नहीं, हिप्स से झुकिए।'},
+    pullup:{n:'पुल-अप',m:'पीठ और बाइसेप्स',st:['रॉड कंधों से थोड़ा चौड़ा पकड़िए, हथेलियाँ आगे की तरफ़।','बाहें सीधी करके लटकिए और कंधे नीचे खींच कर रखिए।','कोहनियाँ नीचे बगल की तरफ़ खींचिए जब तक ठोड़ी रॉड से ऊपर न आ जाए।','धीरे से नीचे आइए जब तक बाहें सीधी न हों।'],mi:'पैर मार कर या झूल कर ऊपर न जाइए।'},
+    latpull:{n:'लैट पुलडाउन',m:'पीठ और बाइसेप्स',st:['मशीन पर बैठिए, जांघें पैड के नीचे, रॉड कंधों से थोड़ा चौड़ा पकड़िए।','थोड़ा पीछे झुकिए और छाती ऊपर रखिए।','कोहनियाँ नीचे खींचते हुए रॉड छाती के ऊपरी हिस्से तक लाइए।','धीरे से वापस जाइए जब तक बाहें सीधी न हों।'],mi:'रॉड गर्दन के पीछे न खींचिए और शरीर न झुलाइए।'},
+    dips:{n:'ट्राइसेप डिप',m:'ट्राइसेप्स, छाती और कंधे',st:['मज़बूत बेंच या कुर्सी के किनारे बैठिए, हाथ हिप्स के पास, उँगलियाँ आगे।','हिप्स किनारे से आगे खिसकाइए, पैर सामने।','कोहनियाँ सीधे पीछे लगभग नब्बे डिग्री तक मोड़िए।','बाहें सीधी होने तक ऊपर धक्का दीजिए।'],mi:'कोहनियाँ बाहर न फैलें और कंधे कानों की तरफ़ न उठें।'},
+    benchdip:{n:'बेंच डिप',m:'ट्राइसेप्स और कंधे',st:['कुर्सी के किनारे बैठिए, हाथ हिप्स के पास, घुटने मुड़े।','आगे खिसकिए, कोहनियाँ मोड़ कर नीचे जाइए, फिर ऊपर दबाइए।','ज़ोर लगाते समय साँस छोड़िए, वापस आते समय साँस लीजिए।'],mi:'बहुत नीचे न जाइए और कुर्सी से दूर न झुकिए।'},
+    walk:{n:'तेज़ वॉक',m:'दिल और पैर',st:['सीधे खड़े होइए, नज़र सामने, कंधे ढीले।','कोहनियाँ लगभग नब्बे डिग्री मोड़ कर हाथ स्वाभाविक रूप से चलाइए।','एड़ी पर उतरिए और पंजों तक रोल कीजिए, तेज़ और एक जैसी रफ़्तार।','इतनी तेज़ चलिए कि बात कर सकें पर गा न सकें।'],mi:'बहुत धीरे टहलिए मत और कमर से आगे न झुकिए।'},
+    run:{n:'इंटरवल जॉग',m:'दिल, पैर और हिप्स',st:['पाँच मिनट आराम से चल कर वार्म-अप कीजिए।','एक मिनट तेज़ दौड़िए, मुश्किल पर कंट्रोल में।','दो मिनट धीरे चल कर साँस ठीक कीजिए।','बताए गए राउंड दोहराइए, फिर पाँच मिनट चल कर कूल-डाउन कीजिए।'],mi:'शुरू में ही इतना तेज़ न दौड़िए कि सारे राउंड पूरे न हो पाएँ।'},
+    skip:{n:'रस्सी कूद',m:'दिल, पिंडलियाँ और तालमेल',st:['हैंडल हिप्स की ऊँचाई पर पकड़िए, कोहनियाँ शरीर के पास।','रस्सी कलाइयों से घुमाइए, पूरी बाहों से नहीं।','बस इतना कूदिए कि रस्सी निकल जाए, और पंजों पर हल्के से उतरिए।','एक जैसी रफ़्तार रखिए।'],mi:'बहुत ऊँचा न कूदिए और पूरे तलवे पर न उतरिए।'},
+    cycle:{n:'स्टेशनरी बाइक',m:'दिल, जांघें और हिप्स',st:['सीट ऐसी रखिए कि पैडल नीचे होने पर पैर लगभग सीधा हो।','हैंडल हल्के से पकड़िए और पीठ सीधी रखिए।','इतनी रफ़्तार से चलाइए कि बात कर सकें पर गा न सकें।','इंटरवल के लिए रेज़िस्टेंस बढ़ाइए, फिर कम करके आराम कीजिए।'],mi:'सीट बहुत नीची न हो, इससे घुटनों पर ज़ोर पड़ता है।'}
+  };
+  /* ==== KDN COACH: HINDI SCRIPTS END ==== */
+  /* ==== KDN COACH START ==== Pro+: today's workout taught out loud.
+     For each exercise the coach explains every step (voice + big caption), shows it once on the model's video,
+     then counts the reps of every set out loud, times holds and rests, and moves on by itself.
+     Voice: Hindi or English (user's choice), male voice for the male athlete and female voice for the female athlete. */
+  var KCKEY = 'kdn.coach.v1';
+  var KC = null;   /* running session */
+  function kcPref(){ try{ var o = JSON.parse(localStorage.getItem(KCKEY)||'null'); if(o) return o; }catch(e){} return {lang:(typeof kLang==='function' && kLang()==='hi') ? 'hi' : 'en', mute:0}; }
+  function kcPrefSet(o){ try{ localStorage.setItem(KCKEY,JSON.stringify(o)); }catch(e){} }
+  var HINUM = ['शून्य','एक','दो','तीन','चार','पाँच','छह','सात','आठ','नौ','दस','ग्यारह','बारह','तेरह','चौदह','पंद्रह','सोलह','सत्रह','अठारह','उन्नीस','बीस','इक्कीस','बाईस','तेईस','चौबीस','पच्चीस','छब्बीस','सत्ताईस','अट्ठाईस','उनतीस','तीस'];
+  function kcNum(n,hi){ return hi && n<HINUM.length ? HINUM[n] : String(n); }
+
+  /* ---- voice ---- */
+  var KCV = {list:[], nat:null};
+  function kcVoices(){
+    try{ if(window.speechSynthesis) KCV.list = speechSynthesis.getVoices() || []; }catch(e){}
+    var T = NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
+    if(T && !KCV.nat && T.getSupportedVoices) T.getSupportedVoices().then(function(r){ KCV.nat = (r && r.voices) || []; }).catch(function(){ KCV.nat = []; });
+  }
+  if(window.speechSynthesis){ try{ speechSynthesis.addEventListener('voiceschanged',kcVoices); }catch(e){} }
+  var FEM = /female|woman|lekha|veena|swara|neerja|kalpana|heera|aditi|raveena|samantha|karen|moira|tessa|zira|susan|serena|kate|fiona|victoria|allison|ava|-x-[a-z]{2}[ac]-|#female/i;
+  var MAL = /\bmale\b|\bman\b|rishi|madhur|prabhat|hemant|ravi|daniel|alex|fred|david|mark|arthur|oliver|aaron|thomas|-x-[a-z]{2}[de]-|#male/i;
+  function kcPick(list,lang,g){
+    var base = lang.slice(0,2), pool = list.map(function(v,i){ return {v:v,i:i,l:String(v.lang||'').replace('_','-').toLowerCase(),n:String(v.name||v.voiceURI||'')}; })
+      .filter(function(x){ return x.l.indexOf(base)===0; });
+    if(!pool.length) return null;
+    function score(x){ var s = 0, fem = FEM.test(x.n) && !/\bmale\b/i.test(x.n.replace(/female/ig,'')), mal = MAL.test(x.n) && !/female/i.test(x.n);
+      if(g==='f' && fem) s += 20; if(g==='m' && mal) s += 20;
+      if(g==='f' && mal) s -= 20; if(g==='m' && fem) s -= 20;
+      if(x.l===lang.toLowerCase()) s += 4;
+      if(/natural|neural|premium|enhanced|wavenet|google/i.test(x.n)) s += 3;
+      if(/compact|eloquence|novelty|bad news|bells|bubbles|whisper|zarvox|jester/i.test(x.n)) s -= 30;
+      return s; }
+    pool.sort(function(a,b){ return score(b)-score(a); });
+    var best = pool[0]; best.gender = score(best)>=15 ? g : '';
+    return best;
+  }
+  /* speaks and resolves when finished (or after a time limit) */
+  function kcSay(text,lang){
+    var pr = kcPref(); if(!KC || pr.mute || !text) return kcWait(Math.min(5000,400+text.length*45));
+    var g = KC.g, tok = KC.tok, hi = /^hi/.test(lang);
+    if(text.length>4){ KC.cap = text; kcCap(); }
+    return new Promise(function(res){
+      var done = false, fin = function(){ if(done) return; done = true; clearTimeout(t); res(); };
+      var t = setTimeout(fin, 2500 + text.length*120);
+      var T = NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
+      if(T){
+        var v = kcPick(KCV.nat||[],lang,g), pitch = v && v.gender ? 1 : (g==='f' ? 1.18 : 0.82);
+        var o = {text:text,lang:lang,rate:hi?0.92:0.95,pitch:pitch,volume:1,category:'playback'}; if(v) o.voice = v.i;
+        T.speak(o).then(fin,fin); return;
+      }
+      if(!window.speechSynthesis){ setTimeout(fin, 400+text.length*55); return; }
+      try{
+        var u = new SpeechSynthesisUtterance(text), w = kcPick(KCV.list,lang,g);
+        u.lang = lang; if(w) u.voice = w.v; u.rate = hi ? 0.92 : 0.96; u.pitch = w && w.gender ? 1 : (g==='f' ? 1.2 : 0.8);
+        u.onend = fin; u.onerror = fin;
+        speechSynthesis.speak(u);
+      }catch(e){ fin(); }
+    }).then(function(){ if(KC && KC.tok!==tok) throw 'kc-stop'; });
+  }
+  function kcHush(){
+    try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+    try{ if(typeof kTTSStop==='function') kTTSStop(); }catch(e){}
+  }
+  /* waits, but stops when the session moves on, and holds while paused */
+  function kcWait(ms){
+    var tok = KC && KC.tok;
+    return new Promise(function(res,rej){
+      var left = ms, last = Date.now();
+      (function step(){
+        if(!KC || KC.tok!==tok) return rej('kc-stop');
+        var n = Date.now(); if(!KC.paused) left -= n-last; last = n;
+        if(left<=0) return res();
+        setTimeout(step, Math.min(100,left));
+      })();
+    });
+  }
+  function kcHold(){ return KC && KC.paused ? kcWait(150).then(kcHold) : Promise.resolve(); }
+
+  /* ---- texts ---- */
+  function kcEx(id){
+    var e = EXS[id], h = HICO[id], hi = KC.lang==='hi';
+    return {n: hi && h ? h.n : e.n, m: hi && h ? h.m : (e.m||''), st: hi && h ? h.st : (e.st||[]), mi: hi && h ? h.mi : (e.mi||''),
+      stLang: hi && h ? 'hi-IN' : 'en-IN', ok: !hi || !!h};
+  }
+  function kcT(key,a){
+    a = a || {}; var hi = KC.lang==='hi';
+    var T = {
+      intro: hi ? 'एक्सरसाइज़ '+kcNum(a.i,1)+', कुल '+kcNum(a.n,1)+' में से। '+a.name+'। इससे '+a.m+' पर काम होता है।' : 'Exercise '+a.i+' of '+a.n+'. '+a.name+'. It works your '+String(a.m).toLowerCase()+'.',
+      enOnly: 'अभी इसके steps अंग्रेज़ी में सुनिए।',
+      step: hi ? 'स्टेप '+kcNum(a.k,1)+'।' : 'Step '+a.k+'.',
+      care: hi ? 'ध्यान रखिए। ' : 'Be careful. ',
+      watch: hi ? 'अब मुझे एक बार करते हुए देखिए।' : 'Now watch me do it once.',
+      set: hi ? 'सेट '+kcNum(a.s,1)+', कुल '+kcNum(a.n,1)+' में से। '+a.tg+'।' : 'Set '+a.s+' of '+a.n+'. '+a.tg+'.',
+      ready: hi ? 'तैयार? तीन, दो, एक, शुरू!' : 'Ready? Three, two, one, go!',
+      side: hi ? 'अब दूसरी साइड।' : 'Now the other side.',
+      good: hi ? ['शाबाश! सेट पूरा।','बहुत बढ़िया!','बढ़िया, ऐसे ही!'][a.r%3] : ['Great set!','Well done!','Nice work, keep it up!'][a.r%3],
+      half: hi ? 'आधा हो गया, लगे रहिए।' : 'Halfway there. Keep going.',
+      last: hi ? 'आख़िरी दस सेकंड।' : 'Last ten seconds.',
+      rest: hi ? 'आराम कीजिए, '+a.sec+' सेकंड। '+a.nx : 'Rest for '+a.sec+' seconds. '+a.nx,
+      nextSet: hi ? 'अगला: सेट '+kcNum(a.s,1)+'।' : 'Next: set '+a.s+'.',
+      nextEx: hi ? 'अगली एक्सरसाइज़: '+a.name+'।' : 'Next exercise: '+a.name+'.',
+      cardio: hi ? a.min+' मिनट शुरू कीजिए। मैं बीच-बीच में समय बताता रहूँगा।' : 'Start your '+a.min+' minutes. I will tell you the time as you go.',
+      minLeft: hi ? a.min+' मिनट बाकी।' : a.min+' minutes left.',
+      end: hi ? 'आज का वर्कआउट पूरा! बहुत बढ़िया, '+a.name+'। कल फिर मिलते हैं।' : 'Today’s workout is done! Brilliant work'+(a.name?', '+a.name:'')+'. See you tomorrow.'
+    };
+    return T[key];
+  }
+  function kcTarget(it){
+    var hi = KC.lang==='hi', side = CAL[it.id] && CAL[it.id].side;
+    if(it.kind==='reps') return hi ? kcNum(+it.r||12,1)+' रेप्स'+(side?' हर साइड':'') : (it.r||12)+' reps'+(side?' each side':'');
+    if(it.kind==='hold') return hi ? kcNum(+it.t||30,1)+' सेकंड' : (it.t||30)+' seconds';
+    return hi ? (it.m||10)+' मिनट' : (it.m||10)+' minutes';
+  }
+
+  /* ---- screen ---- */
+  function kcFig(id){
+    var P = (typeof ephOf==='function') ? ephOf(id) : null, vg = KC.g;
+    if(typeof VIDS!=='undefined' && VIDS[vg] && VIDS[vg][id])
+      return '<div class="kc-fig vid"><video id="kc-vid" src="'+VBASE+vg+'/'+id+'.mp4?v='+VIDS[vg][id]+'"'+(P&&P.length?' poster="'+P[0]+'"':'')+' autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture></video></div>';
+    if(P && P.length) return '<div class="kc-fig ph" id="kc-ph"><img src="'+P[0]+'" alt=""><img src="'+(P[1]||P[0])+'" alt="" class="b"></div>';
+    var f = figs(id,KC.g); return '<div class="kc-fig draw" id="kc-ph"><span>'+f[0]+'</span><span class="b">'+(f[1]||f[0])+'</span></div>';
+  }
+  function kcRender(){
+    if(!KC) return;
+    var el = $('kc'), it = KC.items[KC.i], x = kcEx(it.id), hi = KC.lang==='hi', pr = kcPref();
+    var tot = KC.items.reduce(function(a,b){ return a+b.sets; },0), did = KC.items.slice(0,KC.i).reduce(function(a,b){ return a+b.sets; },0) + (KC.phase==='set'||KC.phase==='rest' ? KC.set-1 : 0);
+    var PH = {learn:hi?'सीखिए':'Learn', watch:hi?'देखिए':'Watch', set:hi?'आपकी बारी':'Your turn', rest:hi?'आराम':'Rest'};
+    var h = '<div class="kc-top"><button type="button" class="kc-x" data-kc="quit" aria-label="'+(hi?'बंद करें':'Close')+'">×</button>'+
+      '<div class="kc-pr"><small>'+(hi?'एक्सरसाइज़ ':'Exercise ')+(KC.i+1)+(hi?' / ':' of ')+KC.items.length+'</small><span class="kc-bar"><i style="width:'+Math.round(did/Math.max(1,tot)*100)+'%"></i></span></div>'+
+      '<button type="button" class="kc-chip" data-kc="lang" aria-label="Language">'+(hi?'हिं':'EN')+'</button>'+
+      '<button type="button" class="kc-chip" data-kc="mute" aria-label="'+(pr.mute?'Voice off':'Voice on')+'">'+(pr.mute?'🔇':'🔊')+'</button></div>';
+    h += '<div class="kc-stage">'+kcFig(it.id)+'<span class="kc-ph-tag ph-'+KC.phase+'">'+PH[KC.phase]+'</span>';
+    if(KC.phase==='set' || KC.phase==='rest') h += '<div class="kc-big" id="kc-big"></div>';
+    h += '</div>';
+    h += '<div class="kc-mid"><h2>'+esc(x.n)+'</h2><p class="kc-mu">'+esc(x.m)+' · '+esc(kcTarget(it))+' · '+(hi?it.sets+' सेट':it.sets+' sets')+'</p>';
+    h += '<div class="kc-steps">'+x.st.map(function(s,k){ return '<span class="kc-dot'+(KC.phase==='learn'&&KC.step===k?' on':(KC.phase!=='learn'||KC.step>k?' done':''))+'">'+(k+1)+'</span>'; }).join('')+'</div>';
+    h += '<p class="kc-cap" id="kc-cap" aria-live="polite"></p></div>';
+    h += '<div class="kc-foot"><button type="button" class="kc-b" data-kc="prev" aria-label="'+(hi?'पिछली':'Previous')+'"'+(KC.i?'':' disabled')+'>⏮</button>'+
+      '<button type="button" class="kc-b main" data-kc="pause">'+(KC.paused?(hi?'▶ जारी रखें':'▶ Resume'):(hi?'❚❚ रोकें':'❚❚ Pause'))+'</button>'+
+      '<button type="button" class="kc-b" data-kc="'+(KC.phase==='rest'?'skiprest':'next')+'" aria-label="'+(hi?'आगे':'Next')+'">'+(KC.phase==='rest'?(hi?'आगे':'Skip'):'⏭')+'</button></div>';
+    el.innerHTML = h; kcCap(); kcBig();
+  }
+  function kcCap(){ var c = $('kc-cap'); if(c && KC) c.textContent = KC.cap || ''; }
+  function kcBig(){
+    var b = $('kc-big'); if(!b || !KC) return;
+    if(KC.phase==='rest') b.innerHTML = '<small>'+(KC.lang==='hi'?'आराम':'Rest')+'</small><b>'+mmss(KC.left)+'</b>';
+    else if(KC.mode==='reps') b.innerHTML = '<b>'+KC.rep+'</b><small>/ '+KC.goal+(KC.sideTxt?' · '+KC.sideTxt:'')+'</small>';
+    else if(KC.mode==='hold' || KC.mode==='time') b.innerHTML = '<b>'+mmss(KC.left)+'</b><small>'+(KC.lang==='hi'?'बाकी':'left')+'</small>';
+    else b.innerHTML = '<small>'+(KC.lang==='hi'?'सेट ':'Set ')+KC.set+'</small>';
+  }
+  function kcPhase(p){ KC.phase = p; kcRender(); }
+  function kcVidRestart(){ var v = $('kc-vid'); if(v){ try{ v.currentTime = 0; v.play(); }catch(e){} } }
+  function kcVidLen(){ var v = $('kc-vid'); return v && isFinite(v.duration) && v.duration>1 ? Math.min(10,v.duration)*1000 : 6000; }
+
+  /* ---- the session ---- */
+  function kcRunEx(){
+    var tok = KC.tok, it = KC.items[KC.i], x = kcEx(it.id), c = CAL[it.id] || {};
+    KC.step = -1; KC.set = 1; KC.mode = ''; kcPhase('learn');
+    return kcSay(kcT('intro',{i:KC.i+1,n:KC.items.length,name:x.n,m:x.m}), KC.lang==='hi'?'hi-IN':'en-IN')
+    .then(function(){ return x.ok ? null : kcSay(kcT('enOnly'),'hi-IN'); })
+    .then(function(){
+      var p = Promise.resolve();
+      x.st.forEach(function(s,k){ p = p.then(kcHold).then(function(){ KC.step = k; kcRender(); return kcSay(s, x.stLang); }).then(function(){ return kcWait(500); }); });
+      return p;
+    })
+    .then(function(){ KC.step = x.st.length; if(!x.mi) return null; return x.ok ? kcSay(kcT('care')+x.mi, x.stLang) : kcSay(kcT('care'),'hi-IN').then(function(){ return kcSay(x.mi,'en-IN'); }); })
+    .then(kcHold)
+    .then(function(){ kcPhase('watch'); kcVidRestart(); return kcSay(kcT('watch'), KC.lang==='hi'?'hi-IN':'en-IN'); })
+    .then(function(){ return kcWait(kcVidLen()); })
+    .then(function(){
+      var p = Promise.resolve();
+      for(var s=1; s<=it.sets; s++) (function(s){ p = p.then(function(){ return kcRunSet(it,s,c); }); })(s);
+      return p;
+    })
+    .then(function(){ if(KC.tok!==tok) throw 'kc-stop'; });
+  }
+  function kcRunSet(it,s,c){
+    var L = KC.lang==='hi' ? 'hi-IN' : 'en-IN';
+    KC.set = s; KC.mode = ''; kcPhase('set');
+    return kcHold()
+    .then(function(){ return kcSay(kcT('set',{s:s,n:it.sets,tg:kcTarget(it)}), L); })
+    .then(function(){ kcVidRestart(); return kcSay(kcT('ready'), L); })
+    .then(function(){
+      if(it.kind==='reps'){
+        var goal = +it.r || 12, per = Math.max(1.6, Math.min(5, c.sr || 3)) * 1000, sides = c.side ? 2 : 1, p = Promise.resolve();
+        for(var sd=0; sd<sides; sd++) (function(sd){
+          p = p.then(function(){ KC.mode = 'reps'; KC.goal = goal; KC.rep = 0; KC.sideTxt = sides>1 ? (KC.lang==='hi' ? (sd?'दूसरी साइड':'पहली साइड') : (sd?'side 2':'side 1')) : ''; kcBig();
+            return sd ? kcSay(kcT('side'), L) : null; });
+          for(var r=1; r<=goal; r++) (function(r){
+            p = p.then(function(){ return kcWait(per); }).then(function(){ KC.rep = r; kcBig(); buzz('tap'); return kcSay(kcNum(r,KC.lang==='hi'), L); });
+          })(r);
+        })(sd);
+        return p;
+      }
+      var secs = it.kind==='hold' ? (+it.t || 30) : (+it.m || 10)*60;
+      KC.mode = it.kind==='hold' ? 'hold' : 'time'; KC.left = secs; kcBig();
+      var start = it.kind==='time' ? kcSay(kcT('cardio',{min:+it.m||10}), L) : Promise.resolve();
+      return start.then(function(){ return kcCount(secs, it.kind==='time'); });
+    })
+    .then(function(){ KC.mode = ''; return kcSay(kcT('good',{r:s+KC.i}), L); })
+    .then(function(){
+      var last = s>=it.sets, lastEx = KC.i>=KC.items.length-1;
+      if(last && lastEx) return;
+      var rest = Math.max(15, it.rest || (CAL[it.id]||{}).rest || 45);
+      var nx = last ? kcT('nextEx',{name:kcEx(KC.items[KC.i+1].id).n}) : kcT('nextSet',{s:s+1});
+      KC.phase = 'rest'; KC.left = rest; kcRender();
+      return kcSay(kcT('rest',{sec:KC.lang==='hi'?kcNum(rest,1)+'':rest,nx:nx}), L).then(function(){ return kcCount(KC.left, false, true); });
+    });
+  }
+  /* counts down KC.left, speaking at halfway, the last 10 s and 3-2-1 */
+  function kcCount(secs,long,rest){
+    var L = KC.lang==='hi' ? 'hi-IN' : 'en-IN', said = {};
+    KC.left = Math.min(KC.left, secs);
+    function tick(){
+      if(KC.left<=0) return Promise.resolve();
+      return kcWait(1000).then(function(){
+        if(KC.skipRest && rest){ KC.skipRest = false; KC.left = 0; kcBig(); return; }
+        KC.left--; kcBig(); var t = KC.left, say = null;
+        if(long && t>0 && t%300===0) say = kcT('minLeft',{min:t/60});
+        else if(!rest && !long && secs>=20 && t===Math.floor(secs/2) && !said.h){ said.h = 1; say = kcT('half'); }
+        else if(!rest && secs>=20 && t===10) say = kcT('last');
+        else if(t>0 && t<=3) say = kcNum(t,KC.lang==='hi');
+        if(say){ var w = kcSay(say,L); return (t<=3 ? Promise.resolve() : w).then(tick); }
+        return tick();
+      });
+    }
+    return tick();
+  }
+  function kcLoop(){
+    if(!KC) return;
+    var tok = KC.tok;
+    kcRunEx().then(function(){
+      if(!KC || KC.tok!==tok) return;
+      if(KC.i < KC.items.length-1){ KC.i++; kcLoop(); }
+      else kcFinish();
+    }).catch(function(e){ if(e!=='kc-stop') console.warn(e); });
+  }
+  /* jump to another exercise (or restart this one) */
+  function kcGo(i){
+    if(!KC) return;
+    KC.tok++; kcHush(); KC.paused = false; KC.skipRest = false;
+    KC.i = Math.max(0, Math.min(KC.items.length-1, i));
+    kcLoop();
+  }
+  function kcFinish(){
+    var t = todayKey(), lg = logOf(t); lg.wo = 1; lsSet(S);
+    KC.phase = 'done';
+    var hi = KC.lang==='hi', mins = Math.max(1, Math.round((Date.now()-KC.start)/60000));
+    $('kc').innerHTML = '<div class="kc-done"><div class="kc-trophy" aria-hidden="true">🏆</div><h2>'+(hi?'वर्कआउट पूरा!':'Workout done!')+'</h2>'+
+      '<p>'+KC.items.length+(hi?' एक्सरसाइज़ · ':' exercises · ')+mins+(hi?' मिनट':' min')+'</p>'+
+      '<button type="button" class="kc-b main" data-kc="quit">'+(hi?'बंद करें':'Close')+'</button></div>';
+    snd('win'); buzz('ok'); if(typeof kConfetti==='function') setTimeout(function(){ kConfetti($('kc')); },200);
+    var nm = (S && S.name) ? String(S.name).split(' ')[0] : '';
+    KC.tok++; var tk = KC.tok; kcSay(kcT('end',{name:nm}), hi?'hi-IN':'en-IN').catch(function(){});
+    renderHome(); if(typeof renderToday==='function' && typeof curR!=='undefined' && curR) renderToday(S,curR);
+  }
+  function kcOpen(){
+    if(!S){ toast('Make your plan first.'); return; }
+    var items = (typeof gwItems==='function') ? gwItems() : [];
+    if(!items.length){ toast(kcPref().lang==='hi' ? 'आज आराम का दिन है। कल का वर्कआउट कल यहाँ मिलेगा।' : 'Today is a rest day. Come back tomorrow for your next workout.'); return; }
+    kcVoices();
+    var pr = kcPref();
+    KC = {items:items, i:0, tok:1, g:fg(), lang:pr.lang, phase:'learn', step:-1, set:1, paused:false, start:Date.now(), cap:''};
+    var el = $('kc'); if(!el){ el = document.createElement('div'); el.id = 'kc'; el.className = 'kc'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','KDN Coach'); document.body.appendChild(el); }
+    el.hidden = false; document.documentElement.classList.add('hlock');
+    requestAnimationFrame(function(){ el.classList.add('open'); });
+    if(typeof gwWake==='function') gwWake(true);
+    clearInterval(kcOpen.p); kcOpen.p = setInterval(function(){ var f = $('kc-ph'); if(f) f.classList.toggle('alt'); },1400);
+    kcRender();
+    /* a short pause lets the phone load its voices */
+    setTimeout(function(){ if(KC) kcLoop(); }, 600);
+  }
+  function kcClose(){
+    if(KC) KC.tok++; kcHush(); KC = null; clearInterval(kcOpen.p);
+    if(typeof gwWake==='function') gwWake(false);
+    var el = $('kc'); if(el){ el.classList.remove('open'); setTimeout(function(){ el.hidden = true; el.innerHTML = ''; },200); }
+    document.documentElement.classList.remove('hlock');
+  }
+  document.addEventListener('click',function(ev){
+    var o = ev.target.closest && ev.target.closest('[data-coach]'); if(o){ kcOpen(); return; }
+    var b = ev.target.closest && ev.target.closest('[data-kc]'); if(!b || !KC && b.getAttribute('data-kc')!=='quit') return;
+    var a = b.getAttribute('data-kc'), pr = kcPref();
+    if(a==='quit') kcClose();
+    else if(a==='pause'){ KC.paused = !KC.paused; if(KC.paused) kcHush(); var v = $('kc-vid'); if(v) try{ KC.paused ? v.pause() : v.play(); }catch(e){} kcRender(); }
+    else if(a==='next') kcGo(KC.i+1 < KC.items.length ? KC.i+1 : KC.i);
+    else if(a==='prev') kcGo(KC.i-1);
+    else if(a==='skiprest'){ KC.skipRest = true; kcHush(); }
+    else if(a==='lang'){ pr.lang = pr.lang==='hi' ? 'en' : 'hi'; kcPrefSet(pr); KC.lang = pr.lang; kcGo(KC.i); }
+    else if(a==='mute'){ pr.mute = pr.mute ? 0 : 1; kcPrefSet(pr); if(pr.mute) kcHush(); kcRender(); }
+  });
+  /* ==== KDN COACH END ==== */
   /* ==== KDN FOOD LOG START ==== type, say or snap what you ate; weekly grocery list */
   function kApi(p){ return (NATIVE ? 'https://kdnfitness.com' : '')+p; }
   /* ---- food index: everyday foods, the dish library and a few common extras ---- */
@@ -21454,8 +21834,21 @@ document.addEventListener('click',function(e){
       +'<button type="button" class="prbox" data-pro="yoga"><span class="primg">'+(proPicY()?'<img src="'+proPicY()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Yoga + Meditation</b><em>'+ny+' poses · Sun Salutation · '+MED.length+' breathing sessions</em><i class="prgo">Open ›</i></span></button>'
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
       +'</div>';
+    h += proCoachHtml();
     el.innerHTML = h;
     proFit();
+  }
+  /* KDN Coach: today's workout taught out loud (32d-coach.js) */
+  function proCoachHtml(){
+    var items = (typeof gwItems==='function' && S) ? gwItems() : [], g = fg(), it = items[0], pic = '';
+    if(it){ var P = (typeof ephOf==='function') ? ephOf(it.id) : null; if(P && P.length) pic = P[0]; }
+    var hi = kcPref().lang==='hi';
+    return '<button type="button" class="prcoach" data-coach="1">'
+      +'<span class="pcimg">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<i class="pcplay" aria-hidden="true">▶</i></span>'
+      +'<span class="pctx"><small>Pro+ · '+(hi?'नया':'New')+'</small><b>KDN Coach</b>'
+      +'<em>'+(items.length ? (hi ? 'आज की '+items.length+' एक्सरसाइज़, आवाज़ में समझा कर, करके दिखा कर और गिन कर।' : 'Today’s '+items.length+' exercises, explained out loud, shown and counted with you.') : (hi ? 'आज आराम का दिन है।' : 'Today is a rest day.'))+'</em>'
+      +'<span class="pcmeta">🔊 '+(g==='f'?(hi?'महिला आवाज़':'Female voice'):(hi?'पुरुष आवाज़':'Male voice'))+' · '+(hi?'हिंदी / English':'English / हिंदी')+'</span>'
+      +'<i class="pcgo">'+(hi?'शुरू करें ›':'Start ›')+'</i></span></button>';
   }
   function proFit(){
     var el = $('prohub'), sc = $('s-pro'); if(!el || !sc) return;
