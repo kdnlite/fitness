@@ -1,5 +1,5 @@
   /* ---------- Pro+ hub (bottom bar), meditation sessions, and yoga / martial arts choices in the plan questions ---------- */
-  function proPicY(){ var g = yG(); var id = ['virabhadrasana2','vrikshasana','trikonasana'].filter(function(x){ return yHas(x,g) || yHas(x,g==='f'?'m':'f'); })[0]; if(!id) return ''; return ySrc(id, yHas(id,g) ? g : (g==='f'?'m':'f'), 'end'); }
+  function proPicY(){ var g = yG(); var id = ['vrikshasana','pranamasana','tadasana'].filter(function(x){ return yHas(x,g) || yHas(x,g==='f'?'m':'f'); })[0]; if(!id) return ''; return ySrc(id, yHas(id,g) ? g : (g==='f'?'m':'f'), 'end'); }
   function proPicF(){ var g = fG(), ss = ['muaythai','boxing','kickboxing','karate'].filter(function(s){ return FT[s]; }); for(var i=0;i<ss.length;i++){ var sp = ss[i], m = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); })[2]; if(m) return fSrc(sp,m[0],g,'end'); } return ''; }
   function proPlanLine(c){
     var p = fpGet(c); if(!p) return '';
