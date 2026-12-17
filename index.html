@@ -7535,10 +7535,10 @@ body.kios.kios-gym .accard{margin-top:0}
 .it3-self small{display:block;font-size:.84rem;color:#C9D1DF;margin-top:2px}
 .it3-self em{font-style:normal;font-size:1.9rem;line-height:1;color:#E9CF9C}
 .it3-foot{margin:6px 4px 0;text-align:center;font-size:.82rem;color:#8A92A3}
-/* Join page: gym code or trainer's code */
-.mg-via{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:14px 0 4px;border-radius:16px;background:#1E1A12;border:1px solid color-mix(in srgb,#C9A762 40%,transparent)}
-.mg-via button{font:inherit;font-size:.86rem;font-weight:700;line-height:1.25;padding:11px 8px;border:0;border-radius:12px;background:transparent;color:#D8CDB8;cursor:pointer}
-.mg-via button[aria-selected="true"]{color:#1A1405;background:linear-gradient(180deg,#F3D77F,#E9C05A 45%,#B98A1E);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 0 #6E5320,0 6px 14px rgba(0,0,0,.3)}
+/* Join page: gym code or trainer's code (white theme: cream track, navy pill with gold text) */
+.mg-via{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:14px 0 6px;border-radius:18px;background:#FBF4E2;border:1.5px solid #E9CF9C}
+.mg-via button{font:inherit;font-size:.86rem;font-weight:700;line-height:1.25;padding:12px 8px;border:0;border-radius:14px;background:transparent;color:#5B6477;cursor:pointer;transition:background .2s ease,color .2s ease}
+.mg-via button[aria-selected="true"]{color:#F1DCAE;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);box-shadow:0 4px 0 rgba(154,122,54,.6),0 10px 18px -10px rgba(11,18,32,.6)}
 /* Member page: messages and music from the gym or trainer */
 .mg-msgs h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:1.05rem}
 .mg-msgs h3 svg{width:20px;height:20px;color:#B8913C}
@@ -7556,6 +7556,18 @@ body.kios.kios-gym .accard{margin-top:0}
 .mg-music small{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#E8BE5C;font-weight:700}
 .mg-music b{font-size:1rem}
 .mg-music em{font-style:normal;font-weight:700;font-size:.85rem;color:#17120A;background:#F3D77F;padding:6px 12px;border-radius:99px}
+/* Home card for gym members and trainer clients */
+.mg-home{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;width:100%;margin:0 0 12px;padding:16px 18px;text-align:left;font:inherit;cursor:pointer;
+  border:1.5px solid #C9A762;border-radius:24px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.22),rgba(233,207,156,0) 55%),linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);
+  box-shadow:0 8px 0 rgba(154,122,54,.55),0 18px 30px -16px rgba(0,0,0,.5);transition:transform .14s ease}
+.mg-home:active{transform:translateY(3px);box-shadow:0 4px 0 rgba(154,122,54,.55)}
+.mg-home-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mg-home-t small{font:700 .7rem var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:#E9CF9C}
+.mg-home-t b{font:800 1.2rem var(--font-display);color:#fff}
+.mg-home-t em{font-style:normal;font-size:.85rem;color:#C9D1DF}
+.mg-home-go{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;line-height:1;color:#1B1406;background:linear-gradient(140deg,#FFF1C9,#C9A762)}
+.mg-home-m{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;margin-top:6px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(233,207,156,.25);font-size:.86rem;line-height:1.35;color:#F1DCAE}
+.mg-home-m i{flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#E9CF9C;box-shadow:0 0 8px #E9CF9C}
 /* ===== Bottom bar: floating white bar with rounded corners, a thin gold frame,
    and a navy pill with a gold icon on the open tab (same navy and gold as the home cards) ===== */
 .bnav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px;gap:4px;border-radius:26px;
@@ -8215,6 +8227,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   <button type="button" data-nav="diet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-3-7-2-7 3 0 5 3 10 7 10s7-5 7-10c0-5-5-6-7-3z"/><path d="M12 7c0-2 1-3 3-4"/></svg><span>Diet</span></button>
   <button type="button" data-nav="ex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg><span>Workout</span></button>
   <button type="button" data-nav="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Track</span></button>
+  <button type="button" data-nav="mygym" id="bn-gym" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9.5 21v-5.5h5V21"/></svg><span>My gym</span></button>
   <button type="button" data-nav="pro" id="bn-pro" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Pro+</span></button>
 </nav>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -8346,7 +8359,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
       if(pv==='clear'){ localStorage.clear(); return ''; }
       var now = Date.now(), day = 86400000;
       localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.start.v1','1');
-      localStorage.setItem('kdn.profile.v1',JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16}));
+      localStorage.setItem('kdn.profile.v1',JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16,motion:'later'}));
       if(pv==='ind'){ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.lic.v1',JSON.stringify({plan:'ind',start:now-2*day,end:now+28*day})); }
       else {
         localStorage.removeItem('kdn.lic.v1');
@@ -11452,6 +11465,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
 
     /* subscription timer */
     if(!(bjTop && sb.on)) h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<span class="hx-badge xpro hx-badge-in"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span>':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small.replace(/^Professional plan · /,''))+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
+    if(typeof mgHomeCard==='function') h += mgHomeCard();
     if(typeof kmHomeCard==='function') h += kmHomeCard(isPro, !!(bjTop && sb.on));
 
     h += '<button type="button" class="hx-protile hx-aitile" data-hm="ai"><span class="hx-prico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>KDN AI</b><small>Ask anything about your diet and training · Hindi & English</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
@@ -12620,8 +12634,10 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     $('bnav').hidden = !on;
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
-    var bp = $('bn-pro'); if(bp) bp.hidden = !((typeof fPro==='function' && fPro()) || (typeof isMem==='function' && isMem()));
-    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : '';
+    var isP = typeof fPro==='function' && fPro(), isM = !isP && typeof isMem==='function' && isMem();
+    var bp = $('bn-pro'); if(bp) bp.hidden = !isP;
+    var bg = $('bn-gym'); if(bg){ bg.hidden = !isM; if(isM){ var gk = (gpGet()||{}).kind==='tr'; bg.querySelector('span').textContent = gk ? 'My trainer' : 'My gym'; } }
+    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : curScreen==='s-mygym' ? 'mygym' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){
       var a = b.getAttribute('data-nav')===key;
       b.classList.toggle('on',a); if(a) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -12633,6 +12649,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     var k = b.getAttribute('data-nav');
     if(k==='home'){ applyProfile(true); show('s-home'); return; }
     if(k==='pro'){ if(typeof proRender==='function') proRender(); show('s-pro'); window.scrollTo(0,0); return; }
+    if(k==='mygym'){ var mb = document.querySelector('[data-go="mygym"]'); if(mb) mb.click(); else show('s-mygym'); window.scrollTo(0,0); return; }
     show('s-result'); setTab(k); window.scrollTo(0,0);
   });
 
@@ -17774,6 +17791,16 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+'</div>';
   }
   function mgPage(){ mgPaint(); var o = gpGet(); if(o && o.tok) gpLoad(true); }
+  /* Home card for a member: their gym or trainer, what was sent today, and the newest message. Taps open My gym. */
+  function mgHomeCard(){
+    var o = (typeof gpGet==='function') ? gpGet() : null; if(!o || !o.code || !o.data) return '';
+    var d = o.data, tr = o.kind==='tr', ex = (d.ex||[]).length, di = d.diet ? Object.keys(d.diet).filter(function(k){ return (d.diet[k]||[]).length; }).length : 0;
+    var m = (d.msgs||[])[0], who = tr ? 'From your trainer' : 'From your gym';
+    var bits = []; if(ex) bits.push(ex+' exercises'); if(di) bits.push('your diet');
+    return '<button type="button" class="mg-home" data-mg="open"><span class="mg-home-t"><small>'+(tr?'My trainer':'My gym')+'</small><b>'+esc(o.gym||(tr?'Your trainer':'Your gym'))+'</b>'
+      +'<em>'+(bits.length ? who+': '+bits.join(' and ') : who)+'</em></span><span class="mg-home-go" aria-hidden="true">›</span>'
+      +(m ? '<span class="mg-home-m"><i aria-hidden="true"></i>'+esc(m.x)+'</span>' : '')+'</button>';
+  }
   function mgOpen(){ var b = document.querySelector('[data-go="mygym"]'); if(b) b.click(); }
   function mgAfterLoad(c){
     if(c && c.data && !c.seen){ c.seen = Date.now(); gpSet(c); if(typeof toast==='function') toast('Welcome to '+(c.gym||'your gym')+'!'); mgOpen(); }
@@ -17827,6 +17854,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     else if(a==='login'){ e.preventDefault(); mgLogin(); }
     else if(a==='app'){ e.preventDefault(); if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else { show('s-intro'); } window.scrollTo(0,0); }
     else if(a==='music'){ e.preventDefault(); var mu = document.querySelector('[data-go="music"]'); if(mu) mu.click(); else show('s-music'); }
+    else if(a==='open'){ e.preventDefault(); mgOpen(); }
     else if(a==='about'){ e.preventDefault(); MG.info = !MG.info; mgPaint(); }
     else if(a==='tab'){ e.preventDefault(); MG.tab = b.getAttribute('data-v')==='di' ? 'di' : 'ex'; mgPaint(); }
   });

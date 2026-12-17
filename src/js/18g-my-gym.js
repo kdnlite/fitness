@@ -75,6 +75,16 @@
     r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+'</div>';
   }
   function mgPage(){ mgPaint(); var o = gpGet(); if(o && o.tok) gpLoad(true); }
+  /* Home card for a member: their gym or trainer, what was sent today, and the newest message. Taps open My gym. */
+  function mgHomeCard(){
+    var o = (typeof gpGet==='function') ? gpGet() : null; if(!o || !o.code || !o.data) return '';
+    var d = o.data, tr = o.kind==='tr', ex = (d.ex||[]).length, di = d.diet ? Object.keys(d.diet).filter(function(k){ return (d.diet[k]||[]).length; }).length : 0;
+    var m = (d.msgs||[])[0], who = tr ? 'From your trainer' : 'From your gym';
+    var bits = []; if(ex) bits.push(ex+' exercises'); if(di) bits.push('your diet');
+    return '<button type="button" class="mg-home" data-mg="open"><span class="mg-home-t"><small>'+(tr?'My trainer':'My gym')+'</small><b>'+esc(o.gym||(tr?'Your trainer':'Your gym'))+'</b>'
+      +'<em>'+(bits.length ? who+': '+bits.join(' and ') : who)+'</em></span><span class="mg-home-go" aria-hidden="true">›</span>'
+      +(m ? '<span class="mg-home-m"><i aria-hidden="true"></i>'+esc(m.x)+'</span>' : '')+'</button>';
+  }
   function mgOpen(){ var b = document.querySelector('[data-go="mygym"]'); if(b) b.click(); }
   function mgAfterLoad(c){
     if(c && c.data && !c.seen){ c.seen = Date.now(); gpSet(c); if(typeof toast==='function') toast('Welcome to '+(c.gym||'your gym')+'!'); mgOpen(); }
@@ -128,6 +138,7 @@
     else if(a==='login'){ e.preventDefault(); mgLogin(); }
     else if(a==='app'){ e.preventDefault(); if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else { show('s-intro'); } window.scrollTo(0,0); }
     else if(a==='music'){ e.preventDefault(); var mu = document.querySelector('[data-go="music"]'); if(mu) mu.click(); else show('s-music'); }
+    else if(a==='open'){ e.preventDefault(); mgOpen(); }
     else if(a==='about'){ e.preventDefault(); MG.info = !MG.info; mgPaint(); }
     else if(a==='tab'){ e.preventDefault(); MG.tab = b.getAttribute('data-v')==='di' ? 'di' : 'ex'; mgPaint(); }
   });

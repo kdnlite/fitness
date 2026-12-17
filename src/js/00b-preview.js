@@ -17,7 +17,7 @@
       if(pv==='clear'){ localStorage.clear(); return ''; }
       var now = Date.now(), day = 86400000;
       localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.start.v1','1');
-      localStorage.setItem('kdn.profile.v1',JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16}));
+      localStorage.setItem('kdn.profile.v1',JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16,motion:'later'}));
       if(pv==='ind'){ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.lic.v1',JSON.stringify({plan:'ind',start:now-2*day,end:now+28*day})); }
       else {
         localStorage.removeItem('kdn.lic.v1');

@@ -48,8 +48,10 @@
     $('bnav').hidden = !on;
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
-    var bp = $('bn-pro'); if(bp) bp.hidden = !((typeof fPro==='function' && fPro()) || (typeof isMem==='function' && isMem()));
-    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : '';
+    var isP = typeof fPro==='function' && fPro(), isM = !isP && typeof isMem==='function' && isMem();
+    var bp = $('bn-pro'); if(bp) bp.hidden = !isP;
+    var bg = $('bn-gym'); if(bg){ bg.hidden = !isM; if(isM){ var gk = (gpGet()||{}).kind==='tr'; bg.querySelector('span').textContent = gk ? 'My trainer' : 'My gym'; } }
+    var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : curScreen==='s-mygym' ? 'mygym' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){
       var a = b.getAttribute('data-nav')===key;
       b.classList.toggle('on',a); if(a) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
@@ -61,6 +63,7 @@
     var k = b.getAttribute('data-nav');
     if(k==='home'){ applyProfile(true); show('s-home'); return; }
     if(k==='pro'){ if(typeof proRender==='function') proRender(); show('s-pro'); window.scrollTo(0,0); return; }
+    if(k==='mygym'){ var mb = document.querySelector('[data-go="mygym"]'); if(mb) mb.click(); else show('s-mygym'); window.scrollTo(0,0); return; }
     show('s-result'); setTab(k); window.scrollTo(0,0);
   });
 
