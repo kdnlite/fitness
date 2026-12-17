@@ -5,7 +5,7 @@ import { json, ensureSchema, CORS, preflight, cleanEmail, now } from '../../_lib
 //   POST {action:'codes', email, kdn, make?}      -> the owner's codes (made when make is true) and which phones use them
 //   POST {action:'renew', email, kdn, slot}       -> a new code for that slot (the old one and its phone stop working)
 //   POST {action:'join', code, dev, label?}       -> a parent's phone joins with its code
-const SLOTS = ['mom', 'dad'];
+const SLOTS = ['mom', 'dad', 'sib'];
 const PLANS_OK = ['pro', 'fam'];
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
@@ -14,12 +14,27 @@ async function schema(db) {
     code TEXT PRIMARY KEY, kdn_id TEXT NOT NULL, slot TEXT NOT NULL, device TEXT, label TEXT, joined_at INTEGER,
     created_at INTEGER NOT NULL, off INTEGER NOT NULL DEFAULT 0)`).run();
   await db.prepare('CREATE INDEX IF NOT EXISTS family_codes_kdn ON family_codes (kdn_id, slot, off)').run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS family_owners (
+    own TEXT PRIMARY KEY, plan TEXT NOT NULL, valid_until INTEGER NOT NULL, name TEXT, created_at INTEGER NOT NULL)`).run();
 }
 function newCode() {
   const b = crypto.getRandomValues(new Uint8Array(6));
   return 'FAM-' + Array.from(b, (x) => ALPHA[x % ALPHA.length]).join('');
 }
+// The owner is a KDN account (email + KDN ID) or, for a plan opened on this phone without an account
+// (for example with a coupon), the phone's own owner token with the plan and end date it reports.
 async function owner(db, b) {
+  const own = String(b.own || '').replace(/[^a-f0-9]/g, '');
+  if (!b.kdn && own.length >= 20) {
+    const plan = String(b.plan || ''), until = Math.min(Number(b.until) || 0, now() + 400 * 86400000);
+    if (PLANS_OK.includes(plan) && until > now()) {
+      await db.prepare(`INSERT INTO family_owners (own,plan,valid_until,name,created_at) VALUES (?,?,?,?,?)
+        ON CONFLICT(own) DO UPDATE SET plan=excluded.plan, valid_until=excluded.valid_until, name=COALESCE(excluded.name,name)`)
+        .bind(own, plan, until, String(b.name || '').slice(0, 60) || null, now()).run();
+    }
+    const r = await db.prepare('SELECT * FROM family_owners WHERE own=?').bind(own).first();
+    return r ? { kdn_id: 'OWN:' + own, plan: r.plan, valid_until: r.valid_until, status: 'active', name: r.name || '' } : null;
+  }
   const kdn = String(b.kdn || '').trim().toUpperCase(), em = cleanEmail(b.email);
   if (!/^KDN-[A-Z0-9]{6}$/.test(kdn)) return null;
   const u = await db.prepare('SELECT * FROM users WHERE kdn_id=?').bind(kdn).first();
@@ -50,7 +65,7 @@ export async function onRequestPost({ request, env }) {
 
   if (act === 'codes' || act === 'renew') {
     const u = await owner(db, b);
-    if (!u) return no('Log in with your email and KDN ID first.');
+    if (!u) return no('Family sharing comes with an active Professional or Family plan.');
     if (!active(u)) return no('Family sharing comes with an active Professional or Family plan.');
     if (act === 'renew') {
       const slot = String(b.slot || '');
@@ -74,7 +89,9 @@ export async function onRequestPost({ request, env }) {
     const row = await db.prepare('SELECT * FROM family_codes WHERE code=?').bind(code).first();
     if (!row) return no('This code is not right. Check it with your son or daughter.');
     if (row.off) return no('This code was changed. Ask your son or daughter for the new one.', { removed: true });
-    const u = await db.prepare('SELECT * FROM users WHERE kdn_id=?').bind(row.kdn_id).first();
+    const u = /^OWN:/.test(row.kdn_id)
+      ? await db.prepare("SELECT 'active' AS status, plan, valid_until, name FROM family_owners WHERE own=?").bind(row.kdn_id.slice(4)).first()
+      : await db.prepare('SELECT * FROM users WHERE kdn_id=?').bind(row.kdn_id).first();
     if (!active(u)) return no('The plan that shares this code has ended. Ask your son or daughter to renew it.');
     if (row.device && row.device !== dev) return no('This code is already used on another phone. Ask your son or daughter for a new code.');
     if (!row.device) await db.prepare('UPDATE family_codes SET device=?, label=?, joined_at=? WHERE code=?').bind(dev, String(b.label || 'Phone').slice(0, 40), now(), code).run();
