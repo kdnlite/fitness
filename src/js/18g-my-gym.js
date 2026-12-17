@@ -33,10 +33,10 @@
       +'<button type="button" class="mg-btn gold wide" data-mg="check">Check now</button><button type="button" class="mg-btn ghost wide" data-mg="reset">Use a different gym code</button></div>';
   }
   function mgInHtml(){
-    var o = gpGet(), d = o.data || {}, me = d.me || {}, inf = d.info || {}, first = String(me.name||o.name||'').split(' ')[0];
+    var o = gpGet(), d = o.data || {}, me = d.me || {}, inf = d.info || {}, first = String(me.name||o.name||'').split(' ')[0], tr = o.kind==='tr';
     var card = function(ic,lbl,val,sub,extra){ return '<div class="mg-tile"><i>'+mgIc(ic)+'</i><span><small>'+lbl+'</small><b>'+val+'</b>'+(sub?'<em>'+sub+'</em>':'')+'</span>'+(extra||'')+'</div>'; };
-    var h = '<div class="mg-hero in"><span class="mg-k">My gym</span><h2>'+esc(o.gym||d.gym||'Your gym')+'</h2>'+(inf.tag?'<p class="mg-tag">'+esc(inf.tag)+'</p>':'')+'<p>Welcome'+(first?', '+esc(first):'')+(me.no?' · Member no. '+esc(me.no):'')+'</p>'
-      +'<button type="button" class="mg-about" data-mg="about" aria-expanded="'+(MG.info?'true':'false')+'">'+mgIc('M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')+'About gym</button></div>';
+    var h = '<div class="mg-hero in"><span class="mg-k">'+(tr?'My trainer':'My gym')+'</span><h2>'+esc(o.gym||d.gym||(tr?'Your trainer':'Your gym'))+'</h2>'+(inf.tag?'<p class="mg-tag">'+esc(inf.tag)+'</p>':'')+'<p>Welcome'+(first?', '+esc(first):'')+(me.no?' · Member no. '+esc(me.no):'')+'</p>'
+      +'<button type="button" class="mg-about" data-mg="about" aria-expanded="'+(MG.info?'true':'false')+'">'+mgIc('M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')+(tr?'About trainer':'About gym')+'</button></div>';
     if(MG.info){
       var row = function(ic,t,href){ return href ? '<a class="mg-ir" href="'+href+'" target="_blank" rel="noopener">'+mgIc(ic)+'<span>'+esc(t)+'</span></a>' : '<div class="mg-ir">'+mgIc(ic)+'<span>'+esc(t)+'</span></div>'; };
       h += '<div class="mg-card mg-info">'+(inf.phone?row('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',inf.phone,'tel:'+String(inf.phone).replace(/[^\d+]/g,'')):'')
@@ -46,18 +46,27 @@
         +(inf.about?'<p class="mg-ab">'+esc(inf.about)+'</p>':'')
         +(!inf.phone&&!inf.email&&!inf.address&&!inf.hours&&!inf.about?'<p class="mg-fine">Your gym has not added its contact details yet.</p>':'')+'</div>';
     }
-    h += '<div class="mg-tiles">'
+    if(tr) h += '<div class="mg-tiles">'
+      + card('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0','Your trainer',esc(o.gym||'Your trainer'),'Approved you')
+      + card('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','Training days',d.days?esc(d.days):'Ask your trainer',inf.hours?esc(inf.hours):'')
+      + card('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8','Your plan',me.plan?esc(me.plan):'Ask your trainer','')
+      + card('M6 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-3-2-3 2-3-2zM9 9h6M9 13h4','Next fee',me.next?new Date(me.next).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'Not set','')
+      + '</div>';
+    else h += '<div class="mg-tiles">'
       + card('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0','Assigned trainer',me.trainer?esc(me.trainer):'Not assigned yet',me.trainer?'':'Ask at the front desk', me.trainer&&me.tmob?'<a class="mg-call" href="tel:'+esc(String(me.tmob).replace(/[^\d+]/g,''))+'" aria-label="Call '+esc(me.trainer)+'">'+mgIc('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'</a>':'')
       + card('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','Your batch',me.batch?esc(me.batch):'Any time',d.days?'Train on '+esc(d.days):'')
       + card('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','Gym timings',inf.hours?esc(inf.hours):'Ask your gym','')
       + (me.plan||me.next ? card('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8','Membership',me.plan?esc(me.plan):'Member',me.next?'Next fee '+new Date(me.next).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'') : '')
       + '</div>';
+    var MSGIC = {track:'M4 20V10M10 20V4M16 20v-7M22 20H2', fee:'M6 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-3-2-3 2-3-2zM9 9h6M9 13h4', plan:'M4 5h16v11H8l-4 4zM8 9h8M8 12.5h5'};
+    if((d.msgs||[]).length) h += '<div class="mg-card mg-msgs"><h3>'+mgIc('M4 5h16v11H8l-4 4z')+'Messages from your '+(tr?'trainer':'gym')+'</h3>'+d.msgs.slice(0,3).map(function(m){ return '<div class="mg-msg"><i>'+mgIc(MSGIC[m.k]||MSGIC.plan)+'</i><span><b>'+esc(m.x)+'</b><small>'+(m.t?new Date(m.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'')+'</small></span></div>'; }).join('')+'</div>';
+    if(d.music) h += '<button type="button" class="mg-music" data-mg="music"><i>'+mgIc('M9 18V5l11-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z')+'</i><span><small>Music from your trainer</small><b>'+esc(d.music)+'</b></span><em>Play</em></button>';
     var ex = gpExHtml(), di = gpDietHtml();
     h += '<div class="mg-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(MG.tab==='ex')+'" class="'+(MG.tab==='ex'?'on':'')+'" data-mg="tab" data-v="ex">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'Workout plan</button><button type="button" role="tab" aria-selected="'+(MG.tab==='di')+'" class="'+(MG.tab==='di'?'on':'')+'" data-mg="tab" data-v="di">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'Diet plan</button></div>';
     h += '<div class="mg-pane">'+(MG.tab==='ex' ? (ex || '<div class="mg-empty">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'<b>No workout yet</b><span>Your trainer will add your exercises here. They show up by themselves.</span></div>')
-      : (di || '<div class="mg-empty">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'<b>No diet plan yet</b><span>Your gym will add your meals here. They show up by themselves.</span></div>'))+'</div>';
-    h += '<button type="button" class="mg-btn gold wide" data-mg="app">'+(typeof S!=='undefined' && S ? 'Open my fitness app' : 'Set up my fitness app')+'</button><p class="mg-fine cen" style="margin-top:6px">Home, steps, track and music are free with your gym. Your workout and diet come from your trainer.</p>';
-    h += '<p class="mg-fine cen">Updated '+(o.at?new Date(o.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'just now')+' · <button type="button" class="mg-link" data-mg="check">Refresh</button> · <button type="button" class="mg-link" data-mg="leave">Leave this gym</button></p>';
+      : (di || '<div class="mg-empty">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'<b>No diet plan yet</b><span>Your '+(tr?'trainer':'gym')+' will add your meals here. They show up by themselves.</span></div>'))+'</div>';
+    h += '<button type="button" class="mg-btn gold wide" data-mg="app">'+(typeof S!=='undefined' && S ? 'Open my fitness app' : 'Set up my fitness app')+'</button><p class="mg-fine cen" style="margin-top:6px">Home, steps, track and music are free'+(tr?'':' with your gym')+'. Your workout and diet come from your trainer.</p>';
+    h += '<p class="mg-fine cen">Updated '+(o.at?new Date(o.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'just now')+' · <button type="button" class="mg-link" data-mg="check">Refresh</button> · <button type="button" class="mg-link" data-mg="leave">'+(tr?'Leave this trainer':'Leave this gym')+'</button></p>';
     return h;
   }
   function mgPaint(){
@@ -118,6 +127,7 @@
     else if(a==='paste'){ e.preventDefault(); try{ navigator.clipboard.readText().then(function(t){ var m = String(t||'').match(/[A-Za-z0-9]{4,14}-[A-Za-z0-9]{10,24}/); MG.lc = m ? m[0].toUpperCase() : String(t||'').trim().slice(0,40); mgPaint(); }).catch(function(){ toast('Long-press the box and tap Paste.'); }); }catch(x){ toast('Long-press the box and tap Paste.'); } }
     else if(a==='login'){ e.preventDefault(); mgLogin(); }
     else if(a==='app'){ e.preventDefault(); if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else { show('s-intro'); } window.scrollTo(0,0); }
+    else if(a==='music'){ e.preventDefault(); var mu = document.querySelector('[data-go="music"]'); if(mu) mu.click(); else show('s-music'); }
     else if(a==='about'){ e.preventDefault(); MG.info = !MG.info; mgPaint(); }
     else if(a==='tab'){ e.preventDefault(); MG.tab = b.getAttribute('data-v')==='di' ? 'di' : 'ex'; mgPaint(); }
   });
@@ -127,6 +137,7 @@
     var q = new URLSearchParams(location.search), jg = q.get('jg'), my = q.get('mygym'), lc = q.get('lc');
     if(lc){ MG.lc = String(lc).toUpperCase().slice(0,40); my = '1'; setTimeout(function(){ mgLogin(MG.lc); },1500); }
     if(jg){ MG.code = String(jg).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,14); }
+    if(PVJ){ MG.via = PVJ; MG.found = PVJ==='tr' ? {code:'ROHIT21', name:'Rohit Verma', city:'Personal trainer · Gurugram'} : {code:'CURL205', name:'Curl Fitness', city:'Sector 14, Gurugram'}; MG.code = MG.found.code; MG.name = 'Aarav Sharma'; MG.mob = '9800000000'; my = '1'; }
     if(jg || my){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} setTimeout(function(){ mgOpen(); if(jg && mgState()==='join') mgFind(); },1200); }
     setTimeout(function(){ var o = gpGet(); if(o && o.tok && !o.data) gpLoad(true); mgAfterLoad(gpGet()); },2500);
     setInterval(function(){ var o = gpGet(); if(o && o.tok && !o.data && !document.hidden) gpLoad(true); },60000);

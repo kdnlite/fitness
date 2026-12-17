@@ -199,7 +199,7 @@
   function gpSet(o){ try{ if(o) localStorage.setItem(GPKEY,JSON.stringify(o)); else localStorage.removeItem(GPKEY); }catch(e){} }
   function gpParse(s){ s = String(s||'').trim(); var m = s.match(/gp=([A-Za-z0-9]+)\.([a-z0-9]{10,24})/) || s.match(/^([A-Za-z0-9]{4,14})\.([a-z0-9]{10,24})$/); return m ? {code:m[1].toUpperCase(), tok:m[2]} : null; }
   function gpLoad(force){
-    var o = gpGet(); if(!o || !o.code) return;
+    var o = gpGet(); if(!o || !o.code || o.pv) return;
     if(!force && o.fetched && Date.now()-o.fetched < 30*60000) return;
     fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'plan-get',code:o.code,tok:o.tok})}).then(function(r){ return r.json(); }).then(function(r){
       var c = gpGet() || o; c.fetched = Date.now();
@@ -212,7 +212,7 @@
     var o = gpGet(); if(!o || !o.data) return ''; var d = o.data, ex = (d.ex||[]).filter(function(it){ return EXS[it.id]; }), yo = (d.yoga||[]).filter(function(it){ return YPH[it.id]; }), ma = (d.ma||[]).filter(function(it){ return FT[it.sp]; });
     if(!ex.length && !yo.length && !ma.length) return '';
     var g = (function(){ try{ return fG(); }catch(e){ return (typeof fg==='function' && fg()==='f') ? 'f' : 'm'; } })(), cnt = [ex.length?ex.length+' exercises':'', yo.length?yo.length+' yoga':'', ma.length?ma.length+' martial arts':''].filter(Boolean).join(' · ');
-    var h = '<div class="gpcard"><div class="gph"><span class="gpbadge">From your gym</span><b>'+esc(o.gym||'Your gym')+'</b><small>'+(d.days?'Train on '+esc(d.days)+' · ':'')+cnt+'</small></div>'+(d.note?'<p class="gpnote">'+esc(d.note)+'</p>':'');
+    var h = '<div class="gpcard"><div class="gph"><span class="gpbadge">From your '+(o.kind==='tr'?'trainer':'gym')+'</span><b>'+esc(o.gym||(o.kind==='tr'?'Your trainer':'Your gym'))+'</b><small>'+(d.days?'Train on '+esc(d.days)+' · ':'')+cnt+'</small></div>'+(d.note?'<p class="gpnote">'+esc(d.note)+'</p>':'');
     h += ex.map(function(it){ return exItem(it.id,it,false); }).join('');
     if(yo.length) h += '<h4 class="gpmeal">Yoga</h4><div class="gpgrid">'+yo.map(function(it){ var y = YOGA.filter(function(x){ return x[0]===it.id; })[0], yg = yHas(it.id,g) ? g : (g==='f'?'m':'f'); return '<button type="button" class="gpit" data-yoga="'+it.id+'"><img src="'+ySrc(it.id,yg,'end')+'" alt="" loading="lazy"><b>'+esc(y?y[1].replace(/ \(Surya Namaskar step \d+\)/,''):it.id)+'</b><small>Hold '+it.t+' s</small></button>'; }).join('')+'</div>';
     if(ma.length) h += '<h4 class="gpmeal">Martial arts</h4><div class="gpgrid">'+ma.map(function(it){ var mv = FT[it.sp].m.filter(function(x){ return x[0]===it.id; })[0], mg = fHas(it.sp,it.id,g) ? g : (g==='f'?'m':'f'); return mv ? '<button type="button" class="gpit" data-fpmv="'+it.id+'" data-fpsp="'+it.sp+'"><img src="'+fSrc(it.sp,it.id,mg,'end')+'" alt="" loading="lazy"><b>'+esc(mv[2])+'</b><small>'+esc(FT[it.sp].n)+' · '+it.s+' × '+it.r+'</small></button>' : ''; }).join('')+'</div>';
@@ -222,7 +222,7 @@
     var o = gpGet(); if(!o || !o.data) return ''; var d = o.data, any = false, h = '';
     TLMEAL.forEach(function(ml){ var L = ((d.diet||{})[ml[0]]||[]).filter(function(id){ return DISHMAP[id]; }); if(!L.length) return; any = true; h += '<h4 class="gpmeal">'+ml[1]+'</h4>'+L.map(function(id){ return dishCard(DISHMAP[id]); }).join(''); });
     if(!any) return '';
-    return '<div class="gpcard"><div class="gph"><span class="gpbadge">From your gym</span><b>'+esc(o.gym||'Your gym')+'</b><small>Diet chosen for you by your trainer</small></div>'+(d.note?'<p class="gpnote">'+esc(d.note)+'</p>':'')+h+'</div>';
+    return '<div class="gpcard"><div class="gph"><span class="gpbadge">From your '+(o.kind==='tr'?'trainer':'gym')+'</span><b>'+esc(o.gym||(o.kind==='tr'?'Your trainer':'Your gym'))+'</b><small>Diet chosen for you by your trainer</small></div>'+(d.note?'<p class="gpnote">'+esc(d.note)+'</p>':'')+h+'</div>';
   }
   function gpPaint(){ var a = $('gp-ex'); if(a) a.innerHTML = gpExHtml(); var b = $('gp-diet'); if(b) b.innerHTML = gpDietHtml(); }
   (function(){

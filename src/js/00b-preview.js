@@ -1,0 +1,41 @@
+  /* ==== Preview helper for screenshots (test copy only) ====
+     Works only on the test copy (*.pages.dev) and on this computer (localhost), never on kdnfitness.com or in the apps.
+     ?pv=ind   a person on the Individual plan (home page)
+     ?pv=gym   a member who joined a gym with a gym code (My gym page)
+     ?pv=tr    a client who joined a trainer with a trainer code (My trainer page)
+     ?pv=clear wipe this browser's KDN data
+     ?pvj=gym / ?pvj=tr  the join page with a sample gym or trainer found and the name and mobile filled in
+     The sample data is made up and nothing is sent anywhere. ==== */
+  var PVJ = '';
+  var PV = (function(){
+    var h = location.hostname;
+    if(!/\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(h) || window.Capacitor || window.KDN_APP) return '';
+    var pv = '', pvj = ''; try{ var q = new URLSearchParams(location.search); pv = q.get('pv') || ''; pvj = q.get('pvj') || ''; }catch(e){}
+    if(/^(gym|tr)$/.test(pvj)){ try{ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.start.v1','1'); localStorage.setItem('kdn.theme','light'); }catch(e){} PVJ = pvj; }
+    if(!/^(ind|gym|tr|clear)$/.test(pv)) return '';
+    try{
+      if(pv==='clear'){ localStorage.clear(); return ''; }
+      var now = Date.now(), day = 86400000;
+      localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.start.v1','1');
+      localStorage.setItem('kdn.profile.v1',JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16}));
+      if(pv==='ind'){ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.lic.v1',JSON.stringify({plan:'ind',start:now-2*day,end:now+28*day})); }
+      else {
+        localStorage.removeItem('kdn.lic.v1');
+        var tr = pv==='tr';
+        var data = {
+          me: tr ? {name:'Aarav Sharma', plan:'Fat loss, 3 months', next:now+9*day} : {name:'Aarav Sharma', no:'112', trainer:'Rohit Verma', tmob:'9800000000', batch:'Morning 7 to 8', plan:'Gym + PT, 3 months', next:now+9*day},
+          info: tr ? {tag:'Personal trainer · Home and park sessions', hours:'Mon to Sat, 6 to 10 am'} : {tag:'Strength · Cardio · CrossFit', hours:'5 am to 11 pm', address:'Sector 14, Gurugram'},
+          days: 'Mon, Wed, Fri',
+          note: tr ? 'Warm up for 5 minutes first. Send me your weight every Sunday.' : 'Start light this week. Ask the floor trainer before heavy sets.',
+          ex: [{id:'squat',s:3,r:12},{id:'pushup',s:3,r:10},{id:'row',s:3,r:12},{id:'plank',s:3,t:40},{id:'walk',m:20}],
+          diet: {b:['besanoatschilla'], l:['chanapalakrice'], s:['curdmuesli'], d:['chanaspinachsoup']},
+          msgs: tr
+            ? [{t:now-3*3600000,k:'track',x:'Good work on Monday. Try 10 more squats today.'},{t:now-day,k:'fee',x:'Your fee for January is due on the 26th.'},{t:now-2*day,k:'plan',x:'Your plan: 3 sessions a week, diet check every Sunday.'}]
+            : [{t:now-5*3600000,k:'fee',x:'Your fee is due on the 26th. Pay at the desk or on UPI.'},{t:now-day,k:'track',x:'Great attendance this week. Keep it up!'}],
+          music: tr ? 'Rohit\'s workout mix' : ''
+        };
+        localStorage.setItem('kdn.gp.v1',JSON.stringify({code: tr ? 'ROHIT21' : 'CURL205', tok:'preview', pv:1, kind: tr ? 'tr' : 'gym', gym: tr ? 'Rohit Verma' : 'Curl Fitness', name:'Aarav Sharma', data:data, at:now-3600000, fetched:now, seen:now}));
+      }
+    }catch(e){}
+    return pv;
+  })();
