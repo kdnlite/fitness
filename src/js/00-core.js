@@ -15,6 +15,9 @@
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
   var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
   if(APPK==='desk') APPK = '';   /* KDN Fitness for Windows shows the full website */
+  /* Android KDN Fitness now carries the Gym Manager too (one app: for yourself, gym owner, gym member).
+     The iPhone app stays fitness only. The separate KDN Gym Manager app (APPK 'gym') is unchanged. */
+  var FITALL = APPK==='fit' && !window.KDN_IOS;
   /* Windows app (Tauri): links that leave KDN (WhatsApp, maps, other sites) open in the normal browser */
   (function(){
     var T = window.__TAURI__; if(!T) return;
@@ -23,10 +26,10 @@
     var wo = window.open; window.open = function(u){ if(u && away(u) && open(new URL(u,location.href).href)) return null; return wo.apply(window,arguments); };
     document.addEventListener('click',function(e){ var a = e.target.closest && e.target.closest('a[href]'); if(!a || a.hasAttribute('download')) return; if(away(a.href) || a.target==='_blank' && away(a.href)){ if(open(a.href)) e.preventDefault(); } },true);
   })();
-  if(APPK) document.documentElement.classList.add('app-'+APPK);
+  if(APPK) document.documentElement.classList.add('app-'+(FITALL ? 'fitall' : APPK));
   function show(id){
     if(APPK==='gym' && (id==='s-landing' || (typeof PERSONAL!=='undefined' && PERSONAL && PERSONAL.indexOf(id)>=0))) id = 's-gym';
-    if(APPK==='fit' && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-landing'; }
+    if(APPK==='fit' && !FITALL && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-landing'; }
     if(typeof isMem==='function' && isMem() && MEMLOCK.indexOf(id)>=0){ if(typeof kMemLock==='function') kMemLock(id); return; }
     if(OPENSCR.indexOf(id)<0 && KPREV.indexOf(id)<0 && typeof licensed==='function' && !licensed()){ id = 's-pay'; payGateNote(); }
     if(typeof licensed==='function' && licensed()){

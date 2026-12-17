@@ -1,6 +1,7 @@
 package com.kdnfitness.app;
 
 import android.os.Bundle;
+import android.webkit.WebSettings;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -13,7 +14,11 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         // Exercise demo videos (muted) start on their own on the workout screen
         if (getBridge() != null && getBridge().getWebView() != null) {
-            getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);
+            WebSettings ws = getBridge().getWebView().getSettings();
+            ws.setMediaPlaybackRequiresUserGesture(false);
+            // Gym Manager on tablets: the page sets its own layout width (same as the KDN Gym Manager app)
+            ws.setUseWideViewPort(true);
+            ws.setLoadWithOverviewMode(true);
         }
     }
 }
