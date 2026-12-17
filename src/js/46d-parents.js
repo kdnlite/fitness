@@ -14,10 +14,6 @@
   function isPar(){ var l = lic(); return !!(l && l.plan==='par'); }
   var _memLic0 = memLic; memLic = function(){ return _memLic0() || parLic(); };
   var _snOk0 = snOk; snOk = function(){ return _snOk0() || isPar(); };
-  var _show0 = show; show = function(id){
-    if(isPar() && PAROK.indexOf(id)<0){ if(typeof snRender==='function') snRender(); id = 's-senior'; }
-    return _show0.apply(this,[id].concat([].slice.call(arguments,1)));
-  };
   /* the parent's app: simple, their own model, yoga first */
   function parMode(){
     var on = isPar(), p = parGet();
@@ -30,6 +26,8 @@
     } else if(hi) hi.remove();
   }
   function parApi(b){ return fetch(PARAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json(); }); }
+  /* after joining: the same questions as everyone, then their own plan (or their home if already done) */
+  function parStart(){ parMode(); if(typeof S!=='undefined' && S){ if(typeof openHome==='function') openHome(); else show('s-home'); } else if(typeof afterPay==='function') afterPay(); else show('s-landing'); window.scrollTo(0,0); }
   function parOpen(){ SN.grp = 'yoga'; parMode(); if(typeof snRender==='function') snRender(); show('s-senior'); window.scrollTo(0,0); }
   function parJoin(code,msgEl,done){
     parApi({action:'join',code:code,dev:devId(),label:/iphone|ipad/i.test(navigator.userAgent)?'iPhone':/android/i.test(navigator.userAgent)?'Android phone':'Computer'}).then(function(r){
@@ -37,7 +35,7 @@
       parSet({code:r.code,slot:r.slot,until:r.until,by:r.by||'',at:Date.now(),chk:Date.now()});
       if(typeof kWasOn!=='undefined') kWasOn = null; if(typeof tickLic==='function') tickLic();
       toast(r.by ? r.by+' shared KDN with you. Welcome!' : 'Welcome to KDN!');
-      if(done) done(); parOpen();
+      if(done) done(); parStart();
     }).catch(function(){ if(msgEl){ msgEl.hidden = false; msgEl.textContent = 'No internet. Connect and try again.'; } });
   }
   /* parent: "Join as a family member" */
@@ -109,13 +107,23 @@
       window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
     }
   });
+  /* plans screen, Family plan picked: "Have a family code? Join" */
+  function parPayCard(){
+    var pb = $('pay-buy'); if(!pb) return;
+    var c = $('par-paycard');
+    if(!c){ c = document.createElement('div'); c.id = 'par-paycard'; c.className = 'par-paycard';
+      c.innerHTML = '<img src="assets/img/family-portrait-1-768.webp" alt=""><div><b>Have a family code?</b><span>Your son or daughter shared KDN with you? Join with the code they sent.</span></div><button type="button" class="btn" data-parjoin>Join</button>';
+      var pc = pb.querySelector('.pricecard'); pb.insertBefore(c, pc ? pc.nextSibling : null); }
+    c.hidden = !(typeof curPlan!=='undefined' && curPlan==='fam') || isPar();
+  }
+  var _setPlan2 = setPlan; setPlan = function(k){ _setPlan2(k); parPayCard(); };
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('[data-parjoin]')) parAsk(); });
   var _kLogout1 = kLogout; kLogout = function(x){ parSet(null); return _kLogout1(x); };
   /* the parent's phone checks its code once a day (plan renewed or ended, code changed) */
   setTimeout(function(){
     var q = new URLSearchParams(location.search), fc = q.get('fc') || q.get('pc');
-    if(fc){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} if(!isPar()) parAsk(fc.toUpperCase()); else parOpen(); return; }
+    if(fc){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} if(!isPar()) parAsk(fc.toUpperCase()); else parStart(); return; }
     var p = parGet(); if(!p) return;
-    if(isPar()) parOpen();
     if(p.chk && Date.now()-p.chk < 12*3600000) return;
     parApi({action:'join',code:p.code,dev:devId()}).then(function(r){
       if(r && r.ok){ p.until = r.until; p.by = r.by||p.by; p.slot = r.slot||p.slot; p.chk = Date.now(); parSet(p); }

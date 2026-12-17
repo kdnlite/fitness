@@ -103,9 +103,16 @@ html.dk .ps-card{background:#0f1729} html.dk .ps-cb strong{color:#F6E3B4}
 /* the parent's simple app */
 .par-hello{display:flex;gap:12px;align-items:center;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#FFF6E2,#F5E6C4);border:1px solid #E7D7B0}
 .par-hello .ph-n{font-size:30px}.par-hello b{display:block;font-size:20px;color:#1B2742}.par-hello small{font-size:14px;color:#4a4f58}
-html.parmode .bnav,html.parmode #sntabs,html.parmode #snshare,html.parmode #par-have{display:none!important}
+html.parmode #sntabs,html.parmode #snshare,html.parmode #par-have{display:none!important}
 html.parmode #sngrp{display:flex;flex-wrap:wrap;gap:8px}
 html.parmode #sngrp [data-sngrp="yoga"]{order:-1}
 html.parmode #sngrp .cb{font-size:16px;padding:12px 16px}
 html.parmode #s-senior .snhero h2{font-size:24px}
 html.dk .par-hello{background:#1A2440;border-color:rgba(233,207,156,.25)} html.dk .par-hello b{color:#F1DCAE} html.dk .par-hello small{color:#C9D1DF}
+
+.par-paycard{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px;border-radius:18px;background:linear-gradient(135deg,#eef6f1,#e3efe8);border:1.5px solid rgba(63,122,100,.35)}
+.par-paycard img{width:74px;height:58px;object-fit:cover;border-radius:12px;flex:none}
+.par-paycard b{display:block;font-size:16px;color:#24493f}.par-paycard span{display:block;font-size:13px;line-height:1.35;color:#4a4f58}
+.par-paycard .btn{flex:none;padding:10px 18px;background:#2f5d50;border-color:#2f5d50;color:#fff}
+.par-paycard[hidden]{display:none}
+html.dk .par-paycard{background:#132a24;border-color:rgba(63,122,100,.5)} html.dk .par-paycard b{color:#bfe3d0} html.dk .par-paycard span{color:#C9D1DF}
