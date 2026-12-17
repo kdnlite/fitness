@@ -1,46 +1,46 @@
-/* ===== First-open chooser ===== */
+/* ===== First-open chooser: white page, KDN Fitness style buttons =====
+   Same look as the Individual app home tiles: navy card, gold frame, gold icon chip,
+   gold title and a raised gold edge that presses down when tapped. Each card shows its photo on the right. */
 html.st-lock,html.st-lock body{overflow:hidden}
-.kstart{position:fixed;inset:0;z-index:9000;overflow-y:auto;background:radial-gradient(120% 70% at 50% 0%,#2A2010,#0A0907 60%);color:#fff;
+.kstart{position:fixed;inset:0;z-index:9000;overflow-y:auto;color:#1B2742;
+  background:radial-gradient(110% 46% at 50% 0%,#FBF0D2 0%,rgba(251,240,210,0) 70%),linear-gradient(180deg,#FFFDF8 0%,#FFFFFF 55%,#FBF7EE 100%);
   padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));animation:stIn .35s ease}
 .kstart.out{opacity:0;transition:opacity .3s}
 @keyframes stIn{from{opacity:0;transform:translateY(12px)}}
-.st-in{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-bottom:6px}
-.st-h{text-align:center;padding:4px 0 10px;animation:stCard .5s ease both}
-.st-logo{display:inline-block;font-weight:900;letter-spacing:.14em;font-size:1.05rem;padding:4px 11px;border-radius:10px;background:linear-gradient(180deg,#FFF1C9,#E3BC62 55%,#B8913C);color:#17120A;
-  box-shadow:0 0 0 1px rgba(255,236,190,.5) inset,0 6px 20px rgba(232,190,92,.3)}
-.st-h h2{margin:10px 0 2px;font-size:clamp(1.25rem,5.6vw,1.6rem);color:#fff;letter-spacing:-.01em}
-.st-h h2 span{background:linear-gradient(90deg,#FFF1C9,#E8BE5C 60%,#F7E2A6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.st-h p{margin:0;color:#BFB49F;font-size:.9rem}
-/* card: premium raised 3D button: gold bevel frame, glossy top light, deep edge below, presses down when tapped */
-.st-c{position:relative;display:block;width:100%;height:clamp(78px,21vw,90px);padding:0;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;isolation:isolate;
-  border:1.5px solid transparent;background:linear-gradient(#15110A,#15110A) padding-box,linear-gradient(160deg,#FFF3CF 0%,#C9A24A 30%,#6E5320 55%,#E8BE5C 80%,#5A4419 100%) border-box;
-  box-shadow:inset 0 1px 0 rgba(255,244,214,.45),inset 0 -3px 6px rgba(0,0,0,.45),0 5px 0 #3E2E10,0 6px 0 #2A1F0A,0 16px 26px rgba(0,0,0,.6);
-  transform:translateY(0);animation:stCard .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .12s ease,box-shadow .12s ease}
+.st-in{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-bottom:8px}
+.st-h{text-align:center;padding:4px 0 8px;animation:stCard .5s ease both}
+.st-logo{display:inline-block;height:44px;width:auto;border-radius:12px;box-shadow:0 8px 20px -8px rgba(11,18,32,.45)}
+.st-h h2{margin:14px 0 4px;font-size:clamp(1.35rem,6vw,1.7rem);color:#0B1220;letter-spacing:-.015em;font-family:var(--font-display)}
+.st-h h2 span{background:linear-gradient(90deg,#9A7A36,#C9A762 50%,#9A7A36);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-h p{margin:0;color:#5B6477;font-size:.95rem}
+.st-c{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:clamp(84px,22vw,94px);padding:14px 14px 14px 16px;border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;isolation:isolate;
+  border:1.5px solid #C9A762;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);
+  box-shadow:0 7px 0 rgba(154,122,54,.6),0 18px 28px -14px rgba(11,18,32,.55);
+  animation:stCard .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .12s ease,box-shadow .12s ease;margin-bottom:4px}
 .st-c:nth-of-type(1){animation-delay:.06s}.st-c:nth-of-type(2){animation-delay:.12s}.st-c:nth-of-type(3){animation-delay:.18s}.st-c:nth-of-type(4){animation-delay:.24s}.st-c:nth-of-type(5){animation-delay:.3s}
 @keyframes stCard{from{opacity:0;transform:translateY(14px)}}
-.st-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;transition:transform .6s ease;z-index:-3}
+/* photo on the right, fading into the navy card */
+.st-c img{position:absolute;top:0;right:0;bottom:0;width:48%;height:100%;object-fit:cover;object-position:center 30%;z-index:-2;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 35%,#000 75%);opacity:.9;transition:transform .6s ease}
 .st-c:hover img{transform:scale(1.04)}
-.st-sh{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(8,7,5,.95) 0%,rgba(8,7,5,.82) 52%,rgba(8,7,5,.3) 100%)}
-/* glossy light across the top half, like polished glass */
-.st-c::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;z-index:-1;pointer-events:none;border-radius:20px 20px 40% 40%/20px 20px 14px 14px;
-  background:linear-gradient(180deg,rgba(255,246,222,.16),rgba(255,246,222,.03) 85%,transparent)}
-.st-c::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,240,200,.18) 50%,transparent 62%);transform:translateX(-110%);animation:stShine 1.3s ease both}
+.st-sh{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 90% at 100% 0%,rgba(233,207,156,.18),rgba(233,207,156,0) 55%)}
+.st-c::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,240,200,.16) 50%,transparent 62%);transform:translateX(-110%);animation:stShine 1.3s ease both}
 .st-c:nth-of-type(1)::after{animation-delay:.45s}.st-c:nth-of-type(2)::after{animation-delay:.55s}.st-c:nth-of-type(3)::after{animation-delay:.65s}.st-c:nth-of-type(4)::after{animation-delay:.75s}.st-c:nth-of-type(5)::after{animation-delay:.85s}
 @keyframes stShine{to{transform:translateX(110%)}}
-/* gold coin icon on the left */
-.st-ic{position:absolute;left:14px;top:50%;margin-top:-21px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(circle at 35% 28%,#FFF6D8 0%,#F0CF7A 38%,#C9A24A 70%,#8A6A26 100%);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.7),inset 0 -2px 3px rgba(90,68,25,.6),0 3px 0 #5A4419,0 6px 12px rgba(0,0,0,.5)}
-.st-ic svg{width:21px;height:21px;fill:none;stroke:#2A1F0A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.st-t{position:absolute;left:70px;right:58px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px}
-.st-t b{font-size:clamp(.98rem,4.2vw,1.08rem);line-height:1.2;letter-spacing:.005em;text-shadow:0 2px 8px rgba(0,0,0,.7)}
-.st-t em{font-style:normal;font-size:.78rem;line-height:1.3;color:#D6CBB6;text-shadow:0 1px 6px rgba(0,0,0,.8)}
-.st-go{position:absolute;right:12px;top:50%;margin-top:-17px;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#FFF1C9,#E8BE5C 55%,#B8913C);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 0 #6E5320,0 6px 14px rgba(232,190,92,.3);transition:transform .2s ease}
-.st-go svg{width:17px;height:17px;fill:none;stroke:#17120A;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* gold icon chip, like "Edit your plan" */
+.st-ic{flex:none;width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#FFF1C9,#C9A762);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px rgba(0,0,0,.35)}
+.st-ic svg{width:23px;height:23px;fill:none;stroke:#1B1406;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-right:4px}
+.st-t b{font:800 clamp(1rem,4.3vw,1.1rem)/1.2 var(--font-display);color:#F1DCAE;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.st-t em{font-style:normal;font-size:.82rem;line-height:1.3;color:#C9D1DF;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.st-go{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg,#FFF1C9,#C9A762);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 10px rgba(0,0,0,.4);transition:transform .2s ease}
+.st-go svg{width:17px;height:17px;fill:none;stroke:#1B1406;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .st-c:hover .st-go{transform:translateX(3px)}
-.st-c:active{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,244,214,.35),inset 0 -2px 4px rgba(0,0,0,.45),0 0 0 #3E2E10,0 1px 0 #2A1F0A,0 6px 12px rgba(0,0,0,.5)}
-.st-c:focus-visible{outline:3px solid #F3D58A;outline-offset:4px}
+.st-c:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(154,122,54,.6),0 8px 16px -10px rgba(11,18,32,.5)}
+.st-c:focus-visible{outline:3px solid #C9A762;outline-offset:4px}
+.st-foot{text-align:center;margin:2px 0 0;font-size:.8rem;color:#8A92A3}
 @media (prefers-reduced-motion:reduce){.kstart,.st-h,.st-c{animation:none}.st-c::after{display:none}.st-c img,.st-go,.st-c{transition:none}}
 /* My gym: login code card */
 .mg-lc h3{margin:0 0 4px;font-size:1.1rem}

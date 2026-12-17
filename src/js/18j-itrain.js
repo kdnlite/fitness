@@ -16,15 +16,16 @@
       [ic('<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>'),'Your clients download KDN','They join you with your trainer code']
     ];
     var steps = [['1','You get your trainer code','Share it on WhatsApp or show the QR.'],['2','Your client downloads KDN Fitness','From the Play Store, free to start.'],['3','They join with your code','They tap "Join your gym with your gym code", pick "Trainer\'s code" and you approve them.']];
-    root.innerHTML = '<div class="kg2 it2">'+
-      '<header class="kg2-hero"><img src="'+P(3)+'" srcset="'+PS(3)+'" sizes="100vw" alt="An independent trainer with client plans on a tablet in the gym">'+
-        '<div class="kg2-hc"><span class="kg2-tag">KDN for Trainers</span><h2>Your clients,<br>in your pocket.</h2><p>For independent trainers. Train your clients at home, in the park or at any gym, all from one app.</p>'+
-        '<span class="it2-soon">Trainer plans: prices coming soon</span>'+
-        '<button type="button" class="kg2-ind" data-it="self"><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg></span><span>Just for yourself? <b>See KDN Fitness</b></span><i aria-hidden="true">→</i></button></div></header>'+
-      '<section class="kg2-sec"><h3>What you can do</h3></section>'+
-      '<ul class="kg2-pts">'+feats.map(function(f){ return '<li><i>'+f[0]+'</i><span><b>'+f[1]+'</b>'+f[2]+'</span></li>'; }).join('')+'</ul>'+
-      '<section class="kg2-sec"><h3>How your clients join</h3><ol class="it2-steps">'+steps.map(function(x){ return '<li><i>'+x[0]+'</i><span><b>'+x[1]+'</b>'+x[2]+'</span></li>'; }).join('')+'</ol></section>'+
-      '<p class="kg2-foot">Trainer plan prices are coming soon. Coupons work the same as on every KDN plan.</p>'+
+    root.innerHTML = '<div class="it3">'+
+      '<header class="it3-hero">'+
+        '<figure class="it3-ph"><img src="'+P(3)+'" srcset="'+PS(3)+'" sizes="(min-width:600px) 560px, 100vw" width="1258" height="704" alt="An independent trainer with client plans on a tablet in the gym"></figure>'+
+        '<div class="it3-hc"><span class="it3-tag">KDN for Trainers</span><h2>Your clients,<br><span>in your pocket.</span></h2><p>For independent trainers. Train your clients at home, in the park or at any gym, all from one app.</p>'+
+        '<span class="it3-soon">Trainer plans: prices coming soon</span></div></header>'+
+      '<h3 class="it3-h">What you can do</h3>'+
+      '<ul class="it3-pts">'+feats.map(function(f){ return '<li><i>'+f[0]+'</i><span><b>'+f[1]+'</b>'+f[2]+'</span></li>'; }).join('')+'</ul>'+
+      '<h3 class="it3-h">How your clients join</h3><ol class="it3-steps">'+steps.map(function(x){ return '<li><i>'+x[0]+'</i><span><b>'+x[1]+'</b>'+x[2]+'</span></li>'; }).join('')+'</ol>'+
+      '<button type="button" class="it3-self" data-it="self"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 21v-4.5a6.5 6.5 0 0 1 13 0V21"/></svg></i><span><b>Just for yourself?</b><small>See KDN Fitness plans for you</small></span><em aria-hidden="true">›</em></button>'+
+      '<p class="it3-foot">Trainer plan prices are coming soon. Coupons work the same as on every KDN plan.</p>'+
     '</div>';
   }
   document.addEventListener('click',function(ev){
