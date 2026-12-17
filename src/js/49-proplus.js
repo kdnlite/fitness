@@ -16,6 +16,7 @@
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
       +'</div>';
     h += proCoachHtml();
+    h += '<button type="button" class="prfam" data-pro="family"><img src="assets/img/family-portrait-1-768.webp" alt="" loading="lazy"><span class="pfsh"></span><span class="pftx"><small>Pro+ · Family</small><b>For your family</b><em>Gentle exercises, yoga and care tips for your parents. Share it with Mom, Dad and your sibling.</em><i class="pcgo">Open ›</i></span></button>';
     el.innerHTML = h;
     proFit();
   }
@@ -46,7 +47,8 @@
   document.addEventListener('click',function(e){
     var b = e.target.closest && e.target.closest('[data-pro]'); if(!b) return;
     var w = b.getAttribute('data-pro');
-    if(w==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
+    if(w==='family'){ if(typeof snRender==='function') snRender(); show('s-senior'); }
+    else if(w==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
     else { fRender(); show('s-fight'); }
     window.scrollTo(0,0);
   });

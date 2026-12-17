@@ -49,3 +49,12 @@
 .kc-done h2{margin:0;font-size:1.8rem}.kc-done p{margin:0;opacity:.8}
 .kc-done .kc-b{width:100%;margin-top:14px}
 @media (min-width:900px){.kc{padding:20px calc(50vw - 300px)}}
+.prfam{position:relative;display:flex;flex-direction:column;width:100%;margin-top:14px;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;box-shadow:0 0 0 1px rgba(233,207,156,.35),0 18px 36px rgba(7,12,23,.22);background:linear-gradient(135deg,#2f5d50 0%,#3f7a64 55%,#7d8f4e 120%)}
+.prfam img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.pfsh{display:none}
+.pftx{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.pftx small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#E9CF9C}
+.pftx b{font-size:1.35rem}
+.pftx em{font-style:normal;font-size:.9rem;opacity:.92;line-height:1.35}
+.pftx .pcgo{margin-top:8px}
+.prfam:active{transform:scale(.985)}

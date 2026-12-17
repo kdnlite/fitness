@@ -7357,6 +7357,15 @@ body.kios.kios-gym .accard{margin-top:0}
 .kc-done h2{margin:0;font-size:1.8rem}.kc-done p{margin:0;opacity:.8}
 .kc-done .kc-b{width:100%;margin-top:14px}
 @media (min-width:900px){.kc{padding:20px calc(50vw - 300px)}}
+.prfam{position:relative;display:flex;flex-direction:column;width:100%;margin-top:14px;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;box-shadow:0 0 0 1px rgba(233,207,156,.35),0 18px 36px rgba(7,12,23,.22);background:linear-gradient(135deg,#2f5d50 0%,#3f7a64 55%,#7d8f4e 120%)}
+.prfam img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.pfsh{display:none}
+.pftx{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.pftx small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#E9CF9C}
+.pftx b{font-size:1.35rem}
+.pftx em{font-style:normal;font-size:.9rem;opacity:.92;line-height:1.35}
+.pftx .pcgo{margin-top:8px}
+.prfam:active{transform:scale(.985)}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -22223,6 +22232,7 @@ document.addEventListener('click',function(e){
       +'<button type="button" class="prbox dk" data-pro="fight"><span class="primg">'+(proPicF()?'<img src="'+proPicF()+'" alt="" loading="lazy">':'')+'</span><span class="prtx"><small>Pro+</small><b>Martial Arts</b><em>'+nf+' styles · '+nmv+' moves · Mix plan</em><i class="prgo">Open ›</i></span></button>'
       +'</div>';
     h += proCoachHtml();
+    h += '<button type="button" class="prfam" data-pro="family"><img src="assets/img/family-portrait-1-768.webp" alt="" loading="lazy"><span class="pfsh"></span><span class="pftx"><small>Pro+ · Family</small><b>For your family</b><em>Gentle exercises, yoga and care tips for your parents. Share it with Mom, Dad and your sibling.</em><i class="pcgo">Open ›</i></span></button>';
     el.innerHTML = h;
     proFit();
   }
@@ -22253,7 +22263,8 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){
     var b = e.target.closest && e.target.closest('[data-pro]'); if(!b) return;
     var w = b.getAttribute('data-pro');
-    if(w==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
+    if(w==='family'){ if(typeof snRender==='function') snRender(); show('s-senior'); }
+    else if(w==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
     else { fRender(); show('s-fight'); }
     window.scrollTo(0,0);
   });
