@@ -16735,7 +16735,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   }
   function jKey(){ if(!G.gym.ckey){ var a = new Uint8Array(18); crypto.getRandomValues(a); G.gym.ckey = Array.prototype.map.call(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); gSave(); } return G.gym.ckey; }
   function jLink(){ return G.gym.site ? 'https://kdnfitness.com/'+G.gym.site+'?join=1' : 'https://kdnfitness.com/join?c='+encodeURIComponent(G.gym.code||''); }
-  function jPost(body){ return fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+  function jPost(body){ if(PV) return Promise.resolve({ok:false,preview:1}); /* test copy samples never reach the server */ return fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function jClaim(code,old){
     return jPost({a:'claim',code:code,old:old||'',key:jKey(),name:G.gym.name||'',city:String(G.gym.address||'').split(',').pop().trim().slice(0,60)});
   }
