@@ -1,13 +1,14 @@
-  /* ==== SHARE WITH YOUR PARENTS ====
-     A Professional or Family plan owner gets one parents' code in "For your family".
-     The code opens For your family (gentle exercises, yoga and the care guide) on up to 2 of the parents' phones
-     for as long as the owner's plan runs. Parents enter it from the first-open screen, from For your family, or by a link ?pc=CODE. */
+  /* ==== FAMILY SHARING: FOR MOM AND DAD ====
+     A Professional or Family plan owner activates family sharing in "For your family" and gets two codes,
+     one For Mom and one For Dad (one phone each). On the parent's phone, "Join as a family member" + the code opens
+     a simple KDN made for them: gentle yoga first, then easy exercises and care tips, with the model of their own gender.
+     It works as long as the owner's plan is active. A link ?fc=CODE opens the join box. */
   var PARKEY = 'kdn.par.v1', DEVKEY = 'kdn.dev.v1';
   var PARAPI = (window.Capacitor || !/^https?:$/.test(location.protocol) ? 'https://kdnfitness.com' : '') + '/api/public/family';
   var PAROK = ['s-senior','s-music','s-about','s-pay'];
-  PLANNAME.par = 'Parents';
+  PLANNAME.par = 'Family member';
   function parGet(){ try{ return JSON.parse(localStorage.getItem(PARKEY)||'null'); }catch(e){ return null; } }
-  function parSet(o){ try{ if(o) localStorage.setItem(PARKEY,JSON.stringify(o)); else localStorage.removeItem(PARKEY); }catch(e){} }
+  function parSet(o){ try{ if(o) localStorage.setItem(PARKEY,JSON.stringify(o)); else localStorage.removeItem(PARKEY); }catch(e){} parMode(); }
   function devId(){ var d = ''; try{ d = localStorage.getItem(DEVKEY)||''; }catch(e){} if(!d){ d = Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); try{ localStorage.setItem(DEVKEY,d); }catch(e){} } return d; }
   function parLic(){ var p = parGet(); if(p && p.until > Date.now()) return {plan:'par', start:p.at||Date.now(), end:p.until, virt:true}; return null; }
   function isPar(){ var l = lic(); return !!(l && l.plan==='par'); }
@@ -17,96 +18,109 @@
     if(isPar() && PAROK.indexOf(id)<0){ if(typeof snRender==='function') snRender(); id = 's-senior'; }
     return _show0.apply(this,[id].concat([].slice.call(arguments,1)));
   };
+  /* the parent's app: simple, their own model, yoga first */
+  function parMode(){
+    var on = isPar(), p = parGet();
+    document.documentElement.classList.toggle('parmode',on);
+    if(on && p){ SN.g = p.slot==='mom' ? 'f' : 'm'; }
+    var hi = $('par-hello');
+    if(on && p){
+      if(!hi){ hi = document.createElement('div'); hi.id = 'par-hello'; hi.className = 'par-hello'; var h = document.querySelector('#s-senior .snhero'); if(h) h.parentNode.insertBefore(hi,h); }
+      hi.innerHTML = '<span class="ph-n">🙏</span><div><b>Namaste'+(p.slot==='mom'?', Mummy':p.slot==='dad'?', Papa':'')+'!</b><small>'+(p.by?esc(p.by)+' has gifted you KDN. ':'')+'Start with today’s gentle yoga.</small></div>';
+    } else if(hi) hi.remove();
+  }
   function parApi(b){ return fetch(PARAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){ return r.json(); }); }
-  function parOpen(){ if(typeof snRender==='function') snRender(); show('s-senior'); window.scrollTo(0,0); }
+  function parOpen(){ SN.grp = 'yoga'; parMode(); if(typeof snRender==='function') snRender(); show('s-senior'); window.scrollTo(0,0); }
   function parJoin(code,msgEl,done){
     parApi({action:'join',code:code,dev:devId(),label:/iphone|ipad/i.test(navigator.userAgent)?'iPhone':/android/i.test(navigator.userAgent)?'Android phone':'Computer'}).then(function(r){
       if(!r || !r.ok){ if(msgEl){ msgEl.hidden = false; msgEl.textContent = (r && r.reason) || 'Could not check the code. Try again.'; } return; }
-      parSet({code:r.code,until:r.until,by:r.by||'',at:Date.now(),chk:Date.now()});
+      parSet({code:r.code,slot:r.slot,until:r.until,by:r.by||'',at:Date.now(),chk:Date.now()});
       if(typeof kWasOn!=='undefined') kWasOn = null; if(typeof tickLic==='function') tickLic();
-      toast(r.by ? r.by+' shared KDN with you. Welcome!' : 'Welcome to KDN For your family!');
+      toast(r.by ? r.by+' shared KDN with you. Welcome!' : 'Welcome to KDN!');
       if(done) done(); parOpen();
     }).catch(function(){ if(msgEl){ msgEl.hidden = false; msgEl.textContent = 'No internet. Connect and try again.'; } });
   }
-  /* parents: enter the code */
+  /* parent: "Join as a family member" */
   function parAsk(pre){
     var m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role','dialog'); m.setAttribute('aria-modal','true');
-    m.innerHTML = '<div class="mbox parask"><img class="par-img" src="assets/img/family-portrait-1-768.webp" alt=""><h3>Your child shared KDN with you</h3><p>Enter the parents’ code they sent you. It opens gentle exercises, yoga and care tips for knee, back, neck and shoulder pain.</p>'
-      +'<label for="par-c">Parents’ code</label><input id="par-c" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="PAR-AB12CD" maxlength="10" value="'+esc(pre||'')+'">'
-      +'<p class="ac-msg bad" id="par-m" hidden></p><div class="nav"><button class="btn ghost" type="button" data-pa="no">Cancel</button><button class="btn" type="button" data-pa="ok">Open</button></div></div>';
+    m.innerHTML = '<div class="mbox parask"><img class="par-img" src="assets/img/family-portrait-1-768.webp" alt=""><h3>Join as a family member</h3><p>Enter the family code your son or daughter sent you. It opens gentle yoga, easy exercises and care tips made for you.</p>'
+      +'<label for="par-c">Family code</label><input id="par-c" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="FAM-AB12CD" maxlength="10" value="'+esc(pre||'')+'">'
+      +'<p class="ac-msg bad" id="par-m" hidden></p><div class="nav"><button class="btn ghost" type="button" data-pa="no">Cancel</button><button class="btn" type="button" data-pa="ok">Join</button></div></div>';
     document.body.appendChild(m);
     var shut = function(){ m.remove(); };
     m.addEventListener('click',function(e){
       var b = e.target.closest('[data-pa]'); if(!b){ if(e.target===m) shut(); return; }
       if(b.getAttribute('data-pa')==='no'){ shut(); return; }
-      var c = $('par-c').value.trim().toUpperCase().replace(/\s+/g,''); if(/^[A-Z0-9]{6}$/.test(c)) c = 'PAR-'+c;
-      if(!/^PAR-[A-Z0-9]{6}$/.test(c)){ var e2 = $('par-m'); e2.hidden = false; e2.textContent = 'The code looks like PAR-AB12CD.'; return; }
+      var c = $('par-c').value.trim().toUpperCase().replace(/\s+/g,''); if(/^[A-Z0-9]{6}$/.test(c)) c = 'FAM-'+c;
+      if(!/^FAM-[A-Z0-9]{6}$/.test(c)){ var e2 = $('par-m'); e2.hidden = false; e2.textContent = 'The code looks like FAM-AB12CD.'; return; }
       b.disabled = true; b.textContent = 'Checking…';
       parJoin(c,$('par-m'),shut);
-      setTimeout(function(){ b.disabled = false; b.textContent = 'Open'; },2500);
+      setTimeout(function(){ b.disabled = false; b.textContent = 'Join'; },2500);
     });
     setTimeout(function(){ try{ $('par-c').focus(); }catch(e){} },60);
   }
-  /* owner: the share card in For your family */
-  var PSH = {code:'',devs:[],err:'',busy:false};
-  function parAcct(){ var l = lic(); var a = (typeof acGet==='function' && acGet()) || null; return a && a.kdn ? a : null; }
+  /* owner: activate and share */
+  var PSH = {codes:null,err:'',busy:false,asked:false};
+  function parAcct(){ var a = (typeof acGet==='function' && acGet()) || null; return a && a.kdn ? a : null; }
+  function parCanShare(){ var pl = typeof licPlan==='function' ? licPlan() : ''; return typeof licensed==='function' && licensed() && !isPar() && (pl==='pro' || pl==='fam'); }
+  var WHO = {mom:{n:'For Mom',i:'👩',pic:'assets/senior/armraise-f-end.webp'},dad:{n:'For Dad',i:'👨',pic:'assets/senior/armraise-m-end.webp'}};
   function snShareRender(){
-    var el = $('snshare'); if(!el) return;
-    var ph = $('par-have'), pl0 = typeof licPlan==='function' ? licPlan() : '';
-    if(ph) ph.hidden = isPar() || (typeof licensed==='function' && licensed() && (pl0==='pro' || pl0==='fam'));
-    if(isPar()){ var p = parGet(); el.innerHTML = '<div class="parbar"><span aria-hidden="true">💚</span><div><b>'+(p && p.by ? esc(p.by)+' shared this with you' : 'Shared with you by your family')+'</b><small>Tap any exercise to see how to do it.</small></div></div>'; return; }
-    var pl = typeof licPlan==='function' ? licPlan() : '', ok = typeof licensed==='function' && licensed() && (pl==='pro' || pl==='fam');
-    var h = '<div class="parshare"><div class="ps-top"><img src="assets/img/family-portrait-1-768.webp" alt=""><div><small>'+(ok?'Included in your plan':'Professional and Family plans')+'</small><b>Share with your parents</b><p>Give mom and dad their own KDN on their phones: gentle exercises, yoga and care tips. One code, up to 2 phones, free with your plan.</p></div></div>';
+    var el = $('snshare'); if(!el) return; parMode();
+    var ph = $('par-have'); if(ph) ph.hidden = isPar() || parCanShare();
+    if(isPar()){ el.innerHTML = ''; return; }
+    var ok = parCanShare(), act = PSH.codes && Object.keys(PSH.codes).length;
+    if(ok && parAcct() && !PSH.asked){ PSH.asked = true; psLoad('codes',{}); }
+    var h = '<div class="parshare"><div class="ps-top"><img src="assets/img/family-portrait-1-768.webp" alt=""><div><small>'+(ok?'Included in your plan':'Professional and Family plans')+'</small><b>Share with Mom and Dad</b><p>Give your parents their own KDN: gentle yoga, easy exercises and care tips on their phones. Free with your plan.</p></div></div>';
     if(!ok) h += '<button type="button" class="btn wide" data-snup>See plans</button>';
     else if(!parAcct()) h += '<p class="ps-msg">To share, log in with the email and KDN ID from your KDN welcome email.</p><button type="button" class="btn wide" data-ps="login">Log in</button>';
-    else if(!PSH.code) h += '<button type="button" class="btn wide" data-ps="get"'+(PSH.busy?' disabled':'')+'>'+(PSH.busy?'Getting your code…':'Get the parents’ code')+'</button>'+(PSH.err?'<p class="ps-msg bad">'+esc(PSH.err)+'</p>':'');
+    else if(!act) h += '<button type="button" class="btn wide ps-act" data-ps="make"'+(PSH.busy?' disabled':'')+'>'+(PSH.busy?'Activating…':'Activate family sharing')+'</button>'+(PSH.err?'<p class="ps-msg bad">'+esc(PSH.err)+'</p>':'');
     else {
-      var live = PSH.devs.length;
-      h += '<div class="ps-code"><small>Parents’ code</small><b>'+esc(PSH.code)+'</b><span>'+live+' of 2 phones used</span></div>'
-        +'<div class="ps-btns"><button type="button" class="btn wa" data-ps="wa">Send on WhatsApp</button><button type="button" class="btn ghost" data-ps="copy">Copy</button></div>'
-        +(live ? '<ul class="ps-devs">'+PSH.devs.map(function(d){ return '<li><span>📱 '+esc(d.label||'Phone')+'</span><button type="button" class="linkbtn" data-ps="rm" data-dev="'+esc(d.id)+'">Remove</button></li>'; }).join('')+'</ul>' : '')
-        +'<p class="ps-msg">Your parents open KDN, choose “My child shared KDN with me” and type this code. It works as long as your plan is active.</p>';
+      h += '<div class="ps-two">'+['mom','dad'].map(function(s){ var c = PSH.codes[s] || {}, w = WHO[s];
+        return '<div class="ps-card"><div class="ps-ch"><img src="'+w.pic+'" alt=""><span class="ps-cs"></span><b>'+w.i+' '+w.n+'</b></div>'
+          +'<div class="ps-cb"><small>Family code</small><strong>'+esc(c.code||'…')+'</strong><span class="ps-st'+(c.used?' on':'')+'">'+(c.used?'✓ Joined on '+esc(c.label||'a phone'):'Not joined yet')+'</span>'
+          +'<button type="button" class="btn wa" data-ps="wa" data-slot="'+s+'">Send on WhatsApp</button>'
+          +'<div class="ps-row"><button type="button" class="linkbtn" data-ps="copy" data-slot="'+s+'">Copy code</button><button type="button" class="linkbtn" data-ps="renew" data-slot="'+s+'">New code</button></div></div></div>'; }).join('')+'</div>'
+        +(PSH.err?'<p class="ps-msg bad">'+esc(PSH.err)+'</p>':'')
+        +'<p class="ps-msg">Each code works on one phone. Your parent opens KDN, taps “Join as a family member” and types the code. “New code” stops the old one, for example if they change phones.</p>';
     }
     el.innerHTML = h + '</div>';
   }
-  function parLink(){ return 'https://kdnfitness.com/?pc='+encodeURIComponent(PSH.code); }
-  function psLoad(act,dev){
+  function psLoad(act,x){
     var a = parAcct(); if(!a) return;
-    PSH.busy = true; PSH.err = ''; snShareRender();
-    parApi({action:act||'code',email:a.email||'',kdn:a.kdn,dev:dev||''}).then(function(r){
+    PSH.busy = true; PSH.err = ''; if(act!=='codes' || (x && x.make)) snShareRender();
+    parApi(Object.assign({action:act,email:a.email||'',kdn:a.kdn},x||{})).then(function(r){
       PSH.busy = false;
-      if(!r || !r.ok){ PSH.err = (r && r.reason) || 'Could not get the code. Try again.'; }
-      else { PSH.code = r.code; PSH.devs = r.devices || []; }
+      if(!r || !r.ok){ PSH.err = (r && r.reason) || 'Could not load the codes. Try again.'; }
+      else PSH.codes = r.codes || {};
       snShareRender();
     }).catch(function(){ PSH.busy = false; PSH.err = 'No internet. Connect and try again.'; snShareRender(); });
   }
+  function psLink(code){ return 'https://kdnfitness.com/?fc='+encodeURIComponent(code); }
   document.addEventListener('click',function(e){
     var b = e.target.closest && e.target.closest('[data-ps]'); if(!b) return;
-    var a = b.getAttribute('data-ps');
-    if(a==='get') psLoad('code');
-    else if(a==='rm'){ if(confirmDel(b)) psLoad('remove',b.getAttribute('data-dev')); }
+    var a = b.getAttribute('data-ps'), s = b.getAttribute('data-slot'), c = s && PSH.codes && PSH.codes[s];
+    if(a==='make') psLoad('codes',{make:true});
     else if(a==='login'){ show('s-pay'); setTimeout(function(){ var f = $('ac-form'); if(f){ f.scrollIntoView({behavior:'smooth',block:'center'}); try{ $('ac-em').focus(); }catch(x){} } },300); }
-    else if(a==='copy'){ try{ navigator.clipboard.writeText(PSH.code); toast('Code copied.'); }catch(x){ toast(PSH.code); } }
-    else if(a==='wa'){
+    else if(a==='renew'){ if(b.getAttribute('data-sure')) psLoad('renew',{slot:s}); else { b.setAttribute('data-sure','1'); b.textContent = 'Tap again: the old code stops'; setTimeout(function(){ if(b.isConnected){ b.removeAttribute('data-sure'); b.textContent = 'New code'; } },3500); } }
+    else if(a==='copy' && c){ try{ navigator.clipboard.writeText(c.code); toast('Code copied.'); }catch(x){ toast(c.code); } }
+    else if(a==='wa' && c){
       var nm = (typeof S!=='undefined' && S && S.name) ? String(S.name).split(' ')[0] : '';
-      var t = 'Namaste! 🙏 I got KDN Fitness for you too: gentle exercises, yoga and tips for knee, back and neck pain, made for parents.\n\n1. Open this link: '+parLink()+'\n2. Or install the KDN Fitness app, tap “My child shared KDN with me” and enter this code: '+PSH.code+'\n\n'+(nm?'– '+nm:'');
+      var t = (s==='mom'?'Mummy':'Papa')+', namaste! 🙏 I got KDN Fitness for you: gentle yoga, easy exercises and tips for knee, back and neck pain.\n\n1. Open this link: '+psLink(c.code)+'\n2. Or install the KDN Fitness app, tap “Join as a family member” and enter your code: '+c.code+'\n\n'+(nm?'– '+nm:'');
       window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
     }
   });
-  function confirmDel(b){ if(b.getAttribute('data-sure')){ return true; } b.setAttribute('data-sure','1'); b.textContent = 'Tap again to remove'; setTimeout(function(){ if(b.isConnected){ b.removeAttribute('data-sure'); b.textContent = 'Remove'; } },3000); return false; }
   var _kLogout1 = kLogout; kLogout = function(x){ parSet(null); return _kLogout1(x); };
-  /* the parent's phone checks the code once a day (plan renewed, ended, or this phone removed) */
+  /* the parent's phone checks its code once a day (plan renewed or ended, code changed) */
   setTimeout(function(){
-    var q = new URLSearchParams(location.search), pc = q.get('pc');
-    if(pc){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} if(!isPar()) parAsk(pc.toUpperCase()); else parOpen(); return; }
+    var q = new URLSearchParams(location.search), fc = q.get('fc') || q.get('pc');
+    if(fc){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} if(!isPar()) parAsk(fc.toUpperCase()); else parOpen(); return; }
     var p = parGet(); if(!p) return;
-    if(isPar() && !(typeof S!=='undefined' && S)) parOpen();
+    if(isPar()) parOpen();
     if(p.chk && Date.now()-p.chk < 12*3600000) return;
     parApi({action:'join',code:p.code,dev:devId()}).then(function(r){
-      if(r && r.ok){ p.until = r.until; p.by = r.by||p.by; p.chk = Date.now(); parSet(p); }
+      if(r && r.ok){ p.until = r.until; p.by = r.by||p.by; p.slot = r.slot||p.slot; p.chk = Date.now(); parSet(p); }
       else if(r && r.reason){ parSet(null); toast(r.reason); if(typeof tickLic==='function') tickLic(); }
     }).catch(function(){});
   },1200);
-  /* For your family: a link for parents who got a code */
-  (function(){ var h = document.querySelector('#s-senior .snhero'); if(!h || $('par-have')) return; var a = document.createElement('button'); a.type = 'button'; a.id = 'par-have'; a.className = 'par-have'; a.textContent = 'Got a parents’ code? Enter it here'; a.addEventListener('click',function(){ parAsk(); }); h.parentNode.insertBefore(a,h.nextSibling); })();
-  /* ==== SHARE WITH YOUR PARENTS END ==== */
+  (function(){ var h = document.querySelector('#s-senior .snhero'); if(!h || $('par-have')) return; var a = document.createElement('button'); a.type = 'button'; a.id = 'par-have'; a.className = 'par-have'; a.textContent = 'Got a family code? Join as a family member'; a.addEventListener('click',function(){ parAsk(); }); h.parentNode.insertBefore(a,h.nextSibling); })();
+  /* ==== FAMILY SHARING END ==== */

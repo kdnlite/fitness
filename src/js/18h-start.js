@@ -10,7 +10,7 @@
       + c('self','assets/gym-train-1280.webp','For you','Get fit for yourself','Workouts, diet, steps and AI coach')
       + c('owner','assets/gym-owner-1280.webp','Gym owner','I manage a gym','Get KDN Gym Manager for your gym')
       + c('gym','assets/gym-arrive-1280.webp','Gym member','Join my gym with a code','Enter the code your gym sent you')
-      + c('par','assets/img/family-portrait-1-768.webp','Parents','My child shared KDN with me','Enter the parents’ code from your son or daughter')
+      + c('par','assets/img/family-portrait-1-768.webp','Family','Join as a family member','Enter the family code your son or daughter sent you')
       + '</div>';
   }
   function stClose(){ try{ localStorage.setItem(STKEY,String(Date.now())); }catch(e){} var o = document.getElementById('kstart'); if(o){ o.classList.add('out'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },300); } document.documentElement.classList.remove('st-lock'); }

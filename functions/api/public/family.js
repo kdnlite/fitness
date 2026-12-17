@@ -1,22 +1,23 @@
 import { json, ensureSchema, CORS, preflight, cleanEmail, now } from '../../_lib/kdn.js';
 
-// "Share with your parents": a Professional or Family plan owner gets one parents' code.
-// The code opens "For your family" (gentle exercises, yoga and the care guide) on up to 2 of the parents' phones,
-// for as long as the owner's plan is active.
-//   POST {action:'code', email, kdn}           -> the owner's code (made once) and the phones using it
-//   POST {action:'join', code, dev, label?}    -> a parent's phone joins (2 phones at most)
-//   POST {action:'remove', email, kdn, dev}    -> the owner frees a phone's place
-const MAXDEV = 2;
+// "Share with your parents": a Professional or Family plan owner activates family sharing and gets two codes,
+// one For Mom and one For Dad. Each code works on one phone, for as long as the owner's plan is active.
+//   POST {action:'codes', email, kdn, make?}      -> the owner's codes (made when make is true) and which phones use them
+//   POST {action:'renew', email, kdn, slot}       -> a new code for that slot (the old one and its phone stop working)
+//   POST {action:'join', code, dev, label?}       -> a parent's phone joins with its code
+const SLOTS = ['mom', 'dad'];
 const PLANS_OK = ['pro', 'fam'];
 const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 async function schema(db) {
-  await db.prepare(`CREATE TABLE IF NOT EXISTS parent_codes (
-    code TEXT PRIMARY KEY, kdn_id TEXT NOT NULL UNIQUE, devices TEXT NOT NULL DEFAULT '[]', created_at INTEGER NOT NULL)`).run();
+  await db.prepare(`CREATE TABLE IF NOT EXISTS family_codes (
+    code TEXT PRIMARY KEY, kdn_id TEXT NOT NULL, slot TEXT NOT NULL, device TEXT, label TEXT, joined_at INTEGER,
+    created_at INTEGER NOT NULL, off INTEGER NOT NULL DEFAULT 0)`).run();
+  await db.prepare('CREATE INDEX IF NOT EXISTS family_codes_kdn ON family_codes (kdn_id, slot, off)').run();
 }
 function newCode() {
   const b = crypto.getRandomValues(new Uint8Array(6));
-  return 'PAR-' + Array.from(b, (x) => ALPHA[x % ALPHA.length]).join('');
+  return 'FAM-' + Array.from(b, (x) => ALPHA[x % ALPHA.length]).join('');
 }
 async function owner(db, b) {
   const kdn = String(b.kdn || '').trim().toUpperCase(), em = cleanEmail(b.email);
@@ -26,6 +27,19 @@ async function owner(db, b) {
   return u;
 }
 const active = (u) => u && u.status === 'active' && PLANS_OK.includes(u.plan) && u.valid_until > now();
+async function make(db, kdn, slot) {
+  for (let i = 0; i < 6; i++) {
+    const c = newCode();
+    try { await db.prepare('INSERT INTO family_codes (code,kdn_id,slot,created_at) VALUES (?,?,?,?)').bind(c, kdn, slot, now()).run(); return c; } catch {}
+  }
+  return null;
+}
+async function list(db, kdn) {
+  const r = await db.prepare('SELECT * FROM family_codes WHERE kdn_id=? AND off=0').bind(kdn).all();
+  const out = {};
+  (r.results || []).forEach((x) => { out[x.slot] = { code: x.code, used: !!x.device, label: x.label || '', at: x.joined_at || 0 }; });
+  return out;
+}
 
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ error: 'Unavailable' }, 503, CORS);
@@ -34,44 +48,37 @@ export async function onRequestPost({ request, env }) {
   const db = env.DB, act = String(b.action || '');
   const no = (reason, x = {}) => json({ ok: false, reason, ...x }, 200, CORS);
 
-  if (act === 'code' || act === 'remove') {
+  if (act === 'codes' || act === 'renew') {
     const u = await owner(db, b);
     if (!u) return no('Log in with your email and KDN ID first.');
-    if (!active(u)) return no('Sharing with parents comes with an active Professional or Family plan.');
-    let row = await db.prepare('SELECT * FROM parent_codes WHERE kdn_id=?').bind(u.kdn_id).first();
-    if (!row) {
-      for (let i = 0; i < 5 && !row; i++) {
-        const c = newCode();
-        try { await db.prepare('INSERT INTO parent_codes (code,kdn_id,devices,created_at) VALUES (?,?,?,?)').bind(c, u.kdn_id, '[]', now()).run(); row = { code: c, devices: '[]' }; } catch {}
-      }
-      if (!row) return no('Could not make a code. Try again.');
+    if (!active(u)) return no('Family sharing comes with an active Professional or Family plan.');
+    if (act === 'renew') {
+      const slot = String(b.slot || '');
+      if (!SLOTS.includes(slot)) return no('Unknown family member.');
+      await db.prepare('UPDATE family_codes SET off=1 WHERE kdn_id=? AND slot=? AND off=0').bind(u.kdn_id, slot).run();
+      await make(db, u.kdn_id, slot);
     }
-    let devs = JSON.parse(row.devices || '[]');
-    if (act === 'remove') {
-      devs = devs.map((d) => (d.id === String(b.dev || '') ? { id: d.id, off: 1 } : d));
-      await db.prepare('UPDATE parent_codes SET devices=? WHERE code=?').bind(JSON.stringify(devs), row.code).run();
+    let codes = await list(db, u.kdn_id);
+    if (b.make) {
+      for (const s of SLOTS) if (!codes[s]) await make(db, u.kdn_id, s);
+      codes = await list(db, u.kdn_id);
     }
-    return json({ ok: true, code: row.code, max: MAXDEV, until: u.valid_until, devices: devs.filter((d) => !d.off).map((d) => ({ id: d.id, label: d.label || 'Phone', at: d.at })) }, 200, CORS);
+    return json({ ok: true, active: !!Object.keys(codes).length, codes, until: u.valid_until }, 200, CORS);
   }
 
   if (act === 'join') {
-    const code = String(b.code || '').trim().toUpperCase().replace(/\s+/g, '');
-    const c2 = /^PAR-/.test(code) ? code : 'PAR-' + code;
+    let code = String(b.code || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (/^[A-Z0-9]{6}$/.test(code)) code = 'FAM-' + code;
     const dev = String(b.dev || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
-    if (!/^PAR-[A-Z0-9]{6}$/.test(c2) || dev.length < 10) return no('Enter the parents’ code, for example PAR-AB12CD.');
-    const row = await db.prepare('SELECT * FROM parent_codes WHERE code=?').bind(c2).first();
+    if (!/^FAM-[A-Z0-9]{6}$/.test(code) || dev.length < 10) return no('Enter the family code, for example FAM-AB12CD.');
+    const row = await db.prepare('SELECT * FROM family_codes WHERE code=?').bind(code).first();
     if (!row) return no('This code is not right. Check it with your son or daughter.');
+    if (row.off) return no('This code was changed. Ask your son or daughter for the new one.', { removed: true });
     const u = await db.prepare('SELECT * FROM users WHERE kdn_id=?').bind(row.kdn_id).first();
     if (!active(u)) return no('The plan that shares this code has ended. Ask your son or daughter to renew it.');
-    const devs = JSON.parse(row.devices || '[]');
-    const me = devs.find((d) => d.id === dev);
-    if (me && me.off) return no('This phone was removed from the parents’ code.', { removed: true });
-    if (!me) {
-      if (devs.filter((d) => !d.off).length >= MAXDEV) return no('This code is already used on 2 phones. Ask your son or daughter to free a place in their app.');
-      devs.push({ id: dev, label: String(b.label || '').slice(0, 40) || 'Phone', at: now() });
-      await db.prepare('UPDATE parent_codes SET devices=? WHERE code=?').bind(JSON.stringify(devs), c2).run();
-    }
-    return json({ ok: true, code: c2, until: u.valid_until, by: (u.name || '').split(' ')[0] }, 200, CORS);
+    if (row.device && row.device !== dev) return no('This code is already used on another phone. Ask your son or daughter for a new code.');
+    if (!row.device) await db.prepare('UPDATE family_codes SET device=?, label=?, joined_at=? WHERE code=?').bind(dev, String(b.label || 'Phone').slice(0, 40), now(), code).run();
+    return json({ ok: true, code, slot: row.slot, until: u.valid_until, by: (u.name || '').split(' ')[0] }, 200, CORS);
   }
 
   return no('Unknown request.');

@@ -66,13 +66,20 @@
       ['🪑','Use support','A chair, a wall or a cushion is always fine. Skip any pose that hurts.'],
       ['🚫','Avoid','Headstands, deep backbends and fast breathing (kapalbhati) if you have high blood pressure, heart problems, glaucoma or recent surgery.']
     ]};
+  /* real photos for the care cards (assets/care/<id>.webp); others use the group's exercise photo */
+  var CAREPIC = {'Water':'water','Walk every day':'walk','Sleep':'sleep','Food':'food','Strong bones':'sun','Stay calm and social':'friends','Yearly check-up':'doctor',
+    'Heat or cold?':'heat','Home care':'massage','Daily habits':'stairs','Shoes and weight':'shoes','See a doctor if':'doctor','Keep moving':'walk','Sitting':'sit','Sleeping':'sleep',
+    'Lifting':'lift','Heat':'heat','Phone and TV':'phone','Pillow':'pillow','Relax':'breathe','Move a little every day':'breathe','Safe home':'bathroom','Bathroom':'bathroom',
+    'Footwear':'shoes','Get up slowly':'getup','Best time':'sun','Breath':'breathe','Use support':'sit','Avoid':'','Eyes and medicines':'doctor'};
+  var CAREHAS = {};
+  function carePic(grp,x){ var id = CAREPIC[x[1]]; if(grp==='back' && x[1]==='Heat or cold?') id = 'cold'; if(grp==='shoulder' && x[1]==='Daily habits') id = 'bags'; if(grp==='back' && x[1]==='Avoid') id = ''; return id && CAREHAS[id] ? 'assets/care/'+id+'.webp?v='+CAREHAS[id] : ''; }
   function snCareHtml(grp){
     var c = SNCARE[grp]; if(!c) return '';
     var g = snG(), pic = c.pic && snHas(c.pic,g) ? snSrc(c.pic,g,'end') : '';
     return '<section class="sncare" aria-label="'+esc(c.t)+'">'
       +'<div class="snc-top">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div class="snc-tx"><small>Care guide · no medicine</small><h3>'+esc(c.t)+'</h3><p>'+esc(c.p)+'</p></div></div>'
-      +'<div class="snc-chips">'+c.s.map(function(x,i){ return '<button type="button" class="snc-chip" data-snc="'+i+'"><span aria-hidden="true">'+x[0]+'</span>'+esc(x[1])+'</button>'; }).join('')+'</div>'
-      +'<div class="snc-list">'+c.s.map(function(x,i){ var dr = /doctor/i.test(x[1]); return '<details class="snc-item'+(dr?' dr':'')+'" id="snc-'+i+'"'+(i===0?' open':'')+'><summary><span class="snc-ic" aria-hidden="true">'+x[0]+'</span><b>'+esc(x[1])+'</b><i aria-hidden="true">›</i></summary><p>'+esc(x[2])+'</p></details>'; }).join('')+'</div>'
+      +'<div class="snc-tiles">'+c.s.map(function(x,i){ var im = carePic(grp,x) || pic, dr = /doctor/i.test(x[1]);
+          return '<button type="button" class="snc-tile'+(dr?' dr':'')+'" data-snc="'+i+'"><img src="'+im+'" alt="" loading="lazy"><span class="snc-tsh"></span><span class="snc-tt"><i aria-hidden="true">'+x[0]+'</i><b>'+esc(x[1])+'</b></span></button>'; }).join('')+'</div>'
       +'<p class="snc-note">This guide is general information, not medical advice. For strong, new or long-lasting pain, see a doctor or physiotherapist.</p>'
       +'</section>';
   }
@@ -80,7 +87,20 @@
   var _snRender0 = snRender; snRender = function(){ _snRender0(); snCareRender(); if(typeof snShareRender==='function') snShareRender(); };
   document.addEventListener('click',function(e){
     var b = e.target.closest && e.target.closest('[data-snc]'); if(!b) return;
-    var d = $('snc-'+b.getAttribute('data-snc')); if(!d) return;
-    d.open = true; d.scrollIntoView({behavior:'smooth',block:'center'}); d.classList.add('hl'); setTimeout(function(){ d.classList.remove('hl'); },1200);
+    var c = SNCARE[SN.grp], x = c && c.s[+b.getAttribute('data-snc')]; if(!x) return;
+    var im = carePic(SN.grp,x) || (c.pic && snHas(c.pic,snG()) ? snSrc(c.pic,snG(),'end') : ''), dr = /doctor/i.test(x[1]);
+    var o = document.createElement('div'); o.className = 'yov sncov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',x[1]);
+    o.innerHTML = '<div class="ysh snc-sheet'+(dr?' dr':'')+'"><button type="button" class="yx" data-yx aria-label="Close">×</button>'+(im?'<img class="snc-big" src="'+im+'" alt="">':'')
+      +'<div class="snc-body"><small>'+esc(c.t)+'</small><h3><span aria-hidden="true">'+x[0]+'</span> '+esc(x[1])+'</h3><p>'+esc(x[2])+'</p>'
+      +'<div class="snc-nav"><button type="button" class="btn ghost" data-sncgo="-1">‹ Back</button><button type="button" class="btn" data-sncgo="1">Next ›</button></div></div></div>';
+    document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
+    var i0 = +b.getAttribute('data-snc');
+    var shut = function(){ o.classList.add('out'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },180); };
+    o.addEventListener('click',function(ev){
+      if(ev.target===o || ev.target.closest('[data-yx]')){ shut(); return; }
+      var g = ev.target.closest('[data-sncgo]'); if(!g) return;
+      var n = (i0 + +g.getAttribute('data-sncgo') + c.s.length) % c.s.length; shut();
+      setTimeout(function(){ var t = document.querySelector('[data-snc="'+n+'"]'); if(t) t.click(); },200);
+    });
   });
   /* ==== FOR YOUR FAMILY: CARE GUIDE END ==== */
