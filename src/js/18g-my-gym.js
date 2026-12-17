@@ -9,16 +9,20 @@
   function mgState(){ var o = gpGet(); if(!o || !o.code || !o.tok) return 'join'; if(o.data) return 'in'; if(o.pending || (o.req && !o.err)) return 'wait'; return o.req ? 'no' : 'join'; }
   function mgJoinHtml(note){
     var o = gpGet() || {}, code = MG.code || o.code || '', f = MG.found;
-    var h = '<div class="mg-hero"><span class="mg-k">KDN · My gym</span><h2>Join your gym</h2><p>Enter the code your gym gave you, or scan the QR at the front desk. Your gym approves you, then your trainer, batch, workout and diet show up here.</p></div>';
+    var tr = MG.via==='tr', who = tr ? 'trainer' : 'gym';
+    var h = tr
+      ? '<div class="mg-hero"><span class="mg-k">KDN · My trainer</span><h2>Join your trainer</h2><p>Enter the code your trainer gave you. Your trainer approves you, then your workouts, diet, music and messages from your trainer show up here.</p></div>'
+      : '<div class="mg-hero"><span class="mg-k">KDN · My gym</span><h2>Join your gym</h2><p>Enter the code your gym gave you, or scan the QR at the front desk. Your gym approves you, then your trainer, batch, workout and diet show up here.</p></div>';
+    h += '<div class="mg-via" role="tablist" aria-label="How do you want to join?"><button type="button" role="tab" data-mg="via-gym" aria-selected="'+(!tr)+'">Join your gym with a code</button><button type="button" role="tab" data-mg="via-tr" aria-selected="'+tr+'">Join your trainer\'s code</button></div>';
     if(note) h += '<div class="mg-note">'+note+'</div>';
-    h += '<div class="mg-card mg-lc"><h3>I have a code from my gym</h3><p class="mg-fine" style="margin-top:0">Your gym sends it on WhatsApp, like CURL205-K3M9X2P7QA.</p><label class="mg-l" for="mg-lc">Your login code</label><div class="mg-row"><input class="mg-in mg-code" id="mg-lc" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GYMCODE-XXXXXXXXXX" value="'+esc(MG.lc||'')+'"><button type="button" class="mg-btn ghost" data-mg="paste">Paste</button></div>'
-      +'<button type="button" class="mg-btn gold wide" data-mg="login"'+(MG.lbusy?' disabled':'')+'>'+(MG.lbusy?'Checking…':'Log in to my gym')+'</button>'+(MG.lmsg?'<div class="mg-err" role="alert">'+esc(MG.lmsg)+'</div>':'')+'</div>'
+    h += '<div class="mg-card mg-lc"><h3>I have a code from my '+who+'</h3><p class="mg-fine" style="margin-top:0">Your '+who+' sends it on WhatsApp, like CURL205-K3M9X2P7QA.</p><label class="mg-l" for="mg-lc">Your login code</label><div class="mg-row"><input class="mg-in mg-code" id="mg-lc" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="GYMCODE-XXXXXXXXXX" value="'+esc(MG.lc||'')+'"><button type="button" class="mg-btn ghost" data-mg="paste">Paste</button></div>'
+      +'<button type="button" class="mg-btn gold wide" data-mg="login"'+(MG.lbusy?' disabled':'')+'>'+(MG.lbusy?'Checking…':'Log in to my '+who)+'</button>'+(MG.lmsg?'<div class="mg-err" role="alert">'+esc(MG.lmsg)+'</div>':'')+'</div>'
       +'<p class="mg-or"><span>No code yet? Send a join request</span></p>';
-    h += '<div class="mg-card"><label class="mg-l" for="mg-code">Gym code</label><div class="mg-row"><input class="mg-in mg-code" id="mg-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. CURL205" value="'+esc(code)+'"><button type="button" class="mg-btn ghost" data-mg="find">Find</button></div>';
+    h += '<div class="mg-card"><label class="mg-l" for="mg-code">'+(tr?'Trainer code':'Gym code')+'</label><div class="mg-row"><input class="mg-in mg-code" id="mg-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+(tr?'e.g. RAHUL21':'e.g. CURL205')+'" value="'+esc(code)+'"><button type="button" class="mg-btn ghost" data-mg="find">Find</button></div>';
     if(f) h += '<div class="mg-found">'+mgIc('M5 12l5 5 9-10')+'<span><b>'+esc(f.name)+'</b>'+(f.city?'<small>'+esc(f.city)+'</small>':'')+'</span></div>'
       +'<label class="mg-l" for="mg-name">Your name</label><input class="mg-in" id="mg-name" maxlength="60" autocomplete="name" value="'+esc(MG.name||'')+'">'
       +'<label class="mg-l" for="mg-mob">Mobile number</label><input class="mg-in" id="mg-mob" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit number" value="'+esc(MG.mob||'')+'">'
-      +'<button type="button" class="mg-btn gold wide" data-mg="send"'+(MG.busy?' disabled':'')+'>'+(MG.busy?'Sending…':'Send join request')+'</button><p class="mg-fine">Your name and mobile go only to this gym.</p>';
+      +'<button type="button" class="mg-btn gold wide" data-mg="send"'+(MG.busy?' disabled':'')+'>'+(MG.busy?'Sending…':'Send join request')+'</button><p class="mg-fine">Your name and mobile go only to this '+who+'.</p>';
     if(MG.msg) h += '<div class="mg-err" role="alert">'+esc(MG.msg)+'</div>';
     return h+'</div>';
   }
@@ -107,6 +111,7 @@
     var a = b.getAttribute('data-mg');
     if(a==='find'){ e.preventDefault(); mgFind(); }
     else if(a==='send'){ e.preventDefault(); mgSend(); }
+    else if(a==='via-gym' || a==='via-tr'){ e.preventDefault(); MG.via = a==='via-tr' ? 'tr' : 'gym'; MG.found = null; MG.msg = ''; MG.lmsg = ''; mgPaint(); }
     else if(a==='check'){ e.preventDefault(); gpLoad(true); if(typeof toast==='function') toast('Checking with your gym…'); }
     else if(a==='reset'){ e.preventDefault(); if(confirm('Cancel this request and use a different gym code?')){ gpSet(null); MG.found = null; mgPaint(); } }
     else if(a==='leave'){ e.preventDefault(); if(confirm('Leave this gym on this phone? Your plans from the gym will be removed from this app.')){ gpSet(null); MG.found = null; mgPaint(); gpPaint(); } }

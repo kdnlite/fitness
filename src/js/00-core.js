@@ -5,10 +5,10 @@
   /* Medicines and medical records are on the website only. Google Play treats them as "Medical" apps,
      which need an organization developer account, so the Android app keeps just the period tracker. */
   var HMED = !NATIVE;
-  var screens = ['s-landing','s-music','s-mygym','s-pay','s-ai','s-family','s-gym','s-trainer','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
+  var screens = ['s-landing','s-music','s-mygym','s-pay','s-ai','s-family','s-gym','s-trainer','s-itrain','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
   var curScreen = 's-landing';
   var planDone = false;
-  var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-share','s-mygym'];
+  var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-itrain','s-share','s-mygym'];
   var KPREV = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-gym'];
   /* screens a gym member (approved by their gym, no paid plan) cannot open: they ask to upgrade */
   var MEMLOCK = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-ai','s-family','s-health','s-trainer'];
@@ -59,6 +59,7 @@
     if(id==='s-health' && typeof hOpen==='function') hOpen();
     if(id!==prevScreen && typeof kdnScreenIn==='function') kdnScreenIn(id);
     if(id==='s-trainer') trOpen();
+    if(id==='s-itrain') itOpen();
   }
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function fmt(n){return n.toLocaleString('en-IN')}
