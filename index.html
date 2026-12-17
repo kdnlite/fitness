@@ -7584,6 +7584,13 @@ body.hasnav{padding-block-end:calc(92px + env(safe-area-inset-bottom))}
 body.hasnav .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
 html.dk .bnav{background:#0B1220;border:0;border-top:1px solid rgba(233,207,156,.25)}
 html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color:#F2D58A}
+/* Gym Manager bottom bar: same tap animation as the KDN Fitness bar */
+.gnav button svg{transition:transform .35s cubic-bezier(.2,.8,.2,1.4)}
+.gnav button:active svg{transform:scale(.9)}
+.gnav button::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-28px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold,#E9CF9C) 70%,transparent),transparent 70%);opacity:0;transform:scale(.3);pointer-events:none}
+.gnav button.pop svg{animation:bnPop .48s cubic-bezier(.2,.9,.25,1.3)}
+.gnav button.pop::after{animation:bnGlow .5s ease-out}
+@media (prefers-reduced-motion:reduce){.gnav button.pop svg,.gnav button.pop::after{animation:none}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -18000,6 +18007,21 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     var b = ev.target.closest('[data-it]'); if(!b) return; ev.preventDefault();
     if(b.getAttribute('data-it')==='self'){ if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else if(typeof openPlans==='function') openPlans(); else show('s-landing'); }
   });
+  /* Gym Manager bottom bar: the same tap animation as the KDN Fitness bar (icon bounce and a glow).
+     The bar is drawn again after a tap, so the animation goes on the new button with the same tab. */
+  (function(){
+    function pop(b){ if(!b) return; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(function(){ b.classList.remove('pop'); },520); }
+    document.addEventListener('click',function(e){
+      var b = e.target.closest && e.target.closest('.gnav button[data-t]'); if(!b) return;
+      var t = b.getAttribute('data-t');
+      pop(b);
+      setTimeout(function(){
+        if(document.body.contains(b)) return;
+        var nb = document.querySelector('#gymroot .gnav button[data-t="'+t+'"]') || document.querySelector('.gnav button[data-t="'+t+'"]');
+        pop(nb);
+      },0);
+    },true);
+  })();
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */
   var HERO_BG = (function(){
     var s = '<defs><linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FF"/><stop offset="1" stop-color="#DCE7FB"/></linearGradient></defs>';
