@@ -92,13 +92,17 @@ grep -E "versionCode|versionName" "$G"
 echo "== 7. Build"
 cd android
 chmod +x gradlew
+# The app carries ~600 MB of photos, videos and music: give Gradle enough memory to pack the Play Store bundle
+if grep -q '^org.gradle.jvmargs' gradle.properties 2>/dev/null; then sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
+else echo 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8' >> gradle.properties; fi
+grep '^org.gradle.jvmargs' gradle.properties
 ./gradlew --no-daemon assembleDebug
 cp app/build/outputs/apk/debug/app-debug.apk "../out/${OUTNAME}-${VN}-test.apk"
 if [ -n "${KEYSTORE_PASSWORD:-}" ]; then
   echo "== Signing password found: building the Play Store bundle"
   openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ../upload-key.jks.enc -out "$RUNNER_TEMP/kdn-upload.jks" -pass env:KEYSTORE_PASSWORD
   SIGN="-Pandroid.injected.signing.store.file=$RUNNER_TEMP/kdn-upload.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=kdn-upload -Pandroid.injected.signing.key.password=$KEYSTORE_PASSWORD"
-  ./gradlew --no-daemon bundleRelease $SIGN
+  ./gradlew --no-daemon --stacktrace bundleRelease $SIGN
   cp app/build/outputs/bundle/release/app-release.aab "../out/${OUTNAME}-${VN}.aab"
   rm -f "$RUNNER_TEMP/kdn-upload.jks"
 else
