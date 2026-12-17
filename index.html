@@ -21544,7 +21544,7 @@ document.addEventListener('click',function(e){
     'Heat or cold?':'heat','Home care':'massage','Daily habits':'stairs','Shoes and weight':'shoes','See a doctor if':'doctor','Keep moving':'walk','Sitting':'sit','Sleeping':'sleep',
     'Lifting':'lift','Heat':'heat','Phone and TV':'phone','Pillow':'pillow','Relax':'breathe','Move a little every day':'breathe','Safe home':'bathroom','Bathroom':'bathroom',
     'Footwear':'shoes','Get up slowly':'getup','Best time':'sun','Breath':'breathe','Use support':'sit','Avoid':'','Eyes and medicines':'doctor'};
-  var CAREHAS = {};
+  var CAREHAS = {"cold":1,"food":1,"heat":1,"lift":1,"massage":1,"shoes":1,"sit":1,"sleep":1,"stairs":1,"walk":1};
   function carePic(grp,x){ var id = CAREPIC[x[1]]; if(grp==='back' && x[1]==='Heat or cold?') id = 'cold'; if(grp==='shoulder' && x[1]==='Daily habits') id = 'bags'; if(grp==='back' && x[1]==='Avoid') id = ''; return id && CAREHAS[id] ? 'assets/care/'+id+'.webp?v='+CAREHAS[id] : ''; }
   function snCareHtml(grp){
     var c = SNCARE[grp]; if(!c) return '';
