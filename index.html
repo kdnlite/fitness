@@ -7378,39 +7378,35 @@ html.st-lock,html.st-lock body{overflow:hidden}
   padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));animation:stIn .35s ease}
 .kstart.out{opacity:0;transition:opacity .3s}
 @keyframes stIn{from{opacity:0;transform:translateY(12px)}}
-.st-in{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.st-h{text-align:center;padding:6px 0 6px;animation:stCard .5s ease both}
-.st-logo{display:inline-block;font-weight:900;letter-spacing:.14em;font-size:1.35rem;padding:5px 14px;border-radius:12px;background:linear-gradient(180deg,#FFF1C9,#E3BC62 55%,#B8913C);color:#17120A;
-  box-shadow:0 0 0 1px rgba(255,236,190,.5) inset,0 8px 26px rgba(232,190,92,.35)}
-.st-h h2{margin:12px 0 4px;font-size:clamp(1.4rem,6.5vw,1.9rem);color:#fff;letter-spacing:-.01em}
+.st-in{max-width:460px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.st-h{text-align:center;padding:4px 0 10px;animation:stCard .5s ease both}
+.st-logo{display:inline-block;font-weight:900;letter-spacing:.14em;font-size:1.05rem;padding:4px 11px;border-radius:10px;background:linear-gradient(180deg,#FFF1C9,#E3BC62 55%,#B8913C);color:#17120A;
+  box-shadow:0 0 0 1px rgba(255,236,190,.5) inset,0 6px 20px rgba(232,190,92,.3)}
+.st-h h2{margin:10px 0 2px;font-size:clamp(1.25rem,5.6vw,1.6rem);color:#fff;letter-spacing:-.01em}
 .st-h h2 span{background:linear-gradient(90deg,#FFF1C9,#E8BE5C 60%,#F7E2A6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.st-h p{margin:0;color:#CFC5B2;font-size:.95rem}
-/* card: photo, gold gradient frame, glass text panel */
-.st-c{position:relative;display:block;width:100%;height:clamp(138px,38vw,176px);padding:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;isolation:isolate;
-  border:1.5px solid transparent;background:linear-gradient(#15110A,#15110A) padding-box,linear-gradient(135deg,#FFF1C9,#8A6A25 35%,#E8BE5C 65%,#6E5320) border-box;
-  box-shadow:0 16px 34px rgba(0,0,0,.55),0 2px 0 rgba(255,236,190,.08) inset;animation:stCard .55s cubic-bezier(.2,.8,.2,1) both;transition:transform .18s ease,box-shadow .18s ease}
-.st-c:nth-of-type(1){animation-delay:.08s}.st-c:nth-of-type(2){animation-delay:.16s}.st-c:nth-of-type(3){animation-delay:.24s}.st-c:nth-of-type(4){animation-delay:.32s}
-@keyframes stCard{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.st-h p{margin:0;color:#BFB49F;font-size:.9rem}
+/* card: small photo strip, thin gold frame, one title and one short line */
+.st-c{position:relative;display:block;width:100%;height:clamp(92px,25vw,108px);padding:0;border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;isolation:isolate;
+  border:1px solid transparent;background:linear-gradient(#15110A,#15110A) padding-box,linear-gradient(135deg,#F7E2A6,#6E5320 40%,#C9A24A 70%,#5A4419) border-box;
+  box-shadow:0 10px 24px rgba(0,0,0,.45);animation:stCard .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .18s ease}
+.st-c:nth-of-type(1){animation-delay:.06s}.st-c:nth-of-type(2){animation-delay:.12s}.st-c:nth-of-type(3){animation-delay:.18s}.st-c:nth-of-type(4){animation-delay:.24s}
+@keyframes stCard{from{opacity:0;transform:translateY(12px)}}
 .st-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .6s ease;z-index:-2}
-.st-c:hover img{transform:scale(1.05)}
-.st-sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,7,5,.9) 0%,rgba(8,7,5,.55) 52%,rgba(8,7,5,.08) 100%),linear-gradient(0deg,rgba(8,7,5,.55),transparent 55%)}
-/* one soft light sweep across each card as it appears */
-.st-c::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,240,200,.22) 50%,transparent 62%);transform:translateX(-110%);animation:stShine 1.4s ease both}
-.st-c:nth-of-type(1)::after{animation-delay:.5s}.st-c:nth-of-type(2)::after{animation-delay:.65s}.st-c:nth-of-type(3)::after{animation-delay:.8s}.st-c:nth-of-type(4)::after{animation-delay:.95s}
+.st-c:hover img{transform:scale(1.04)}
+.st-sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,7,5,.94) 0%,rgba(8,7,5,.78) 50%,rgba(8,7,5,.25) 100%)}
+.st-c::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,240,200,.16) 50%,transparent 62%);transform:translateX(-110%);animation:stShine 1.3s ease both}
+.st-c:nth-of-type(1)::after{animation-delay:.45s}.st-c:nth-of-type(2)::after{animation-delay:.55s}.st-c:nth-of-type(3)::after{animation-delay:.65s}.st-c:nth-of-type(4)::after{animation-delay:.75s}
 @keyframes stShine{to{transform:translateX(110%)}}
-.st-ic{position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;
-  background:rgba(20,16,9,.45);border:1px solid rgba(247,226,166,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.st-ic svg{width:21px;height:21px;fill:none;stroke:#F3D58A;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.st-t{position:absolute;left:14px;right:72px;bottom:14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-.st-t small{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:#F3D58A;font-weight:800;padding:3px 9px;border-radius:999px;
-  background:rgba(232,190,92,.16);border:1px solid rgba(232,190,92,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.st-t b{font-size:clamp(1.12rem,5.2vw,1.4rem);line-height:1.18;text-shadow:0 2px 10px rgba(0,0,0,.6)}
-.st-t em{font-style:normal;font-size:.84rem;color:#E2D8C4;text-shadow:0 1px 6px rgba(0,0,0,.7)}
-.st-go{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,#FFF1C9,#E8BE5C 55%,#C9A24A);box-shadow:0 0 0 4px rgba(232,190,92,.18),0 8px 22px rgba(232,190,92,.45);transition:transform .2s ease}
-.st-go svg{width:22px;height:22px;fill:none;stroke:#17120A;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.st-t{position:absolute;left:16px;right:62px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px}
+.st-t b{display:flex;align-items:center;gap:8px;font-size:clamp(1rem,4.4vw,1.12rem);line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.st-ic{flex:none;display:inline-flex}
+.st-ic svg{width:18px;height:18px;fill:none;stroke:#F3D58A;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.st-t em{font-style:normal;font-size:.8rem;line-height:1.3;color:#D6CBB6;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.st-go{position:absolute;right:14px;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#FFF1C9,#E8BE5C 55%,#C9A24A);box-shadow:0 0 0 3px rgba(232,190,92,.16),0 6px 16px rgba(232,190,92,.35);transition:transform .2s ease}
+.st-go svg{width:18px;height:18px;fill:none;stroke:#17120A;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .st-c:hover .st-go{transform:translateX(3px)}
-.st-c:active{transform:scale(.98);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.st-c:active{transform:scale(.98)}
 .st-c:focus-visible{outline:3px solid #F3D58A;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.kstart,.st-h,.st-c{animation:none}.st-c::after{display:none}.st-c img,.st-go{transition:none}}
 /* My gym: login code card */
@@ -17749,12 +17745,12 @@ body.kios.kios-gym .accard{margin-top:0}
       gym:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.5v2.5H14zM18 18h2v2h-2zM14 19.5h1.5M19.5 14v1.5"/>',
       par:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
     };
-    var c = function(act,img,k,t,s){ return '<button type="button" class="st-c" data-st="'+act+'"><img src="'+img+'" alt="" decoding="async"><span class="st-sh"></span><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+IC[act]+'</svg></i><span class="st-t"><small>'+k+'</small><b>'+t+'</b><em>'+s+'</em></span><i class="st-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>'; };
+    var c = function(act,img,t,s){ return '<button type="button" class="st-c" data-st="'+act+'"><img src="'+img+'" alt="" decoding="async"><span class="st-sh"></span><span class="st-t"><b><i class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24">'+IC[act]+'</svg></i>'+t+'</b><em>'+s+'</em></span><i class="st-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>'; };
     return '<div class="st-in"><div class="st-h"><span class="st-logo">KDN</span><h2>Welcome to <span>KDN Fitness</span></h2><p>How do you want to start?</p></div>'
-      + c('self','assets/gym-train-1280.webp','For you','Get fit for yourself','Workouts, diet, steps and AI coach')
-      + c('owner','assets/gym-owner-1280.webp','Gym owner','I manage a gym','Get KDN Gym Manager for your gym')
-      + c('gym','assets/gym-arrive-1280.webp','Gym member','Join my gym with a code','Enter the code your gym sent you')
-      + c('par','assets/img/family-portrait-1-768.webp','Family','Join as a family member','Enter the family code your son or daughter sent you')
+      + c('self','assets/gym-train-1280.webp','Get fit for yourself','Go to a gym? Use it for your diet, walks and workouts too')
+      + c('owner','assets/gym-owner-1280.webp','Are you a gym owner?','This is for you: manage your gym')
+      + c('gym','assets/gym-arrive-1280.webp','Join my gym with a code','Enter the code your gym sent you')
+      + c('par','assets/img/family-portrait-1-768.webp','Join as a family member','Use the code your family sent you')
       + '</div>';
   }
   function stClose(){ try{ localStorage.setItem(STKEY,String(Date.now())); }catch(e){} var o = document.getElementById('kstart'); if(o){ o.classList.add('out'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },300); } document.documentElement.classList.remove('st-lock'); }
