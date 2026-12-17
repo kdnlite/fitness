@@ -59,6 +59,28 @@ for P in android.permission.POST_NOTIFICATIONS android.permission.VIBRATE; do
 done
 if [ "$APP" = gym ]; then
   sed -i -E 's/minSdkVersion = [0-9]+/minSdkVersion = 26/' "$V"
+  echo "== 6b. Tablets: let the page set its own layout width (desktop design fitted to the screen)"
+  MA=$(ls android/app/src/main/java/com/kdnfitness/gym/MainActivity.java)
+  cat > "$MA" <<'JAVA'
+package com.kdnfitness.gym;
+
+import android.os.Bundle;
+import android.webkit.WebSettings;
+import com.getcapacitor.BridgeActivity;
+
+public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        try {
+            WebSettings s = getBridge().getWebView().getSettings();
+            s.setUseWideViewPort(true);
+            s.setLoadWithOverviewMode(true);
+        } catch (Exception e) { }
+    }
+}
+JAVA
+  cat "$MA"
 else
   echo "== 6b. KDN widget and Health Connect (steps only)"
   python3 patch-android.py

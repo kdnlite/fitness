@@ -17754,6 +17754,25 @@ body.kios.kios-gym .accard{margin-top:0}
     if((typeof licensed==='function' && licensed()) || (typeof gpGet==='function' && gpGet()) || (typeof S!=='undefined' && S)) return;
     stOpen();
   },900);
+  /* ==== Gym Manager on tablets: the same desktop design, fitted to the screen ====
+     A tablet (touch screen, short side 600 to 1099 px) gets a 1440 px wide layout viewport, so the desktop dashboard
+     is laid out exactly as on a computer and the tablet shrinks it to fit: every button stays inside the screen.
+     Phones keep the phone design; computers are unchanged (they ignore the viewport tag). */
+  var GTVP_W = 1440, GTVP_STD = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+  function gTabDev(){
+    var s = Math.min(screen.width||0,screen.height||0), touch = (navigator.maxTouchPoints||0)>0 || !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);
+    return touch && s>=600 && s<1100;
+  }
+  function gTabVp(){
+    var m = document.querySelector('meta[name=viewport]'); if(!m) return;
+    var sc = $('s-gym'), on = gTabDev() && (APPK==='gym' || (sc && !sc.hidden));
+    var want = on ? 'width='+GTVP_W+', user-scalable=no, viewport-fit=cover' : GTVP_STD;
+    if(m.getAttribute('content')!==want){ m.setAttribute('content',want); document.documentElement.classList.toggle('gtab',on); setTimeout(function(){ try{ window.dispatchEvent(new Event('resize')); }catch(e){} },60); }
+  }
+  var _showGT = show; show = function(){ var r = _showGT.apply(this,arguments); gTabVp(); return r; };
+  gTabVp();
+  window.addEventListener('orientationchange',function(){ setTimeout(gTabVp,300); });
+  /* ==== END Gym Manager tablets ==== */
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */
   var HERO_BG = (function(){
     var s = '<defs><linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FF"/><stop offset="1" stop-color="#DCE7FB"/></linearGradient></defs>';
@@ -21433,6 +21452,7 @@ body.kios.kios-gym .accard{margin-top:0}
       var nav = document.querySelector('#gymroot .gnav'), fh = nav ? nav.offsetHeight : 76;
       if(window.scrollY) window.scrollTo(0,0);
       var top = h.getBoundingClientRect().top, avail = Math.max(260, innerHeight - top - fh - 14);
+      if(document.documentElement.classList.contains('gtab') && innerHeight>innerWidth) avail = Math.min(avail, 600);   /* tablet held upright: keep the desktop home its normal size */
       R.setProperty('--ghH',avail+'px');
       h.classList.add('gfit-m'); var need = h.offsetHeight + 2; h.classList.remove('gfit-m');
       R.setProperty('--ghz',Math.max(.5, Math.min(1, avail/need)).toFixed(3));

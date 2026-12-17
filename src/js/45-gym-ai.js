@@ -235,6 +235,7 @@
       var nav = document.querySelector('#gymroot .gnav'), fh = nav ? nav.offsetHeight : 76;
       if(window.scrollY) window.scrollTo(0,0);
       var top = h.getBoundingClientRect().top, avail = Math.max(260, innerHeight - top - fh - 14);
+      if(document.documentElement.classList.contains('gtab') && innerHeight>innerWidth) avail = Math.min(avail, 600);   /* tablet held upright: keep the desktop home its normal size */
       R.setProperty('--ghH',avail+'px');
       h.classList.add('gfit-m'); var need = h.offsetHeight + 2; h.classList.remove('gfit-m');
       R.setProperty('--ghz',Math.max(.5, Math.min(1, avail/need)).toFixed(3));
