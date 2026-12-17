@@ -10,14 +10,15 @@
   var PV = (function(){
     var h = location.hostname;
     if(!/\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(h) || window.Capacitor || window.KDN_APP) return '';
+    var PROF = JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16,motion:'later'});
     var pv = '', pvj = ''; try{ var q = new URLSearchParams(location.search); pv = q.get('pv') || ''; pvj = q.get('pvj') || ''; }catch(e){}
-    if(/^(gym|tr)$/.test(pvj)){ try{ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.start.v1','1'); localStorage.setItem('kdn.theme','light'); }catch(e){} PVJ = pvj; }
+    if(/^(gym|tr)$/.test(pvj)){ try{ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.start.v1','1'); localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.profile.v1',PROF); localStorage.removeItem('kdn.lic.v1'); }catch(e){} PVJ = pvj; }
     if(!/^(ind|gym|tr|clear)$/.test(pv)) return '';
     try{
       if(pv==='clear'){ localStorage.clear(); return ''; }
       var now = Date.now(), day = 86400000;
       localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.start.v1','1');
-      localStorage.setItem('kdn.profile.v1',JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16,motion:'later'}));
+      localStorage.setItem('kdn.profile.v1',PROF);
       if(pv==='ind'){ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.lic.v1',JSON.stringify({plan:'ind',start:now-2*day,end:now+28*day})); }
       else {
         localStorage.removeItem('kdn.lic.v1');
