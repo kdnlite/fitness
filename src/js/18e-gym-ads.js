@@ -104,7 +104,7 @@
   var GAPI = (window.Capacitor || !/^https?:$/.test(location.protocol) ? 'https://kdnfitness.com' : '') + '/api/public/gads';
   var GA = {st:null, busy:false, err:'', rep:null, poll:0, loading:false};
   Object.defineProperty(GA,'imgs',{get:function(){ var a = adSt(); if(!a.imgs) a.imgs = []; return a.imgs; }, set:function(v){ adSt().imgs = v; gSave(); }});
-  function gaPost(body){ body.code = G.gym.code; body.key = jKey(); return fetch(GAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+  function gaPost(body){ if(PV) return Promise.resolve({ok:false,preview:1}); body.code = G.gym.code; body.key = jKey(); return fetch(GAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function gaLoad(force){
     if(GA.loading || (!force && GA.st)) return; if(!G.gym.code) return;
     GA.loading = true;

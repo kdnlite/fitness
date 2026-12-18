@@ -4,7 +4,7 @@
      secret key that stays on this device. ==== */
   var SAPI = (window.Capacitor || !/^https?:$/.test(location.protocol) ? 'https://kdnfitness.com' : '') + '/api/public/gympage';
   var SST = {slug:undefined, busy:false, err:'', at:0};
-  function sPost(body){ return fetch(SAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+  function sPost(body){ if(PV) return Promise.resolve({ok:false,preview:1}); return fetch(SAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function sUrl(adm){ return 'https://kdnfitness.com/'+SST.slug+(adm?'admin':''); }
   function sSuggest(){ return String((G.gym && G.gym.name) || 'mygym').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,30) || 'mygym'; }
   function sLoad(force){

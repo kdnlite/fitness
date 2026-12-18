@@ -13850,6 +13850,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     gS.view = 'loading'; gRender();
     gLoad(function(d){
       G = d;
+      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Sector 14, Gurugram',phone:'9800000000',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:'',cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
       if(!G || !G.gym){ G = null; gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; }
       else { if(!G.members) G.members = []; if(!G.trainers) G.trainers = []; if(!G.employees) G.employees = []; gMig(); gS.view = 'login'; }
       if(curScreen==='s-gym') gRender();
@@ -16851,7 +16852,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
      secret key that stays on this device. ==== */
   var SAPI = (window.Capacitor || !/^https?:$/.test(location.protocol) ? 'https://kdnfitness.com' : '') + '/api/public/gympage';
   var SST = {slug:undefined, busy:false, err:'', at:0};
-  function sPost(body){ return fetch(SAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+  function sPost(body){ if(PV) return Promise.resolve({ok:false,preview:1}); return fetch(SAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function sUrl(adm){ return 'https://kdnfitness.com/'+SST.slug+(adm?'admin':''); }
   function sSuggest(){ return String((G.gym && G.gym.name) || 'mygym').toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,30) || 'mygym'; }
   function sLoad(force){
@@ -17292,7 +17293,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   var GAPI = (window.Capacitor || !/^https?:$/.test(location.protocol) ? 'https://kdnfitness.com' : '') + '/api/public/gads';
   var GA = {st:null, busy:false, err:'', rep:null, poll:0, loading:false};
   Object.defineProperty(GA,'imgs',{get:function(){ var a = adSt(); if(!a.imgs) a.imgs = []; return a.imgs; }, set:function(v){ adSt().imgs = v; gSave(); }});
-  function gaPost(body){ body.code = G.gym.code; body.key = jKey(); return fetch(GAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+  function gaPost(body){ if(PV) return Promise.resolve({ok:false,preview:1}); body.code = G.gym.code; body.key = jKey(); return fetch(GAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function gaLoad(force){
     if(GA.loading || (!force && GA.st)) return; if(!G.gym.code) return;
     GA.loading = true;

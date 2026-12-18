@@ -131,6 +131,7 @@
     gS.view = 'loading'; gRender();
     gLoad(function(d){
       G = d;
+      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Sector 14, Gurugram',phone:'9800000000',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:'',cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
       if(!G || !G.gym){ G = null; gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; }
       else { if(!G.members) G.members = []; if(!G.trainers) G.trainers = []; if(!G.employees) G.employees = []; gMig(); gS.view = 'login'; }
       if(curScreen==='s-gym') gRender();
