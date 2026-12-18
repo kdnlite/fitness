@@ -25,9 +25,8 @@
   /* song details as neat chips (gym phone player): style and speed, cut words tidied */
   function kmMetaChips(t,on){
     var ps = String(t.m||'').split(' · '), g = ps[0]||'', bpm = (ps[1]||'').match(/^\d+\s*BPM$/i) ? ps[1] : '';
-    if(g.length>=38) g = g.replace(/\s+\S*$/,'');
     var o = g.lastIndexOf('('); if(o>-1 && g.indexOf(')',o)<0) g = g.slice(0,o);
-    g = g.replace(/\s+(with|and|of|in|the|a)\s*$/i,'').trim();
+    g = g.trim();
     return (on?'<span class="gmc on"><i class="gmc-eq" aria-hidden="true"><b></b><b></b><b></b></i>Playing</span>':'')+(g?'<span class="gmc g">'+esc(g)+'</span>':'')+(bpm?'<span class="gmc b">'+esc(bpm)+'</span>':'');
   }
   function kmSync(){
