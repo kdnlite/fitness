@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KDN Gym Manager: options for the top card</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:#fff;color:#0B1220;min-height:100vh;display:flex;flex-direction:column}
+.top{background:linear-gradient(180deg,#15110A,#0A0907);display:flex;align-items:center;justify-content:space-between;padding:12px 12px 14px;position:relative;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,rgba(232,190,92,0),#F2D48A 18%,#FFF1C4 50%,#F2D48A 82%,rgba(232,190,92,0));box-shadow:0 0 12px rgba(242,212,138,.7)}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid rgba(232,190,92,.4);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center}
+.ib svg{width:22px;height:22px;stroke:#E8BE5C;fill:none;stroke-width:2;stroke-linecap:round}
+.nm{display:flex;align-items:center;gap:8px;font-weight:900;letter-spacing:.16em;font-size:1.2rem;background:linear-gradient(100deg,#D9A93F,#FBE7B0 40%,#fff 50%,#FBE7B0 60%,#D9A93F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nm i{width:22px;height:22px;display:inline-block;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8BE5C' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12'/%3E%3C/svg%3E")}
+main{flex:1;padding:16px 14px 110px;display:flex;flex-direction:column;gap:14px}
+.hi{display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 0}
+.hi span{font-size:1.25rem;font-weight:800}.hi b{font-size:.8rem;letter-spacing:.12em;color:#9A7A36}
+.tag{position:fixed;top:78px;right:10px;z-index:9;background:#0B1220;color:#F2D48A;font-weight:900;font-size:.95rem;padding:6px 12px;border-radius:12px;box-shadow:0 6px 16px rgba(11,18,32,.4)}
+.card{border-radius:30px;padding:18px 16px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#23314F 0%,#0F1626 55%,#090D17 100%);border:1px solid rgba(232,190,92,.45);box-shadow:0 22px 40px -14px rgba(11,18,32,.45)}
+.k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#F2D48A}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t{position:relative;overflow:hidden;border-radius:26px;padding:14px;min-height:150px;color:#fff;display:flex;flex-direction:column;gap:4px;box-shadow:0 16px 30px -14px rgba(11,18,32,.5)}
+.t.cam{background:linear-gradient(160deg,#1C2230,#0D1018)}.t.web{background:radial-gradient(120% 90% at 20% 0%,#5A4214,#21180A 55%,#120D06)}
+.t b{margin-top:auto;font-size:1.02rem;font-weight:800}.t small{font-size:.74rem;color:#CFC5B2}
+.pill{align-self:flex-start;height:24px;padding:0 10px;border-radius:12px;font-size:.68rem;font-weight:800;letter-spacing:.14em;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#CFC5B2}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#8A8A8A}.web .pill{background:rgba(242,212,138,.16);color:#F2D48A}.web .pill::before{background:#F2D48A}
+.ico{width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;margin:6px 0}
+.web .ico{border-radius:50%;border:3px solid #E8BE5C;box-shadow:0 0 18px rgba(232,190,92,.6)}
+.ico svg{width:24px;height:24px;stroke:#9CB4FF;fill:none;stroke-width:2}.web .ico svg{stroke:#F6D27A}
+nav{position:fixed;left:0;right:0;bottom:0;height:76px;background:#fff;border-top:1px solid #EFE6D3;display:flex;align-items:center;justify-content:space-around;padding:0 6px;box-shadow:0 -6px 18px rgba(11,18,32,.06)}
+nav span{font-size:.72rem;font-weight:700;color:#5B6372;display:flex;flex-direction:column;align-items:center;gap:4px}
+nav span.on{background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);color:#F1DCAE;border-radius:19px;padding:10px 20px}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2}
+.btn{border:0;border-radius:16px;font:inherit;font-weight:800;font-size:.86rem;padding:11px 14px;background:linear-gradient(135deg,#FBE9B4,#D9AE4C 45%,#B8892E);color:#17120A;box-shadow:0 4px 0 #7A5A14}
+.gh{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#F1E7D3;box-shadow:none}
+.sub{font-size:.8rem;color:#C9CFDC}
+.big{font-size:2.1rem;font-weight:900;line-height:1}
+.d{display:none}.d.on{display:flex;flex-direction:column;gap:14px}
+/* 1 ring */
+.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(#F2D48A 0 40%,rgba(255,255,255,.1) 40% 100%);display:flex;align-items:center;justify-content:center;margin:6px auto;box-shadow:0 0 30px rgba(242,212,138,.25)}
+.ring div{width:122px;height:122px;border-radius:50%;background:#0D1322;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.st div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:10px 6px;text-align:center}
+.st b{display:block;font-size:1.25rem;font-weight:900;color:#fff}.st small{font-size:.68rem;color:#C9CFDC}
+/* 2 crowd */
+.bars{display:flex;align-items:flex-end;gap:5px;height:84px;margin-top:4px}.bars i{flex:1;border-radius:6px 6px 3px 3px;background:rgba(255,255,255,.14)}.bars i.n{background:linear-gradient(180deg,#FFF1C4,#D9AE4C);box-shadow:0 0 14px rgba(242,212,138,.6)}
+.hrs{display:flex;justify-content:space-between;font-size:.62rem;color:#98A2B5;margin-top:4px}
+.meter{height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}.meter i{display:block;height:100%;width:68%;background:linear-gradient(90deg,#7CE3A1,#F2D48A,#FF8A65);border-radius:6px}
+/* 3 money */
+.prog{height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}.prog i{display:block;height:100%;width:78%;background:linear-gradient(90deg,#F7E2A6,#D9AE4C);border-radius:5px}
+/* 4 actions */
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qa div{border-radius:20px;padding:14px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:10px}
+.qa span{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#FBE9B4,#D9AE4C 55%,#9A7A36)}
+.qa svg{width:22px;height:22px;stroke:#17120A;fill:none;stroke-width:2.2;stroke-linecap:round}.qa b{font-size:.92rem}
+/* 5 timeline */
+.tl{display:flex;flex-direction:column;gap:10px}.tl div{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.tl time{font-weight:900;font-size:.9rem;color:#F2D48A;min-width:58px}.tl b{font-size:.92rem;display:block}.tl small{font-size:.74rem;color:#B9C1D0}
+.tl div.now{background:rgba(242,212,138,.14);border-color:rgba(242,212,138,.5)}
+/* 6 quote */
+.qt{background:radial-gradient(90% 70% at 80% 10%,rgba(242,212,138,.35),transparent 60%),linear-gradient(160deg,#2A2012,#0F1626 60%,#090D17)}
+.qt::before{content:"";position:absolute;right:-20px;top:10px;width:220px;height:220px;opacity:.16;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2D48A' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12'/%3E%3C/svg%3E");transform:rotate(-20deg)}
+.qt q{font-size:1.45rem;font-weight:900;line-height:1.2;quotes:"\201C" "\201D";display:block}
+/* 7 people */
+.av{display:flex}.av i{width:44px;height:44px;border-radius:50%;border:2px solid #0F1626;margin-left:-10px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#17120A;background:linear-gradient(135deg,#FBE9B4,#D9AE4C)}.av i:first-child{margin-left:0}
+.li{display:flex;flex-direction:column;gap:8px}.li div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.li b{font-size:.9rem}.li small{font-size:.72rem;color:#B9C1D0;display:block}.li em{font-style:normal;font-size:.74rem;font-weight:800;color:#7CE3A1;border:1px solid rgba(124,227,161,.4);padding:5px 10px;border-radius:12px;white-space:nowrap}
+</style></head><body>
+<div class="top"><span class="ib"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="nm"><i></i>CURL FITNESS<i></i></span><span class="ib"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></div>
+<div class="tag" id="tag">1</div>
+<main>
+<div class="hi"><span>Good morning</span><b>FRI, 18 DEC</b></div>
+
+<section class="d" data-d="1"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row"><span class="k">Today at Curl Fitness</span><span class="sub">Live</span></div>
+<div class="ring"><div><span class="big">48</span><span class="sub">of 120 came in</span></div></div>
+<div class="st"><div><b>6</b><small>Fees due</small></div><div><b>3</b><small>New today</small></div><div><b>4</b><small>Renewals</small></div></div>
+</div></section>
+
+<section class="d" data-d="2"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row"><span class="k">Gym right now</span><span class="sub">Updated 2 min ago</span></div>
+<div><span class="big">34</span> <span class="sub">people inside · Busy</span></div>
+<div class="meter"><i></i></div>
+<div class="sub" style="margin-top:4px">Busiest today: 6 to 8 pm</div>
+<div class="bars"><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:25%"></i><i style="height:20%"></i><i class="n" style="height:62%"></i><i style="height:90%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:35%"></i></div>
+<div class="hrs"><span>5 am</span><span>9 am</span><span>1 pm</span><span>5 pm</span><span>9 pm</span></div>
+</div></section>
+
+<section class="d" data-d="3"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row"><span class="k">December collection</span><span class="sub">Target ₹2,40,000</span></div>
+<div><span class="big">₹1,86,500</span></div>
+<div class="prog"><i></i></div>
+<div class="row"><span class="sub">78% of target · 13 days left</span></div>
+<div class="row" style="background:rgba(255,255,255,.06);border-radius:16px;padding:10px 12px"><div><b>₹32,000 due</b><div class="sub">from 6 members</div></div><button class="btn">Collect now</button></div>
+</div></section>
+
+<section class="d" data-d="4"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row"><span class="k">Quick actions</span></div>
+<div class="qa">
+<div><span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><b>Add member</b></div>
+<div><span><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 12h2M14 12h2"/></svg></span><b>Collect fee</b></div>
+<div><span><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><b>Mark attendance</b></div>
+<div><span><svg viewBox="0 0 24 24"><path d="M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6z"/></svg></span><b>Send reminders</b></div>
+</div></div></section>
+
+<section class="d" data-d="5"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row"><span class="k">Today's classes</span><span class="sub">4 left</span></div>
+<div class="tl">
+<div class="now"><time>Now</time><span><b>Morning strength</b><small>Rohit · 14 of 20 booked</small></span></div>
+<div><time>11:00</time><span><b>Personal training</b><small>Neha with Aman</small></span></div>
+<div><time>6:00 pm</time><span><b>HIIT blast</b><small>Rohit · 18 of 20 booked</small></span></div>
+<div><time>7:30 pm</time><span><b>Yoga flow</b><small>Priya · 9 of 15 booked</small></span></div>
+</div></div></section>
+
+<section class="d" data-d="6"><div class="card qt" style="display:flex;flex-direction:column;gap:14px;min-height:330px;justify-content:flex-end">
+<span class="k">Today's word for your members</span>
+<q>Strong is built one rep at a time.</q>
+<div class="row"><span class="sub">A new line every day</span><button class="btn">Share on WhatsApp</button></div>
+</div></section>
+
+<section class="d" data-d="7"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+<div class="row"><span class="k">Members to wish and remind</span></div>
+<div class="row" style="justify-content:flex-start;gap:12px"><div class="av"><i>A</i><i>S</i><i>R</i><i>M</i></div><span class="sub">2 birthdays · 3 plans end today</span></div>
+<div class="li">
+<div><span><b>Aarav Sharma</b><small>Birthday today</small></span><em>Wish</em></div>
+<div><span><b>Simran Kaur</b><small>Plan ends today</small></span><em>Remind</em></div>
+<div><span><b>Rahul Mehta</b><small>Plan ends today</small></span><em>Remind</em></div>
+</div></div></section>
+
+<div class="two">
+<div class="t cam"><span class="pill">OFF</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 10l6-3v10l-6-3"/></svg></span><b>CCTV Cameras</b><small>Add your cameras</small></div>
+<div class="t web"><span class="pill">NEW</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><b>Your Gym Website</b><small>Your own page with plans and photos</small></div>
+</div>
+</main>
+<nav><span class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Members</span><span><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg>Staff</span><span><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/></svg>Money</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</span></nav>
+<script>var d=(new URLSearchParams(location.search).get('d'))||'1';document.getElementById('tag').textContent=d;var s=document.querySelector('[data-d="'+d+'"]');if(s)s.classList.add('on');</script>
+</body></html>
