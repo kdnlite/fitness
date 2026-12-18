@@ -1,0 +1,15 @@
+/* Phone Gym Manager (<1024px only): white header like the fitness app's, with the menu on the left,
+   the KDN logo and a small "Gym Manager" label in the middle, and the lock on the right. */
+.gkh{display:none}
+@media (max-width:1023px){
+  body.gymmode #gymroot .gtop{background:#FFFFFF!important;border-bottom:1.5px solid #E3E8EF!important;box-shadow:0 4px 14px -10px rgba(11,18,32,.25)!important}
+  body.gymmode #gymroot .gtop::after,body.gymmode #gymroot .gtop::before{display:none!important}
+  body.gymmode #gymroot .gtop .gbrand,body.gymmode #gymroot .gtop .ghi,body.gymmode #gymroot .gside{display:none!important}
+  body.gymmode #gymroot .gtop .gtin{padding:max(10px,env(safe-area-inset-top)) 16px 10px!important;position:relative}
+  body.gymmode #gymroot .gtop .gkh{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .gkh img{display:block;height:38px;width:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(233,207,156,.25),0 6px 14px -8px rgba(11,18,32,.45)}
+  .gkh small{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:#6B7488;line-height:1;white-space:nowrap;padding-left:.24em}
+  body.gymmode #gymroot .gtop .giconb{width:44px;height:44px;border-radius:12px;background:#fff;border:1.5px solid rgba(184,147,74,.45);color:#B8934A;box-shadow:none}
+  body.gymmode #gymroot .gtop .giconb svg{stroke:#B8934A}
+  body.gymmode #gymroot .gtop .giconb:active{transform:scale(.94)!important}
+}
