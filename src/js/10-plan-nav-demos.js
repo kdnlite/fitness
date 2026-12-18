@@ -49,7 +49,7 @@
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
     var isP = typeof fPro==='function' && fPro(), isM = !isP && typeof isMem==='function' && isMem();
-    var bp = $('bn-pro'); if(bp) bp.hidden = !isP;
+    var bp = $('bn-pro'); if(bp) bp.hidden = !(isP || isM); /* members see Pro+ with every option locked */
     var bg = $('bn-gym'); if(bg){ bg.hidden = !isM; if(isM){ var gk = (gpGet()||{}).kind==='tr'; bg.querySelector('span').textContent = gk ? 'My trainer' : 'My gym'; } }
     var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : curScreen==='s-mygym' ? 'mygym' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){

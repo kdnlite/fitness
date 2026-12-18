@@ -27,13 +27,30 @@ async function limit(db, request, tag, max) {
   return true;
 }
 
+// gym_codes.info: public contact card (address, phones, email) shown to people who join with the code.
+// Added with a guarded ALTER so the shared SCHEMA batch stays untouched.
+let infoReady = false;
+async function ensureInfo(db) {
+  if (infoReady) return;
+  try { await db.prepare('ALTER TABLE gym_codes ADD COLUMN info TEXT').run(); } catch {}
+  infoReady = true;
+}
+function cleanInfo(o) {
+  if (!o || typeof o !== 'object') return null;
+  const out = {};
+  for (const k of ['address', 'phone', 'phone2', 'email', 'kind']) { const v = String(o[k] || '').trim().slice(0, k === 'address' ? 200 : 80); if (v) out[k] = v; }
+  return JSON.stringify(out);
+}
+function readInfo(s) { try { return s ? JSON.parse(s) : {}; } catch { return {}; } }
+
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return json({ ok: false, error: 'Unavailable' }, 503, CORS);
   await ensureSchema(env.DB);
   const code = clean(new URL(request.url).searchParams.get('code'));
   if (!CODE.test(code)) return json({ ok: false, error: 'Check the gym code.' }, 200, CORS);
-  const g = await env.DB.prepare('SELECT name, city FROM gym_codes WHERE code=?').bind(code).first();
-  return g ? json({ ok: true, code, name: g.name, city: g.city || '' }, 200, CORS) : json({ ok: false, error: 'No gym has this code. Check it with your gym.' }, 200, CORS);
+  await ensureInfo(env.DB);
+  const g = await env.DB.prepare('SELECT name, city, info FROM gym_codes WHERE code=?').bind(code).first();
+  return g ? json({ ok: true, code, name: g.name, city: g.city || '', info: readInfo(g.info) }, 200, CORS) : json({ ok: false, error: 'No gym has this code. Check it with your gym.' }, 200, CORS);
 }
 
 export async function onRequestPost({ request, env }) {
@@ -53,6 +70,8 @@ export async function onRequestPost({ request, env }) {
     if (g && g.key_hash !== h) return json({ ok: false, taken: true, error: 'This code is taken by another gym. Try another.' }, 200, CORS);
     if (g) await db.prepare('UPDATE gym_codes SET name=?, city=?, updated_at=? WHERE code=?').bind(name, city, t, code).run();
     else await db.prepare('INSERT INTO gym_codes (code,name,city,key_hash,created_at,updated_at) VALUES (?,?,?,?,?,?)').bind(code, name, city, h, t, t).run();
+    const inf = cleanInfo(b.info);
+    if (inf !== null) { await ensureInfo(db); try { await db.prepare('UPDATE gym_codes SET info=? WHERE code=?').bind(inf, code).run(); } catch {} }
     const old = clean(b.old);
     if (old && old !== code && await owner(db, old, key)) {
       await db.prepare('UPDATE gym_requests SET code=? WHERE code=?').bind(code, old).run();
@@ -66,7 +85,7 @@ export async function onRequestPost({ request, env }) {
     const g = await db.prepare('SELECT name FROM gym_codes WHERE code=?').bind(code).first();
     if (!g) return json({ ok: false, error: 'No gym has this code. Check it with your gym.' }, 200, CORS);
     const name = String(b.name || '').trim().slice(0, 60), mobile = String(b.mobile || '').replace(/[^\d+]/g, '').slice(0, 15);
-    const kind = b.kind === 'trainer' ? 'trainer' : 'member', note = String(b.note || '').trim().slice(0, 300);
+    const kind = b.kind === 'trainer' ? 'trainer' : 'member', note = String(b.note || '').trim().slice(0, 1200);
     if (name.length < 2) return json({ ok: false, error: 'Please write your name.' }, 200, CORS);
     if (mobile.replace(/\D/g, '').length < 10) return json({ ok: false, error: 'Please write your 10-digit mobile number.' }, 200, CORS);
     if (!(await limit(db, request, 'gymjoin', 10))) return json({ ok: false, error: 'Too many requests today. Please ask at the gym front desk.' }, 200, CORS);

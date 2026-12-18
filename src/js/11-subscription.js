@@ -9,7 +9,7 @@
     /* A member whose gym approved them gets the fitness app on the gym's "member plan" (no payment). A paid plan always wins. */
     if(!(l && Date.now() < l.end)){ var m = memLic(); if(m) return m; }
     return l; }
-  function memLic(){ try{ var o = typeof gpGet==='function' ? gpGet() : null; if(o && o.data){ var st = o.seen || o.req || o.fetched || Date.now(); return {plan:'mem', start:st, end:Math.max(st,Date.now())+365*86400000, virt:true, gym:o.gym||''}; } }catch(e){} return null; }
+  function memLic(){ try{ var o = typeof gpGet==='function' ? gpGet() : null; if(o && o.code && o.tok && (o.data || o.pending)){ var st = o.seen || o.req || o.fetched || Date.now(); return {plan:'mem', start:st, end:Math.max(st,Date.now())+365*86400000, virt:true, gym:o.gym||''}; } }catch(e){} return null; }
   function isMem(){ var l = lic(); return !!(l && l.plan==='mem'); }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */

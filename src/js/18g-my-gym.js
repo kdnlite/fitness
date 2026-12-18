@@ -17,12 +17,12 @@
     if(note) h += '<div class="mg-note">'+note+'</div>';
     h += '<div class="mg-card mg-lc"><h3>I have a code from my '+who+'</h3><p class="mg-fine" style="margin-top:0">Your '+who+' sends it on WhatsApp, like '+(tr?'ROHIT21':'CURL205')+'-K3M9X2P7QA.</p><label class="mg-l" for="mg-lc">Your login code</label><div class="mg-row"><input class="mg-in mg-code" id="mg-lc" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+(tr?'TRAINERCODE':'GYMCODE')+'-XXXXXXXXXX" value="'+esc(MG.lc||'')+'"><button type="button" class="mg-btn ghost" data-mg="paste">Paste</button></div>'
       +'<button type="button" class="mg-btn gold wide" data-mg="login"'+(MG.lbusy?' disabled':'')+'>'+(MG.lbusy?'Checking…':'Log in to my '+who)+'</button>'+(MG.lmsg?'<div class="mg-err" role="alert">'+esc(MG.lmsg)+'</div>':'')+'</div>'
-      +'<p class="mg-or"><span>No code yet? Send a join request</span></p>';
+      +'<p class="mg-or"><span>New here? Join with a code</span></p>';
     h += '<div class="mg-card"><label class="mg-l" for="mg-code">'+(tr?'Trainer code':'Gym code')+'</label><div class="mg-row"><input class="mg-in mg-code" id="mg-code" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+(tr?'e.g. RAHUL21':'e.g. CURL205')+'" value="'+esc(code)+'"><button type="button" class="mg-btn ghost" data-mg="find">Find</button></div>';
     if(f) h += '<div class="mg-found">'+mgIc('M5 12l5 5 9-10')+'<span><b>'+esc(f.name)+'</b>'+(f.city?'<small>'+esc(f.city)+'</small>':'')+'</span></div>'
       +'<label class="mg-l" for="mg-name">Your name</label><input class="mg-in" id="mg-name" maxlength="60" autocomplete="name" value="'+esc(MG.name||'')+'">'
       +'<label class="mg-l" for="mg-mob">Mobile number</label><input class="mg-in" id="mg-mob" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit number" value="'+esc(MG.mob||'')+'">'
-      +'<button type="button" class="mg-btn gold wide" data-mg="send"'+(MG.busy?' disabled':'')+'>'+(MG.busy?'Sending…':'Send join request')+'</button><p class="mg-fine">Your name and mobile go only to this '+who+'.</p>';
+      +'<button type="button" class="mg-btn gold wide" data-mg="cont">Continue</button><p class="mg-fine">Next, a few questions about you, the same as the KDN app. Your answers go only to this '+who+'.</p>';
     if(MG.msg) h += '<div class="mg-err" role="alert">'+esc(MG.msg)+'</div>';
     return h+'</div>';
   }
@@ -109,7 +109,7 @@
     MG.code = code; MG.msg = '';
     if(code.length<4){ MG.found = null; MG.msg = 'Enter the gym code (4 to 14 letters or numbers).'; mgPaint(); return; }
     fetch(JAPI+'?code='+encodeURIComponent(code)).then(function(r){ return r.json(); }).then(function(r){
-      if(r.ok){ MG.found = {code:r.code, name:r.name, city:r.city||''}; MG.code = r.code; } else { MG.found = null; MG.msg = r.error||'No gym has this code.'; }
+      if(r.ok){ MG.found = {code:r.code, name:r.name, city:r.city||'', info:r.info||{}}; MG.code = r.code; } else { MG.found = null; MG.msg = r.error||'No gym has this code.'; }
       mgPaint(); var n = $('mg-name'); if(n && !n.value) n.focus();
     }).catch(function(){ MG.msg = 'Could not check. Please check your internet.'; mgPaint(); });
   }
@@ -130,6 +130,7 @@
     var a = b.getAttribute('data-mg');
     if(a==='find'){ e.preventDefault(); mgFind(); }
     else if(a==='send'){ e.preventDefault(); mgSend(); }
+    else if(a==='cont'){ e.preventDefault(); mgFlowStart(); }
     else if(a==='via-gym' || a==='via-tr'){ e.preventDefault(); MG.via = a==='via-tr' ? 'tr' : 'gym'; MG.found = null; MG.msg = ''; MG.lmsg = ''; mgPaint(); }
     else if(a==='check'){ e.preventDefault(); gpLoad(true); if(typeof toast==='function') toast('Checking with your gym…'); }
     else if(a==='reset'){ e.preventDefault(); if(confirm('Cancel this request and use a different gym code?')){ gpSet(null); MG.found = null; mgPaint(); } }
@@ -148,10 +149,10 @@
     var q = new URLSearchParams(location.search), jg = q.get('jg'), my = q.get('mygym'), lc = q.get('lc');
     if(lc){ MG.lc = String(lc).toUpperCase().slice(0,40); my = '1'; setTimeout(function(){ mgLogin(MG.lc); },1500); }
     if(jg){ MG.code = String(jg).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,14); }
-    if(PVJ){ MG.via = PVJ; MG.found = PVJ==='tr' ? {code:'ROHIT21', name:'Rohit Verma', city:'Personal trainer · Gurugram'} : {code:'CURL205', name:'Curl Fitness', city:'Sector 14, Gurugram'}; MG.code = MG.found.code; MG.name = 'Aarav Sharma'; MG.mob = '9800000000'; my = '1'; }
+    if(PVJ){ MG.via = PVJ; MG.found = PVJ==='tr' ? {code:'ROHIT21', name:'Rohit Verma', city:'Personal trainer · Gurugram', info:{phone:'98110 54321', email:'rohit.trainer@gmail.com', address:'Sector 56, Gurugram'}} : {code:'CURL205', name:'Curl Fitness', city:'Sector 14, Gurugram', info:{address:'SCO 21, Sector 14, Gurugram, Haryana', phone:'98100 12345', phone2:'0124 400 1234', email:'hello@curlfitness.in'}}; MG.code = MG.found.code; MG.name = 'Aarav Sharma'; MG.mob = '9800000000'; my = '1'; }
     if(jg || my){ try{ history.replaceState(null,'',location.pathname+location.hash); }catch(e){} setTimeout(function(){ mgOpen(); if(jg && mgState()==='join') mgFind(); },1200); }
     setTimeout(function(){ var o = gpGet(); if(o && o.tok && !o.data) gpLoad(true); mgAfterLoad(gpGet()); },2500);
-    setInterval(function(){ var o = gpGet(); if(o && o.tok && !o.data && !document.hidden) gpLoad(true); },60000);
+    setInterval(function(){ var o = gpGet(); if(o && o.unsent){ mgFlowSend(); return; } if(o && o.tok && !o.data && !document.hidden) gpLoad(true); },60000);
   })();
 
   /* ==== Gym member plan (approved by the gym, no paid plan) ====
@@ -171,10 +172,98 @@
   }
   function memPlanHtml(kind,r){
     var o = gpGet() || {}, d = o.data || {}, gym = o.gym || 'your gym', dt = new Date();
-    var h = '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>'+(kind==='ex' ? 'Your workout from '+esc(gym) : 'Your diet from '+esc(gym))+'</h2></div>';
+    var h = '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>'+(kind==='ex' ? 'Your exercise plan' : 'Your diet plan')+'</h2></div>';
     if(kind==='diet' && r) h += '<div class="wohero"><small>Your daily target</small><h3>'+fmt(Math.round(r.target))+' kcal'+(r.protein?' · '+Math.round(r.protein)+' g protein':'')+'</h3><p class="mem-sub">Your trainer plans your meals around this.</p></div>';
     if(kind==='ex' && (d.days || (d.me && d.me.trainer))) h += '<div class="wohero"><small>'+(d.me && d.me.trainer ? 'Trainer · '+esc(d.me.trainer) : 'Your plan')+'</small><h3>'+(d.days ? 'Train on '+esc(d.days) : 'Your trainer’s plan')+'</h3>'+(d.me && d.me.batch ? '<p class="mem-sub">Batch: '+esc(d.me.batch)+'</p>' : '')+'</div>';
     var body = kind==='ex' ? gpExHtml() : gpDietHtml();
-    h += body || '<div class="mg-empty mem-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(kind==='ex'?'M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12':'M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'"/></svg><b>'+(kind==='ex'?'No workout yet':'No diet plan yet')+'</b><span>'+(kind==='ex'?'Your trainer at '+esc(gym)+' will add your exercises here. They show up by themselves.':'Your trainer at '+esc(gym)+' will add your meals here. They show up by themselves.')+'</span></div>';
-    return h+'<p class="foot wofoot">Plans come from '+esc(gym)+'. Ask your trainer to change anything.</p>';
+    var tr = o.kind==='tr', what = kind==='ex' ? 'an exercise plan' : 'a diet plan';
+    var line = tr ? 'Your trainer '+esc(gym)+' has not shared '+what+' with you yet.' : esc(gym)+' has not shared '+what+' with you yet.';
+    var sub = (o.pending ? (tr ? 'Your details are with your trainer. ' : 'Your details are with your gym. ') : '')+(kind==='ex' ? 'Your exercises' : 'Your meals')+' show up here by themselves as soon as '+(tr ? 'your trainer' : 'your gym')+' shares them.';
+    h += body || '<div class="mg-empty mem-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(kind==='ex'?'M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12':'M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'"/></svg><b>'+line+'</b><span>'+sub+'</span></div>';
+    return h+'<p class="foot wofoot">Plans come from '+(o.kind==='tr'?'your trainer':esc(gym))+'. Ask '+(o.kind==='tr'?'them':'your trainer')+' to change anything.</p>';
   }
+
+
+  /* ==== Joining with a gym or trainer code (no plan bought) ====
+     Code → name and mobile → the same plan questions and review as the KDN app → Submit.
+     On Submit the answers go to the gym (or trainer) as a join request with every detail in it, and the
+     member lands on the fitness home on the gym's member plan: 3D body model on top, gym or trainer card
+     below, diet and exercise wait for the gym, Pro+ shows with every option locked. ==== */
+  function mgFlowStart(){
+    var f = MG.found; if(!f) return;
+    MG.name = ($('mg-name')||{}).value||''; MG.mob = ($('mg-mob')||{}).value||'';
+    if(MG.name.trim().length<2){ MG.msg = 'Please write your name.'; mgPaint(); return; }
+    if(MG.mob.replace(/\D/g,'').length<10){ MG.msg = 'Please write your 10-digit mobile number.'; mgPaint(); return; }
+    MG.msg = '';
+    MG.flow = {code:f.code, gym:f.name, city:f.city||'', info:f.info||{}, via:MG.via==='tr'?'tr':'gym', me:MG.name.trim(), mob:MG.mob.replace(/[^\d+]/g,'')};
+    var base = (typeof S!=='undefined' && S) ? clone(S) : {name:''}; base.name = MG.flow.me;
+    try{ fillForm(base); }catch(e){}
+    if(typeof kQuick==='function') kQuick(false);
+    show('s-form'); goStep(0); window.scrollTo(0,0);
+  }
+  function mgLbl(k,v){ var r = document.querySelector('#s-form input[name='+k+'][value="'+v+'"]'), l = r && r.closest('label'); return l ? l.textContent.replace(/\s+/g,' ').trim() : (v||''); }
+  function mgNote(d){
+    var ft = d.height>0 ? (function(t){ var a = Math.floor(t/12); return a+' ft '+Math.round(t-a*12)+' in'; })(d.height/2.54) : '';
+    var bits = [
+      'Goal: '+goalLine(d),
+      [d.weight>0?d.weight+' kg':'', ft, d.age>0?d.age+' yrs':'', d.gender?mgLbl('gender',d.gender):''].filter(Boolean).join(', '),
+      d.diet ? 'Food: '+mgLbl('diet',d.diet) : '',
+      d.loc ? 'Workout: '+[mgLbl('loc',d.loc), d.level?mgLbl('level',d.level):'', d.days?d.days+' days a week':''].filter(Boolean).join(', ') : '',
+      d.budget ? 'Food budget: '+mgLbl('budget',d.budget).replace(/\s*·.*$/,'') : '',
+      (d.prefs && d.prefs.allergy && d.prefs.allergy.length) ? 'Allergies: '+d.prefs.allergy.join(', ') : '',
+      'WhatsApp: '+(MG.flow ? MG.flow.mob : ''),
+      'Joined from the KDN app'+(MG.flow && MG.flow.via==='tr' ? ' with your trainer code' : ' with your gym code')
+    ];
+    return bits.filter(Boolean).join(' · ').slice(0,1150);
+  }
+  /* called by Submit on the review screen, before the home opens */
+  function mgFlowSubmit(d){
+    var fl = MG.flow; if(!fl) return;
+    MG.flow = null;
+    var pv = !!PVJ, o = {code:fl.code, tok:pv?'previewtoken00m':mgTok(), gym:fl.gym, me:fl.me, kind:fl.via, info:fl.info||{}, city:fl.city, req:Date.now(), pending:true, unsent:!pv, note:mgNote(d), mob:fl.mob};
+    if(pv) o.pv = 1;
+    gpSet(o);
+    if(!pv) mgFlowSend();
+  }
+  function mgFlowSend(){
+    var o = gpGet(); if(!o || !o.unsent || o.pv || MG.sending) return;
+    MG.sending = true;
+    fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'join',code:o.code,kind:'member',name:o.me||'Member',mobile:o.mob||'',note:o.note||'',tok:o.tok})}).then(function(r){ return r.json(); }).then(function(r){
+      MG.sending = false; var c = gpGet(); if(!c || c.tok!==o.tok) return;
+      if(r.ok){ c.unsent = false; if(r.gym) c.gym = r.gym; gpSet(c); if(typeof toast==='function') toast('Your details are with '+(c.kind==='tr'?'your trainer':(c.gym||'your gym'))+'.'); }
+      else if(r.error){ c.sendErr = r.error; gpSet(c); }
+    }).catch(function(){ MG.sending = false; });
+  }
+  /* home card for a member: the gym's (or trainer's) card, like the one the owner sees on Gym Manager */
+  function mgMemCard(){
+    var o = gpGet(); if(!o || !o.code) return '';
+    var tr = o.kind==='tr', d = o.data || {}, inf = Object.assign({}, o.info||{}, d.info||{}), name = o.gym || d.gym || (tr?'Your trainer':'Your gym');
+    var ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
+    var tel = function(n){ return 'tel:'+String(n).replace(/[^\d+]/g,''); };
+    var adr = String(inf.address||'').trim(), ph = String(inf.phone||'').trim(), ph2 = String(inf.phone2||'').trim(), em = String(inf.email||'').trim();
+    var rows = (adr?'<span class="mgc-li">'+ic('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5')+'<b>'+esc(adr)+'</b></span>':'')
+      +((ph||ph2)?'<span class="mgc-li">'+ic('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'<b>'+(ph?'<a href="'+tel(ph)+'">'+esc(ph)+'</a>':'')+(ph&&ph2?'<i class="mgc-dot" aria-hidden="true"></i>':'')+(ph2?'<a href="'+tel(ph2)+'">'+esc(ph2)+'</a>':'')+'</b></span>':'')
+      +(em?'<span class="mgc-li">'+ic('M3 6h18v12H3zM3 7l9 6 9-6')+'<b><a href="mailto:'+esc(em)+'">'+esc(em)+'</a></b></span>':'');
+    if(!rows) rows = '<span class="mgc-li dim">'+ic('M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z')+'<b>'+(tr?'Your trainer':'Your gym')+' has not added contact details yet.</b></span>';
+    var st = o.data ? (tr?'Your trainer':'Member') : 'Request sent';
+    return '<div class="mgc'+(tr?' tr':'')+'"><i class="mgc-db" aria-hidden="true"></i><span class="mgc-k">'+(tr?'Your trainer':'Your gym')+'<em class="'+(o.data?'on':'')+'">'+st+'</em></span>'
+      +'<span class="mgc-nm'+(name.length>26?' xl':name.length>16?' lg':'')+'"><i aria-hidden="true"></i><b>'+esc(name)+'</b><i aria-hidden="true"></i></span>'
+      +'<div class="mgc-in">'+rows+'</div>'
+      +'<div class="mgc-ft"><img class="mgc-kdn" src="assets/kdn-logo-240.webp" alt="KDN" width="240" height="80"><button type="button" class="mgc-go" data-mg="open">'+(tr?'My trainer':'My gym')+' ›</button></div></div>';
+  }
+  /* Pro+ for a member: every option shows, each with a lock, and none opens */
+  function memProLock(el){
+    if(!el || !(typeof isMem==='function' && isMem())) { if(el) el.classList.remove('memlk'); return; }
+    el.classList.add('memlk');
+    var lk = '<i class="prlk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>';
+    Array.prototype.forEach.call(el.querySelectorAll('button,a,[data-pro],[data-coach]'),function(b){ if(b.querySelector('.prlk')) return; b.classList.add('islk'); b.setAttribute('aria-disabled','true'); b.insertAdjacentHTML('beforeend',lk); Array.prototype.forEach.call(b.querySelectorAll('.prgo,.pcgo'),function(g){ g.textContent = 'Locked'; }); });
+    var bd = el.querySelector('.prh-badge'); if(bd) bd.textContent = 'Locked';
+    var sm = el.querySelector('.prt-tx small'); if(sm) sm.textContent = 'Not part of your '+((gpGet()||{}).kind==='tr'?'trainer':'gym')+' member plan';
+  }
+  document.addEventListener('click',function(e){
+    var h = e.target.closest && e.target.closest('#prohub'); if(!h || !h.classList.contains('memlk')) return;
+    if(!e.target.closest('button,a,[data-pro],[data-coach],label,input')) return;
+    e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+    if(typeof buzz==='function') buzz();
+    if(typeof toast==='function') toast('Locked. Pro+ is not part of your '+((gpGet()||{}).kind==='tr'?'trainer':'gym')+' member plan.');
+  },true);

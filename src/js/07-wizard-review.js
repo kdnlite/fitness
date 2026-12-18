@@ -276,10 +276,11 @@
     var ok = lsSet(S);
     if(typeof pxApply==='function') pxApply(S);
     userKg = S.weight;
+    var mgJoin = typeof MG!=='undefined' && MG && MG.flow; if(mgJoin && typeof mgFlowSubmit==='function') mgFlowSubmit(S);
     openHome();
     syncAuth();
     renderWelcome();
-    toast(ok ? (prev ? 'Plan updated.' : 'Saved on this device. You are logged in.') : 'Your plan is ready, but this browser would not let us save it.');
+    toast(mgJoin ? 'Sent to '+(((gpGet()||{}).kind==='tr')?'your trainer':((gpGet()||{}).gym||'your gym'))+'. Welcome!' : ok ? (prev ? 'Plan updated.' : 'Saved on this device. You are logged in.') : 'Your plan is ready, but this browser would not let us save it.');
     if(!prev && typeof kBuildAnim==='function') kBuildAnim();
   });
 

@@ -14,10 +14,20 @@
   function jLink(){ return G.gym.site ? 'https://kdnfitness.com/'+G.gym.site+'?join=1' : 'https://kdnfitness.com/join?c='+encodeURIComponent(G.gym.code||''); }
   function jPost(body){ if(PV) return Promise.resolve({ok:false,preview:1}); /* test copy samples never reach the server */ return fetch(JAPI,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
   function jClaim(code,old){
-    return jPost({a:'claim',code:code,old:old||'',key:jKey(),name:G.gym.name||'',city:String(G.gym.address||'').split(',').pop().trim().slice(0,60)});
+    return jPost({a:'claim',code:code,old:old||'',key:jKey(),name:G.gym.name||'',city:String(G.gym.address||'').split(',').pop().trim().slice(0,60),info:jInfo()});
+  }
+  /* the gym card people see after joining with the code: address, phones, email */
+  function jInfo(){ var g = G.gym||{}; return {address:String(g.address||'').replace(/\s*\n\s*/g,', ').trim(), phone:g.phone||'', phone2:g.phone2||'', email:g.email||''}; }
+  function jInfoSync(){
+    if(!G.gym.code || PV) return;
+    var sig = JSON.stringify([G.gym.name, jInfo()]), k = 'kdn.jsig.'+G.gym.code;
+    try{ if(localStorage.getItem(k)===sig || JST.sig===sig) return; }catch(e){}
+    JST.sig = sig;
+    jClaim(G.gym.code).then(function(r){ if(r && r.ok){ try{ localStorage.setItem(k,sig); }catch(e){} } else JST.sig = ''; }).catch(function(){ JST.sig = ''; });
   }
   function jLoad(force){
     if(!G.gym.code || JST.busy) return;
+    jInfoSync();
     if(!force && JST.items && Date.now()-JST.at < 60000) return;
     JST.busy = true;
     jPost({a:'list',code:G.gym.code,key:jKey()}).then(function(r){

@@ -1,0 +1,45 @@
+/* ===== Member who joined with a gym or trainer code: gym / trainer card on the fitness home ===== */
+.mgc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;margin:14px 0 0;padding:16px 16px 14px;border-radius:26px;color:#fff;
+  background:radial-gradient(90% 70% at 80% 10%,rgba(242,212,138,.35),transparent 60%),linear-gradient(160deg,#2A2012,#0F1626 60%,#090D17);
+  border:1px solid rgba(232,190,92,.45);box-shadow:0 18px 34px -14px rgba(11,18,32,.45),0 10px 24px -14px rgba(154,122,54,.5)}
+.mgc>*:not(.mgc-db){position:relative;z-index:1}
+.mgc-db{position:absolute;right:-24px;top:4px;width:190px;height:190px;opacity:.15;pointer-events:none;transform:rotate(-20deg);animation:mgcDb 6s ease-in-out infinite;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2D48A' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12'/%3E%3C/svg%3E")}
+.mgc.tr .mgc-db{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2D48A' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
+@keyframes mgcDb{50%{transform:rotate(-14deg) translateY(-6px)}}
+.mgc-k{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--font-mono,monospace);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:#F2D48A;font-weight:700}
+.mgc-k em{font-style:normal;letter-spacing:.04em;text-transform:none;font-family:inherit;font-size:.66rem;padding:3px 9px;border-radius:10px;color:#E9CF9C;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.mgc-k em.on{color:#17120A;background:linear-gradient(135deg,#FBE9B4,#D9AE4C);border-color:transparent}
+.mgc-nm{display:flex;align-items:center;gap:8px;min-width:0}
+.mgc-nm b{min-width:0;font-size:clamp(1rem,5vw,1.2rem);font-weight:900;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;overflow-wrap:anywhere;
+  background:linear-gradient(100deg,#D9A93F 0%,#FBE7B0 25%,#FFF6DA 35%,#FBE7B0 45%,#D9A93F 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mgcShine 4.5s ease-in-out infinite}
+.mgc-nm.lg b{font-size:clamp(.9rem,4.2vw,1.04rem);letter-spacing:.09em}
+.mgc-nm.xl b{font-size:clamp(.8rem,3.6vw,.92rem);letter-spacing:.05em}
+.mgc-nm i{flex:none;width:20px;height:20px;animation:mgcLift 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(232,190,92,.55));
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8BE5C' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12'/%3E%3C/svg%3E")}
+.mgc-nm i:last-child{animation-delay:1.2s}
+@keyframes mgcShine{50%{background-position:100% 0}}
+@keyframes mgcLift{50%{transform:translateY(-3px) rotate(-8deg)}}
+.mgc-in{display:flex;flex-direction:column;gap:8px}
+.mgc-li{display:flex;align-items:flex-start;gap:9px;font-size:.86rem;line-height:1.35;color:#fff}
+.mgc-li svg{flex:none;width:17px;height:17px;margin-top:1px;fill:none;stroke:#F2D48A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mgc-li b{font-weight:600;min-width:0;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.mgc-li a{color:#fff;text-decoration:none}
+.mgc-li.dim b{color:#C9CFDC;font-weight:500}
+.mgc-dot{width:4px;height:4px;border-radius:50%;background:#F2D48A;display:inline-block}
+.mgc-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.mgc-kdn{height:26px;width:auto;opacity:.95;border-radius:6px}
+.mgc-go{flex:none;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:.84rem;padding:10px 14px;border-radius:15px;color:#17120A;
+  background:linear-gradient(135deg,#FBE9B4,#D9AE4C 45%,#B8892E);box-shadow:0 4px 0 #7A5A14;transition:transform .12s,box-shadow .12s}
+.mgc-go:active{transform:translateY(3px);box-shadow:0 1px 0 #7A5A14}
+@media (prefers-reduced-motion:reduce){.mgc-db,.mgc-nm b,.mgc-nm i{animation:none}}
+
+/* ===== Pro+ for a gym member: everything shows, each with a lock ===== */
+#prohub.memlk .islk{position:relative;cursor:not-allowed}
+#prohub.memlk .islk img{filter:grayscale(.55) brightness(.8)}
+#prohub.memlk .islk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(11,18,32,.18);pointer-events:none}
+#prohub.memlk .prlk{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#0B1220;border:1.5px solid #E9CF9C;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+#prohub.memlk .prlk svg{width:16px;height:16px;fill:none;stroke:#E9CF9C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#prohub.memlk .prgo,#prohub.memlk .pcgo{opacity:.85}
+#prohub.memlk .prh-badge{background:#0B1220;color:#E9CF9C}

@@ -11,7 +11,7 @@
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-itrain','s-share','s-mygym'];
   var KPREV = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-gym'];
   /* screens a gym member (approved by their gym, no paid plan) cannot open: they ask to upgrade */
-  var MEMLOCK = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-ai','s-family','s-health','s-trainer'];
+  var MEMLOCK = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-ai','s-family','s-health','s-trainer'];
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
   var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
   if(APPK==='desk') APPK = '';   /* KDN Fitness for Windows shows the full website */
@@ -31,7 +31,9 @@
     if(APPK==='gym' && (id==='s-landing' || (typeof PERSONAL!=='undefined' && PERSONAL && PERSONAL.indexOf(id)>=0))) id = 's-gym';
     if(APPK==='fit' && !FITALL && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-landing'; }
     if(typeof isMem==='function' && isMem() && MEMLOCK.indexOf(id)>=0){ if(typeof kMemLock==='function') kMemLock(id); return; }
-    if(OPENSCR.indexOf(id)<0 && KPREV.indexOf(id)<0 && typeof licensed==='function' && !licensed()){ id = 's-pay'; payGateNote(); }
+    /* someone joining with a gym or trainer code answers the plan questions before they have any plan */
+    var mgFlowOk = typeof MG!=='undefined' && MG && MG.flow && (id==='s-form' || id==='s-review');
+    if(!mgFlowOk && OPENSCR.indexOf(id)<0 && KPREV.indexOf(id)<0 && typeof licensed==='function' && !licensed()){ id = 's-pay'; payGateNote(); }
     if(typeof licensed==='function' && licensed()){
       /* Gym plan opens only the Gym Manager. Individual and Family plans never see the Gym Manager. */
       if(licPlan()==='gym' && PERSONAL.indexOf(id)>=0) id = 's-gym';
