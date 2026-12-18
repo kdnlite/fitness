@@ -246,20 +246,14 @@
     h += '<button type="button" class="gall" data-g="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>All sections</button></div>';
     return h;
   }
-  /* phone home: big music player, CCTV and the gym's own AI assistant (desktop keeps its own layout) */
+  /* phone home: today's line for members, CCTV and the gym website (desktop keeps its own layout) */
   function gSoftHtml(inn,due){
     var g = G.gym, ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
-    var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn(), mus = '', d = new Date();
+    var d = new Date(), q = gQuoteToday(d);
     var hi = '<div class="gmx-hi"><span>'+gGreet()+'</span><b>'+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+'</b></div>';
-    if(t){ var img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
-      var pls = Object.keys(KMPL).filter(function(k){ return k==='all' || KMT.some(function(x){ return x.pl===k; }); });
-      mus = '<div class="gmx'+(on?' on':'')+'"><i class="kmbig-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
-        +'<div class="gmx-hd"><span><i class="gmx-eq" aria-hidden="true"><b></b><b></b><b></b></i>KDN Music</span><button type="button" class="gmx-ib" data-km="lib" aria-label="All songs and playlists">'+ic('M4 6h16M4 12h16M4 18h10')+'</button></div>'
-        +'<button type="button" class="kmbig-art" data-km="np" aria-label="Open now playing"><img src="'+img+'" alt=""></button>'
-        +'<button type="button" class="gmx-tx" data-km="np"><b class="kmname">'+esc(t.n)+'</b><span class="gmx-meta">'+kmMetaChips(t,on)+'</span></button>'
-        +'<i class="kmbar" aria-hidden="true"><em></em></i>'
-        +'<div class="gmx-ctl"><button type="button" class="gmx-k" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="gmx-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmx-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmx-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="gmx-k" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
-        +'<div class="gmx-pl" role="group" aria-label="Playlists">'+pls.map(function(k){ var o = k===(KM.pl||'all'); return '<button type="button" class="'+(o?'on':'')+'" aria-pressed="'+o+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div></div>'; }
+    var wa = 'https://wa.me/?text='+encodeURIComponent('\u201C'+q+'\u201D\n\n\u2014 '+(g.name||'Your gym'));
+    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-k">Today\u2019s word for your members</span><q class="gqt-q">'+esc(q)+'</q>'
+      +'<div class="gqt-ft"><span>A new line every day</span><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
     var cams = typeof gCams==='function' ? gCams(g).length : 0;
     return hi+mus+'<div class="gmx-two"><button type="button" class="gmx-b cam" data-g="tab" data-t="cctv"><span class="gmx-live'+(cams?' on':'')+'">'+(cams?'LIVE':'OFF')+'</span><i class="gmx-ico">'+ic('M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5')+'</i><b>CCTV Cameras</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
       +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Your Gym Website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>';

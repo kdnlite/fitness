@@ -7210,7 +7210,7 @@ html.dk #p-steps .stcenter b{color:#FFF1C9}
 html.dk .tfy h2{background:linear-gradient(90deg,#FFF6DC,#E9CF9C 55%,#C9A762)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#E9CF9C!important}
 html.dk .tfy small{color:#E9CF9C!important}
 /* ===== Gym Manager phone: thin header + home with big music player, CCTV and AI assistant ===== */
-.gmx,.gmx-two,.gmx-hi{display:none}
+.gmx,.gqt,.gmx-two,.gmx-hi{display:none}
 @media (max-width:1023px){
   /* --- thin header: menu left, lock right, gym name in capitals with dumbbells --- */
   body.gymmode #gymroot .gtop{min-height:0!important;height:auto!important;padding:0!important;background:linear-gradient(180deg,#15110A,#0A0907)!important;border-bottom:1px solid rgba(232,190,92,.45);box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -7229,7 +7229,7 @@ html.dk .tfy small{color:#E9CF9C!important}
   /* --- home: only music, CCTV and AI --- */
   body.gymmode .ghome{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-content:flex-start!important;gap:14px!important;color:#F4EBD8;--fg:#E8BE5C;padding-top:6px;min-height:0!important}
   body.gymmode .ghome>*{margin:0!important}
-  .ghome>*:not(.gmx):not(.gmx-two):not(.gmx-hi):not(.gsec-td){display:none!important}
+  .ghome>*:not(.gmx):not(.gqt):not(.gmx-two):not(.gmx-hi):not(.gsec-td){display:none!important}
   .ghome>.gsec-td:has(.gtd.ok){display:none!important}
   .ghome>.gmx{order:1}.ghome>.gmx-two{order:2}.ghome>.gsec-td{order:3}
   body.gymmode :has(>.ghome),body.gymmode:has(.ghome) .gdash,body.gymmode:has(.ghome) .gmain{background:radial-gradient(130% 55% at 50% -8%,#3B2B0F 0%,#14100A 45%,#0A0907 75%) fixed!important}
@@ -7694,6 +7694,27 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
 @media (max-width:1023px){
   body.gymmode .gdash{animation:none!important}
   body.gymmode .gdash>.gbody{animation:rise .3s ease backwards}
+}
+
+/* ===== Phone home: "Today's word for your members" card in place of the music card (picked by Kabir, option 6) ===== */
+@media (max-width:1023px){
+  body.gymmode .ghome>.gqt{order:1;display:flex!important;flex-direction:column;justify-content:flex-end;gap:14px;position:relative;overflow:hidden;
+    min-height:clamp(230px,calc(100dvh - 520px),340px);padding:18px 16px;border-radius:30px;color:#fff;
+    background:radial-gradient(90% 70% at 80% 10%,rgba(242,212,138,.35),transparent 60%),linear-gradient(160deg,#2A2012,#0F1626 60%,#090D17);
+    border:1px solid rgba(232,190,92,.45);box-shadow:0 22px 40px -14px rgba(11,18,32,.45),0 10px 26px -14px rgba(154,122,54,.55)}
+  .gqt-db{position:absolute;right:-20px;top:10px;width:220px;height:220px;opacity:.16;pointer-events:none;transform:rotate(-20deg);animation:gqtDb 6s ease-in-out infinite;
+    background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2D48A' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12'/%3E%3C/svg%3E")}
+  @keyframes gqtDb{50%{transform:rotate(-14deg) translateY(-6px)}}
+  .gqt>*:not(.gqt-db){position:relative;z-index:1}
+  .gqt-k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#F2D48A}
+  .gqt-q{display:block;font-size:clamp(1.25rem,6vw,1.5rem);font-weight:900;line-height:1.2;quotes:"\201C" "\201D";text-wrap:balance;color:#fff}
+  .gqt-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .gqt-ft span{font-size:.8rem;color:#C9CFDC}
+  .gqt-wa{flex:none;display:inline-flex;align-items:center;gap:7px;border-radius:16px;font-weight:800;font-size:.86rem;padding:11px 14px;text-decoration:none;
+    background:linear-gradient(135deg,#FBE9B4,#D9AE4C 45%,#B8892E);color:#17120A;box-shadow:0 4px 0 #7A5A14;transition:transform .12s,box-shadow .12s}
+  .gqt-wa svg{width:17px;height:17px;fill:none;stroke:#17120A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gqt-wa:active{transform:translateY(3px);box-shadow:0 1px 0 #7A5A14}
+  @media (prefers-reduced-motion:reduce){.gqt-db{animation:none}}
 }
 </style>
 
@@ -15135,20 +15156,14 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     h += '<button type="button" class="gall" data-g="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>All sections</button></div>';
     return h;
   }
-  /* phone home: big music player, CCTV and the gym's own AI assistant (desktop keeps its own layout) */
+  /* phone home: today's line for members, CCTV and the gym website (desktop keeps its own layout) */
   function gSoftHtml(inn,due){
     var g = G.gym, ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
-    var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn(), mus = '', d = new Date();
+    var d = new Date(), q = gQuoteToday(d);
     var hi = '<div class="gmx-hi"><span>'+gGreet()+'</span><b>'+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+'</b></div>';
-    if(t){ var img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
-      var pls = Object.keys(KMPL).filter(function(k){ return k==='all' || KMT.some(function(x){ return x.pl===k; }); });
-      mus = '<div class="gmx'+(on?' on':'')+'"><i class="kmbig-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
-        +'<div class="gmx-hd"><span><i class="gmx-eq" aria-hidden="true"><b></b><b></b><b></b></i>KDN Music</span><button type="button" class="gmx-ib" data-km="lib" aria-label="All songs and playlists">'+ic('M4 6h16M4 12h16M4 18h10')+'</button></div>'
-        +'<button type="button" class="kmbig-art" data-km="np" aria-label="Open now playing"><img src="'+img+'" alt=""></button>'
-        +'<button type="button" class="gmx-tx" data-km="np"><b class="kmname">'+esc(t.n)+'</b><span class="gmx-meta">'+kmMetaChips(t,on)+'</span></button>'
-        +'<i class="kmbar" aria-hidden="true"><em></em></i>'
-        +'<div class="gmx-ctl"><button type="button" class="gmx-k" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="gmx-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmx-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmx-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="gmx-k" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
-        +'<div class="gmx-pl" role="group" aria-label="Playlists">'+pls.map(function(k){ var o = k===(KM.pl||'all'); return '<button type="button" class="'+(o?'on':'')+'" aria-pressed="'+o+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div></div>'; }
+    var wa = 'https://wa.me/?text='+encodeURIComponent('\u201C'+q+'\u201D\n\n\u2014 '+(g.name||'Your gym'));
+    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-k">Today\u2019s word for your members</span><q class="gqt-q">'+esc(q)+'</q>'
+      +'<div class="gqt-ft"><span>A new line every day</span><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
     var cams = typeof gCams==='function' ? gCams(g).length : 0;
     return hi+mus+'<div class="gmx-two"><button type="button" class="gmx-b cam" data-g="tab" data-t="cctv"><span class="gmx-live'+(cams?' on':'')+'">'+(cams?'LIVE':'OFF')+'</span><i class="gmx-ico">'+ic('M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5')+'</i><b>CCTV Cameras</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
       +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Your Gym Website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>';
@@ -15489,6 +15504,74 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   });
   $('gymroot').addEventListener('change',function(ev){ if(ev.target.id==='xb-file'){ gRestoreRead(ev.target.files && ev.target.files[0]); ev.target.value = ''; } });
 
+  /* one line a day for the gym owner to share with members (phone home card) */
+  var GQUOTES = [
+    'Strong is built one rep at a time.',
+    'Show up today. Your future self is watching.',
+    'Sweat now, shine later.',
+    'Small steps every day add up to big change.',
+    'The hardest part is walking in. You already did it.',
+    'Discipline beats motivation on the days that count.',
+    'Your only competition is who you were yesterday.',
+    'Progress, not perfection.',
+    'One more set. One more step. One more day.',
+    'Strong body, calm mind.',
+    'Train hard, rest well, repeat.',
+    'Every workout counts, even the short ones.',
+    'Tired is a feeling. Quitting is a choice.',
+    'Make your body the place you love to live in.',
+    'Good form today, fewer injuries tomorrow.',
+    'Consistency is the real secret.',
+    'Fall in love with the process and the results will follow.',
+    'You don\u2019t have to be extreme, just consistent.',
+    'Lift heavy. Be kind. Drink water.',
+    'Earn your rest day.',
+    'Your health is your real wealth.',
+    'Start where you are. Use what you have.',
+    'A one-hour workout is only 4% of your day.',
+    'Stronger every week, not perfect every day.',
+    'Be proud of how far you\u2019ve come.',
+    'The weights don\u2019t get lighter. You get stronger.',
+    'Hydrate, move, sleep, repeat.',
+    'Champions are made on ordinary days.',
+    'No shortcuts. Just hard work.',
+    'Push yourself, because nobody else will do it for you.',
+    'Results come to those who keep showing up.',
+    'Breathe in strength, breathe out doubt.',
+    'Make today\u2019s workout better than yesterday\u2019s.',
+    'Your body can do it. Convince your mind.',
+    'Warm up, work hard, cool down.',
+    'Every drop of sweat is a step forward.',
+    'Strong is the new beautiful.',
+    'Today\u2019s pain is tomorrow\u2019s power.',
+    'Don\u2019t wish for it. Work for it.',
+    'Move a little more than yesterday.',
+    'The gym is open. Are you?',
+    'Fitness is not a destination, it\u2019s a way of life.',
+    'Eat well, train smart, sleep deep.',
+    'Rest if you must, but don\u2019t quit.',
+    'Believe in your reps.',
+    'Healthy habits, happy life.',
+    'A strong week starts with a strong Monday.',
+    'You are one workout away from a good mood.',
+    'Focus on the next rep, not the whole mountain.',
+    'Strength grows in the moments you want to stop.',
+    'Celebrate every small win.',
+    'Your pace. Your race. Just keep moving.',
+    'Train for the life you want to live.',
+    'Good things come to those who sweat.',
+    'Energy flows where effort goes.',
+    'Commit to yourself. You\u2019re worth it.',
+    'Stretch today, thank yourself tomorrow.',
+    'Make fitness a habit, not a resolution.',
+    'Little by little, a little becomes a lot.',
+    'See you at the gym!'
+  ];
+  function gQuoteToday(d){
+    d = d || new Date();
+    var day = Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) - Date.UTC(d.getFullYear(),0,0)) / 864e5);
+    return GQUOTES[(day + d.getFullYear()*7) % GQUOTES.length];
+  }
   /* ---------- Sound: tiny synthesized tones (Web Audio, no audio files) ---------- */
   var SND = {ctx:null,on:true,last:{}};
   try{ SND.on = localStorage.getItem('kdn.snd')!=='0'; }catch(e){}
