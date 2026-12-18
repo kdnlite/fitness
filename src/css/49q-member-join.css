@@ -43,3 +43,35 @@
 #prohub.memlk .prlk svg{width:16px;height:16px;fill:none;stroke:#E9CF9C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #prohub.memlk .prgo,#prohub.memlk .pcgo{opacity:.85}
 #prohub.memlk .prh-badge{background:#0B1220;color:#E9CF9C}
+
+/* member home: the owner's long music bar, in a darker style, every letter clear */
+#home>.mmb{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:12px;min-height:82px;padding:10px 12px 16px 10px;border-radius:24px;cursor:pointer;
+  color:#fff;background:linear-gradient(100deg,#120D05 0%,#0A0F1B 55%,#05080F 100%);border:1px solid rgba(232,190,92,.5);box-shadow:0 16px 30px -14px rgba(5,8,15,.6);-webkit-tap-highlight-color:transparent;transition:transform .12s;overflow:hidden}
+#home>.mmb:active{transform:scale(.985)}
+.mmb-l{display:flex;align-items:center;gap:12px;min-width:0}
+.mmb-art{flex:none;position:relative;width:62px;height:62px;border-radius:16px;background:#1F1A0F center/cover no-repeat;box-shadow:0 0 0 1px rgba(242,212,138,.5),0 6px 14px -6px rgba(0,0,0,.7);overflow:hidden}
+.mmb-eq{position:absolute;right:5px;bottom:5px;display:none;align-items:flex-end;gap:2px;height:16px;padding:2px 3px;border-radius:5px;background:rgba(10,9,7,.75)}
+.mmb-eq b{display:block;width:3px;height:100%;border-radius:1px;background:#F2D48A;transform-origin:bottom}
+.mmb.on .mmb-eq{display:inline-flex}
+.mmb.on .mmb-eq b{animation:mmbEq .9s ease-in-out infinite alternate}
+.mmb.on .mmb-eq b:nth-child(2){animation-delay:-.3s}.mmb.on .mmb-eq b:nth-child(3){animation-delay:-.6s}
+@keyframes mmbEq{0%{transform:scaleY(.3)}100%{transform:scaleY(1)}}
+.mmb-tx{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.25}
+.mmb-tx small{white-space:nowrap;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#F2D48A}
+.mmb-tx b{font-size:1.02rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.mmb-tx .kmmeta{font-size:.76rem;font-weight:600;color:#E3E8F2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mmb-c{display:flex;align-items:center;gap:8px}
+.mmb-c button{border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;font:inherit;flex:none}
+.mmb-s{width:40px;height:40px;background:rgba(255,255,255,.1);color:#F2D48A;box-shadow:inset 0 0 0 1px rgba(242,212,138,.25)}
+.mmb-s svg{width:16px;height:16px;fill:currentColor}
+.mmb-p{width:52px;height:52px;background:linear-gradient(135deg,#FBE9B4,#D9AE4C 45%,#B8892E);color:#17120A;box-shadow:0 3px 0 #7A5A14}
+.mmb-p svg{width:21px;height:21px;fill:currentColor}
+.mmb-p:active{transform:translateY(2px);box-shadow:0 1px 0 #7A5A14}
+.mmb .kmbar{position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:2px;background:rgba(233,207,156,.2);overflow:hidden}
+.mmb .kmbar em{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8934A,#F2D48A)}
+@media (max-width:380px){.mmb-c .mmb-s:first-child{display:none}.mmb-art{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){.mmb.on .mmb-eq b{animation:none}}
+
+/* member with nothing shared yet: no auto-made plan card or targets on Track */
+#s-result.memnone:not(.notrack) #hello,#s-result.memnone:not(.notrack) #stats,#s-result.memnone:not(.notrack) #notes{display:none!important}
+#s-result.memnone:not(.notrack)>.foot,#s-result.memnone:not(.notrack)>.actions{display:none}

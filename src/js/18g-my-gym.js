@@ -173,9 +173,9 @@
   function memPlanHtml(kind,r){
     var o = gpGet() || {}, d = o.data || {}, gym = o.gym || 'your gym', dt = new Date();
     var h = '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>'+(kind==='ex' ? 'Your exercise plan' : 'Your diet plan')+'</h2></div>';
-    if(kind==='diet' && r) h += '<div class="wohero"><small>Your daily target</small><h3>'+fmt(Math.round(r.target))+' kcal'+(r.protein?' · '+Math.round(r.protein)+' g protein':'')+'</h3><p class="mem-sub">Your trainer plans your meals around this.</p></div>';
-    if(kind==='ex' && (d.days || (d.me && d.me.trainer))) h += '<div class="wohero"><small>'+(d.me && d.me.trainer ? 'Trainer · '+esc(d.me.trainer) : 'Your plan')+'</small><h3>'+(d.days ? 'Train on '+esc(d.days) : 'Your trainer’s plan')+'</h3>'+(d.me && d.me.batch ? '<p class="mem-sub">Batch: '+esc(d.me.batch)+'</p>' : '')+'</div>';
     var body = kind==='ex' ? gpExHtml() : gpDietHtml();
+    if(kind==='diet' && r && body) h += '<div class="wohero"><small>Your daily target</small><h3>'+fmt(Math.round(r.target))+' kcal'+(r.protein?' · '+Math.round(r.protein)+' g protein':'')+'</h3><p class="mem-sub">Your trainer plans your meals around this.</p></div>';
+    if(kind==='ex' && (d.days || (d.me && d.me.trainer))) h += '<div class="wohero"><small>'+(d.me && d.me.trainer ? 'Trainer · '+esc(d.me.trainer) : 'Your plan')+'</small><h3>'+(d.days ? 'Train on '+esc(d.days) : 'Your trainer’s plan')+'</h3>'+(d.me && d.me.batch ? '<p class="mem-sub">Batch: '+esc(d.me.batch)+'</p>' : '')+'</div>';
     var tr = o.kind==='tr', what = kind==='ex' ? 'an exercise plan' : 'a diet plan';
     var line = tr ? 'Your trainer '+esc(gym)+' has not shared '+what+' with you yet.' : esc(gym)+' has not shared '+what+' with you yet.';
     var sub = (o.pending ? (tr ? 'Your details are with your trainer. ' : 'Your details are with your gym. ') : '')+(kind==='ex' ? 'Your exercises' : 'Your meals')+' show up here by themselves as soon as '+(tr ? 'your trainer' : 'your gym')+' shares them.';
@@ -183,6 +183,16 @@
     return h+'<p class="foot wofoot">Plans come from '+(o.kind==='tr'?'your trainer':esc(gym))+'. Ask '+(o.kind==='tr'?'them':'your trainer')+' to change anything.</p>';
   }
 
+
+  /* member with nothing shared yet: Track shows no auto-made targets, only that the plan is on its way */
+  function memNone(){ if(!(typeof isMem==='function' && isMem())) return false; try{ return !(gpExHtml() || gpDietHtml()); }catch(e){ return true; } }
+  function memTrackHtml(){
+    var o = gpGet() || {}, gym = o.gym || 'your gym', tr = o.kind==='tr', dt = new Date();
+    var line = tr ? 'Your trainer '+esc(gym)+' has not shared your plan with you yet.' : esc(gym)+' has not shared your plan with you yet.';
+    return '<div class="tfy"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</small><h2>Your tracker</h2></div>'
+      +'<div class="mg-empty mem-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-4 3 3 5-6"/></svg><b>'+line+'</b><span>Your daily targets, meals and workouts show up here once '+(tr ? 'your trainer' : 'your gym')+' gives them to you.</span></div>'
+      +'<p class="foot wofoot">Your steps still count in Steps.</p>';
+  }
 
   /* ==== Joining with a gym or trainer code (no plan bought) ====
      Code → name and mobile → the same plan questions and review as the KDN app → Submit.

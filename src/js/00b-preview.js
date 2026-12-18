@@ -14,7 +14,7 @@
     var PROF = JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16,motion:'later'});
     var pv = '', pvj = ''; try{ var q = new URLSearchParams(location.search); pv = q.get('pv') || ''; pvj = q.get('pvj') || ''; }catch(e){}
     if(/^(gym|tr)$/.test(pvj)){ try{ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.start.v1','1'); localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.profile.v1',PROF); localStorage.removeItem('kdn.lic.v1'); }catch(e){} PVJ = pvj; }
-    if(!/^(ind|gym|tr|own|clear)$/.test(pv)) return '';
+    if(!/^(ind|gym|tr|own|clear|gymp|trp)$/.test(pv)) return '';
     try{
       if(pv==='clear'){ localStorage.clear(); return ''; }
       var now = Date.now(), day = 86400000;
@@ -24,6 +24,7 @@
       else if(pv==='ind'){ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.lic.v1',JSON.stringify({plan:'ind',start:now-2*day,end:now+28*day})); }
       else {
         localStorage.removeItem('kdn.lic.v1');
+        if(pv==='gymp' || pv==='trp'){ var tp = pv==='trp'; localStorage.setItem('kdn.gp.v1',JSON.stringify({code: tp ? 'ROHIT21' : 'CURL205', tok:'previewtoken00m', pv:1, pending:true, kind: tp ? 'tr' : 'gym', gym: tp ? 'Rohit Verma' : 'Curl Fitness', me:'Aarav Sharma', city: tp ? 'Personal trainer · Gurugram' : 'Sector 14, Gurugram', info: tp ? {phone:'98110 54321', email:'rohit.trainer@gmail.com', address:'Sector 56, Gurugram'} : {address:'SCO 21, Sector 14, Gurugram, Haryana', phone:'98100 12345', phone2:'0124 400 1234', email:'hello@curlfitness.in'}, req:now-600000})); return pv; }
         var tr = pv==='tr';
         var data = {
           me: tr ? {name:'Aarav Sharma', plan:'Fat loss, 3 months', next:now+9*day} : {name:'Aarav Sharma', no:'112', trainer:'Rohit Verma', tmob:'9800000000', batch:'Morning 7 to 8', plan:'Gym + PT, 3 months', next:now+9*day},

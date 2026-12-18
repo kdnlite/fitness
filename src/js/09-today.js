@@ -73,6 +73,8 @@
   }
   var tdOpen = {m:false,w:false};
   function renderToday(d,r){
+    var mn = typeof memNone==='function' && memNone(); $('s-result').classList.toggle('memnone', mn);
+    if(mn){ $('p-today').innerHTML = memTrackHtml(); return; }
     if(viewDow===null) viewDow = todayDow();
     var td = todayDow(), dow = viewDow, isToday = (dow===td);
     pruneLog(); ensureCustom();

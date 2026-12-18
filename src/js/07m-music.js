@@ -38,7 +38,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.kmmeta'),function(x){ x.textContent = (on?'Playing · ':'')+t.m; });
     Array.prototype.forEach.call(document.querySelectorAll('.gmx-meta'),function(x){ x.innerHTML = kmMetaChips(t,on); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-km="toggle"]'),function(x){ x.innerHTML = on ? kmIco('pause') : kmIco('play'); x.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
-    Array.prototype.forEach.call(document.querySelectorAll('.kmcard,.gmb'),function(x){ x.classList.toggle('on',on); });
+    Array.prototype.forEach.call(document.querySelectorAll('.kmcard,.gmb,.mmb'),function(x){ x.classList.toggle('on',on); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmrow'),function(x){ var id = x.getAttribute('data-kmt'); x.classList.toggle('cur',id===t.id); x.classList.toggle('on',id===t.id && on); });
   }
   function kmIco(k){
@@ -49,6 +49,9 @@
   }
   function kmHomeCard(pro,big){
     var t = kmCur(), on = kmOn();
+    if(typeof isMem==='function' && isMem()) return '<div class="mmb'+(on?' on':'')+'" data-km="np" role="button" tabindex="0" aria-label="Open KDN Music"><span class="mmb-l"><i class="mmb-art" aria-hidden="true" style="background-image:url(assets/music/thumbs/'+t.id+'.webp?v='+t.v+')"><span class="mmb-eq"><b></b><b></b><b></b></span></i><span class="mmb-tx"><small>KDN Music</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing \u00b7 ':'')+esc(t.m)+'</span></span></span>'
+      +'<span class="mmb-c"><button type="button" class="mmb-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="mmb-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="mmb-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'
+      +'<i class="kmbar" aria-hidden="true"><em></em></i></div>';
     if(big){ var img = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
       return '<div class="hx-sub kmcard kmbig xpro'+(on?' on':'')+'"><i class="kmbig-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
         +'<button type="button" class="kmbig-art" data-km="np" aria-label="Open now playing"><img src="'+img+'" alt=""></button>'
@@ -152,6 +155,6 @@
     kmSync(); kmPageSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
   }
   document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('gmb')){ e.preventDefault(); kmNp(); } });
-  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('.gmx') || e.target.closest('.gmb') || e.target.closest('#musicroot'))) kmClick(e); });
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('.gmx') || e.target.closest('.gmb') || e.target.closest('.mmb') || e.target.closest('#musicroot'))) kmClick(e); });
   document.addEventListener('click',function(e){ var p = e.target.closest && e.target.closest('#kmpanel'); if(p){ e.stopPropagation(); kmClick(e); } },true);
   document.addEventListener('input',function(e){ if(e.target.closest && e.target.closest('#kmpanel') && e.target.getAttribute('data-km')==='seek' && KM.a && KM.a.duration){ KM.a.currentTime = e.target.value/1000*KM.a.duration; } },true);
