@@ -132,7 +132,7 @@
     setReviewMode(false);
     renderReview(); show('s-review');
   });
-  $('b-back').addEventListener('click',function(){ if(cur===0) show('s-intro'); else goStep(cur-1) });
+  $('b-back').addEventListener('click',function(){ if(cur===0){ if(typeof MG!=='undefined' && MG && MG.flow){ MG.flow = null; show('s-mygym'); if(typeof mgPaint==='function') mgPaint(); return; } show('s-intro'); } else goStep(cur-1) });
   /* Fitness page Get started: an active Individual or Family plan opens it; otherwise the fitness plans */
   $('b-start1').addEventListener('click',function(){
     if(licensed() && licPlan()!=='gym'){ if(S) go('home'); else show('s-intro'); return; }

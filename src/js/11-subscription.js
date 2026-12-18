@@ -107,7 +107,7 @@
         if(!$('pay-active').hidden) $('act-cd').innerHTML = cdHtml(l.end-Date.now());
         if(!$('pay-done').hidden) $('done-cd').innerHTML = cdHtml(l.end-Date.now());
       } else if(!$('pay-active').hidden || !$('pay-done').hidden){ payShow(); }
-    } else if(!on && OPENSCR.indexOf(curScreen)<0 && KPREV.indexOf(curScreen)<0){
+    } else if(!on && OPENSCR.indexOf(curScreen)<0 && KPREV.indexOf(curScreen)<0 && !(typeof MG!=='undefined' && MG && MG.flow && (curScreen==='s-form' || curScreen==='s-review'))){
       payGateNote(); show('s-pay');
     }
   }

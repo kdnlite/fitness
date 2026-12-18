@@ -11455,7 +11455,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     setReviewMode(false);
     renderReview(); show('s-review');
   });
-  $('b-back').addEventListener('click',function(){ if(cur===0) show('s-intro'); else goStep(cur-1) });
+  $('b-back').addEventListener('click',function(){ if(cur===0){ if(typeof MG!=='undefined' && MG && MG.flow){ MG.flow = null; show('s-mygym'); if(typeof mgPaint==='function') mgPaint(); return; } show('s-intro'); } else goStep(cur-1) });
   /* Fitness page Get started: an active Individual or Family plan opens it; otherwise the fitness plans */
   $('b-start1').addEventListener('click',function(){
     if(licensed() && licPlan()!=='gym'){ if(S) go('home'); else show('s-intro'); return; }
@@ -13250,7 +13250,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
         if(!$('pay-active').hidden) $('act-cd').innerHTML = cdHtml(l.end-Date.now());
         if(!$('pay-done').hidden) $('done-cd').innerHTML = cdHtml(l.end-Date.now());
       } else if(!$('pay-active').hidden || !$('pay-done').hidden){ payShow(); }
-    } else if(!on && OPENSCR.indexOf(curScreen)<0 && KPREV.indexOf(curScreen)<0){
+    } else if(!on && OPENSCR.indexOf(curScreen)<0 && KPREV.indexOf(curScreen)<0 && !(typeof MG!=='undefined' && MG && MG.flow && (curScreen==='s-form' || curScreen==='s-review'))){
       payGateNote(); show('s-pay');
     }
   }
