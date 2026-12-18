@@ -85,3 +85,9 @@
   body.gymmode #gymroot .gtop .gbrand>div{gap:6px}
   body.gymmode #gymroot .gtop .gbrand>div::before,body.gymmode #gymroot .gtop .gbrand>div::after{width:19px;height:19px}
 }
+
+/* phones: no flash of the header when a tab or button is tapped (only the page below it fades in) */
+@media (max-width:1023px){
+  body.gymmode .gdash{animation:none!important}
+  body.gymmode .gdash>.gbody{animation:rise .3s ease backwards}
+}
