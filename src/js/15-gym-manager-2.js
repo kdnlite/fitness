@@ -249,11 +249,19 @@
   /* phone home: today's line for members, CCTV and the gym website (desktop keeps its own layout) */
   function gSoftHtml(inn,due){
     var g = G.gym, ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
-    var d = new Date(), q = gQuoteToday(d);
+    var d = new Date();
     var hi = '<div class="gmx-hi"><span>'+gGreet()+'</span><b>'+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+'</b></div>';
-    var wa = 'https://wa.me/?text='+encodeURIComponent('\u201C'+q+'\u201D\n\n\u2014 '+(g.name||'Your gym'));
-    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-nm'+((g.name||'').length>26?' xl':(g.name||'').length>16?' lg':'')+'"><i aria-hidden="true"></i><b>'+esc(g.name||'Your gym')+'</b><i aria-hidden="true"></i><s class="gqt-sp" aria-hidden="true"><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em></s></span><q class="gqt-q">'+esc(q)+'</q>'
-      +'<div class="gqt-ft"><span class="gqt-tag">KDN Fitness</span><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
+    /* the gym's own details in place of the daily line: address, phone, other phone, email */
+    var adr = String(g.address||'').replace(/\s*\n\s*/g,', ').trim(), ph = String(g.phone||'').trim(), ph2 = String(g.phone2||'').trim(), em = String(g.email||'').trim();
+    var tel = function(n){ return 'tel:'+n.replace(/[^\d+]/g,''); };
+    var rows = (adr?'<span class="gqt-li adr">'+ic('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5')+'<b>'+esc(adr)+'</b></span>':'')
+      +((ph||ph2)?'<span class="gqt-li">'+ic('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'<b>'+(ph?'<a href="'+tel(ph)+'">'+esc(ph)+'</a>':'')+(ph&&ph2?'<i class="gqt-dot" aria-hidden="true"></i>':'')+(ph2?'<a href="'+tel(ph2)+'">'+esc(ph2)+'</a>':'')+'</b></span>':'')
+      +(em?'<span class="gqt-li">'+ic('M3 6h18v12H3zM3 7l9 6 9-6')+'<b><a href="mailto:'+esc(em)+'">'+esc(em)+'</a></b></span>':'');
+    if(!rows) rows = '<button type="button" class="gqt-add" data-g="edit-gym">'+ic('M12 5v14M5 12h14')+'Add your address, phone and email</button>';
+    var wtx = [g.name||'Your gym', adr?'\uD83D\uDCCD '+adr:'', ph?'\uD83D\uDCDE '+ph+(ph2?', '+ph2:''):(ph2?'\uD83D\uDCDE '+ph2:''), em?'\u2709\uFE0F '+em:''].filter(Boolean).join('\n');
+    var wa = 'https://wa.me/?text='+encodeURIComponent(wtx);
+    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-nm'+((g.name||'').length>26?' xl':(g.name||'').length>16?' lg':'')+'"><i aria-hidden="true"></i><b>'+esc(g.name||'Your gym')+'</b><i aria-hidden="true"></i><s class="gqt-sp" aria-hidden="true"><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em></s></span><div class="gqt-in">'+rows+'</div>'
+      +'<div class="gqt-ft"><img class="gqt-kdn" src="assets/kdn-logo-240.webp" alt="KDN" width="240" height="80"><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
     var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn();
     var bar = t ? '<div class="gmb'+(on?' on':'')+'" data-km="np" role="button" tabindex="0" aria-label="Open KDN Music"><span class="gmb-l"><i class="gmb-art" aria-hidden="true" style="background-image:url(assets/music/thumbs/'+t.id+'.webp?v='+t.v+')"><span class="gmx-eq"><b></b><b></b><b></b></span></i><span class="gmb-tx"><small>KDN Music</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing \u00b7 ':'')+esc(t.m)+'</span></span></span>'
       +'<span class="gmb-c"><button type="button" class="gmb-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmb-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmb-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'

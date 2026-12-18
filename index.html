@@ -7781,7 +7781,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   @keyframes gqtSp{0%{opacity:0;transform:translateY(4px) scale(.3) rotate(0)}25%{opacity:1;transform:translateY(-8px) scale(1) rotate(30deg)}100%{opacity:0;transform:translateY(-30px) scale(.4) rotate(90deg)}}
 
   /* taller music bar: grows down toward the bottom bar and stops with a small gap */
-  body.gymmode .ghome>.gmb{position:relative;flex:1 1 auto!important;height:auto;min-height:78px;max-height:106px;gap:12px;padding:10px 12px 16px 10px;border-radius:24px}
+  body.gymmode .ghome>.gmb{position:relative;flex:1 1 auto!important;height:auto;min-height:78px;max-height:128px;gap:12px;padding:10px 12px 16px 10px;border-radius:24px}
   .gmb-l{gap:12px}
   .gmb-art{width:62px;height:62px;border-radius:16px}
   .gmb-art .gmx-eq{height:16px;right:5px;bottom:5px}
@@ -7813,6 +7813,33 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   body.gymmode #gymroot .gbody .gempty b{color:#17223A}
   body.gymmode #gymroot .gbody .gempty::before{content:"";display:block;width:34px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a)}
 
+
+  /* gym details card: name on top, the gym's address, phones and email in white, KDN logo in the corner */
+  body.gymmode .ghome>.gqt{justify-content:flex-start;gap:12px;padding-top:20px}
+  body.gymmode .gqt .gqt-nm{margin-bottom:4px;padding-bottom:11px}
+  .gqt-nm b{font-size:clamp(1.12rem,5.8vw,1.42rem)}
+  .gqt-nm.lg b{font-size:clamp(1rem,5vw,1.2rem)}
+  .gqt-nm.xl b{font-size:clamp(.86rem,4vw,1rem)}
+  .gqt-nm i{width:24px;height:24px}
+  .gqt-in{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .gqt-li{display:flex;align-items:flex-start;gap:10px;min-width:0;opacity:0;animation:gqtIn .6s cubic-bezier(.2,.8,.2,1) forwards}
+  .gqt-li:nth-child(2){animation-delay:.12s}.gqt-li:nth-child(3){animation-delay:.24s}
+  @keyframes gqtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .gqt-li svg{flex:none;width:30px;height:30px;padding:7px;border-radius:50%;fill:none;stroke:#F2D48A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    background:rgba(242,212,138,.1);box-shadow:0 0 0 1px rgba(242,212,138,.4);animation:gqtGlow 3.2s ease-in-out infinite}
+  .gqt-li:nth-child(2) svg{animation-delay:1s}.gqt-li:nth-child(3) svg{animation-delay:2s}
+  @keyframes gqtGlow{50%{box-shadow:0 0 0 1px rgba(242,212,138,.7),0 0 12px rgba(242,212,138,.45)}}
+  .gqt-li b{min-width:0;padding-top:5px;font-size:clamp(.9rem,4.2vw,1rem);font-weight:600;line-height:1.38;letter-spacing:.01em;overflow-wrap:anywhere;
+    background:linear-gradient(100deg,#FFFFFF 0%,#FFFFFF 38%,#FFF1C9 48%,#FFFFFF 58%,#FFFFFF 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gnShine 5s ease-in-out infinite}
+  .gqt-li.adr b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .gqt-li a{color:inherit;-webkit-text-fill-color:transparent;text-decoration:none}
+  .gqt-dot{display:inline-block;width:4px;height:4px;margin:0 9px 3px;border-radius:50%;background:#F2D48A;vertical-align:middle}
+  .gqt-add{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(242,212,138,.6);background:rgba(242,212,138,.08);color:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+  .gqt-add svg{width:16px;height:16px;fill:none;stroke:#F2D48A;stroke-width:2.4;stroke-linecap:round}
+  body.gymmode .gqt .gqt-ft{margin-top:auto;align-items:flex-end}
+  .gqt-kdn{display:block;height:17px;width:auto;margin:0 0 -8px 2px;opacity:.95;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+
+  @media (prefers-reduced-motion:reduce){.gqt-li,.gqt-li svg,.gqt-li b{animation:none;opacity:1}}
   @media (prefers-reduced-motion:reduce){.gqt-nm::after,.gqt-sp em{animation:none}.gqt-sp{display:none}}
 }
 @media (max-width:420px){
@@ -7823,6 +7850,10 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   .gmb-c{gap:5px}
   .gmb-s{width:34px;height:34px}
   .gmb-p{width:46px;height:46px}
+}
+@media (max-width:699px){
+  /* home ends a little nearer the bottom bar so the music bar can grow toward it */
+  body.gymmode .ghome{height:calc((100dvh - var(--gtopH,200px) - 84px - env(safe-area-inset-bottom,0px)) / var(--ghz,1))}
 }
 </style>
 
@@ -14097,7 +14128,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     gS.view = 'loading'; gRender();
     gLoad(function(d){
       G = d;
-      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Sector 14, Gurugram',phone:'9800000000',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:'',cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
+      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Plot 21, Sector 14, Gurugram, Haryana',phone:'9800000000',phone2:'9811000000',email:'hello@curlfitness.in',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:'',cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
       if(!G || !G.gym){ G = null; gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; }
       else { if(!G.members) G.members = []; if(!G.trainers) G.trainers = []; if(!G.employees) G.employees = []; gMig(); gS.view = 'login'; }
       if(curScreen==='s-gym') gRender();
@@ -14294,6 +14325,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     h += '<label class="gl" for="gs-name">Gym name</label><input class="gin" id="gs-name" maxlength="50" placeholder="For example, Iron House Fitness" value="'+esc(g.name||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-addr">Address</label><textarea class="gin" id="gs-addr" rows="3" maxlength="200" placeholder="Street, area, city">'+esc(g.address||'')+'</textarea>';
     h += '<label class="gl" for="gs-phone">Gym phone number</label><input class="gin" id="gs-phone" type="tel" inputmode="numeric" maxlength="18" placeholder="10-digit number" value="'+esc(g.phone||'')+'" autocomplete="off">';
+    h += '<label class="gl" for="gs-phone2">Other phone number <small>(optional)</small></label><input class="gin" id="gs-phone2" type="tel" inputmode="numeric" maxlength="18" placeholder="Second number, if any" value="'+esc(g.phone2||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-email">Email <small>(optional)</small></label><input class="gin" id="gs-email" type="email" inputmode="email" maxlength="60" placeholder="gym@example.com" value="'+esc(g.email||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-tag">Tagline <small>(optional, shown under the name)</small></label><input class="gin" id="gs-tag" maxlength="32" placeholder="Unisex gym and fitness" value="'+esc(g.tag||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-hours">Opening hours <small>(optional)</small></label><input class="gin" id="gs-hours" maxlength="80" placeholder="Mon to Sat 5 AM to 10 PM, Sun 6 AM to 12 PM" value="'+esc(g.hours||'')+'" autocomplete="off">';
@@ -14646,14 +14678,14 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     var camV = camsV.length ? camsV[0].u : '';
     if(err){ var el = $('gs-err'); el.textContent = err; el.hidden = false; return; }
     if(edit){
-      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV; G.gym.tag = gsV('gs-tag'); G.gym.email = gsV('gs-email'); G.gym.hours = gsV('gs-hours'); G.gym.about = gsV('gs-about'); try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
+      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV; G.gym.tag = gsV('gs-tag'); G.gym.email = gsV('gs-email'); G.gym.phone2 = gsV('gs-phone2'); G.gym.hours = gsV('gs-hours'); G.gym.about = gsV('gs-about'); try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
       if(p1){ gHash(p1,G.gym.salt,false,function(h){ G.gym.hash = h; gSave(); gS.view = 'dash'; gRender(); toast('Saved. Your PIN was changed.'); }); return; }
       gSave(); gS.view = 'dash'; gRender(); toast('Saved.'); return;
     }
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash(p1,salt,false,function(h){
       try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
-      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,tag:gsV('gs-tag'),email:gsV('gs-email'),hours:gsV('gs-hours'),about:gsV('gs-about'),salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
+      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,tag:gsV('gs-tag'),email:gsV('gs-email'),phone2:gsV('gs-phone2'),hours:gsV('gs-hours'),about:gsV('gs-about'),salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
       gMig(); gSave(); gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.tmp = {}; gRender(); window.scrollTo(0,0); toast('Gym saved. Enter your PIN to log in.');
     });
   }
@@ -15268,11 +15300,19 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   /* phone home: today's line for members, CCTV and the gym website (desktop keeps its own layout) */
   function gSoftHtml(inn,due){
     var g = G.gym, ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
-    var d = new Date(), q = gQuoteToday(d);
+    var d = new Date();
     var hi = '<div class="gmx-hi"><span>'+gGreet()+'</span><b>'+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+'</b></div>';
-    var wa = 'https://wa.me/?text='+encodeURIComponent('\u201C'+q+'\u201D\n\n\u2014 '+(g.name||'Your gym'));
-    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-nm'+((g.name||'').length>26?' xl':(g.name||'').length>16?' lg':'')+'"><i aria-hidden="true"></i><b>'+esc(g.name||'Your gym')+'</b><i aria-hidden="true"></i><s class="gqt-sp" aria-hidden="true"><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em></s></span><q class="gqt-q">'+esc(q)+'</q>'
-      +'<div class="gqt-ft"><span class="gqt-tag">KDN Fitness</span><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
+    /* the gym's own details in place of the daily line: address, phone, other phone, email */
+    var adr = String(g.address||'').replace(/\s*\n\s*/g,', ').trim(), ph = String(g.phone||'').trim(), ph2 = String(g.phone2||'').trim(), em = String(g.email||'').trim();
+    var tel = function(n){ return 'tel:'+n.replace(/[^\d+]/g,''); };
+    var rows = (adr?'<span class="gqt-li adr">'+ic('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5')+'<b>'+esc(adr)+'</b></span>':'')
+      +((ph||ph2)?'<span class="gqt-li">'+ic('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'<b>'+(ph?'<a href="'+tel(ph)+'">'+esc(ph)+'</a>':'')+(ph&&ph2?'<i class="gqt-dot" aria-hidden="true"></i>':'')+(ph2?'<a href="'+tel(ph2)+'">'+esc(ph2)+'</a>':'')+'</b></span>':'')
+      +(em?'<span class="gqt-li">'+ic('M3 6h18v12H3zM3 7l9 6 9-6')+'<b><a href="mailto:'+esc(em)+'">'+esc(em)+'</a></b></span>':'');
+    if(!rows) rows = '<button type="button" class="gqt-add" data-g="edit-gym">'+ic('M12 5v14M5 12h14')+'Add your address, phone and email</button>';
+    var wtx = [g.name||'Your gym', adr?'\uD83D\uDCCD '+adr:'', ph?'\uD83D\uDCDE '+ph+(ph2?', '+ph2:''):(ph2?'\uD83D\uDCDE '+ph2:''), em?'\u2709\uFE0F '+em:''].filter(Boolean).join('\n');
+    var wa = 'https://wa.me/?text='+encodeURIComponent(wtx);
+    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-nm'+((g.name||'').length>26?' xl':(g.name||'').length>16?' lg':'')+'"><i aria-hidden="true"></i><b>'+esc(g.name||'Your gym')+'</b><i aria-hidden="true"></i><s class="gqt-sp" aria-hidden="true"><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em></s></span><div class="gqt-in">'+rows+'</div>'
+      +'<div class="gqt-ft"><img class="gqt-kdn" src="assets/kdn-logo-240.webp" alt="KDN" width="240" height="80"><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
     var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn();
     var bar = t ? '<div class="gmb'+(on?' on':'')+'" data-km="np" role="button" tabindex="0" aria-label="Open KDN Music"><span class="gmb-l"><i class="gmb-art" aria-hidden="true" style="background-image:url(assets/music/thumbs/'+t.id+'.webp?v='+t.v+')"><span class="gmx-eq"><b></b><b></b><b></b></span></i><span class="gmb-tx"><small>KDN Music</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing \u00b7 ':'')+esc(t.m)+'</span></span></span>'
       +'<span class="gmb-c"><button type="button" class="gmb-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmb-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmb-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'

@@ -131,7 +131,7 @@
     gS.view = 'loading'; gRender();
     gLoad(function(d){
       G = d;
-      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Sector 14, Gurugram',phone:'9800000000',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:'',cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
+      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Plot 21, Sector 14, Gurugram, Haryana',phone:'9800000000',phone2:'9811000000',email:'hello@curlfitness.in',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:'',cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
       if(!G || !G.gym){ G = null; gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; }
       else { if(!G.members) G.members = []; if(!G.trainers) G.trainers = []; if(!G.employees) G.employees = []; gMig(); gS.view = 'login'; }
       if(curScreen==='s-gym') gRender();
@@ -328,6 +328,7 @@
     h += '<label class="gl" for="gs-name">Gym name</label><input class="gin" id="gs-name" maxlength="50" placeholder="For example, Iron House Fitness" value="'+esc(g.name||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-addr">Address</label><textarea class="gin" id="gs-addr" rows="3" maxlength="200" placeholder="Street, area, city">'+esc(g.address||'')+'</textarea>';
     h += '<label class="gl" for="gs-phone">Gym phone number</label><input class="gin" id="gs-phone" type="tel" inputmode="numeric" maxlength="18" placeholder="10-digit number" value="'+esc(g.phone||'')+'" autocomplete="off">';
+    h += '<label class="gl" for="gs-phone2">Other phone number <small>(optional)</small></label><input class="gin" id="gs-phone2" type="tel" inputmode="numeric" maxlength="18" placeholder="Second number, if any" value="'+esc(g.phone2||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-email">Email <small>(optional)</small></label><input class="gin" id="gs-email" type="email" inputmode="email" maxlength="60" placeholder="gym@example.com" value="'+esc(g.email||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-tag">Tagline <small>(optional, shown under the name)</small></label><input class="gin" id="gs-tag" maxlength="32" placeholder="Unisex gym and fitness" value="'+esc(g.tag||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-hours">Opening hours <small>(optional)</small></label><input class="gin" id="gs-hours" maxlength="80" placeholder="Mon to Sat 5 AM to 10 PM, Sun 6 AM to 12 PM" value="'+esc(g.hours||'')+'" autocomplete="off">';
@@ -680,14 +681,14 @@
     var camV = camsV.length ? camsV[0].u : '';
     if(err){ var el = $('gs-err'); el.textContent = err; el.hidden = false; return; }
     if(edit){
-      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV; G.gym.tag = gsV('gs-tag'); G.gym.email = gsV('gs-email'); G.gym.hours = gsV('gs-hours'); G.gym.about = gsV('gs-about'); try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
+      G.gym.name = name; G.gym.address = addr; G.gym.phone = phone; G.gym.logo = gS.tmp.logo||''; G.gym.bg = gS.tmp.bg||''; G.gym.cover = covV; G.gym.cam = camV; G.gym.cams = camsV; G.gym.tag = gsV('gs-tag'); G.gym.email = gsV('gs-email'); G.gym.phone2 = gsV('gs-phone2'); G.gym.hours = gsV('gs-hours'); G.gym.about = gsV('gs-about'); try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
       if(p1){ gHash(p1,G.gym.salt,false,function(h){ G.gym.hash = h; gSave(); gS.view = 'dash'; gRender(); toast('Saved. Your PIN was changed.'); }); return; }
       gSave(); gS.view = 'dash'; gRender(); toast('Saved.'); return;
     }
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash(p1,salt,false,function(h){
       try{ localStorage.removeItem('kdn.gym.camon'); }catch(e){}
-      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,tag:gsV('gs-tag'),email:gsV('gs-email'),hours:gsV('gs-hours'),about:gsV('gs-about'),salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
+      G = {invoices:[],billSeq:0,gym:{name:name,phone:phone,address:addr,logo:gS.tmp.logo||'',bg:gS.tmp.bg||'',cover:covV,cam:camV,cams:camsV,tag:gsV('gs-tag'),email:gsV('gs-email'),phone2:gsV('gs-phone2'),hours:gsV('gs-hours'),about:gsV('gs-about'),salt:salt,hash:h,created:Date.now()},members:[],trainers:[],employees:[]};
       gMig(); gSave(); gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.tmp = {}; gRender(); window.scrollTo(0,0); toast('Gym saved. Enter your PIN to log in.');
     });
   }

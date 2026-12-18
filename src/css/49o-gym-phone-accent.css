@@ -20,7 +20,7 @@
   @keyframes gqtSp{0%{opacity:0;transform:translateY(4px) scale(.3) rotate(0)}25%{opacity:1;transform:translateY(-8px) scale(1) rotate(30deg)}100%{opacity:0;transform:translateY(-30px) scale(.4) rotate(90deg)}}
 
   /* taller music bar: grows down toward the bottom bar and stops with a small gap */
-  body.gymmode .ghome>.gmb{position:relative;flex:1 1 auto!important;height:auto;min-height:78px;max-height:106px;gap:12px;padding:10px 12px 16px 10px;border-radius:24px}
+  body.gymmode .ghome>.gmb{position:relative;flex:1 1 auto!important;height:auto;min-height:78px;max-height:128px;gap:12px;padding:10px 12px 16px 10px;border-radius:24px}
   .gmb-l{gap:12px}
   .gmb-art{width:62px;height:62px;border-radius:16px}
   .gmb-art .gmx-eq{height:16px;right:5px;bottom:5px}
@@ -52,6 +52,33 @@
   body.gymmode #gymroot .gbody .gempty b{color:#17223A}
   body.gymmode #gymroot .gbody .gempty::before{content:"";display:block;width:34px;height:3px;margin:0 auto 12px;border-radius:3px;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a)}
 
+
+  /* gym details card: name on top, the gym's address, phones and email in white, KDN logo in the corner */
+  body.gymmode .ghome>.gqt{justify-content:flex-start;gap:12px;padding-top:20px}
+  body.gymmode .gqt .gqt-nm{margin-bottom:4px;padding-bottom:11px}
+  .gqt-nm b{font-size:clamp(1.12rem,5.8vw,1.42rem)}
+  .gqt-nm.lg b{font-size:clamp(1rem,5vw,1.2rem)}
+  .gqt-nm.xl b{font-size:clamp(.86rem,4vw,1rem)}
+  .gqt-nm i{width:24px;height:24px}
+  .gqt-in{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .gqt-li{display:flex;align-items:flex-start;gap:10px;min-width:0;opacity:0;animation:gqtIn .6s cubic-bezier(.2,.8,.2,1) forwards}
+  .gqt-li:nth-child(2){animation-delay:.12s}.gqt-li:nth-child(3){animation-delay:.24s}
+  @keyframes gqtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .gqt-li svg{flex:none;width:30px;height:30px;padding:7px;border-radius:50%;fill:none;stroke:#F2D48A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+    background:rgba(242,212,138,.1);box-shadow:0 0 0 1px rgba(242,212,138,.4);animation:gqtGlow 3.2s ease-in-out infinite}
+  .gqt-li:nth-child(2) svg{animation-delay:1s}.gqt-li:nth-child(3) svg{animation-delay:2s}
+  @keyframes gqtGlow{50%{box-shadow:0 0 0 1px rgba(242,212,138,.7),0 0 12px rgba(242,212,138,.45)}}
+  .gqt-li b{min-width:0;padding-top:5px;font-size:clamp(.9rem,4.2vw,1rem);font-weight:600;line-height:1.38;letter-spacing:.01em;overflow-wrap:anywhere;
+    background:linear-gradient(100deg,#FFFFFF 0%,#FFFFFF 38%,#FFF1C9 48%,#FFFFFF 58%,#FFFFFF 100%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gnShine 5s ease-in-out infinite}
+  .gqt-li.adr b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .gqt-li a{color:inherit;-webkit-text-fill-color:transparent;text-decoration:none}
+  .gqt-dot{display:inline-block;width:4px;height:4px;margin:0 9px 3px;border-radius:50%;background:#F2D48A;vertical-align:middle}
+  .gqt-add{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;border:1px dashed rgba(242,212,138,.6);background:rgba(242,212,138,.08);color:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+  .gqt-add svg{width:16px;height:16px;fill:none;stroke:#F2D48A;stroke-width:2.4;stroke-linecap:round}
+  body.gymmode .gqt .gqt-ft{margin-top:auto;align-items:flex-end}
+  .gqt-kdn{display:block;height:17px;width:auto;margin:0 0 -8px 2px;opacity:.95;filter:drop-shadow(0 1px 4px rgba(0,0,0,.5))}
+
+  @media (prefers-reduced-motion:reduce){.gqt-li,.gqt-li svg,.gqt-li b{animation:none;opacity:1}}
   @media (prefers-reduced-motion:reduce){.gqt-nm::after,.gqt-sp em{animation:none}.gqt-sp{display:none}}
 }
 @media (max-width:420px){
@@ -62,4 +89,8 @@
   .gmb-c{gap:5px}
   .gmb-s{width:34px;height:34px}
   .gmb-p{width:46px;height:46px}
+}
+@media (max-width:699px){
+  /* home ends a little nearer the bottom bar so the music bar can grow toward it */
+  body.gymmode .ghome{height:calc((100dvh - var(--gtopH,200px) - 84px - env(safe-area-inset-bottom,0px)) / var(--ghz,1))}
 }
