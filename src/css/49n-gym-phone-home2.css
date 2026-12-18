@@ -1,0 +1,58 @@
+/* Gym Manager phone home, round 2: white page under the black header, animated gym name with sparkles, lower and bolder header line, neat song details, Gym website tile */
+@media (max-width:1023px){
+  /* white page (header stays black) */
+  body.gymmode :has(>.ghome),body.gymmode:has(.ghome) .gdash,body.gymmode:has(.ghome) .gmain{background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 70%,#FBF7EE 100%) fixed!important}
+  body.gymmode .ghome{color:#0B1220}
+  .gmx-hi{padding:6px 4px 0}
+  .gmx-hi span{color:#0B1220;letter-spacing:-.01em}
+  .gmx-hi b{color:#9A7A36}
+  .gmx{box-shadow:0 22px 40px -14px rgba(11,18,32,.45),0 0 0 1px rgba(255,255,255,.03) inset,0 10px 26px -14px rgba(154,122,54,.55)}
+  .gmx-b{box-shadow:0 16px 30px -14px rgba(11,18,32,.5)}
+  .ghome .gsec-td h3,.ghome .gsec-td h2{color:#0B1220}
+
+  /* header: a little taller, line about 1 mm lower and bolder */
+  body.gymmode #gymroot .gtop .gtin{padding:max(10px,env(safe-area-inset-top)) 12px 13px!important}
+  body.gymmode #gymroot .gtop{border-bottom:0!important}
+  body.gymmode #gymroot .gtop::after{height:4px!important;background:linear-gradient(90deg,rgba(232,190,92,0),#F2D48A 18%,#FFF1C4 50%,#F2D48A 82%,rgba(232,190,92,0))!important;box-shadow:0 0 12px rgba(242,212,138,.7)}
+
+  /* gym name: gold shine that sweeps across, soft glow, dumbbells that lift, sparkles that twinkle */
+  body.gymmode #gymroot .gtop .gbrand{position:relative}
+  body.gymmode #gymroot .gtop .gbrand>div{position:relative}
+  body.gymmode #gymroot .gtop h1{font-size:clamp(1.05rem,5vw,1.35rem)!important;letter-spacing:.18em;font-weight:900;padding:2px 0;
+    background:linear-gradient(100deg,#D9A93F 0%,#FBE7B0 30%,#FFFFFF 45%,#FBE7B0 60%,#D9A93F 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 0 8px rgba(242,212,138,.35));animation:gnShine 4.5s ease-in-out infinite}
+  body.gymmode #gymroot .gtop .gbrand>div::before{animation:gnLift 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(232,190,92,.55))}
+  body.gymmode #gymroot .gtop .gbrand>div::after{animation:gnLift 2.4s ease-in-out infinite 1.2s;filter:drop-shadow(0 0 4px rgba(232,190,92,.55))}
+  body.gymmode #gymroot .gtop .gbrand::before,body.gymmode #gymroot .gtop .gbrand::after{content:"\2726";position:absolute;pointer-events:none;color:#FFE9A8;text-shadow:0 0 8px rgba(255,220,130,.95);line-height:1;animation:gnTw 2.6s ease-in-out infinite}
+  body.gymmode #gymroot .gtop .gbrand::before{font-size:11px;top:-3px;left:12%}
+  body.gymmode #gymroot .gtop .gbrand::after{font-size:9px;bottom:-4px;right:13%;animation-delay:1.3s}
+  @keyframes gnShine{0%,15%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+  @keyframes gnLift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
+  @keyframes gnTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%,55%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+  /* song details: neat chips that never spill out */
+  .gmx-tx b{font-size:clamp(1.15rem,5.4vw,1.4rem)}
+  .gmx-meta{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;max-width:100%;margin-top:8px;min-width:0}
+  .gmc{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:.72rem;font-weight:700;line-height:1;white-space:nowrap;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#F1E7D3;backdrop-filter:blur(6px)}
+  .gmc.g{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;display:block;line-height:22px}
+  .gmc.b{flex:none;color:#F2D48A;border-color:rgba(242,212,138,.45);letter-spacing:.04em}
+  .gmc.on{flex:none;background:#F2D48A;border-color:#F2D48A;color:#17120A;font-weight:800}
+  .gmc-eq{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
+  .gmc-eq b{width:2px!important;height:4px;border-radius:1px;background:#17120A;display:block!important;font-size:0!important;animation:gmxEq2 .9s ease-in-out infinite}
+  .gmc-eq b:nth-child(2){animation-delay:.2s}.gmc-eq b:nth-child(3){animation-delay:.4s}
+  @keyframes gmxEq2{50%{height:10px}}
+  .gmx-pl{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent)}
+
+  /* Gym website tile (in place of the AI tile; the assistant is in the menu now) */
+  .gmx-b.web{background:radial-gradient(120% 90% at 20% 0%,#5A4214 0%,#21180A 55%,#120D06 100%)}
+  .gmx-b.web .gmx-live{background:rgba(242,212,138,.16);color:#F2D48A}
+  .gmx-b.web .gmx-live::before{background:#F2D48A}
+  .gmx-b.web .gmx-orb svg{fill:none;stroke-width:1.8;stroke-linecap:round}
+  .gmx-b.web small{overflow-wrap:anywhere}
+  .gdw-ai svg{fill:#E8BE5C;stroke:#E8BE5C}
+
+  @media (prefers-reduced-motion:reduce){
+    body.gymmode #gymroot .gtop h1,body.gymmode #gymroot .gtop .gbrand>div::before,body.gymmode #gymroot .gtop .gbrand>div::after,body.gymmode #gymroot .gtop .gbrand::before,body.gymmode #gymroot .gtop .gbrand::after,.gmc-eq b{animation:none}
+  }
+}

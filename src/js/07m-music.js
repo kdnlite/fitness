@@ -22,6 +22,14 @@
   function kmToggle(){ var a = kmAudio(); if(a.paused || !a.getAttribute('data-id')) kmPlay(); else a.pause(); }
   function kmNext(d){ var L = kmList(); KM.i = (KM.i + d + L.length) % L.length; kmPlay(); }
   function kmOn(){ return !!(KM.a && !KM.a.paused); }
+  /* song details as neat chips (gym phone player): style and speed, cut words tidied */
+  function kmMetaChips(t,on){
+    var ps = String(t.m||'').split(' · '), g = ps[0]||'', bpm = (ps[1]||'').match(/^\d+\s*BPM$/i) ? ps[1] : '';
+    if(g.length>=38) g = g.replace(/\s+\S*$/,'');
+    var o = g.lastIndexOf('('); if(o>-1 && g.indexOf(')',o)<0) g = g.slice(0,o);
+    g = g.replace(/\s+(with|and|of|in|the|a)\s*$/i,'').trim();
+    return (on?'<span class="gmc on"><i class="gmc-eq" aria-hidden="true"><b></b><b></b><b></b></i>Playing</span>':'')+(g?'<span class="gmc g">'+esc(g)+'</span>':'')+(bpm?'<span class="gmc b">'+esc(bpm)+'</span>':'');
+  }
   function kmSync(){
     var t = kmCur(), on = kmOn();
     Array.prototype.forEach.call(document.querySelectorAll('.kmname'),function(x){ x.textContent = t.n; });
@@ -29,6 +37,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.kmbig-art img'),function(x){ if(x.getAttribute('src')!==im) x.setAttribute('src',im); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmbig-bg,.kmart.img'),function(x){ x.style.backgroundImage = 'url('+im+')'; });
     Array.prototype.forEach.call(document.querySelectorAll('.kmmeta'),function(x){ x.textContent = (on?'Playing · ':'')+t.m; });
+    Array.prototype.forEach.call(document.querySelectorAll('.gmx-meta'),function(x){ x.innerHTML = kmMetaChips(t,on); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-km="toggle"]'),function(x){ x.innerHTML = on ? kmIco('pause') : kmIco('play'); x.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmcard'),function(x){ x.classList.toggle('on',on); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmrow'),function(x){ var id = x.getAttribute('data-kmt'); x.classList.toggle('cur',id===t.id); x.classList.toggle('on',id===t.id && on); });

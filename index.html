@@ -7602,6 +7602,64 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   body.gymmode .gnav button::after{background:radial-gradient(circle,rgba(233,207,156,.7),rgba(233,207,156,0) 70%)}
   body.gymmode .gnav button.on em{box-shadow:0 0 0 2px #0B1220}
 }
+/* Gym Manager phone home, round 2: white page under the black header, animated gym name with sparkles, lower and bolder header line, neat song details, Gym website tile */
+@media (max-width:1023px){
+  /* white page (header stays black) */
+  body.gymmode :has(>.ghome),body.gymmode:has(.ghome) .gdash,body.gymmode:has(.ghome) .gmain{background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 70%,#FBF7EE 100%) fixed!important}
+  body.gymmode .ghome{color:#0B1220}
+  .gmx-hi{padding:6px 4px 0}
+  .gmx-hi span{color:#0B1220;letter-spacing:-.01em}
+  .gmx-hi b{color:#9A7A36}
+  .gmx{box-shadow:0 22px 40px -14px rgba(11,18,32,.45),0 0 0 1px rgba(255,255,255,.03) inset,0 10px 26px -14px rgba(154,122,54,.55)}
+  .gmx-b{box-shadow:0 16px 30px -14px rgba(11,18,32,.5)}
+  .ghome .gsec-td h3,.ghome .gsec-td h2{color:#0B1220}
+
+  /* header: a little taller, line about 1 mm lower and bolder */
+  body.gymmode #gymroot .gtop .gtin{padding:max(10px,env(safe-area-inset-top)) 12px 13px!important}
+  body.gymmode #gymroot .gtop{border-bottom:0!important}
+  body.gymmode #gymroot .gtop::after{height:4px!important;background:linear-gradient(90deg,rgba(232,190,92,0),#F2D48A 18%,#FFF1C4 50%,#F2D48A 82%,rgba(232,190,92,0))!important;box-shadow:0 0 12px rgba(242,212,138,.7)}
+
+  /* gym name: gold shine that sweeps across, soft glow, dumbbells that lift, sparkles that twinkle */
+  body.gymmode #gymroot .gtop .gbrand{position:relative}
+  body.gymmode #gymroot .gtop .gbrand>div{position:relative}
+  body.gymmode #gymroot .gtop h1{font-size:clamp(1.05rem,5vw,1.35rem)!important;letter-spacing:.18em;font-weight:900;padding:2px 0;
+    background:linear-gradient(100deg,#D9A93F 0%,#FBE7B0 30%,#FFFFFF 45%,#FBE7B0 60%,#D9A93F 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;
+    filter:drop-shadow(0 0 8px rgba(242,212,138,.35));animation:gnShine 4.5s ease-in-out infinite}
+  body.gymmode #gymroot .gtop .gbrand>div::before{animation:gnLift 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(232,190,92,.55))}
+  body.gymmode #gymroot .gtop .gbrand>div::after{animation:gnLift 2.4s ease-in-out infinite 1.2s;filter:drop-shadow(0 0 4px rgba(232,190,92,.55))}
+  body.gymmode #gymroot .gtop .gbrand::before,body.gymmode #gymroot .gtop .gbrand::after{content:"\2726";position:absolute;pointer-events:none;color:#FFE9A8;text-shadow:0 0 8px rgba(255,220,130,.95);line-height:1;animation:gnTw 2.6s ease-in-out infinite}
+  body.gymmode #gymroot .gtop .gbrand::before{font-size:11px;top:-3px;left:12%}
+  body.gymmode #gymroot .gtop .gbrand::after{font-size:9px;bottom:-4px;right:13%;animation-delay:1.3s}
+  @keyframes gnShine{0%,15%{background-position:100% 0}60%,100%{background-position:-50% 0}}
+  @keyframes gnLift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-8deg)}}
+  @keyframes gnTw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%,55%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+  /* song details: neat chips that never spill out */
+  .gmx-tx b{font-size:clamp(1.15rem,5.4vw,1.4rem)}
+  .gmx-meta{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;max-width:100%;margin-top:8px;min-width:0}
+  .gmc{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:.72rem;font-weight:700;line-height:1;white-space:nowrap;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#F1E7D3;backdrop-filter:blur(6px)}
+  .gmc.g{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;display:block;line-height:22px}
+  .gmc.b{flex:none;color:#F2D48A;border-color:rgba(242,212,138,.45);letter-spacing:.04em}
+  .gmc.on{flex:none;background:#F2D48A;border-color:#F2D48A;color:#17120A;font-weight:800}
+  .gmc-eq{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
+  .gmc-eq b{width:2px!important;height:4px;border-radius:1px;background:#17120A;display:block!important;font-size:0!important;animation:gmxEq2 .9s ease-in-out infinite}
+  .gmc-eq b:nth-child(2){animation-delay:.2s}.gmc-eq b:nth-child(3){animation-delay:.4s}
+  @keyframes gmxEq2{50%{height:10px}}
+  .gmx-pl{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent)}
+
+  /* Gym website tile (in place of the AI tile; the assistant is in the menu now) */
+  .gmx-b.web{background:radial-gradient(120% 90% at 20% 0%,#5A4214 0%,#21180A 55%,#120D06 100%)}
+  .gmx-b.web .gmx-live{background:rgba(242,212,138,.16);color:#F2D48A}
+  .gmx-b.web .gmx-live::before{background:#F2D48A}
+  .gmx-b.web .gmx-orb svg{fill:none;stroke-width:1.8;stroke-linecap:round}
+  .gmx-b.web small{overflow-wrap:anywhere}
+  .gdw-ai svg{fill:#E8BE5C;stroke:#E8BE5C}
+
+  @media (prefers-reduced-motion:reduce){
+    body.gymmode #gymroot .gtop h1,body.gymmode #gymroot .gtop .gbrand>div::before,body.gymmode #gymroot .gtop .gbrand>div::after,body.gymmode #gymroot .gtop .gbrand::before,body.gymmode #gymroot .gtop .gbrand::after,.gmc-eq b{animation:none}
+  }
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -11303,6 +11361,14 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   function kmToggle(){ var a = kmAudio(); if(a.paused || !a.getAttribute('data-id')) kmPlay(); else a.pause(); }
   function kmNext(d){ var L = kmList(); KM.i = (KM.i + d + L.length) % L.length; kmPlay(); }
   function kmOn(){ return !!(KM.a && !KM.a.paused); }
+  /* song details as neat chips (gym phone player): style and speed, cut words tidied */
+  function kmMetaChips(t,on){
+    var ps = String(t.m||'').split(' · '), g = ps[0]||'', bpm = (ps[1]||'').match(/^\d+\s*BPM$/i) ? ps[1] : '';
+    if(g.length>=38) g = g.replace(/\s+\S*$/,'');
+    var o = g.lastIndexOf('('); if(o>-1 && g.indexOf(')',o)<0) g = g.slice(0,o);
+    g = g.replace(/\s+(with|and|of|in|the|a)\s*$/i,'').trim();
+    return (on?'<span class="gmc on"><i class="gmc-eq" aria-hidden="true"><b></b><b></b><b></b></i>Playing</span>':'')+(g?'<span class="gmc g">'+esc(g)+'</span>':'')+(bpm?'<span class="gmc b">'+esc(bpm)+'</span>':'');
+  }
   function kmSync(){
     var t = kmCur(), on = kmOn();
     Array.prototype.forEach.call(document.querySelectorAll('.kmname'),function(x){ x.textContent = t.n; });
@@ -11310,6 +11376,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     Array.prototype.forEach.call(document.querySelectorAll('.kmbig-art img'),function(x){ if(x.getAttribute('src')!==im) x.setAttribute('src',im); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmbig-bg,.kmart.img'),function(x){ x.style.backgroundImage = 'url('+im+')'; });
     Array.prototype.forEach.call(document.querySelectorAll('.kmmeta'),function(x){ x.textContent = (on?'Playing · ':'')+t.m; });
+    Array.prototype.forEach.call(document.querySelectorAll('.gmx-meta'),function(x){ x.innerHTML = kmMetaChips(t,on); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-km="toggle"]'),function(x){ x.innerHTML = on ? kmIco('pause') : kmIco('play'); x.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmcard'),function(x){ x.classList.toggle('on',on); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmrow'),function(x){ var id = x.getAttribute('data-kmt'); x.classList.toggle('cur',id===t.id); x.classList.toggle('on',id===t.id && on); });
@@ -14194,7 +14261,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     var mi = function(t){ var x = more[t]; return x ? it(t,x[1],x[3]) : ''; };
     var h = '<div class="gdw" id="gdw" aria-hidden="true"><div class="gdw-bg" data-g="drawer"></div><aside class="gdw-p" role="dialog" aria-label="Menu">';
     h += '<div class="gdw-h">'+(g.logo?'<img class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(g.name)+'</b><small>Gym manager</small></div><button type="button" class="giconb sm" data-g="drawer" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
-    h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+mi('yq')+it('join',g.code?'Gym code and join requests':'Get your gym code','M4 7h16v10H4zM8 11h2M12 11h4',(g.code&&G.joinN)||'')+'</div>';
+    h += '<div class="gdw-s"><h5>Main</h5>'+it('home','Home',GNAV[0][2])+'<button type="button" class="gdw-i gdw-ai" data-g="drawer" data-gfm="ai"><svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg><span>'+esc(g.name)+' AI assistant</span></button>'+it('members','Members',GNAV[1][2])+it('trainers','Trainers and staff',GNAV[2][2])+it('money','Money and bills',GNAV[3][2])+it('rem','Reminders','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0',n||'')+mi('yq')+it('join',g.code?'Gym code and join requests':'Get your gym code','M4 7h16v10H4zM8 11h2M12 11h4',(g.code&&G.joinN)||'')+'</div>';
     h += '<div class="gdw-s"><h5>Front desk</h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('cctv')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
     h += '<div class="gdw-s"><h5>Grow</h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('yfees')+mi('yref')+mi('yrev')+mi('ypost')+mi('site')+mi('gads')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
     h += '<div class="gdw-s"><h5>Training</h5>'+it('tlex','Exercises','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('tldi','Diets','M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9')+it('tlyo','Yoga','M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 10l8 2 8-2M12 12v4l-4 6M12 16l4 6')+it('tlma','MMA and martial arts','M7 11V6a2 2 0 0 1 4 0v4M11 9V5a2 2 0 0 1 4 0v6M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-3a2 2 0 0 1 3-1.7')+'</div>';
@@ -15039,13 +15106,13 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
       mus = '<div class="gmx'+(on?' on':'')+'"><i class="kmbig-bg" style="background-image:url('+img+')" aria-hidden="true"></i>'
         +'<div class="gmx-hd"><span><i class="gmx-eq" aria-hidden="true"><b></b><b></b><b></b></i>KDN Music</span><button type="button" class="gmx-ib" data-km="lib" aria-label="All songs and playlists">'+ic('M4 6h16M4 12h16M4 18h10')+'</button></div>'
         +'<button type="button" class="kmbig-art" data-km="np" aria-label="Open now playing"><img src="'+img+'" alt=""></button>'
-        +'<button type="button" class="gmx-tx" data-km="np"><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing · ':'')+esc(t.m)+'</span></button>'
+        +'<button type="button" class="gmx-tx" data-km="np"><b class="kmname">'+esc(t.n)+'</b><span class="gmx-meta">'+kmMetaChips(t,on)+'</span></button>'
         +'<i class="kmbar" aria-hidden="true"><em></em></i>'
         +'<div class="gmx-ctl"><button type="button" class="gmx-k" data-km="back10" aria-label="Back 10 seconds">−10</button><button type="button" class="gmx-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmx-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmx-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button><button type="button" class="gmx-k" data-km="fwd10" aria-label="Forward 10 seconds">+10</button></div>'
         +'<div class="gmx-pl" role="group" aria-label="Playlists">'+pls.map(function(k){ var o = k===(KM.pl||'all'); return '<button type="button" class="'+(o?'on':'')+'" aria-pressed="'+o+'" data-km="pl" data-pl="'+k+'">'+esc(KMPL[k])+'</button>'; }).join('')+'</div></div>'; }
     var cams = typeof gCams==='function' ? gCams(g).length : 0;
     return hi+mus+'<div class="gmx-two"><button type="button" class="gmx-b cam" data-g="tab" data-t="cctv"><span class="gmx-live'+(cams?' on':'')+'">'+(cams?'LIVE':'OFF')+'</span><i class="gmx-ico">'+ic('M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5')+'</i><b>CCTV</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
-      +'<button type="button" class="gmx-b ai" data-gfm="ai"><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z')+'</i><b>'+esc(g.name)+' Assistant</b><small>Your AI assistant · tap and speak</small></button></div>';
+      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Gym website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>';
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([
