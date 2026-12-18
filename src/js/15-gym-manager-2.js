@@ -252,11 +252,15 @@
     var d = new Date(), q = gQuoteToday(d);
     var hi = '<div class="gmx-hi"><span>'+gGreet()+'</span><b>'+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+'</b></div>';
     var wa = 'https://wa.me/?text='+encodeURIComponent('\u201C'+q+'\u201D\n\n\u2014 '+(g.name||'Your gym'));
-    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-k">Today\u2019s word for your members</span><q class="gqt-q">'+esc(q)+'</q>'
-      +'<div class="gqt-ft"><span>A new line every day</span><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
+    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-nm'+((g.name||'').length>26?' xl':(g.name||'').length>16?' lg':'')+'"><i aria-hidden="true"></i><b>'+esc(g.name||'Your gym')+'</b><i aria-hidden="true"></i></span><q class="gqt-q">'+esc(q)+'</q>'
+      +'<div class="gqt-ft"><span class="gqt-tag">KDN Fitness</span><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
+    var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn();
+    var bar = t ? '<div class="gmb'+(on?' on':'')+'" data-km="np" role="button" tabindex="0" aria-label="Open KDN Music"><span class="gmb-l"><i class="gmb-ic" aria-hidden="true">'+ic('M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z')+'</i><span class="gmb-tx"><small>KDN Music</small><b class="kmname">'+esc(t.n)+'</b></span></span>'
+      +'<span class="gmb-c"><button type="button" class="gmb-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmb-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmb-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'
+      +'<span class="gmb-r" aria-hidden="true">'+ic('M9 5l7 7-7 7')+'</span></div>' : '';
     var cams = typeof gCams==='function' ? gCams(g).length : 0;
     return hi+mus+'<div class="gmx-two"><button type="button" class="gmx-b cam" data-g="tab" data-t="cctv"><span class="gmx-live'+(cams?' on':'')+'">'+(cams?'LIVE':'OFF')+'</span><i class="gmx-ico">'+ic('M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5')+'</i><b>CCTV Cameras</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
-      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Your Gym Website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>';
+      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Your Gym Website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>'+bar;
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([

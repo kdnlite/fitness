@@ -7210,7 +7210,7 @@ html.dk #p-steps .stcenter b{color:#FFF1C9}
 html.dk .tfy h2{background:linear-gradient(90deg,#FFF6DC,#E9CF9C 55%,#C9A762)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#E9CF9C!important}
 html.dk .tfy small{color:#E9CF9C!important}
 /* ===== Gym Manager phone: thin header + home with big music player, CCTV and AI assistant ===== */
-.gmx,.gqt,.gmx-two,.gmx-hi{display:none}
+.gmx,.gqt,.gmb,.gmx-two,.gmx-hi{display:none}
 @media (max-width:1023px){
   /* --- thin header: menu left, lock right, gym name in capitals with dumbbells --- */
   body.gymmode #gymroot .gtop{min-height:0!important;height:auto!important;padding:0!important;background:linear-gradient(180deg,#15110A,#0A0907)!important;border-bottom:1px solid rgba(232,190,92,.45);box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -7229,7 +7229,7 @@ html.dk .tfy small{color:#E9CF9C!important}
   /* --- home: only music, CCTV and AI --- */
   body.gymmode .ghome{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-content:flex-start!important;gap:14px!important;color:#F4EBD8;--fg:#E8BE5C;padding-top:6px;min-height:0!important}
   body.gymmode .ghome>*{margin:0!important}
-  .ghome>*:not(.gmx):not(.gqt):not(.gmx-two):not(.gmx-hi):not(.gsec-td){display:none!important}
+  .ghome>*:not(.gmx):not(.gqt):not(.gmb):not(.gmx-two):not(.gmx-hi):not(.gsec-td){display:none!important}
   .ghome>.gsec-td:has(.gtd.ok){display:none!important}
   .ghome>.gmx{order:1}.ghome>.gmx-two{order:2}.ghome>.gsec-td{order:3}
   body.gymmode :has(>.ghome),body.gymmode:has(.ghome) .gdash,body.gymmode:has(.ghome) .gmain{background:radial-gradient(130% 55% at 50% -8%,#3B2B0F 0%,#14100A 45%,#0A0907 75%) fixed!important}
@@ -7699,22 +7699,53 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
 /* ===== Phone home: "Today's word for your members" card in place of the music card (picked by Kabir, option 6) ===== */
 @media (max-width:1023px){
   body.gymmode .ghome>.gqt{order:1;display:flex!important;flex-direction:column;justify-content:flex-end;gap:14px;position:relative;overflow:hidden;
-    min-height:clamp(230px,calc(100dvh - 520px),340px);padding:18px 16px;border-radius:30px;color:#fff;
+    min-height:clamp(200px,calc(100dvh - 600px),320px);padding:18px 16px;border-radius:30px;color:#fff;
     background:radial-gradient(90% 70% at 80% 10%,rgba(242,212,138,.35),transparent 60%),linear-gradient(160deg,#2A2012,#0F1626 60%,#090D17);
     border:1px solid rgba(232,190,92,.45);box-shadow:0 22px 40px -14px rgba(11,18,32,.45),0 10px 26px -14px rgba(154,122,54,.55)}
   .gqt-db{position:absolute;right:-20px;top:10px;width:220px;height:220px;opacity:.16;pointer-events:none;transform:rotate(-20deg);animation:gqtDb 6s ease-in-out infinite;
     background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2D48A' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12'/%3E%3C/svg%3E")}
   @keyframes gqtDb{50%{transform:rotate(-14deg) translateY(-6px)}}
   .gqt>*:not(.gqt-db){position:relative;z-index:1}
-  .gqt-k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#F2D48A}
   .gqt-q{display:block;font-size:clamp(1.25rem,6vw,1.5rem);font-weight:900;line-height:1.2;quotes:"\201C" "\201D";text-wrap:balance;color:#fff}
   .gqt-ft{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .gqt-ft span{font-size:.8rem;color:#C9CFDC}
   .gqt-wa{flex:none;display:inline-flex;align-items:center;gap:7px;border-radius:16px;font-weight:800;font-size:.86rem;padding:11px 14px;text-decoration:none;
     background:linear-gradient(135deg,#FBE9B4,#D9AE4C 45%,#B8892E);color:#17120A;box-shadow:0 4px 0 #7A5A14;transition:transform .12s,box-shadow .12s}
   .gqt-wa svg{width:17px;height:17px;fill:none;stroke:#17120A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .gqt-wa:active{transform:translateY(3px);box-shadow:0 1px 0 #7A5A14}
-  @media (prefers-reduced-motion:reduce){.gqt-db{animation:none}}
+  /* gym name in place of the old label, with the header's dumbbells */
+  .gqt-nm{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+  .gqt-nm b{min-width:0;font-size:clamp(.95rem,4.6vw,1.12rem);font-weight:900;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere;
+    background:linear-gradient(100deg,#D9A93F 0%,#FBE7B0 25%,#FFF6DA 35%,#FBE7B0 45%,#D9A93F 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gnShine 4.5s ease-in-out infinite}
+  .gqt-nm.lg b{font-size:clamp(.86rem,4vw,1rem);letter-spacing:.1em}
+  .gqt-nm.xl b{font-size:clamp(.78rem,3.5vw,.9rem);letter-spacing:.06em}
+  .gqt-nm i{flex:none;width:20px;height:20px;animation:gnLift 2.4s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(232,190,92,.55));
+    background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8BE5C' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12'/%3E%3C/svg%3E")}
+  .gqt-nm i:last-child{animation-delay:1.2s}
+  /* tiny KDN Fitness credit after the line */
+  .gqt-tag{display:inline-flex;align-items:center;gap:4px;font-size:.62rem;font-weight:700;letter-spacing:.04em;color:#C9CFDC;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
+  .gqt-tag::before{content:"@";color:#F2D48A;font-weight:800}
+  /* slim music bar under the two tiles: tap opens the full music page */
+  body.gymmode .ghome>.gmb{order:2;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;min-height:62px;padding:8px 12px 8px 9px;border-radius:22px;cursor:pointer;
+    color:#fff;background:linear-gradient(100deg,#21180A 0%,#0F1626 55%,#090D17 100%);border:1px solid rgba(232,190,92,.45);box-shadow:0 16px 30px -14px rgba(11,18,32,.5);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+  body.gymmode .ghome>.gmb:active{transform:scale(.985)}
+  .gmb-l{display:flex;align-items:center;gap:9px;min-width:0}
+  .gmb-ic{flex:none;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#FBE9B4,#D9AE4C 55%,#9A7A36);box-shadow:0 0 0 3px rgba(242,212,138,.15)}
+  .gmb-ic svg{width:20px;height:20px;fill:none;stroke:#17120A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gmb.on .gmb-ic{animation:gmbPulse 1.6s ease-in-out infinite}
+  @keyframes gmbPulse{50%{box-shadow:0 0 0 7px rgba(242,212,138,.08)}}
+  .gmb-tx{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+  .gmb-tx small{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#F2D48A}
+  .gmb-tx b{font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gmb-c{display:flex;align-items:center;gap:6px}
+  .gmb-c button{border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;font:inherit}
+  .gmb-s{width:34px;height:34px;background:rgba(255,255,255,.08);color:#F2D48A}
+  .gmb-s svg{width:14px;height:14px;fill:currentColor}
+  .gmb-p{width:44px;height:44px;background:linear-gradient(135deg,#FBE9B4,#D9AE4C 45%,#B8892E);color:#17120A;box-shadow:0 3px 0 #7A5A14}
+  .gmb-p svg{width:18px;height:18px;fill:currentColor}
+  .gmb-p:active{transform:translateY(2px);box-shadow:0 1px 0 #7A5A14}
+  .gmb-r{justify-self:end;display:flex;color:#F2D48A;opacity:.8}
+  .gmb-r svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  @media (prefers-reduced-motion:reduce){.gqt-db,.gqt-nm b,.gqt-nm i,.gmb.on .gmb-ic{animation:none}}
 }
 </style>
 
@@ -11438,7 +11469,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     Array.prototype.forEach.call(document.querySelectorAll('.kmmeta'),function(x){ x.textContent = (on?'Playing · ':'')+t.m; });
     Array.prototype.forEach.call(document.querySelectorAll('.gmx-meta'),function(x){ x.innerHTML = kmMetaChips(t,on); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-km="toggle"]'),function(x){ x.innerHTML = on ? kmIco('pause') : kmIco('play'); x.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
-    Array.prototype.forEach.call(document.querySelectorAll('.kmcard'),function(x){ x.classList.toggle('on',on); });
+    Array.prototype.forEach.call(document.querySelectorAll('.kmcard,.gmb'),function(x){ x.classList.toggle('on',on); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmrow'),function(x){ var id = x.getAttribute('data-kmt'); x.classList.toggle('cur',id===t.id); x.classList.toggle('on',id===t.id && on); });
   }
   function kmIco(k){
@@ -11551,7 +11582,8 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(!(i===KM.i && kmOn())){ KM.i = i; kmPlay(); } var lo = document.getElementById('kmlib'); if(lo) lo.remove(); if(!b.closest('#kmpanel')) kmNp(); }
     kmSync(); kmPageSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
   }
-  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('.gmx') || e.target.closest('#musicroot'))) kmClick(e); });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('gmb')){ e.preventDefault(); kmNp(); } });
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('.gmx') || e.target.closest('.gmb') || e.target.closest('#musicroot'))) kmClick(e); });
   document.addEventListener('click',function(e){ var p = e.target.closest && e.target.closest('#kmpanel'); if(p){ e.stopPropagation(); kmClick(e); } },true);
   document.addEventListener('input',function(e){ if(e.target.closest && e.target.closest('#kmpanel') && e.target.getAttribute('data-km')==='seek' && KM.a && KM.a.duration){ KM.a.currentTime = e.target.value/1000*KM.a.duration; } },true);
   /* ---------- Dates, step log ---------- */
@@ -15162,11 +15194,15 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
     var d = new Date(), q = gQuoteToday(d);
     var hi = '<div class="gmx-hi"><span>'+gGreet()+'</span><b>'+d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+'</b></div>';
     var wa = 'https://wa.me/?text='+encodeURIComponent('\u201C'+q+'\u201D\n\n\u2014 '+(g.name||'Your gym'));
-    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-k">Today\u2019s word for your members</span><q class="gqt-q">'+esc(q)+'</q>'
-      +'<div class="gqt-ft"><span>A new line every day</span><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
+    var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-nm'+((g.name||'').length>26?' xl':(g.name||'').length>16?' lg':'')+'"><i aria-hidden="true"></i><b>'+esc(g.name||'Your gym')+'</b><i aria-hidden="true"></i></span><q class="gqt-q">'+esc(q)+'</q>'
+      +'<div class="gqt-ft"><span class="gqt-tag">KDN Fitness</span><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
+    var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn();
+    var bar = t ? '<div class="gmb'+(on?' on':'')+'" data-km="np" role="button" tabindex="0" aria-label="Open KDN Music"><span class="gmb-l"><i class="gmb-ic" aria-hidden="true">'+ic('M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z')+'</i><span class="gmb-tx"><small>KDN Music</small><b class="kmname">'+esc(t.n)+'</b></span></span>'
+      +'<span class="gmb-c"><button type="button" class="gmb-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmb-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmb-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'
+      +'<span class="gmb-r" aria-hidden="true">'+ic('M9 5l7 7-7 7')+'</span></div>' : '';
     var cams = typeof gCams==='function' ? gCams(g).length : 0;
     return hi+mus+'<div class="gmx-two"><button type="button" class="gmx-b cam" data-g="tab" data-t="cctv"><span class="gmx-live'+(cams?' on':'')+'">'+(cams?'LIVE':'OFF')+'</span><i class="gmx-ico">'+ic('M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5')+'</i><b>CCTV Cameras</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
-      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Your Gym Website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>';
+      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Your Gym Website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>'+bar;
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([

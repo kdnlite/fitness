@@ -38,7 +38,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.kmmeta'),function(x){ x.textContent = (on?'Playing · ':'')+t.m; });
     Array.prototype.forEach.call(document.querySelectorAll('.gmx-meta'),function(x){ x.innerHTML = kmMetaChips(t,on); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-km="toggle"]'),function(x){ x.innerHTML = on ? kmIco('pause') : kmIco('play'); x.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });
-    Array.prototype.forEach.call(document.querySelectorAll('.kmcard'),function(x){ x.classList.toggle('on',on); });
+    Array.prototype.forEach.call(document.querySelectorAll('.kmcard,.gmb'),function(x){ x.classList.toggle('on',on); });
     Array.prototype.forEach.call(document.querySelectorAll('.kmrow'),function(x){ var id = x.getAttribute('data-kmt'); x.classList.toggle('cur',id===t.id); x.classList.toggle('on',id===t.id && on); });
   }
   function kmIco(k){
@@ -151,6 +151,7 @@
     else if(k==='pick'){ var i = +b.getAttribute('data-i'); if(!(i===KM.i && kmOn())){ KM.i = i; kmPlay(); } var lo = document.getElementById('kmlib'); if(lo) lo.remove(); if(!b.closest('#kmpanel')) kmNp(); }
     kmSync(); kmPageSync(); if(document.getElementById('kmnp') && k!=='seek') document.getElementById('kmnp').innerHTML = kmNpHtml(); return true;
   }
-  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('.gmx') || e.target.closest('#musicroot'))) kmClick(e); });
+  document.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('gmb')){ e.preventDefault(); kmNp(); } });
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('#kmlib')) return; if(e.target.closest && (e.target.closest('.kmcard') || e.target.closest('.gmx') || e.target.closest('.gmb') || e.target.closest('#musicroot'))) kmClick(e); });
   document.addEventListener('click',function(e){ var p = e.target.closest && e.target.closest('#kmpanel'); if(p){ e.stopPropagation(); kmClick(e); } },true);
   document.addEventListener('input',function(e){ if(e.target.closest && e.target.closest('#kmpanel') && e.target.getAttribute('data-km')==='seek' && KM.a && KM.a.duration){ KM.a.currentTime = e.target.value/1000*KM.a.duration; } },true);

@@ -1,5 +1,5 @@
 /* ===== Gym Manager phone: thin header + home with big music player, CCTV and AI assistant ===== */
-.gmx,.gqt,.gmx-two,.gmx-hi{display:none}
+.gmx,.gqt,.gmb,.gmx-two,.gmx-hi{display:none}
 @media (max-width:1023px){
   /* --- thin header: menu left, lock right, gym name in capitals with dumbbells --- */
   body.gymmode #gymroot .gtop{min-height:0!important;height:auto!important;padding:0!important;background:linear-gradient(180deg,#15110A,#0A0907)!important;border-bottom:1px solid rgba(232,190,92,.45);box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -18,7 +18,7 @@
   /* --- home: only music, CCTV and AI --- */
   body.gymmode .ghome{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-content:flex-start!important;gap:14px!important;color:#F4EBD8;--fg:#E8BE5C;padding-top:6px;min-height:0!important}
   body.gymmode .ghome>*{margin:0!important}
-  .ghome>*:not(.gmx):not(.gqt):not(.gmx-two):not(.gmx-hi):not(.gsec-td){display:none!important}
+  .ghome>*:not(.gmx):not(.gqt):not(.gmb):not(.gmx-two):not(.gmx-hi):not(.gsec-td){display:none!important}
   .ghome>.gsec-td:has(.gtd.ok){display:none!important}
   .ghome>.gmx{order:1}.ghome>.gmx-two{order:2}.ghome>.gsec-td{order:3}
   body.gymmode :has(>.ghome),body.gymmode:has(.ghome) .gdash,body.gymmode:has(.ghome) .gmain{background:radial-gradient(130% 55% at 50% -8%,#3B2B0F 0%,#14100A 45%,#0A0907 75%) fixed!important}
