@@ -14756,7 +14756,7 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
       if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = gLimitTxt(); el2.hidden = false; return; } o.no = no; }
       o.id = gId(); o.paid = []; gList(k).push(o);
       if(isM && gS.leadId){ var ld = (G.leads||[]).filter(function(x){return x.id===gS.leadId})[0]; if(ld){ ld.status = 'joined'; ld.mid = o.id; } }
-      var jrid = 0; if(isM && gS.prefill && gS.prefill.ptok){ o.ptok = gS.prefill.ptok; jrid = gS.prefill.rid||0; } if(isM && gS.prefill){ if(gS.prefill.wa) o.wa = gS.prefill.wa; if(gS.prefill.addr && !o.addr) o.addr = gS.prefill.addr; if(gS.prefill.intake) o.intake = String(gS.prefill.intake).slice(0,1200); if(gS.prefill.prof && !o.prof) o.prof = gS.prefill.prof; }
+      var jrid = 0; if(isM && gS.prefill && gS.prefill.ptok){ o.ptok = gS.prefill.ptok; jrid = gS.prefill.rid||0; } if(isM && gS.prefill){ if(gS.prefill.wa) o.wa = gS.prefill.wa; if(gS.prefill.addr && !o.addr) o.addr = gS.prefill.addr; if(gS.prefill.intake) o.intake = String(gS.prefill.intake).slice(0,1200); if(gS.prefill.prof) o.iprof = gS.prefill.prof; }
       gS.leadId = ''; gS.prefill = null;
     }
     gSave(); gS.tmp = {}; gS.ov = {type:'detail',k:k,id:e?e.id:o.id}; gS.del = false; gRender();
@@ -15656,10 +15656,10 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
   /* --- member diet and workout plan --- */
   function gDietForm(id){
     var m = gFind('members',id); if(!m) return '';
-    var d = m.prof || {}, pr = gProgData(m), lw = pr.length ? pr[pr.length-1].w : '', ft = '', inch = '';
+    var d = m.prof || m.iprof || {}, pr = gProgData(m), lw = pr.length ? pr[pr.length-1].w : '', ft = '', inch = '';
     if(d.height>0){ var t = Math.round(d.height/2.54*10)/10, a = Math.floor(t/12); ft = a; inch = r1(t-a*12); }
-    var h = gXHead('Diet and workout plan')+'<div class="govb"><div class="gcard dark"><h3>'+esc(m.name)+'</h3><p class="ghint">'+(m.intake||m.prof ? 'Their answers from the KDN app are filled in below. Check them, then make the plan.' : 'Enter the member’s details to make a personal calorie, protein, meal and workout plan.')+'</p>';
-    if(m.intake) h = h.replace('<div class="gcard dark"><h3>', '<div class="gcard dark gintake"><div class="grh"><h4>What '+esc(String(m.name).split(' ')[0])+' told you</h4><span class="gchip ok">From the KDN app</span></div>'+String(m.intake).split(' · ').filter(function(x){ return x && !/^Joined from/.test(x); }).map(function(x){ var i = x.indexOf(': '); return i>0 && i<24 ? '<div class="gdr"><span>'+esc(x.slice(0,i))+'</span><b>'+esc(x.slice(i+2))+'</b></div>' : '<div class="gdr"><span>Body</span><b>'+esc(x)+'</b></div>'; }).join('')+'</div><div class="gcard dark"><h3>');
+    var h = gXHead('Diet and workout plan')+'<div class="govb"><div class="gcard dark"><h3>'+esc(m.name)+'</h3><p class="ghint">'+(m.intake && !m.prof ? 'Their answers from the KDN app are filled in below. Check them, then make the plan.' : 'Enter the member’s details to make a personal calorie, protein, meal and workout plan.')+'</p>';
+    if(m.intake) h = h.replace('<div class="govb">','<div class="govb">'+gIntakeHtml(m));
     h += gSel('Gender','dp-gender',[['female','Female'],['male','Male'],['other','Other']],d.gender||'male');
     h += '<div class="gtwo">'+gFld('Age','dp-age',d.age||'','number','inputmode="numeric" placeholder="Years"')+gFld('Weight (kg)','dp-weight',d.weight||lw||'','number','step="0.1" inputmode="decimal"')+'</div><div class="gtwo">'+gFld('Height (feet)','dp-ft',ft,'number','inputmode="numeric" placeholder="ft"')+gFld('Height (inches)','dp-in',inch,'number','step="0.1" inputmode="decimal" placeholder="in"')+'</div>';
     h += gSel('Diet','dp-diet',[['veg','Vegetarian'],['vegan','Vegan'],['nonveg','Non-vegetarian'],['mix','Mix (veg + non-veg)']],d.diet||'veg')+gSel('Goal','dp-goal',[['lose','Lose weight'],['gain','Gain weight'],['maintain','Stay stable']],d.goal||'lose')+gFld('Kilograms to lose or gain (or the weight to hold)','dp-amt',d.amt||'','number','step="0.1" inputmode="decimal"');
@@ -15678,9 +15678,13 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
     var p = m.prof, r = calc(p), wp = weekPlan(p), dow = todayDow(), mp = mealPlan(p,r,dow);
     return {p:p,r:r,wp:wp,dow:dow,mp:mp};
   }
+  /* what the member told the gym when they joined from the KDN app */
+  function gIntakeHtml(m){
+    return '<div class="gcard dark gintake"><div class="grh"><h4>What '+esc(String(m.name).split(' ')[0])+' told you</h4><span class="gchip ok">From the KDN app</span></div>'+String(m.intake).split(' · ').filter(function(x){ return x && !/^Joined from/.test(x) && !/^#KDN/.test(x); }).map(function(x){ var i = x.indexOf(': '); return i>0 && i<24 ? '<div class="gdr"><span>'+esc(x.slice(0,i))+'</span><b>'+esc(x.slice(i+2))+'</b></div>' : '<div class="gdr"><span>Body</span><b>'+esc(x)+'</b></div>'; }).join('')+'</div>';
+  }
   function gDietView(id){
     var m = gFind('members',id); if(!m || !m.prof) return gDietForm(id);
-    var D = gDietData(m), r = D.r, h = gXHead('Plan for '+esc(m.name))+'<div class="govb"><div class="gcard dark"><h3>'+esc(m.name)+'</h3><p class="ghint">'+esc(goalLine(D.p))+'</p><div class="gthree"><div><small>Calories</small><b>'+fmt(r.target)+'</b></div><div><small>Protein</small><b>'+r.protein+' g</b></div><div><small>Water</small><b>'+r.water.toFixed(1)+' L</b></div></div></div>';
+    var D = gDietData(m), r = D.r, h = gXHead('Plan for '+esc(m.name))+'<div class="govb">'+(m.intake?gIntakeHtml(m):'')+'<div class="gcard dark"><h3>'+esc(m.name)+'</h3><p class="ghint">'+esc(goalLine(D.p))+'</p><div class="gthree"><div><small>Calories</small><b>'+fmt(r.target)+'</b></div><div><small>Protein</small><b>'+r.protein+' g</b></div><div><small>Water</small><b>'+r.water.toFixed(1)+' L</b></div></div></div>';
     h += '<div class="gcard dark"><h4>Weekly workout</h4>'+DAYN.map(function(n,i){ var day = D.wp.days[i]; return '<div class="gdr gwk"><span>'+n.slice(0,3)+'</span><b>'+esc(day.t)+'<small>'+day.items.filter(function(it){return EXS[it.id]}).slice(0,4).map(function(it){ return esc(EXS[it.id].n); }).join(', ')+'</small></b></div>'; }).join('')+'</div>';
     h += '<div class="gcard dark"><h4>A sample day ('+DAYN[D.dow]+')</h4>'+D.mp.slots.map(function(s){ return '<div class="gdr"><span>'+esc(s.sl[0].replace(' snack',''))+'</span><b>'+esc(s.x.n)+'<small>'+Math.round(s.k)+' kcal</small></b></div>'; }).join('')+(D.mp.tops.length?'<p class="ghint">Protein top-ups: '+D.mp.tops.map(function(q){ return q.u+' × '+esc(q.t.n); }).join(', ')+'.</p>':'')+'</div>';
     h += '<div class="gbills"><div class="gtwo"><button type="button" class="gbtn gold" data-g="x-dp-pdf" data-id="'+id+'"><svg viewBox="0 0 24 24" class="gbi"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download</button><button type="button" class="gbtn wa" data-g="x-dw-open" data-id="'+id+'"><svg viewBox="0 0 24 24" class="gbi"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.7z"/></svg>Send</button></div><button type="button" class="gbtn ghost wide" data-g="x-diet-edit" data-id="'+id+'">Change details</button></div><p class="ghint cen">Estimates only, not medical advice.</p></div>';
@@ -18695,7 +18699,8 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
     return h;
   }
   function gNotifWhen(t){ if(!t) return ''; var d = new Date(t), now = new Date(), day = 86400000, a = new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(), b = new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(), x = Math.round((b-a)/day);
-    if(x===0) return (t>Date.now()-day && (d.getHours()||d.getMinutes())) ? d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}) : 'Today'; if(x===1) return 'Yesterday'; return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+    var dateOnly = d.getHours()===12 && !d.getMinutes() && !d.getSeconds();
+    if(x===0) return dateOnly ? 'Today' : d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}); if(x===1) return 'Yesterday'; return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
   function nAct(a,b){ if(a!=='x-nf') return false; gS.x.nf = b.getAttribute('data-f')||'all'; gKeep(gRender); return true; }
   /* test copy only (?pv=own&pvn=1): a few sample notifications and a member who joined from the app */
   function gNotifSample(){
@@ -18705,7 +18710,7 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
     JST.items = [{id:901, kind:'member', name:'Aarav Sharma', mobile:'9800000000', note:note, created_at:now-40*60000, tok:'previewtoken00m'},{id:902, kind:'member', name:'Neha Gupta', mobile:'9811122233', note:'Goal: Stay stable at 58 kg · 58 kg, 5 ft 4 in, 31 yrs, Female · Food: Mix (veg + non-veg) · #KDN{"gender":"female","age":31,"weight":58,"diet":"mix","goal":"maintain"}', created_at:now-3*3600000}];
     JST.at = now; G.joinN = 2;
     G.leads = [{id:'l1', name:'Karan Mehta', mobile:'9822233344', note:'Asked about the 3 month plan', follow:k(0), status:'open', created:k(-1)},{id:'l2', name:'Pooja Rana', mobile:'9833344455', note:'Wants morning batch', follow:k(2), status:'open', created:k(0)}];
-    G.members = [{id:'mS', no:1, name:'Soman Kumar', mobile:'9844455566', address:'', join:k(-90), plan:'m3', fee:2500, next:k(-1), paid:[], intake:note.replace(/\s*·\s*#KDN\{.*\}$/,'').replace('Aarav','Soman'), prof:{gender:'male',age:28,weight:78,height:175,diet:'veg',goal:'lose',amt:8,loc:'gym',level:'beginner',days:4,budget:'mid'}}];
+    G.members = [{id:'mS', no:1, name:'Soman Kumar', mobile:'9844455566', address:'', join:k(-90), plan:'m3', fee:2500, next:k(-1), paid:[], intake:note.replace(/\s*·\s*#KDN\{.*\}$/,''), iprof:{gender:'male',age:28,weight:78,height:175,diet:'veg',goal:'lose',amt:8,loc:'gym',level:'beginner',days:4,budget:'mid'}}];
   }
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */
   var HERO_BG = (function(){

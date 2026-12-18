@@ -40,7 +40,8 @@
     return h;
   }
   function gNotifWhen(t){ if(!t) return ''; var d = new Date(t), now = new Date(), day = 86400000, a = new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(), b = new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(), x = Math.round((b-a)/day);
-    if(x===0) return (t>Date.now()-day && (d.getHours()||d.getMinutes())) ? d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}) : 'Today'; if(x===1) return 'Yesterday'; return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
+    var dateOnly = d.getHours()===12 && !d.getMinutes() && !d.getSeconds();
+    if(x===0) return dateOnly ? 'Today' : d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}); if(x===1) return 'Yesterday'; return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
   function nAct(a,b){ if(a!=='x-nf') return false; gS.x.nf = b.getAttribute('data-f')||'all'; gKeep(gRender); return true; }
   /* test copy only (?pv=own&pvn=1): a few sample notifications and a member who joined from the app */
   function gNotifSample(){
@@ -50,5 +51,5 @@
     JST.items = [{id:901, kind:'member', name:'Aarav Sharma', mobile:'9800000000', note:note, created_at:now-40*60000, tok:'previewtoken00m'},{id:902, kind:'member', name:'Neha Gupta', mobile:'9811122233', note:'Goal: Stay stable at 58 kg · 58 kg, 5 ft 4 in, 31 yrs, Female · Food: Mix (veg + non-veg) · #KDN{"gender":"female","age":31,"weight":58,"diet":"mix","goal":"maintain"}', created_at:now-3*3600000}];
     JST.at = now; G.joinN = 2;
     G.leads = [{id:'l1', name:'Karan Mehta', mobile:'9822233344', note:'Asked about the 3 month plan', follow:k(0), status:'open', created:k(-1)},{id:'l2', name:'Pooja Rana', mobile:'9833344455', note:'Wants morning batch', follow:k(2), status:'open', created:k(0)}];
-    G.members = [{id:'mS', no:1, name:'Soman Kumar', mobile:'9844455566', address:'', join:k(-90), plan:'m3', fee:2500, next:k(-1), paid:[], intake:note.replace(/\s*·\s*#KDN\{.*\}$/,'').replace('Aarav','Soman'), prof:{gender:'male',age:28,weight:78,height:175,diet:'veg',goal:'lose',amt:8,loc:'gym',level:'beginner',days:4,budget:'mid'}}];
+    G.members = [{id:'mS', no:1, name:'Soman Kumar', mobile:'9844455566', address:'', join:k(-90), plan:'m3', fee:2500, next:k(-1), paid:[], intake:note.replace(/\s*·\s*#KDN\{.*\}$/,''), iprof:{gender:'male',age:28,weight:78,height:175,diet:'veg',goal:'lose',amt:8,loc:'gym',level:'beginner',days:4,budget:'mid'}}];
   }
