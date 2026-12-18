@@ -94,3 +94,11 @@
   /* home ends a little nearer the bottom bar so the music bar can grow toward it */
   body.gymmode .ghome{height:calc((100dvh - var(--gtopH,200px) - 84px - env(safe-area-inset-bottom,0px)) / var(--ghz,1))}
 }
+@media (max-width:380px){
+  body.gymmode .ghome>.gmb{gap:6px;padding-right:8px}
+  .gmb-art{width:48px;height:48px;border-radius:13px}
+  .gmb-c{gap:3px}
+  .gmb-s{width:30px;height:30px}
+  .gmb-p{width:42px;height:42px}
+  .gmb-r{display:none}
+}
