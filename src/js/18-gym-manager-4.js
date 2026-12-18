@@ -167,7 +167,6 @@
   }
   function zDetailExtra(e){
     var h = '';
-    h += '<button type="button" class="gbtn gold wide" data-g="x-open" data-p="z-pay" data-id="'+e.id+'">Collect payment (cash, UPI, card, part payment)</button>';
     var pts = G.z.pt.filter(function(p){ return p.mid===e.id; });
     h += '<div class="gcard dark"><div class="grh"><h4>Personal training</h4><button type="button" class="glink" data-g="x-zptnew" data-id="'+e.id+'">+ Sell package</button></div>'+(pts.length?pts.slice().reverse().map(function(p){ var t = gFind('trainers',p.tid), left = p.sess-(p.used||0); return '<button type="button" class="gdr zrowbtn" data-g="x-open" data-p="z-pt" data-id="'+p.id+'"><span>'+(t?esc(t.name):'No trainer')+' · '+p.sess+' sessions</span><b>'+(p.done||left<=0?'Finished':left+' left')+'</b></button>'; }).join(''):'<p class="ghint">No PT package. Sell one to track sessions and the trainer’s share.</p>')+'</div>';
     var books = [], today = gK(gToday());
@@ -481,7 +480,7 @@
   }
 
   /* --- page router for the new tabs --- */
-  function zTab(t){ return {profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,gads:zAdsHtml,yq:yQueueHtml,yfees:yFeesHtml,yref:yRefHtml,yrev:yRevHtml,ypost:yPostHtml,ybr:yBrHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
+  function zTab(t){ return {notif:gNotifHtml,profile:gProfHtml,tlib:tlHtml,tlex:tlTabFn('ex'),tldi:tlTabFn('di'),tlyo:tlTabFn('yo'),tlma:tlTabFn('ma'),cctv:zCctvHtml,join:zJoinHtml,site:zSiteHtml,gads:zAdsHtml,yq:yQueueHtml,yfees:yFeesHtml,yref:yRefHtml,yrev:yRevHtml,ypost:yPostHtml,ybr:yBrHtml,rep:zRepHtml,cls:zClsHtml,pt:zPtHtml,store:zStoreHtml,lock:zLockHtml,pass:zPassHtml,satt:zSattHtml,eng:zEngHtml,bc:zBcHtml,kiosk:zKioskEntry}[t]; }
   function zCctvHtml(){
     var g = G.gym, n = gCams(g).length, h = gSub('CCTV cameras');
     if(!n) return h+'<div class="gcard dark gcctv-empty"><h3>No cameras added yet</h3><p>Add up to 6 live camera links (https) in Gym profile. Then watch them here, all together, one at a time, or rotating every 30 seconds.</p><button type="button" class="gbtn" data-g="edit-gym">Add camera links</button></div>';
@@ -571,6 +570,7 @@
   /* --- actions (all start with "x-z") --- */
   function zAct(a,b,id,v){
     if(jAct(a,b,id)) return true;
+    if(typeof nAct==='function' && nAct(a,b)) return true;
     if(tlAct(a,b,id,v)) return true;
     if(sAct(a,b)) return true;
     if(yAct(a,b)) return true;

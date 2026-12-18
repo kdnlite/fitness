@@ -131,7 +131,7 @@
     gS.view = 'loading'; gRender();
     gLoad(function(d){
       G = d;
-      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Plot 21, Sector 14, Gurugram, Haryana',phone:'9800000000',phone2:'9811000000',email:'hello@curlfitness.in',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:(/[?&]pvbg=1/.test(location.search)?'/assets/gym-band-mountains.webp':''),cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
+      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Plot 21, Sector 14, Gurugram, Haryana',phone:'9800000000',phone2:'9811000000',email:'hello@curlfitness.in',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:(/[?&]pvbg=1/.test(location.search)?'/assets/gym-band-mountains.webp':''),cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); if(/[?&]pvn=1/.test(location.search) && typeof gNotifSample==='function') gNotifSample(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
       if(!G || !G.gym){ G = null; gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; }
       else { if(!G.members) G.members = []; if(!G.trainers) G.trainers = []; if(!G.employees) G.employees = []; gMig(); gS.view = 'login'; }
       if(curScreen==='s-gym') gRender();
@@ -439,13 +439,13 @@
   function gStat(n,l,cls){ return '<div class="gst '+(cls||'')+'"><b>'+n+'</b><span>'+l+'</span></div>'; }
   function gRemCount(){ return gReminders().length + gRemExtra().length; }
   var GNAV = [['home','Home','M4 11l8-7 8 7v9H4zM10 20v-5h4v5'],['members','Members','M5 20c0-3 3-5 7-5s7 2 7 5M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8'],['trainers','Staff','M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12'],['money','Money','M4 6h16v12H4zM4 10h16M8 15h3'],['profile','Profile','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6']];
-  function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='profile') return k==='profile'; return k===t; }
+  function gNavOn(t){ var k = gS.tab; if(t==='trainers') return k==='trainers'||k==='employees'; if(t==='money') return k==='money'||k==='bills'; if(t==='profile') return k==='profile' || k==='notif'; return k===t; }
   function gDashHtml(){
     var g = G.gym, n = gRemCount();
     var h = '<div class="gdash'+(g.bg?' gdbg':'')+'">'+(g.bg?'<button type="button" class="gside gside-l" data-g="drawer" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menu</span></button><button type="button" class="gside gside-r" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Lock</span></button>':'')+'<div class="gtop'+(g.bg?' hasbg v2':'')+'"'+gBg(g.bg)+'>'+(g.bg?'<div class="gcov"><img src="'+g.bg+'" alt="'+esc(g.name)+' cover photo" decoding="async"></div>'+(typeof kmPanelHtml==='function'?kmPanelHtml():''):'<div class="gshade"></div>')+'<div class="ghfx" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><b class="sw"></b><span class="dust"></span><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em><em class="tw"></em></div><div class="gtin"><button type="button" class="giconb gmenu" data-g="drawer" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button><div class="gbrand">'+(g.logo?'<img loading="lazy" decoding="async" class="gl-logo sm" src="'+g.logo+'" alt="">':'<span class="gl-logo sm ph">'+esc(g.name.charAt(0).toUpperCase())+'</span>')+'<div><small class="gkick">KDN Gym Manager</small><h1>'+esc(g.name)+'</h1>'+(g.tag?'<p class="gtag">'+esc(g.tag)+'</p>':'')+(g.address?'<p class="gadr">'+esc(g.address)+'</p>':'')+(g.phone?'<p class="gph">'+esc(g.phone)+'</p>':'')+'</div></div>'+gHdInfo(g)+'<span class="gkh"><img src="assets/img/ff436bebdcd8.jpg" alt="KDN" width="91" height="40"><small>Gym Manager</small></span><div class="gtb"><button type="button" class="giconb" data-g="lock" aria-label="Lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div></div></div>';
     if(!GDB.db) h += '<p class="gwarn">Saving is not available in this browser, so data will be lost when you close the page.</p>';
     h += '<div class="gbody" id="gbody">'+gTabHtml()+'</div></div>';
-    h += '<nav class="gnav" aria-label="Gym sections"><i class="gnav-ind" aria-hidden="true"></i>'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+'</button>'; }).join('')+'</nav>';
+    h += '<nav class="gnav" aria-label="Gym sections"><i class="gnav-ind" aria-hidden="true"></i>'+GNAV.map(function(t){ return '<button type="button" class="'+(gNavOn(t[0])?'on':'')+'" data-g="tab" data-t="'+t[0]+'"><svg viewBox="0 0 24 24"><path d="'+t[2]+'"/></svg><span>'+t[1]+'</span>'+(t[0]==='more' && n ? '<em>'+n+'</em>' : '')+(t[0]==='profile' && typeof gNotifNew==='function' && gNotifNew() ? '<em class="gnbd">'+(gNotifNew()>99?'99+':gNotifNew())+'</em>' : '')+'</button>'; }).join('')+'</nav>';
     h += gDrawerHtml();
     if(gS.ov) h += gOvHtml();
     return h;
@@ -607,7 +607,7 @@
       if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = gLimitTxt(); el2.hidden = false; return; } o.no = no; }
       o.id = gId(); o.paid = []; gList(k).push(o);
       if(isM && gS.leadId){ var ld = (G.leads||[]).filter(function(x){return x.id===gS.leadId})[0]; if(ld){ ld.status = 'joined'; ld.mid = o.id; } }
-      var jrid = 0; if(isM && gS.prefill && gS.prefill.ptok){ o.ptok = gS.prefill.ptok; jrid = gS.prefill.rid||0; } if(isM && gS.prefill){ if(gS.prefill.wa) o.wa = gS.prefill.wa; if(gS.prefill.addr && !o.addr) o.addr = gS.prefill.addr; }
+      var jrid = 0; if(isM && gS.prefill && gS.prefill.ptok){ o.ptok = gS.prefill.ptok; jrid = gS.prefill.rid||0; } if(isM && gS.prefill){ if(gS.prefill.wa) o.wa = gS.prefill.wa; if(gS.prefill.addr && !o.addr) o.addr = gS.prefill.addr; if(gS.prefill.intake) o.intake = String(gS.prefill.intake).slice(0,1200); if(gS.prefill.prof && !o.prof) o.prof = gS.prefill.prof; }
       gS.leadId = ''; gS.prefill = null;
     }
     gSave(); gS.tmp = {}; gS.ov = {type:'detail',k:k,id:e?e.id:o.id}; gS.del = false; gRender();

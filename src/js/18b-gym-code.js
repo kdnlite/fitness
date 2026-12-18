@@ -26,7 +26,7 @@
     jClaim(G.gym.code).then(function(r){ if(r && r.ok){ try{ localStorage.setItem(k,sig); }catch(e){} } else JST.sig = ''; }).catch(function(){ JST.sig = ''; });
   }
   function jLoad(force){
-    if(!G.gym.code || JST.busy) return;
+    if(!G.gym.code || JST.busy || G.pv) return;
     jInfoSync();
     if(!force && JST.items && Date.now()-JST.at < 60000) return;
     JST.busy = true;
@@ -35,7 +35,7 @@
       if(r.ok){ JST.items = r.items||[]; JST.err = ''; G.joinN = JST.items.length; gSave(); }
       else if(r.error==='not owner'){ JST.items = []; JST.err = 'This code is not linked to this device. Save your code again below.'; }
       else JST.err = r.error||'Could not load requests.';
-      if(gS.tab==='join' || gS.tab==='home') gKeep(gRender);
+      if(gS.tab==='join' || gS.tab==='home' || gS.tab==='notif' || gS.tab==='profile') gKeep(gRender);
     }).catch(function(){ JST.busy = false; JST.err = 'No internet. Requests will load when you are online.'; if(gS.tab==='join') gKeep(gRender); });
   }
   function jHomeBanner(){
@@ -64,12 +64,15 @@
     else if(!it.length) h += '<p class="ghint">No requests yet. Share your code or QR with members and trainers.</p>';
     else h += it.map(function(r){
       var tr = r.kind==='trainer', when = new Date(r.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
-      return '<div class="jreq">'+gAvatar({name:r.name},'sm')+'<span class="gn"><b>'+esc(r.name)+'</b><small>'+(tr?'Trainer':'Member')+' · '+esc(r.mobile)+' · '+when+'</small>'+(r.note?'<small class="jnote">'+esc(r.note)+'</small>':'')+'</span>'+
+      return '<div class="jreq">'+gAvatar({name:r.name},'sm')+'<span class="gn"><b>'+esc(r.name)+'</b><small>'+(tr?'Trainer':'Member')+' · '+esc(r.mobile)+' · '+when+'</small>'+(r.note?'<small class="jnote">'+esc(jNoteTxt(r.note))+'</small>':'')+'</span>'+
         '<span class="jact"><button type="button" class="gbtn gold sm" data-g="x-jadd" data-id="'+r.id+'">Add as '+(tr?'trainer':'member')+'</button><a class="gbtn ghost sm" href="'+gWa(((r.note||'').match(/WhatsApp: ([\d+]{10,15})/)||[0,r.mobile])[1],'Hello '+r.name+', this is '+G.gym.name+'. We got your request on KDN.')+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="gbtn ghost sm" data-g="x-jdel" data-id="'+r.id+'" aria-label="Remove request from '+esc(r.name)+'">Remove</button></span></div>';
     }).join('');
     h += '</div>';
     return h + jHowHtml();
   }
+  /* the member's answers ride at the end of the note as #KDN{...}: hidden from the text, used to fill the plan form */
+  function jNoteTxt(n){ return String(n||'').replace(/\s*·?\s*#KDN\{.*\}\s*$/,'').trim(); }
+  function jNoteProf(n){ var m = String(n||'').match(/#KDN(\{.*\})\s*$/); if(!m) return null; try{ var o = JSON.parse(m[1]); return o && typeof o==='object' ? o : null; }catch(e){ return null; } }
   function jHowHtml(){
     return '<div class="gcard dark"><h4>How it works</h4><ol class="jsteps"><li>Share your gym code or the QR at your front desk.</li><li>A member or trainer opens kdnfitness.com/join, enters the code, their name and mobile.</li><li>Their request appears here. Tap “Add” to create the member or trainer.</li><li>Then share their KDN plan (members) or trainer access (trainers) by QR from their profile. Trainers can make and send plans to their members from their own phone.</li></ol></div>';
   }
@@ -98,7 +101,7 @@
       var k = r.kind==='trainer' ? 'trainers' : 'members';
       if(k==='members' && G.members.length>=gMax()){ gLimitHit(); return true; }
       if(k!=='members' || !r.tok) done();
-      gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,''), ptok:(k==='members' && r.tok) ? r.tok : '', rid:(k==='members' && r.tok) ? r.id : 0, wa:((r.note||'').match(/WhatsApp: \+?(?:91)?(\d{10})/)||[0,''])[1], addr:((r.note||'').match(/Address: ([^·]+)/)||[0,''])[1].trim()}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
+      gS.prefill = {name:r.name, mobile:String(r.mobile).replace(/^\+?91(?=\d{10}$)/,''), ptok:(k==='members' && r.tok) ? r.tok : '', rid:(k==='members' && r.tok) ? r.id : 0, wa:((r.note||'').match(/WhatsApp: \+?(?:91)?(\d{10})/)||[0,''])[1], addr:((r.note||'').match(/Address: ([^·]+)/)||[0,''])[1].trim(), intake:(k==='members' ? jNoteTxt(r.note) : ''), prof:(k==='members' ? jNoteProf(r.note) : null)}; gS.tmp = {photo:''}; gS.nextTouched = false; gS.ov = {type:'form',k:k,id:''}; gRender();
       var ov = document.querySelector('.gov'); if(ov) ov.scrollTop = 0;
       return true;
     }

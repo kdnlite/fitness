@@ -231,7 +231,9 @@
       'WhatsApp: '+(MG.flow ? MG.flow.mob : ''),
       'Joined from the KDN app'+(MG.flow && MG.flow.via==='tr' ? ' with your trainer code' : ' with your gym code')
     ];
-    return bits.filter(Boolean).join(' · ').slice(0,1150);
+    var pf = {}; ['gender','age','weight','height','diet','goal','amt','loc','level','days','budget'].forEach(function(k){ if(d[k]!=null && d[k]!=='') pf[k] = typeof d[k]==='number' ? Math.round(d[k]*10)/10 : String(d[k]).slice(0,12); });
+    var tag = ' · #KDN'+JSON.stringify(pf);
+    return bits.filter(Boolean).join(' · ').slice(0,1190-tag.length)+tag;
   }
   /* called by Submit on the review screen, before the home opens */
   function mgFlowSubmit(d){
