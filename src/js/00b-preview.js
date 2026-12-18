@@ -44,6 +44,6 @@
   })();
   /* test copy only: ?pvw=360 narrows the Gym Manager home to a phone width, ?pvs=song-id picks the song shown */
   if(PV){ try{ var pq = new URLSearchParams(location.search), pw = +pq.get('pvw') || 0, ps = pq.get('pvs') || '';
-    if(pw>=300 && pw<=600){ var st = document.createElement('style'); st.textContent = 'body.gymmode .gmain{max-width:'+pw+'px!important;margin:0 auto!important;box-shadow:0 0 0 1px #d33}'; document.head.appendChild(st); }
+    if(pw>=300 && pw<=600){ var st = document.createElement('style'); st.textContent = 'body.gymmode #gymroot{max-width:'+pw+'px!important;margin:0 auto!important;outline:1px dashed #d33}'; document.head.appendChild(st); }
     if(ps) setTimeout(function(){ try{ for(var i=0;i<KMT.length;i++) if(KMT[i].id===ps){ KM.pl='all'; KM.i=i; kmSync(); break; } }catch(e){} },1800);
   }catch(e){} }
