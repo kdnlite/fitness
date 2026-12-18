@@ -14280,7 +14280,7 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
     gS.view = 'loading'; gRender();
     gLoad(function(d){
       G = d;
-      if(PV==='own' && (!G || !G.gym)){ G = {gym:{name:'Curl Fitness',address:'Plot 21, Sector 14, Gurugram, Haryana',phone:'9800000000',phone2:'9811000000',email:'hello@curlfitness.in',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:(/[?&]pvbg=1/.test(location.search)?'/assets/gym-band-mountains.webp':''),cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); if(/[?&]pvn=1/.test(location.search) && typeof gNotifSample==='function') gNotifSample(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
+      if(PV==='own' && (!G || !G.gym || G.pv)){ G = {gym:{name:'Curl Fitness',address:'Plot 21, Sector 14, Gurugram, Haryana',phone:'9800000000',phone2:'9811000000',email:'hello@curlfitness.in',tag:'Strength · Cardio · CrossFit',hours:'5 am to 11 pm',logo:'',bg:(/[?&]pvbg=1/.test(location.search)?'/assets/gym-band-mountains.webp':''),cover:'photo'},members:[],trainers:[],employees:[],pv:1}; gMig(); if(/[?&]pvn=1/.test(location.search) && typeof gNotifSample==='function') gNotifSample(); gS.view = 'dash'; if(curScreen==='s-gym') gRender(); return; } /* test copy sample only */
       if(!G || !G.gym){ G = null; gS.view = 'setup'; gS.tmp = {logo:'',bg:'',mode:'new'}; }
       else { if(!G.members) G.members = []; if(!G.trainers) G.trainers = []; if(!G.employees) G.employees = []; gMig(); gS.view = 'login'; }
       if(curScreen==='s-gym') gRender();
