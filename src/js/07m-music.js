@@ -34,7 +34,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.kmname'),function(x){ x.textContent = t.n; });
     var im = 'assets/music/thumbs/'+t.id+'.webp?v='+t.v;
     Array.prototype.forEach.call(document.querySelectorAll('.kmbig-art img'),function(x){ if(x.getAttribute('src')!==im) x.setAttribute('src',im); });
-    Array.prototype.forEach.call(document.querySelectorAll('.kmbig-bg,.kmart.img'),function(x){ x.style.backgroundImage = 'url('+im+')'; });
+    Array.prototype.forEach.call(document.querySelectorAll('.kmbig-bg,.kmart.img,.gmb-art'),function(x){ x.style.backgroundImage = 'url('+im+')'; });
     Array.prototype.forEach.call(document.querySelectorAll('.kmmeta'),function(x){ x.textContent = (on?'Playing · ':'')+t.m; });
     Array.prototype.forEach.call(document.querySelectorAll('.gmx-meta'),function(x){ x.innerHTML = kmMetaChips(t,on); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-km="toggle"]'),function(x){ x.innerHTML = on ? kmIco('pause') : kmIco('play'); x.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); });

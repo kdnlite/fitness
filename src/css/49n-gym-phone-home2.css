@@ -95,7 +95,7 @@
 /* ===== Phone home: "Today's word for your members" card in place of the music card (picked by Kabir, option 6) ===== */
 @media (max-width:1023px){
   body.gymmode .ghome>.gqt{order:1;display:flex!important;flex-direction:column;justify-content:flex-end;gap:14px;position:relative;overflow:hidden;
-    min-height:clamp(200px,calc(100dvh - 600px),320px);padding:18px 16px;border-radius:30px;color:#fff;
+    min-height:clamp(230px,calc(100dvh - 520px),340px);padding:18px 16px;border-radius:30px;color:#fff;
     background:radial-gradient(90% 70% at 80% 10%,rgba(242,212,138,.35),transparent 60%),linear-gradient(160deg,#2A2012,#0F1626 60%,#090D17);
     border:1px solid rgba(232,190,92,.45);box-shadow:0 22px 40px -14px rgba(11,18,32,.45),0 10px 26px -14px rgba(154,122,54,.55)}
   .gqt-db{position:absolute;right:-20px;top:10px;width:220px;height:220px;opacity:.16;pointer-events:none;transform:rotate(-20deg);animation:gqtDb 6s ease-in-out infinite;
@@ -121,17 +121,20 @@
   .gqt-tag{display:inline-flex;align-items:center;gap:4px;font-size:.62rem;font-weight:700;letter-spacing:.04em;color:#C9CFDC;padding:3px 8px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);white-space:nowrap}
   .gqt-tag::before{content:"@";color:#F2D48A;font-weight:800}
   /* slim music bar under the two tiles: tap opens the full music page */
-  body.gymmode .ghome>.gmb{order:2;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;min-height:62px;padding:8px 12px 8px 9px;border-radius:22px;cursor:pointer;
+  body.gymmode .ghome>.gmb{order:2;display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:0;height:62px;padding:8px 10px 8px 8px;border-radius:22px;cursor:pointer;
     color:#fff;background:linear-gradient(100deg,#21180A 0%,#0F1626 55%,#090D17 100%);border:1px solid rgba(232,190,92,.45);box-shadow:0 16px 30px -14px rgba(11,18,32,.5);-webkit-tap-highlight-color:transparent;transition:transform .12s}
   body.gymmode .ghome>.gmb:active{transform:scale(.985)}
   .gmb-l{display:flex;align-items:center;gap:9px;min-width:0}
-  .gmb-ic{flex:none;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#FBE9B4,#D9AE4C 55%,#9A7A36);box-shadow:0 0 0 3px rgba(242,212,138,.15)}
-  .gmb-ic svg{width:20px;height:20px;fill:none;stroke:#17120A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .gmb.on .gmb-ic{animation:gmbPulse 1.6s ease-in-out infinite}
-  @keyframes gmbPulse{50%{box-shadow:0 0 0 7px rgba(242,212,138,.08)}}
+  .gmb-art{flex:none;position:relative;width:46px;height:46px;border-radius:14px;background:#1F1A0F center/cover no-repeat;box-shadow:0 0 0 1px rgba(242,212,138,.45),0 6px 14px -6px rgba(0,0,0,.6);overflow:hidden}
+  .gmb-art .gmx-eq{position:absolute;right:4px;bottom:4px;display:none;height:14px;padding:2px 3px;border-radius:5px;background:rgba(10,9,7,.7)}
+  .gmb.on .gmb-art .gmx-eq{display:inline-flex}
+  .gmb.on .gmb-art .gmx-eq b{animation:gmxEq .9s ease-in-out infinite}
+  .gmb.on .gmb-art .gmx-eq b:nth-child(2){animation-delay:.2s}.gmb.on .gmb-art .gmx-eq b:nth-child(3){animation-delay:.4s}
+  .gmb.on .gmb-art{animation:gmbPulse 1.6s ease-in-out infinite}
+  @keyframes gmbPulse{50%{box-shadow:0 0 0 1px rgba(242,212,138,.45),0 0 0 6px rgba(242,212,138,.12)}}
   .gmb-tx{display:flex;flex-direction:column;min-width:0;line-height:1.2}
   .gmb-tx small{white-space:nowrap;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#F2D48A}
-  .gmb-tx b{font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gmb-tx b{font-size:.84rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gmb-c{display:flex;align-items:center;gap:6px}
   .gmb-c button{border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;font:inherit}
   .gmb-s{width:34px;height:34px;background:rgba(255,255,255,.08);color:#F2D48A}
@@ -139,14 +142,13 @@
   .gmb-p{width:44px;height:44px;background:linear-gradient(135deg,#FBE9B4,#D9AE4C 45%,#B8892E);color:#17120A;box-shadow:0 3px 0 #7A5A14}
   .gmb-p svg{width:18px;height:18px;fill:currentColor}
   .gmb-p:active{transform:translateY(2px);box-shadow:0 1px 0 #7A5A14}
-  .gmb-r{justify-self:end;display:flex;color:#F2D48A;opacity:.8}
+  .gmb-r{display:flex;color:#F2D48A;opacity:.75;margin-left:-2px}
   .gmb-r svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  @media (prefers-reduced-motion:reduce){.gqt-db,.gqt-nm b,.gqt-nm i,.gmb.on .gmb-ic{animation:none}}
+  @media (prefers-reduced-motion:reduce){.gqt-db,.gqt-nm b,.gqt-nm i,.gmb.on .gmb-art,.gmb.on .gmb-art .gmx-eq b{animation:none}}
 }
 @media (max-width:420px){
   body.gymmode .ghome>.gmb{gap:6px;padding:7px 10px 7px 8px}
-  .gmb-ic{width:36px;height:36px;border-radius:12px}
-  .gmb-ic svg{width:17px;height:17px}
+  .gmb-art{width:40px;height:40px;border-radius:12px}
   .gmb-l{gap:7px}
   .gmb-tx small{letter-spacing:.08em;font-size:.56rem}
   .gmb-c{gap:4px}
