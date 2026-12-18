@@ -7666,7 +7666,7 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   body.gymmode .ghome>*{flex-shrink:0!important}
   .gmx{padding:14px 14px 16px;gap:10px}
   .gmx-ib{width:38px;height:38px;border-radius:12px}
-  .gmx .kmbig-art{width:clamp(112px,calc(100dvh - 690px),230px)!important;height:clamp(112px,calc(100dvh - 690px),230px)!important;max-width:58vw;max-height:58vw}
+  .gmx .kmbig-art{width:clamp(112px,calc(100dvh - 630px),230px)!important;height:clamp(112px,calc(100dvh - 630px),230px)!important;max-width:58vw;max-height:58vw}
   .gmx-tx{display:flex;flex-direction:column;align-items:center;gap:0;padding:0 4px;margin-top:0}
   .gmx-tx b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;font-size:clamp(1.1rem,5.2vw,1.35rem)!important;line-height:1.22;text-wrap:balance;max-width:100%;overflow-wrap:break-word}
   .gmx-meta{flex-wrap:wrap;row-gap:6px;margin-top:7px;padding:0 4px}
@@ -7681,6 +7681,13 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   .gmx-pl button{height:32px;padding:0 13px;font-size:.78rem;border-radius:16px}
   .gmx-b{min-height:clamp(128px,18dvh,168px);padding:14px}
   .gmx-b .gmx-orb{width:clamp(48px,7dvh,66px);height:clamp(48px,7dvh,66px);margin:2px 0 4px}
+}
+
+/* narrow phones: the gym name keeps its full width (less letter gap, smaller dumbbells) */
+@media (max-width:420px){
+  body.gymmode #gymroot .gtop h1{font-size:clamp(.98rem,4.6vw,1.2rem)!important;letter-spacing:.12em}
+  body.gymmode #gymroot .gtop .gbrand>div{gap:6px}
+  body.gymmode #gymroot .gtop .gbrand>div::before,body.gymmode #gymroot .gtop .gbrand>div::after{width:19px;height:19px}
 }
 </style>
 
