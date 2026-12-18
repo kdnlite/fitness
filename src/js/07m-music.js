@@ -14,7 +14,7 @@
     KM.a = a; return a;
   }
   function kmCur(){ var L = kmList(); if(KM.i>=L.length) KM.i = 0; return L[KM.i] || KMT[0]; }
-  function kmPlay(){ var a = kmAudio(), t = kmCur(), src = 'assets/music/'+t.id+'.mp3?v='+t.v;
+  function kmPlay(){ var a = kmAudio(), t = kmCur(), src = kRem('assets/music/'+t.id+'.mp3?v='+t.v);
     if(a.getAttribute('data-id')!==t.id){ a.src = src; a.setAttribute('data-id',t.id); }
     var p = a.play(); if(p && p.catch) p.catch(function(){ if(typeof toast==='function') toast('Tap play again to start the music.'); });
     if('mediaSession' in navigator){ try{ navigator.mediaSession.metadata = new MediaMetadata({title:t.n, artist:'KDN Music', album:KMPL[t.pl]||'KDN'}); navigator.mediaSession.setActionHandler('nexttrack',function(){ kmNext(1); }); navigator.mediaSession.setActionHandler('previoustrack',function(){ kmNext(-1); }); }catch(e){} }

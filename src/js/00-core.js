@@ -5,6 +5,11 @@
   /* Medicines and medical records are on the website only. Google Play treats them as "Medical" apps,
      which need an organization developer account, so the Android app keeps just the period tracker. */
   var HMED = !NATIVE;
+  /* Android app: music, videos and the full-size photos are not packed in the app (the Play Store size limit);
+     they play and load from kdnfitness.com. The normal photos stay inside, so plans still show offline. */
+  var KREM = (NATIVE && !window.KDN_IOS) || (/[?&]pvrem=1/.test(location.search) && /\.pages\.dev$/.test(location.hostname)) ? 'https://kdnfitness.com/' : '';   /* ?pvrem=1 on the test copy acts like the app */
+  if(KREM) Array.prototype.forEach.call(document.querySelectorAll('video source[src], video[src]'),function(el){ var s = el.getAttribute('src'); if(s && /\.mp4(\?|$)/.test(s)) el.setAttribute('src', kRem(s)); });
+  function kRem(p){ p = String(p||''); return KREM && p && !/^[a-z]+:/i.test(p) ? KREM+p.replace(/^\.?\//,'') : p; }
   var screens = ['s-landing','s-music','s-mygym','s-pay','s-ai','s-family','s-gym','s-trainer','s-itrain','s-share','s-home','s-intro','s-form','s-review','s-result','s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-about','s-health'];
   var curScreen = 's-landing';
   var planDone = false;

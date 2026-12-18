@@ -27,6 +27,12 @@ echo "== 1. Copy the website into www (photos stay inside the app)"
 rm -rf www out && mkdir -p www out
 cp ../index.html ../kdn-live.js www/
 cp -r ../assets www/assets && rm -rf www/assets/vid www/assets/dvid   # demo and dish videos stream from kdnfitness.com
+# Play Store size limit: music, the other videos and the full-size (-hd) photos also load from kdnfitness.com (kRem in 00-core.js).
+# The normal photos and the music thumbnails stay inside the app.
+rm -f www/assets/music/*.mp3
+find www/assets -name '*.mp4' -delete
+find www/assets/ex www/assets/img -name '*-hd.webp' -delete
+echo "== web files left in the app: $(du -sh www | cut -f1)"
 sed -i "0,/<meta charset=\"utf-8\">/s//<meta charset=\"utf-8\"><script>window.KDN_APP='${APP}'<\/script>/" www/index.html
 grep -o "window.KDN_APP='[a-z]*'" www/index.html
 
@@ -92,7 +98,7 @@ grep -E "versionCode|versionName" "$G"
 echo "== 7. Build"
 cd android
 chmod +x gradlew
-# The app carries ~600 MB of photos, videos and music: give Gradle enough memory to pack the Play Store bundle
+# Give Gradle enough memory to pack the Play Store bundle (the app still carries ~150 MB of photos)
 if grep -q '^org.gradle.jvmargs' gradle.properties 2>/dev/null; then sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
 else echo 'org.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8' >> gradle.properties; fi
 grep '^org.gradle.jvmargs' gradle.properties
