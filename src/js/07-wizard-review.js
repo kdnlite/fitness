@@ -132,7 +132,7 @@
     setReviewMode(false);
     renderReview(); show('s-review');
   });
-  $('b-back').addEventListener('click',function(){ if(cur===0){ if(typeof MG!=='undefined' && MG && MG.flow){ MG.flow = null; show('s-mygym'); if(typeof mgPaint==='function') mgPaint(); return; } show('s-intro'); } else goStep(cur-1) });
+  $('b-back').addEventListener('click',function(){ if(cur===0){ if(typeof MG!=='undefined' && MG && MG.flow){ MG.flow = null; if(typeof mgHint==='function') mgHint(false); show('s-mygym'); if(typeof mgPaint==='function') mgPaint(); return; } show('s-intro'); } else goStep(cur-1) });
   /* Fitness page Get started: an active Individual or Family plan opens it; otherwise the fitness plans */
   $('b-start1').addEventListener('click',function(){
     if(licensed() && licPlan()!=='gym'){ if(S) go('home'); else show('s-intro'); return; }
@@ -211,6 +211,9 @@
     $('rvlead').textContent = saved ? 'Change anything below. Your diet, nutrients and workouts are rebuilt to match when you save.' : 'Edit anything that is not right, then submit. Your details are saved on this device and you stay logged in until you log out.';
     $('rv-back').textContent = saved ? 'Cancel' : 'Back';
     $('rv-submit').textContent = saved ? 'Save changes' : 'Submit';
+    var mgF = typeof MG!=='undefined' && MG && MG.flow, rvf = document.querySelector('#s-review .foot');
+    if(rvf){ if(!rvf.getAttribute('data-orig')) rvf.setAttribute('data-orig', rvf.textContent); rvf.textContent = mgF ? 'When you tap Submit, these details go to '+(mgF.via==='tr' ? 'your trainer, '+mgF.gym : mgF.gym)+' as your join request.' : rvf.getAttribute('data-orig'); }
+    if(mgF && !saved) $('rvlead').textContent = 'Edit anything that is not right, then submit. '+(mgF.via==='tr' ? 'Your trainer' : mgF.gym)+' gets these details with your name and mobile.';
   }
   function readEditor(k){
     if(k==='name') return $('ed-name').value.trim();

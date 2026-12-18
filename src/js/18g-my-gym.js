@@ -198,10 +198,17 @@
     MG.flow = {code:f.code, gym:f.name, city:f.city||'', info:f.info||{}, via:MG.via==='tr'?'tr':'gym', me:MG.name.trim(), mob:MG.mob.replace(/[^\d+]/g,'')};
     var base = (typeof S!=='undefined' && S) ? clone(S) : {name:''}; base.name = MG.flow.me;
     try{ fillForm(base); }catch(e){}
+    mgHint(true);
     if(typeof kQuick==='function') kQuick(false);
     show('s-form'); goStep(0); window.scrollTo(0,0);
   }
-  function mgLbl(k,v){ var r = document.querySelector('#s-form input[name='+k+'][value="'+v+'"]'), l = r && r.closest('label'); return l ? l.textContent.replace(/\s+/g,' ').trim() : (v||''); }
+  /* the line above the questions: says where the answers go while joining */
+  function mgHint(on){
+    var hn = document.querySelector('#s-form .fhead .hint'); if(!hn) return;
+    if(!hn.getAttribute('data-orig')) hn.setAttribute('data-orig', hn.textContent);
+    hn.textContent = on && MG.flow ? 'Your answers go only to '+(MG.flow.via==='tr' ? 'your trainer, '+MG.flow.gym : MG.flow.gym)+'.' : hn.getAttribute('data-orig');
+  }
+  function mgLbl(k,v){ var r = document.querySelector('#s-form input[name='+k+'][value="'+v+'"]'), sp = r && r.parentNode && r.parentNode.querySelector('span'); if(!sp) return v||''; var t = sp.firstChild && sp.firstChild.nodeType===3 ? sp.firstChild.nodeValue : sp.textContent; return String(t).replace(/\s+/g,' ').trim(); }
   function mgNote(d){
     var ft = d.height>0 ? (function(t){ var a = Math.floor(t/12); return a+' ft '+Math.round(t-a*12)+' in'; })(d.height/2.54) : '';
     var bits = [
@@ -220,6 +227,7 @@
   function mgFlowSubmit(d){
     var fl = MG.flow; if(!fl) return;
     MG.flow = null;
+    mgHint(false);
     var pv = !!PVJ, o = {code:fl.code, tok:pv?'previewtoken00m':mgTok(), gym:fl.gym, me:fl.me, kind:fl.via, info:fl.info||{}, city:fl.city, req:Date.now(), pending:true, unsent:!pv, note:mgNote(d), mob:fl.mob};
     if(pv) o.pv = 1;
     gpSet(o);
