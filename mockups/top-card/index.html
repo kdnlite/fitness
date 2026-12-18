@@ -13,7 +13,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:#fff;color:#0B1220;mi
 main{flex:1;padding:16px 14px 110px;display:flex;flex-direction:column;gap:14px}
 .hi{display:flex;justify-content:space-between;align-items:baseline;padding:4px 4px 0}
 .hi span{font-size:1.25rem;font-weight:800}.hi b{font-size:.8rem;letter-spacing:.12em;color:#9A7A36}
-.tag{position:fixed;top:78px;right:10px;z-index:9;background:#0B1220;color:#F2D48A;font-weight:900;font-size:.95rem;padding:6px 12px;border-radius:12px;box-shadow:0 6px 16px rgba(11,18,32,.4)}
+.tag{position:fixed;bottom:88px;right:12px;z-index:9;background:#0B1220;color:#F2D48A;font-weight:900;font-size:1rem;padding:8px 14px;border-radius:14px;box-shadow:0 6px 16px rgba(11,18,32,.4)}
 .card{border-radius:30px;padding:18px 16px;color:#fff;position:relative;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#23314F 0%,#0F1626 55%,#090D17 100%);border:1px solid rgba(232,190,92,.45);box-shadow:0 22px 40px -14px rgba(11,18,32,.45)}
 .k{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#F2D48A}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -130,5 +130,5 @@ nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2}
 </div>
 </main>
 <nav><span class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Members</span><span><svg viewBox="0 0 24 24"><path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/></svg>Staff</span><span><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/></svg>Money</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</span></nav>
-<script>var d=(new URLSearchParams(location.search).get('d'))||'1';document.getElementById('tag').textContent=d;var s=document.querySelector('[data-d="'+d+'"]');if(s)s.classList.add('on');</script>
+<script>var d=(new URLSearchParams(location.search).get('d'))||'1';document.getElementById('tag').textContent='Option '+d;var s=document.querySelector('[data-d="'+d+'"]');if(s)s.classList.add('on');</script>
 </body></html>
