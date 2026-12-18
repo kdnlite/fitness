@@ -7591,6 +7591,16 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
 .gnav button.pop svg{animation:bnPop .48s cubic-bezier(.2,.9,.25,1.3)}
 .gnav button.pop::after{animation:bnGlow .5s ease-out}
 @media (prefers-reduced-motion:reduce){.gnav button.pop svg,.gnav button.pop::after{animation:none}}
+/* Gym Manager bottom bar on phones and tablets: the same dark navy and gold active button as the fitness bar (the highlight still slides to the tapped tab) */
+@media (max-width:1023px){
+  body.gymmode .gnav .gnav-ind{border-radius:19px;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a);box-shadow:0 3px 0 rgba(154,122,54,.6),0 8px 16px -8px rgba(11,18,32,.6)}
+  body.gymmode .gnav button{font-weight:600;transition:color .25s ease}
+  body.gymmode .gnav button.on{color:#F1DCAE}
+  body.gymmode .gnav button.on svg{stroke:#E9CF9C;filter:drop-shadow(0 0 6px rgba(233,207,156,.55));transform:translateY(-1px) scale(1.12)}
+  body.gymmode .gnav button.on span{font-weight:800;color:#F1DCAE}
+  body.gymmode .gnav button::after{background:radial-gradient(circle,rgba(233,207,156,.7),rgba(233,207,156,0) 70%)}
+  body.gymmode .gnav button.on em{box-shadow:0 0 0 2px #0B1220}
+}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
