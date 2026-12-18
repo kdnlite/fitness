@@ -37,14 +37,14 @@
   .gmb .kmbar em{display:block;height:100%;width:0;background:linear-gradient(90deg,#B8934A,#F2D48A)}
 
   /* navy from the active bottom tab, used lightly on the section pages */
-  body.gymmode #gymroot .gbody .gseg{border-color:rgba(23,34,58,.28);background:rgba(23,34,58,.04);box-shadow:inset 0 -2px 0 rgba(23,34,58,.12)}
+  body.gymmode #gymroot .gbody .gseg{border-color:rgba(23,34,58,.42);background:rgba(23,34,58,.04);box-shadow:inset 0 -2px 0 rgba(23,34,58,.12)}
   body.gymmode #gymroot .gbody .gseg button:not(.on){color:#17223A}
-  body.gymmode #gymroot .gbody .gsearch{border-color:rgba(23,34,58,.3)}
+  body.gymmode #gymroot .gbody .gsearch{border-color:rgba(23,34,58,.48);box-shadow:0 3px 0 -1px rgba(23,34,58,.14)}
   body.gymmode #gymroot .gbody .gsearch svg{color:#17223A}
   body.gymmode #gymroot .gbody .gsearch:focus-within{border-color:#17223A;box-shadow:0 0 0 3px rgba(23,34,58,.12)}
-  body.gymmode #gymroot .gbody .gchips button:not(.on){border-color:rgba(23,34,58,.26);color:#17223A}
-  body.gymmode #gymroot .gbody .gmon .giconb{border-color:rgba(23,34,58,.28);color:#17223A}
-  body.gymmode #gymroot .gbody :is(.gcard,.gst,.gmk2,.gsheet,.gplanc,.grem){outline:1px solid rgba(23,34,58,.16);outline-offset:-1px}
+  body.gymmode #gymroot .gbody .gchips button:not(.on){border-color:rgba(23,34,58,.42);color:#17223A}
+  body.gymmode #gymroot .gbody .gmon .giconb{border-color:rgba(23,34,58,.42);color:#17223A}
+  body.gymmode #gymroot .gbody :is(.gcard,.gst,.gmk2,.gsheet,.gplanc,.grem){outline:1px solid rgba(23,34,58,.26);outline-offset:-1px}
   body.gymmode #gymroot .gbody .gst::after{content:"";position:absolute;left:30%;right:30%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:linear-gradient(135deg,#1a1408,#0B1220 55%,#17223a)}
   body.gymmode #gymroot .gbody .gmk2 i{color:#17223A}
   body.gymmode #gymroot .gbody .zgrp h4{color:#17223A}
