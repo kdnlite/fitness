@@ -105,8 +105,8 @@
 .pf-urgent{padding:16px;border-radius:20px;background:linear-gradient(135deg,#B3261E,#8F1D16);color:#fff;margin-bottom:12px;box-shadow:0 12px 26px -12px rgba(179,38,30,.6)}
 .pf-urgent h3{margin:0 0 6px;font-size:19px}.pf-urgent p{margin:6px 0;font-size:16px;line-height:1.45;font-weight:700}
 .pf-hero{position:relative;border-radius:26px;overflow:hidden;margin-bottom:12px;background:#0B1220;box-shadow:0 18px 40px -18px rgba(11,18,32,.6)}
-.pf-hero .pfz{width:100%;max-width:none;aspect-ratio:4/3.4;border-radius:0;box-shadow:none;animation:none}
-.pf-htx{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(180deg,transparent,rgba(11,18,32,.82) 45%,#0B1220);color:#fff}
+.pf-hero .pfz{width:100%;max-width:none;aspect-ratio:1/1;border-radius:0;box-shadow:none;animation:none}
+.pf-htx{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 16px;background:linear-gradient(180deg,transparent,rgba(11,18,32,.82) 45%,#0B1220);color:#fff}
 .pf-htx small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#E9CF9C}
 .pf-hmu{display:inline-block;margin:6px 0 0 8px;padding:3px 9px;border-radius:10px;background:rgba(233,207,156,.16);border:1px solid rgba(233,207,156,.4);font-size:12px;font-weight:800;color:#F1DCAE;vertical-align:1px}
 .pf-hof{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.75);font-weight:700}
@@ -190,3 +190,4 @@
 @media (min-width:700px){ .pf-cards{grid-template-columns:repeat(3,1fr)} .pf-chips{grid-template-columns:repeat(4,1fr)} .pf-exs{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:360px){ .pf-chips{grid-template-columns:1fr 1fr} .pfb-go{padding:0 12px;font-size:14px} .pf-tabs button{font-size:11.5px} }
 .ppbox{top:9%;bottom:7%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px rgba(233,207,156,.55),0 10px 20px rgba(0,0,0,.35)}
+.pf-cards.c3{grid-template-columns:repeat(3,1fr)!important}.pf-cards.c3 .pf-card{padding:12px 10px;min-height:128px}.pf-cards.c3 .pf-card b{font-size:15px}.pf-cards.c3 .pf-card small{font-size:12.5px}

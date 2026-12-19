@@ -6219,8 +6219,8 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pf-urgent{padding:16px;border-radius:20px;background:linear-gradient(135deg,#B3261E,#8F1D16);color:#fff;margin-bottom:12px;box-shadow:0 12px 26px -12px rgba(179,38,30,.6)}
 .pf-urgent h3{margin:0 0 6px;font-size:19px}.pf-urgent p{margin:6px 0;font-size:16px;line-height:1.45;font-weight:700}
 .pf-hero{position:relative;border-radius:26px;overflow:hidden;margin-bottom:12px;background:#0B1220;box-shadow:0 18px 40px -18px rgba(11,18,32,.6)}
-.pf-hero .pfz{width:100%;max-width:none;aspect-ratio:4/3.4;border-radius:0;box-shadow:none;animation:none}
-.pf-htx{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(180deg,transparent,rgba(11,18,32,.82) 45%,#0B1220);color:#fff}
+.pf-hero .pfz{width:100%;max-width:none;aspect-ratio:1/1;border-radius:0;box-shadow:none;animation:none}
+.pf-htx{position:absolute;left:0;right:0;bottom:0;padding:70px 16px 16px;background:linear-gradient(180deg,transparent,rgba(11,18,32,.82) 45%,#0B1220);color:#fff}
 .pf-htx small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#E9CF9C}
 .pf-hmu{display:inline-block;margin:6px 0 0 8px;padding:3px 9px;border-radius:10px;background:rgba(233,207,156,.16);border:1px solid rgba(233,207,156,.4);font-size:12px;font-weight:800;color:#F1DCAE;vertical-align:1px}
 .pf-hof{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.75);font-weight:700}
@@ -6304,6 +6304,7 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 @media (min-width:700px){ .pf-cards{grid-template-columns:repeat(3,1fr)} .pf-chips{grid-template-columns:repeat(4,1fr)} .pf-exs{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:360px){ .pf-chips{grid-template-columns:1fr 1fr} .pfb-go{padding:0 12px;font-size:14px} .pf-tabs button{font-size:11.5px} }
 .ppbox{top:9%;bottom:7%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px rgba(233,207,156,.55),0 10px 20px rgba(0,0,0,.35)}
+.pf-cards.c3{grid-template-columns:repeat(3,1fr)!important}.pf-cards.c3 .pf-card{padding:12px 10px;min-height:128px}.pf-cards.c3 .pf-card b{font-size:15px}.pf-cards.c3 .pf-card small{font-size:12.5px}
 /* Tablets and small laptops: use the screen width instead of a narrow phone column */
 @media (min-width:820px){
   body:not(.onland):not(.gymmode) .wrap,
@@ -23299,9 +23300,10 @@ document.addEventListener('click',function(e){
     var pts = {}; spots.forEach(function(s){ var p = pfPt(face,V.at[s][1],side); if(p) pts[s] = p; });
     var keys = opts.still && sel && pts[sel] ? [sel] : Object.keys(pts); if(!keys.length) return '';
     var x0 = 100, x1 = 0, y0 = 100, y1 = 0; keys.forEach(function(s){ var p = pts[s]; x0 = Math.min(x0,p[0]); x1 = Math.max(x1,p[0]); y0 = Math.min(y0,p[1]); y1 = Math.max(y1,p[1]); });
+    var CH = opts.ch||125, CY = opts.cy||CH/2;  /* container height and where the spot should sit, in % of its width */
     var pad = opts.still ? 11 : 9, w = x1-x0+pad*2, h = (y1-y0)+pad*2/1.5;
-    var s = Math.max(1.5,Math.min(opts.still?3.4:4.2,100/w,83.33/h)), cx = (x0+x1)/2, cy = (y0+y1)/2;
-    var left = Math.max(-(s-1)*100,Math.min(0,-(cx/100*s-.5)*100)), top = Math.max(-(150*s-125),Math.min(0,-(cy/100*150*s-62.5)));
+    var s = Math.max(1.5,Math.min(opts.smax||(opts.still?3.4:4.2),100/w,(CH/1.5)/h)), cx = (x0+x1)/2, cy = (y0+y1)/2;
+    var left = Math.max(-(s-1)*100,Math.min(0,-(cx/100*s-.5)*100)), top = Math.max(-(150*s-CH),Math.min(0,-(cy/100*150*s-CY)));
     var ell = sel && pts[sel] ? pfEll(face,V.at[sel][1],side,pts[sel][0],pts[sel][1],'pf-mu on',PFMU[V.at[sel][1]]?1:.7) : '';
     return '<div class="pfz'+(opts.still?' still':'')+'"><div class="pfz-in" style="width:'+(s*100).toFixed(1)+'%;left:'+left.toFixed(1)+'%;top:'+top.toFixed(1)+'cqw"><img src="'+pfFig(face)+'" alt="'+esc(R.n)+'" draggable="false">'
       +'<svg class="pfb-svg" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">'+PFDEFS+ell+'</svg>'
@@ -23323,7 +23325,7 @@ document.addEventListener('click',function(e){
     return h;
   }
   function pfCards(list,key,multi){
-    return '<div class="pf-cards">'+list.map(function(t){ var on = multi ? PF[key].indexOf(t[0])>=0 : PF[key]===t[0];
+    return '<div class="pf-cards'+(list.length===3?' c3':'')+'">'+list.map(function(t){ var on = multi ? PF[key].indexOf(t[0])>=0 : PF[key]===t[0];
       return '<button type="button" class="pf-card'+(on?' on':'')+'" data-pfset="'+key+'" data-v="'+t[0]+'"'+(multi?' data-multi="1"':'')+'><span class="pf-ic">'+t[1]+'</span><b>'+esc(t[2])+'</b>'+(t[3]?'<small>'+esc(t[3])+'</small>':'')+'<i class="pf-tick">✓</i></button>'; }).join('')+'</div>';
   }
   var PFSTEPS = 6;
@@ -23383,7 +23385,7 @@ document.addEventListener('click',function(e){
     var vi = at ? at[0] : 0, mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '', mname = mk && PFMU[mk] ? PFMU[mk][3] : '';
     var sevW = {mild:'Mild',mod:'Moderate',bad:'Severe'}[PF.sev]||'', sinceW = (PFSINCE.filter(function(x){ return x[0]===PF.since; })[0]||['',''])[1];
     var typeW = (PFTYPE.filter(function(x){ return x[0]===PF.type; })[0]||['','',''])[2];
-    var hero = '<div class="pf-hero">'+(at ? pfZoom(PF.region,vi,{spot:PF.spot,still:1}) : pfZoom(PF.region,0,{still:1}))
+    var hero = '<div class="pf-hero">'+pfZoom(PF.region,at?vi:0,{spot:at?PF.spot:'',still:1,ch:100,cy:34,smax:2.3})
       +'<div class="pf-htx"><small>'+esc(pfSideName()+R.n)+' · '+esc(s.n)+'</small>'+(mname?'<span class="pf-hmu">'+esc(mname)+'</span>':'')+'<span class="pf-hof">Often this is</span><h2>'+esc(s.c)+'</h2>'
       +'<div class="pf-hchips">'+(typeW?'<i>'+esc(typeW)+'</i>':'')+(sinceW?'<i>'+esc(sinceW)+'</i>':'')+(sevW?'<i class="sv-'+PF.sev+'">'+esc(sevW)+'</i>':'')+'</div></div></div>';
     var urg = F.urgent.length ? '<div class="pf-urgent"><h3>🚨 Please get medical help</h3>'+F.urgent.map(function(u){ return '<p>'+esc(u)+'</p>'; }).join('')+'</div>' : '';
