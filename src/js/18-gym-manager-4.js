@@ -571,6 +571,7 @@
   function zAct(a,b,id,v){
     if(jAct(a,b,id)) return true;
     if(typeof nAct==='function' && nAct(a,b)) return true;
+    if(typeof gcAct==='function' && gcAct(a,b)) return true;
     if(tlAct(a,b,id,v)) return true;
     if(sAct(a,b)) return true;
     if(yAct(a,b)) return true;

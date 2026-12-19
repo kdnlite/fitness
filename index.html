@@ -8005,6 +8005,55 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
   .gqt-plans{flex:none;align-self:flex-end;margin:0 0 -4px 2px;padding:6px 2px;border:0;background:none;cursor:pointer;font:inherit;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:#F2D48A;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
   .gqt-plans:active{opacity:.7}
 }
+
+/* "Edit full card" on the phone home card: small, with a pen-and-card icon, a soft shine and stars drifting out */
+.gqt-edit{position:relative;flex:none;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;margin:0 0 -2px 0;padding:6px 10px 6px 6px;border:1px solid rgba(242,212,138,.45);border-radius:14px;background:rgba(242,212,138,.08);cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;overflow:visible;animation:gqeIn .7s cubic-bezier(.2,.8,.2,1) .3s both}
+.gqt-edit:active{transform:scale(.95)}
+.gqe-ic{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:8px;background:linear-gradient(135deg,#FBE9B4,#D9AE4C 50%,#B8892E);box-shadow:0 2px 0 #7A5A14}
+.gqe-ic svg{width:14px;height:14px;fill:none;stroke:#17120A;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.gqe-t{font-size:.72rem;font-weight:800;letter-spacing:.03em;white-space:nowrap;background:linear-gradient(100deg,#F2D48A 0%,#F2D48A 35%,#FFF6DC 50%,#F2D48A 65%,#F2D48A 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gnShine 3.6s ease-in-out infinite}
+.gqe-st{position:absolute;inset:0;pointer-events:none;text-decoration:none}
+.gqe-st em{position:absolute;left:50%;top:50%;font-style:normal;font-size:9px;color:#F2D48A;opacity:0;text-shadow:0 0 6px rgba(242,212,138,.9);animation:gqeSt 2.8s ease-out infinite}
+.gqe-st em:nth-child(1){--dx:-46px;--dy:-22px;animation-delay:0s}
+.gqe-st em:nth-child(2){--dx:40px;--dy:-26px;animation-delay:.55s;font-size:7px}
+.gqe-st em:nth-child(3){--dx:52px;--dy:10px;animation-delay:1.1s}
+.gqe-st em:nth-child(4){--dx:-38px;--dy:16px;animation-delay:1.65s;font-size:7px}
+.gqe-st em:nth-child(5){--dx:4px;--dy:-32px;animation-delay:2.2s}
+@keyframes gqeSt{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(90deg)}}
+@keyframes gnShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes gqeIn{from{opacity:0;transform:translateY(6px) scale(.9)}to{opacity:1;transform:none}}
+button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.gqe-st,.gqt-edit{animation:none}.gqe-t{animation:none}}
+
+/* the full card popup */
+.gcpage{padding-bottom:28px}
+.gc-card{position:relative;overflow:hidden;margin:2px 0 16px;padding:22px 20px 20px;border-radius:26px;color:#fff;background:linear-gradient(140deg,#1C1508 0%,#0E1524 55%,#070B14 100%);border:1px solid rgba(232,190,92,.55);box-shadow:0 20px 40px -18px rgba(7,11,20,.7)}
+.gc-card::before{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(rgba(242,212,138,.22),rgba(242,212,138,0) 70%)}
+.gc-hi{position:relative;margin:0 0 12px;font-size:.88rem;color:#E9CF9C;line-height:1.4}
+.gc-nm{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 6px;padding-bottom:12px;text-align:center}
+.gc-nm::after{content:"";position:absolute;left:15%;right:15%;bottom:0;height:2px;background:linear-gradient(90deg,rgba(232,190,92,0),#E8BE5C,rgba(232,190,92,0))}
+.gc-nm b{font-family:var(--font-display);font-weight:800;font-size:clamp(1.1rem,5.4vw,1.45rem);letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(180deg,#FBE9B4,#E2B65A 55%,#B8892E);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.gc-nm i{width:22px;height:10px;flex:none;background:linear-gradient(#E2B65A,#E2B65A) center/14px 3px no-repeat,linear-gradient(#E2B65A,#E2B65A) left center/4px 10px no-repeat,linear-gradient(#E2B65A,#E2B65A) right center/4px 10px no-repeat}
+.gc-rows{position:relative;display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.gc-rows span{display:flex;align-items:center;gap:10px;min-width:0}
+.gc-rows svg{flex:none;width:26px;height:26px;padding:6px;border-radius:50%;fill:none;stroke:#F2D48A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:rgba(242,212,138,.1);box-shadow:0 0 0 1px rgba(242,212,138,.4)}
+.gc-rows b{font-size:.86rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.gc-pls{position:relative;margin-top:14px;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(242,212,138,.3)}
+.gc-pls small{display:block;margin-bottom:6px;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F2D48A}
+.gc-pls div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.07);font-size:.9rem}
+.gc-pls div:first-of-type{border-top:0}
+.gc-pls b{color:#F2D48A;font-weight:800}
+.gc-nopl{position:relative;margin:12px 0 0;font-size:.8rem;color:#C9D1DF}
+.gc-off{position:relative;display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:.82rem;color:#FBE9B4;font-weight:700}
+.gc-kdn{position:relative;display:block;height:18px;width:auto;margin:16px 0 0 auto;opacity:.9}
+.gc-plh,.gc-pl{display:grid;grid-template-columns:minmax(0,1fr) 64px 84px 30px;gap:8px;align-items:center}
+.gc-plh{margin:6px 0 4px;font-size:.72rem;font-weight:700;opacity:.7}
+.gc-pl{margin-bottom:8px}
+.gc-pl .gin{margin:0;padding:10px;min-width:0}
+.gc-px{width:30px;height:30px;border-radius:50%;border:1px solid rgba(23,34,58,.25);background:transparent;font-size:1.1rem;line-height:1;cursor:pointer;color:inherit}
+.gc-acts{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:6px}
+.gc-acts .gbtn{margin:0}
+.gc-wa .gbi{width:18px;height:18px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -15481,7 +15530,7 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
     var wtx = [g.name||'Your gym', adr?'\uD83D\uDCCD '+adr:'', ph?'\uD83D\uDCDE '+ph+(ph2?', '+ph2:''):(ph2?'\uD83D\uDCDE '+ph2:''), em?'\u2709\uFE0F '+em:''].filter(Boolean).join('\n');
     var wa = 'https://wa.me/?text='+encodeURIComponent(wtx);
     var mus = '<div class="gqt"><i class="gqt-db" aria-hidden="true"></i><span class="gqt-nm'+((g.name||'').length>26?' xl':(g.name||'').length>16?' lg':'')+'"><i aria-hidden="true"></i><b>'+esc(g.name||'Your gym')+'</b><i aria-hidden="true"></i><s class="gqt-sp" aria-hidden="true"><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em></s></span><div class="gqt-in">'+rows+'</div>'
-      +'<div class="gqt-ft"><button type="button" class="gqt-plans" data-g="tab" data-t="plans">See plans</button><a class="gqt-wa" href="'+wa+'" target="_blank" rel="noopener">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</a></div></div>';
+      +'<div class="gqt-ft">'+(typeof gcEditBtn==='function' ? gcEditBtn() : '')+'<button type="button" class="gqt-wa" data-g="x-cshare">'+ic('M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z')+'Share on WhatsApp</button></div></div>';
     var t = typeof kmCur==='function' ? kmCur() : null, on = typeof kmOn==='function' && kmOn();
     var bar = t ? '<div class="gmb'+(on?' on':'')+'" data-km="np" role="button" tabindex="0" aria-label="Open KDN Music"><span class="gmb-l"><i class="gmb-art" aria-hidden="true" style="background-image:url(assets/music/thumbs/'+t.id+'.webp?v='+t.v+')"><span class="gmx-eq"><b></b><b></b><b></b></span></i><span class="gmb-tx"><small>KDN Music</small><b class="kmname">'+esc(t.n)+'</b><span class="kmmeta">'+(on?'Playing \u00b7 ':'')+esc(t.m)+'</span></span></span>'
       +'<span class="gmb-c"><button type="button" class="gmb-s" data-km="prev" aria-label="Previous song">'+kmIco('prev')+'</button><button type="button" class="gmb-p" data-km="toggle" aria-label="'+(on?'Pause music':'Play music')+'">'+kmIco(on?'pause':'play')+'</button><button type="button" class="gmb-s" data-km="next" aria-label="Next song">'+kmIco('next')+'</button></span>'
@@ -15574,6 +15623,7 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
       if(id){ acts = '<div class="gbills">'+(e.mobile?'<div class="gtwo">'+gTelA(e.mobile)+'<a class="gbtn ghost" href="'+gWa(e.mobile,'Hello '+e.name+', this is '+G.gym.name+'. Thank you for visiting us. Would you like to join? We would be happy to help.')+'" target="_blank" rel="noopener">WhatsApp</a></div>':'')+(e.status==='open'?'<button type="button" class="gbtn gold wide" data-g="x-lead-conv" data-id="'+id+'">Convert to member</button><button type="button" class="gbtn ghost wide" data-g="x-lead-st" data-id="'+id+'" data-v="lost">Mark as lost</button>':'<button type="button" class="gbtn ghost wide" data-g="x-lead-st" data-id="'+id+'" data-v="open">Reopen</button>')+gDelBtn(pg,id)+'</div>'; }
       return gXHead(id?'Enquiry':'Add enquiry')+'<div class="govb"><div class="gcard dark">'+gFld('Name','xf-name',e.name,'text','maxlength="40"')+gFld('Mobile (optional)','xf-mob',e.mobile,'tel','inputmode="numeric" maxlength="18"')+gFld('Note (optional)','xf-note',e.note,'text','maxlength="80" placeholder="For example, wants weight loss, asked about yearly plan"')+gFld('Follow up on','xf-follow',e.follow,'date')+'<p class="gerr" id="xf-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-save" data-p="'+pg+'" data-id="'+(id||'')+'">Save enquiry</button></div>'+acts+'</div>';
     }
+    if(pg==='gcard' && typeof gCardHtml==='function') return gCardHtml();
     if(pg==='dietform') return gDietForm(id);
     if(pg==='dietview') return gDietView(id);
     return '';
@@ -17167,6 +17217,7 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
   function zAct(a,b,id,v){
     if(jAct(a,b,id)) return true;
     if(typeof nAct==='function' && nAct(a,b)) return true;
+    if(typeof gcAct==='function' && gcAct(a,b)) return true;
     if(tlAct(a,b,id,v)) return true;
     if(sAct(a,b)) return true;
     if(yAct(a,b)) return true;
@@ -18732,6 +18783,132 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
     JST.at = now; G.joinN = 2;
     G.leads = [{id:'l1', name:'Karan Mehta', mobile:'9822233344', note:'Asked about the 3 month plan', follow:k(0), status:'open', created:k(-1)},{id:'l2', name:'Pooja Rana', mobile:'9833344455', note:'Wants morning batch', follow:k(2), status:'open', created:k(0)}];
     G.members = [{id:'mS', no:1, name:'Soman Kumar', mobile:'9844455566', address:'', join:k(-90), plan:'m3', fee:2500, next:k(-1), paid:[], intake:note.replace(/\s*·\s*#KDN\{.*\}$/,''), iprof:{gender:'male',age:28,weight:78,height:175,diet:'veg',goal:'lose',amt:8,loc:'gym',level:'beginner',days:4,budget:'mid'}}];
+  }
+  /* ==== Gym full card (phone home): "Edit full card" opens the card full screen ====
+     The owner edits the gym details, plans and fees, can add a member's name and a message,
+     and Share on WhatsApp sends the whole card as a picture with the same details as text. ==== */
+  var GC = {to:'', msg:''};
+  function gcEditBtn(){
+    return '<button type="button" class="gqt-edit" data-g="x-open" data-p="gcard"><span class="gqe-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="M6.5 9.5h6M6.5 13h4"/><path d="M14.5 17.5l1-3.5 5-5a1.5 1.5 0 0 1 2.1 2.1l-5 5z"/></svg></span><span class="gqe-t">Edit full card</span><s class="gqe-st" aria-hidden="true"><em>\u2726</em><em>\u2727</em><em>\u2726</em><em>\u2727</em><em>\u2726</em></s></button>';
+  }
+  /* the card's details: from the form while the popup is open, otherwise from the saved gym */
+  function gcData(fromForm){
+    var g = G.gym, v = function(id,d){ var e = document.getElementById(id); return e ? e.value.trim() : d; };
+    var d = {name:g.name||'', address:String(g.address||'').replace(/\s*\n\s*/g,', '), phone:g.phone||'', phone2:g.phone2||'', email:g.email||'', hours:g.hours||'', site:g.site||''};
+    var plans = gPlansList().map(function(p){ return {id:p.id, name:p.name, months:p.months, price:p.price||0}; });
+    if(fromForm && document.getElementById('gc-name')){
+      d.name = v('gc-name',d.name); d.address = v('gc-adr',d.address); d.phone = v('gc-ph',d.phone); d.phone2 = v('gc-ph2',d.phone2); d.email = v('gc-em',d.email); d.hours = v('gc-hrs',d.hours);
+      plans = Array.prototype.map.call(document.querySelectorAll('.gc-pl'),function(r){ var q = function(c){ var e = r.querySelector(c); return e ? e.value.trim() : ''; }; return {id:r.getAttribute('data-id')||gId(), name:q('.gc-pn'), months:Math.max(1,Math.min(36,parseInt(q('.gc-pm'),10)||1)), price:Math.max(0,Math.round(parseFloat(q('.gc-pp'))||0))}; }).filter(function(p){ return p.name; });
+      GC.to = v('gc-to',GC.to); GC.msg = v('gc-msg',GC.msg);
+    }
+    d.plans = plans; d.offers = (G.offers||[]).filter(function(o){ return typeof gOfferOn==='function' && gOfferOn(o); });
+    return d;
+  }
+  function gcPlanLine(p){ return p.name+(p.price ? ' \u2014 '+gMoney(p.price) : ''); }
+  function gcText(d){
+    var L = [];
+    if(GC.to) L.push('Hi '+GC.to+','); if(GC.msg) L.push(GC.msg); if(GC.to || GC.msg) L.push('');
+    L.push('*'+(d.name||'Our gym')+'*');
+    if(d.address) L.push('\uD83D\uDCCD '+d.address);
+    if(d.phone || d.phone2) L.push('\uD83D\uDCDE '+[d.phone,d.phone2].filter(Boolean).join(', '));
+    if(d.email) L.push('\u2709\uFE0F '+d.email);
+    if(d.hours) L.push('\uD83D\uDD52 '+d.hours);
+    var pl = d.plans.filter(function(p){ return p.price; });
+    if(pl.length){ L.push(''); L.push('*Membership plans*'); pl.forEach(function(p){ L.push('\u2022 '+gcPlanLine(p)); }); }
+    if(d.offers.length){ L.push(''); d.offers.forEach(function(o){ L.push('\uD83C\uDF81 '+o.name+' ('+gOfferTxt(o)+')'); }); }
+    if(d.site) L.push('', '\uD83C\uDF10 kdnfitness.com/'+d.site);
+    return L.join('\n');
+  }
+  function gcPrevHtml(d){
+    var ic = function(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>'; };
+    var pl = d.plans.filter(function(p){ return p.price; });
+    return '<div class="gc-card"><i class="gc-db" aria-hidden="true"></i>'+((GC.to||GC.msg)?'<p class="gc-hi">'+(GC.to?'Hi '+esc(GC.to)+(GC.msg?',':''):'')+(GC.msg?' '+esc(GC.msg):'')+'</p>':'')
+      +'<h3 class="gc-nm"><i aria-hidden="true"></i><b>'+esc(d.name||'Your gym')+'</b><i aria-hidden="true"></i></h3>'
+      +'<div class="gc-rows">'+(d.address?'<span>'+ic('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5')+'<b>'+esc(d.address)+'</b></span>':'')
+      +((d.phone||d.phone2)?'<span>'+ic('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'<b>'+esc([d.phone,d.phone2].filter(Boolean).join('  \u2022  '))+'</b></span>':'')
+      +(d.email?'<span>'+ic('M3 6h18v12H3zM3 7l9 6 9-6')+'<b>'+esc(d.email)+'</b></span>':'')
+      +(d.hours?'<span>'+ic('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2')+'<b>'+esc(d.hours)+'</b></span>':'')+'</div>'
+      +(pl.length?'<div class="gc-pls"><small>Membership plans</small>'+pl.map(function(p){ return '<div><span>'+esc(p.name)+'</span><b>'+gMoney(p.price)+'</b></div>'; }).join('')+'</div>':'<p class="gc-nopl">Add your plan prices below. They show here and go in the WhatsApp card.</p>')
+      +(d.offers.length?'<div class="gc-off">'+d.offers.map(function(o){ return '<span>\uD83C\uDF81 '+esc(o.name)+' \u00b7 '+esc(gOfferTxt(o))+'</span>'; }).join('')+'</div>':'')
+      +'<img class="gc-kdn" src="assets/kdn-logo-240.webp" alt="KDN" width="240" height="80"></div>';
+  }
+  function gCardHtml(){
+    var d = gcData(false), g = G.gym;
+    var f = function(l,id,val,type,ph,extra){ return '<label class="gl" for="'+id+'">'+l+'</label><input class="gin" id="'+id+'" type="'+(type||'text')+'" value="'+esc(val||'')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+' '+(extra||'')+' autocomplete="off">'; };
+    var h = gXHead('Your full card')+'<div class="govb gcpage"><div id="gc-prev">'+gcPrevHtml(d)+'</div>';
+    h += '<div class="gcard dark"><h4>Send to someone (optional)</h4>'+f('Their name','gc-to',GC.to,'text','For example, Aarav','maxlength="40"')+'<label class="gl" for="gc-msg">Message on top</label><textarea class="gin" id="gc-msg" rows="2" maxlength="200" placeholder="For example, Welcome! Here are our plans.">'+esc(GC.msg)+'</textarea></div>';
+    h += '<div class="gcard dark"><h4>Gym details</h4>'+f('Gym name','gc-name',d.name,'text','','maxlength="60"')+f('Address','gc-adr',d.address,'text','Building, street, area, city','maxlength="160"')+'<div class="gtwo">'+f('Phone','gc-ph',d.phone,'tel','','inputmode="tel" maxlength="16"')+f('Second phone','gc-ph2',d.phone2,'tel','Optional','inputmode="tel" maxlength="16"')+'</div>'+f('Email','gc-em',d.email,'email','Optional','maxlength="80"')+f('Timings','gc-hrs',d.hours,'text','For example, 5 am to 11 pm','maxlength="60"')+'</div>';
+    h += '<div class="gcard dark"><div class="grh"><h4>Plans and fees</h4><button type="button" class="glink" data-g="x-gcadd">+ Add a plan</button></div><div class="gc-plh"><span>Plan</span><span>Months</span><span>Fee (₹)</span></div><div id="gc-pls">'+d.plans.map(gcPlRow).join('')+'</div><p class="ghint">Plans with a fee show on the card. These are the same plans you pick when adding a member.</p></div>';
+    h += '<div class="gc-acts"><button type="button" class="gbtn ghost" data-g="x-gcsave">Save card</button><button type="button" class="gbtn gold gc-wa" data-g="x-cshare" data-f="1"><svg viewBox="0 0 24 24" class="gbi" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7zM9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg>Share on WhatsApp</button></div>';
+    return h+'</div>';
+  }
+  function gcPlRow(p){ return '<div class="gc-pl" data-id="'+esc(p.id)+'"><input class="gin gc-pn" value="'+esc(p.name)+'" maxlength="40" aria-label="Plan name" placeholder="Plan name"><input class="gin gc-pm" type="number" inputmode="numeric" min="1" max="36" value="'+(p.months||1)+'" aria-label="Months"><input class="gin gc-pp" type="number" inputmode="numeric" min="0" value="'+(p.price||'')+'" aria-label="Fee in rupees" placeholder="0"><button type="button" class="gc-px" data-g="x-gcdel" aria-label="Remove '+esc(p.name||'plan')+'">\u00d7</button></div>'; }
+  function gcPaint(){ var p = document.getElementById('gc-prev'); if(p) p.innerHTML = gcPrevHtml(gcData(true)); }
+  document.addEventListener('input',function(e){ var t = e.target; if(t && t.closest && t.closest('.gcpage')){ clearTimeout(gcPaint.t); gcPaint.t = setTimeout(gcPaint,120); } });
+  function gcSave(quiet){
+    var d = gcData(true), g = G.gym;
+    if(!d.name){ toast('Write the gym name.'); return false; }
+    g.name = d.name.slice(0,60); g.address = d.address; g.phone = d.phone; g.phone2 = d.phone2; g.email = d.email; g.hours = d.hours;
+    G.plans = d.plans.map(function(p){ return {id:p.id, name:p.name.slice(0,40), months:p.months, price:p.price}; });
+    gSave(); if(!quiet) toast('Card saved.');
+    return true;
+  }
+  /* the picture that goes on WhatsApp: the whole card, 1080 x 1350 */
+  function gcDraw(d){
+    var W = 1080, c = document.createElement('canvas'), x = c.getContext('2d'), pl = d.plans.filter(function(p){ return p.price; });
+    var lines = [], hi = (GC.to||GC.msg) ? ((GC.to?'Hi '+GC.to+(GC.msg?',':''):'')+(GC.msg?' '+GC.msg:'')) : '';
+    var H = 1350; c.width = W; c.height = H;
+    var gr = x.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#1C1508'); gr.addColorStop(.5,'#0E1524'); gr.addColorStop(1,'#070B14'); x.fillStyle = gr; x.fillRect(0,0,W,H);
+    var glow = x.createRadialGradient(W*.8,H*.12,10,W*.8,H*.12,620); glow.addColorStop(0,'rgba(242,212,138,.22)'); glow.addColorStop(1,'rgba(242,212,138,0)'); x.fillStyle = glow; x.fillRect(0,0,W,H);
+    x.strokeStyle = 'rgba(232,190,92,.75)'; x.lineWidth = 4; var r = 48; x.beginPath(); x.moveTo(36+r,36); x.arcTo(W-36,36,W-36,H-36,r); x.arcTo(W-36,H-36,36,H-36,r); x.arcTo(36,H-36,36,36,r); x.arcTo(36,36,W-36,36,r); x.closePath(); x.stroke();
+    var F = function(w,s,fam){ return w+' '+s+'px '+(fam||'"DM Sans", system-ui, sans-serif'); };
+    var wrap = function(t,maxW){ var ws = String(t).split(' '), out = [], cur = ''; ws.forEach(function(w){ var tt = cur ? cur+' '+w : w; if(x.measureText(tt).width > maxW && cur){ out.push(cur); cur = w; } else cur = tt; }); if(cur) out.push(cur); return out; };
+    var y = 130;
+    if(hi){ x.font = F('500',38); x.fillStyle = '#E9CF9C'; wrap(hi,900).slice(0,3).forEach(function(l){ x.fillText(l,90,y); y += 52; }); y += 30; }
+    /* gym name, gold, with dumbbells */
+    var nm = String(d.name||'Our gym').toUpperCase(), ns = 84; x.font = F('800',ns,'"Bricolage Grotesque", "DM Sans", sans-serif'); while(x.measureText(nm).width > 760 && ns > 44){ ns -= 4; x.font = F('800',ns,'"Bricolage Grotesque", "DM Sans", sans-serif'); }
+    var ng = x.createLinearGradient(0,y-ns,0,y+10); ng.addColorStop(0,'#FBE9B4'); ng.addColorStop(.55,'#E2B65A'); ng.addColorStop(1,'#B8892E'); x.fillStyle = ng; x.textAlign = 'center'; x.fillText(nm,W/2,y+ns*.35); x.textAlign = 'left';
+    var nw = x.measureText(nm).width, db = function(cx,cy){ x.fillStyle = '#E2B65A'; x.fillRect(cx-22,cy-4,44,8); x.fillRect(cx-30,cy-16,10,32); x.fillRect(cx+20,cy-16,10,32); };
+    db(W/2-nw/2-60,y+ns*.35-ns*.3); db(W/2+nw/2+60,y+ns*.35-ns*.3);
+    y += ns*.35+40; var ul = x.createLinearGradient(W/2-260,0,W/2+260,0); ul.addColorStop(0,'rgba(232,190,92,0)'); ul.addColorStop(.5,'#E8BE5C'); ul.addColorStop(1,'rgba(232,190,92,0)'); x.fillStyle = ul; x.fillRect(W/2-260,y,520,3); y += 80;
+    var row = function(sym,t){ if(!t) return; x.fillStyle = 'rgba(242,212,138,.14)'; x.beginPath(); x.arc(118,y-14,30,0,Math.PI*2); x.fill(); x.strokeStyle = 'rgba(242,212,138,.6)'; x.lineWidth = 2; x.stroke(); x.fillStyle = '#F2D48A'; x.font = F('700',28); x.textAlign = 'center'; x.fillText(sym,118,y-4); x.textAlign = 'left'; x.fillStyle = '#FFFFFF'; x.font = F('600',36); var ls = wrap(t,800).slice(0,2); ls.forEach(function(l,i){ x.fillText(l,172,y+i*46); }); y += 46*ls.length+34; };
+    row('\u2302',d.address); row('\u260E',[d.phone,d.phone2].filter(Boolean).join('   \u2022   ')); row('@',d.email); row('\u25F7',d.hours);
+    if(pl.length){
+      y += 10; x.fillStyle = '#F2D48A'; x.font = F('800',30); x.fillText('MEMBERSHIP PLANS',90,y); y += 30;
+      var bh = Math.min(pl.length,6)*78+24; x.fillStyle = 'rgba(255,255,255,.06)'; x.strokeStyle = 'rgba(242,212,138,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(110,y); x.arcTo(W-90,y,W-90,y+bh,28); x.arcTo(W-90,y+bh,90,y+bh,28); x.arcTo(90,y+bh,90,y,28); x.arcTo(90,y,W-90,y,28); x.closePath(); x.fill(); x.stroke();
+      y += 62; pl.slice(0,6).forEach(function(p,i){ x.fillStyle = '#FFFFFF'; x.font = F('600',36); x.fillText(p.name.length>28?p.name.slice(0,27)+'\u2026':p.name,130,y); x.fillStyle = '#F2D48A'; x.font = F('800',40); x.textAlign = 'right'; x.fillText(gMoney(p.price),W-130,y); x.textAlign = 'left'; if(i<Math.min(pl.length,6)-1){ x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(130,y+26,W-260,2); } y += 78; });
+      y += 10;
+    }
+    if(d.offers.length){ y += 30; x.fillStyle = '#FBE9B4'; x.font = F('700',34); d.offers.slice(0,2).forEach(function(o){ x.fillText('\u2605 '+o.name+' \u00b7 '+gOfferTxt(o),90,y); y += 50; }); }
+    /* sparkles and footer */
+    x.fillStyle = 'rgba(242,212,138,.8)'; [[160,90,10],[930,190,14],[980,640,9],[70,700,8],[880,1050,11]].forEach(function(s){ x.font = F('400',s[2]*3); x.fillText('\u2726',s[0],s[1]); });
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = F('600',26); x.fillText(d.site ? 'kdnfitness.com/'+d.site : 'Made with KDN Gym Manager',90,H-80);
+    return new Promise(function(res){
+      var logo = new Image(); logo.onload = function(){ try{ x.drawImage(logo,W-90-150,H-125,150,50); }catch(e){} c.toBlob(res,'image/png'); }; logo.onerror = function(){ c.toBlob(res,'image/png'); }; logo.src = 'assets/kdn-logo-240.webp';
+    });
+  }
+  function gcShare(fromForm){
+    if(fromForm && !gcSave(true)) return;
+    var keep = GC; if(!fromForm) GC = {to:'', msg:''};   /* the home card's button sends the card without a name */
+    var d = gcData(fromForm), txt = gcText(d), drawn = gcDraw(d); GC = keep;
+    var fn = (String(d.name||'gym').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'gym')+'-card.png';
+    var link = function(){ var w = window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener'); if(!w) location.href = 'https://wa.me/?text='+encodeURIComponent(txt); };
+    drawn.then(function(blob){
+      if(!blob){ link(); return; }
+      if(typeof NATIVE!=='undefined' && NATIVE && typeof NP!=='undefined' && NP.Filesystem && NP.Share){
+        nBlobB64(blob).then(function(b64){ return NP.Filesystem.writeFile({path:fn,data:b64,directory:'CACHE'}); }).then(function(r){ return NP.Share.share({title:d.name, text:txt, files:[r.uri], dialogTitle:'Share on WhatsApp'}); }).catch(function(e){ if(!/cancel/i.test(String(e && (e.message||e)))) link(); });
+        return;
+      }
+      try{ var f = new File([blob],fn,{type:'image/png'}); if(navigator.canShare && navigator.canShare({files:[f]})){ navigator.share({files:[f], text:txt, title:d.name}).catch(function(e){ if(e && e.name!=='AbortError') link(); }); return; } }catch(e){}
+      link();
+    });
+  }
+  function gcAct(a,b){
+    if(a==='x-cshare'){ gcShare(gS.ov && gS.ov.page==='gcard'); return true; }
+    if(a==='x-gcsave'){ if(gcSave(false)){ gS.ov = null; gRender(); } return true; }
+    if(a==='x-gcadd'){ var box = document.getElementById('gc-pls'); if(box){ box.insertAdjacentHTML('beforeend',gcPlRow({id:gId(),name:'',months:1,price:''})); var n = box.lastElementChild && box.lastElementChild.querySelector('.gc-pn'); if(n) n.focus(); } return true; }
+    if(a==='x-gcdel'){ var rw = b.closest('.gc-pl'); if(rw) rw.remove(); gcPaint(); return true; }
+    return false;
   }
   /* ---------- Home-page scene: a male and a female athlete in KDN tees walk into a gym and train (animated drawing) ---------- */
   var HERO_BG = (function(){
