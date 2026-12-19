@@ -177,6 +177,11 @@
     food:['food','Food for healing','Eat enough protein (dal, paneer, eggs, curd), fruit and vegetables, and drink 2 to 3 litres of water a day to help muscles heal.'],
     sun:['sun','Strong bones','15 minutes of morning sun and calcium-rich food (milk, curd, ragi) keep bones strong, especially after 50.']
   };
+  /* who is in each daily-life photo (m man, f woman, n nobody); the pain finder never shows the other sex */
+  var PFCARESEX = {bags:'m',bathroom:'n',breathe:'f',cold:'m',doctor:'m',food:'n',getup:'f',heat:'f',lift:'m',massage:'f',phone:'m',pillow:'f',shoes:'f',sit:'f',sleep:'m',stairs:'m',sun:'x',walk:'x',friends:'x'};
+  /* photos made for one sex only: assets/pain/day/<id>-<m|f>.webp */
+  var PFCAREG = {'breathe-m':1,'getup-m':1,'heat-m':1,'massage-m':1,'phone-f':1,'pillow-m':1,'shoes-m':1,'sit-m':1,'sleep-f':1,'sun-f':1,'sun-m':1,'walk-f':1,'walk-m':1};
+  var PFDAYI = {sleep:'🛏️',pillow:'🛏️',sit:'🪑',phone:'📱',lift:'📦',bags:'🛍️',stairs:'🪜',shoes:'👟',walk:'🚶',getup:'🛏️',massage:'💆',breathe:'🌬️',food:'🥗',sun:'☀️'};
   var PFDAYR = {
     neck:['pillow','phone','sit','breathe','massage'], shoulder:['sleep','bags','lift','massage','walk'], chest:['sleep','lift','breathe','walk'],
     upperback:['phone','sit','bags','massage','breathe'], arm:['lift','bags','massage','food'], elbow:['lift','bags','massage','food'], forearm:['phone','lift','massage','food'],

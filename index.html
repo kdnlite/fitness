@@ -6279,7 +6279,8 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pf-tag.t-st{color:#1F6FB2}.pf-tag.t-sg{color:#8A6D2F}.pf-tag.t-mo{color:#6D4AB3}.pf-tag.t-mv,.pf-tag.t-ge{color:#1E7A3C}
 .pf-days{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .pf-day{display:flex;gap:12px;align-items:stretch;padding:10px;border-radius:20px;background:#fff;border:1px solid #EEF0F3;box-shadow:0 4px 12px rgba(15,26,46,.04)}
-.pf-day img{width:120px;min-height:96px;object-fit:cover;border-radius:14px;flex:none}
+.pf-day img{width:120px;min-height:96px;object-fit:cover;object-position:50% 20%;border-radius:14px;flex:none}
+.pf-dayi{width:120px;min-height:96px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(145deg,#17223A,#0B1220);box-shadow:inset 0 0 0 1px rgba(233,207,156,.35)}
 .pf-day b{display:block;font-size:16.5px;margin:2px 0 4px}.pf-day p{margin:0;font-size:14.5px;line-height:1.45;color:#33405A}
 .pf-doc{padding:16px;border-radius:20px;background:#FFF5F3;border:1px solid rgba(179,38,30,.22);margin-bottom:10px}
 .pf-doc .pf-care b{color:#B3261E;font-size:20px}
@@ -6305,6 +6306,9 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 @media (max-width:360px){ .pf-chips{grid-template-columns:1fr 1fr} .pfb-go{padding:0 12px;font-size:14px} .pf-tabs button{font-size:11.5px} }
 .ppbox{top:9%;bottom:7%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px rgba(233,207,156,.55),0 10px 20px rgba(0,0,0,.35)}
 .pf-cards.c3{grid-template-columns:repeat(3,1fr)!important}.pf-cards.c3 .pf-card{padding:12px 10px;min-height:128px}.pf-cards.c3 .pf-card b{font-size:15px}.pf-cards.c3 .pf-card small{font-size:12.5px}
+
+/* pain finder card in My gym and the gym manager's training library */
+.mg-pain,.tlpain{margin:14px 0 16px}.mg-pain .prpain,.tlpain .prpain{margin-top:0}
 /* Tablets and small laptops: use the screen width instead of a narrow phone column */
 @media (min-width:820px){
   body:not(.onland):not(.gymmode) .wrap,
@@ -17678,6 +17682,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
   function tlHtml(){
     var st = tlSt(), h = gSub('Training','more'), m = st.mid ? gFind('members',st.mid) : null;
     h += '<div class="ghead2"><h3>Training library</h3><p>Exercises, diets, yoga and MMA with female and male photos. Pick what a member should do and eat, and send it straight to their KDN Fitness app.</p></div>';
+    if(typeof proPainHtml==='function') h += '<div class="tlpain">'+proPainHtml('For you and your members')+'</div>';
     if(m) h += '<div class="tlfor">'+gAvatar(m,'sm')+'<span>Choosing for <b>'+esc(m.name)+'</b></span><button type="button" class="glink" data-g="x-tlfor" data-id="">Change</button></div>';
     h += '<div class="gseg tlseg" role="tablist">'+[['ex','Exercises'],['di','Diets'],['yo','Yoga'],['ma','MMA'],['pl','Plans']].map(function(x){ return '<button type="button" role="tab" aria-selected="'+(st.seg===x[0])+'" class="'+(st.seg===x[0]?'on':'')+'" data-g="x-tlseg" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>';
     if(st.seg==='pl') return h + tlPlansHtml();
@@ -18500,7 +18505,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
   function mgPaint(){
     var r = $('mygymroot'); if(!r) return;
     var st = mgState();
-    r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+'</div>';
+    r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+(typeof proPainHtml==='function' ? '<div class="mg-pain">'+proPainHtml(st==='in' ? 'Included for members' : 'Free · New')+'</div>' : '')+'</div>';
   }
   function mgPage(){ mgPaint(); var o = gpGet(); if(o && o.tok) gpLoad(true); }
   /* Home card for a member: their gym or trainer, what was sent today, and the newest message. Taps open My gym. */
@@ -18704,13 +18709,13 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
     if(!el || !(typeof isMem==='function' && isMem())) { if(el) el.classList.remove('memlk'); return; }
     el.classList.add('memlk');
     var lk = '<i class="prlk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>';
-    Array.prototype.forEach.call(el.querySelectorAll('button,a,[data-pro],[data-coach]'),function(b){ if(b.querySelector('.prlk')) return; b.classList.add('islk'); b.setAttribute('aria-disabled','true'); b.insertAdjacentHTML('beforeend',lk); Array.prototype.forEach.call(b.querySelectorAll('.prgo,.pcgo'),function(g){ g.textContent = 'Locked'; }); });
+    Array.prototype.forEach.call(el.querySelectorAll('button,a,[data-pro],[data-coach]'),function(b){ if(b.querySelector('.prlk') || b.closest('.prpain')) return; b.classList.add('islk'); b.setAttribute('aria-disabled','true'); b.insertAdjacentHTML('beforeend',lk); Array.prototype.forEach.call(b.querySelectorAll('.prgo,.pcgo'),function(g){ g.textContent = 'Locked'; }); });
     var bd = el.querySelector('.prh-badge'); if(bd) bd.textContent = 'Locked';
     var sm = el.querySelector('.prt-tx small'); if(sm) sm.textContent = 'Not part of your '+((gpGet()||{}).kind==='tr'?'trainer':'gym')+' member plan';
   }
   document.addEventListener('click',function(e){
     var h = e.target.closest && e.target.closest('#prohub'); if(!h || !h.classList.contains('memlk')) return;
-    if(!e.target.closest('button,a,[data-pro],[data-coach],label,input')) return;
+    if(!e.target.closest('button,a,[data-pro],[data-coach],label,input') || e.target.closest('.prpain')) return;  /* the pain finder stays open for gym and trainer members */
     e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
     if(typeof buzz==='function') buzz();
     if(typeof toast==='function') toast('Locked. Pro+ is not part of your '+((gpGet()||{}).kind==='tr'?'trainer':'gym')+' member plan.');
@@ -23204,9 +23209,11 @@ document.addEventListener('click',function(e){
   };
   var PF = null;
   function pfNew(){ return {step:1,face:'f',region:'',side:'',mu:'',view:0,spot:'',type:'',when:[],since:'',sev:'',flags:[],none:false,tab:'plan'}; }
-  function pfG(){ return (typeof fg==='function' ? fg() : 'm')==='f' ? 'f' : 'm'; }
-  function pfOk(){ return (typeof fPro==='function' && fPro()) || (typeof snOk==='function' && snOk()) || (typeof licPlan==='function' && licPlan()==='par'); }
-  function pfImg(id){ return 'assets/pain/'+id+'.webp?v='+(PFV[id]||1); }
+  /* strictly the profile's own gender: a man's profile sees only the man, a woman's only the woman (never the library's figure switch) */
+  function pfG(){ return (typeof gOf==='function' ? gOf() : 'm')==='f' ? 'f' : 'm'; }
+  /* open on Pro / Family plans, for gym and trainer members (mem) and for gym owners (gym) */
+  function pfOk(){ var lp = typeof licPlan==='function' ? licPlan() : ''; return (typeof fPro==='function' && fPro()) || (typeof snOk==='function' && snOk()) || lp==='par' || ((lp==='mem' || lp==='gym') && typeof licensed==='function' && licensed()); }
+  function pfImg(id){ var k = id+'-'+pfG(); return 'assets/pain/'+k+'.webp?v='+(PFV[k]||1); }
   var PFV = {};
   function pfFig(face,g){ return 'assets/pain/fig-'+(g||pfG())+'-'+face+'.webp?v=1'; }
   /* a point on the figure: [x%, y%] for the person's right (r) or left (l) side */
@@ -23350,14 +23357,18 @@ document.addEventListener('click',function(e){
     o.innerHTML = '<div class="pf-in">'+top+'<div class="pf-main">'+h+'</div>'+nav+'</div>';
     if(PF.step===1) pfBodyWire();
   }
-  function pfCare(id,ttl,txt){ var pic = (typeof CAREHAS!=='undefined' && CAREHAS[id]) ? 'assets/care/'+id+'.webp?v='+CAREHAS[id] : '';
+  function pfCare(id,ttl,txt){ var pic = pfCarePic(id);
     return '<div class="pf-care">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+ttl+'</b>'+(txt?'<p>'+txt+'</p>':'')+'</div></div>'; }
   function pfExPics(id){ var g = pfG();
-    if(g==='f' && typeof EXPHF!=='undefined' && EXPHF[id]) return ['assets/ex/'+id+'-f-start.webp?v='+EXPHF[id],'assets/ex/'+id+'-f-end.webp?v='+EXPHF[id]];
-    if(typeof EXPH!=='undefined' && EXPH[id]) return ['assets/ex/'+id+'-start.webp?v='+EXPH[id],'assets/ex/'+id+'-end.webp?v='+EXPH[id]];
-    return null; }
+    if(g==='f') return (typeof EXPHF!=='undefined' && EXPHF[id]) ? ['assets/ex/'+id+'-f-start.webp?v='+EXPHF[id],'assets/ex/'+id+'-f-end.webp?v='+EXPHF[id]] : null;
+    return (typeof EXPH!=='undefined' && EXPH[id]) ? ['assets/ex/'+id+'-start.webp?v='+EXPH[id],'assets/ex/'+id+'-end.webp?v='+EXPH[id]] : null; }
+  /* daily-life photo for this profile only: a photo of the other sex is never shown */
+  function pfCarePic(id){ var g = pfG(), k = id+'-'+g;
+    if(typeof PFCAREG!=='undefined' && PFCAREG[k]) return 'assets/pain/day/'+k+'.webp?v='+PFCAREG[k];
+    var w = typeof PFCARESEX!=='undefined' ? PFCARESEX[id] : null;
+    return (w==='n' || w===g) && typeof CAREHAS!=='undefined' && CAREHAS[id] ? 'assets/care/'+id+'.webp?v='+CAREHAS[id] : ''; }
   function pfExList(){
-    var s = pfSp(), g = snG(), out = [];
+    var s = pfSp(), g = pfG(), out = [];
     (s.x||[]).forEach(function(id){ var m = SNM.filter(function(x){ return x[0]===id; })[0]; if(m && snHas(id,g)) out.push({sn:1,id:id,n:m[2],tag:m[1]==='yoga'?'Gentle yoga':'Gentle',dose:snDose(m),pics:[snSrc(id,g,'start'),snSrc(id,g,'end')]}); });
     (PFX2[PF.region+'.'+PF.spot]||[]).forEach(function(id){ var e = PFEX[id], p = pfExPics(id); if(e && p) out.push({id:id,n:e[0],tag:e[1],dose:e[2],pics:p}); });
     return out;
@@ -23416,8 +23427,8 @@ document.addEventListener('click',function(e){
         +'<section class="pf-sec"><h3><span class="pf-si">🚫</span> Avoid for now</h3><ul class="pf-no">'+s.a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
     } else if(PF.tab==='day'){
       var cards = (PFDAYR[PF.region]||[]).map(function(k){ return PFDAY[k]; }).filter(Boolean);
-      body = '<div class="pf-days">'+cards.map(function(c){ var pic = (typeof CAREHAS!=='undefined' && CAREHAS[c[0]]) ? 'assets/care/'+c[0]+'.webp?v='+CAREHAS[c[0]] : '';
-          return '<div class="pf-day">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></div></div>'; }).join('')+'</div>'
+      body = '<div class="pf-days">'+cards.map(function(c){ var pic = pfCarePic(c[0]);
+          return '<div class="pf-day">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'<span class="pf-dayi" aria-hidden="true">'+((typeof PFDAYI!=='undefined' && PFDAYI[c[0]])||'✓')+'</span>')+'<div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></div></div>'; }).join('')+'</div>'
         +(tips.length ? '<section class="pf-sec"><h3><span class="pf-si">⏰</span> For the times it is worse</h3><ul class="pf-do">'+tips.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>' : '')
         +'<section class="pf-sec"><h3><span class="pf-si">💊</span> Pain relief</h3><p>A pain-relief gel or tablet can help you keep moving. Many tablets do not suit people with stomach, kidney, heart or blood-pressure problems, or during pregnancy, so ask your pharmacist or doctor which one is safe for you.</p></section>';
     } else {
@@ -23468,11 +23479,11 @@ document.addEventListener('click',function(e){
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && PF){ var v = document.querySelector('.pfexv'); if(v){ v.parentNode.removeChild(v); return; } pfClose(); } });
   /* the Pro+ card */
-  function proPainHtml(){
+  function proPainHtml(tag){
     var g = pfG(), d = [['lowb',''],['ham','l'],['infra','r']].map(function(x,i){ var p = pfPt('b',x[0],x[1]); return '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
       +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g)+'" alt="" loading="lazy">'+d+'</span></span>'
-      +'<span class="pptx"><small>Pro+ · New</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
+      +'<span class="pptx"><small>'+(tag||'Pro+ · New')+'</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
       +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>';
   }
   /* ==== FOR YOUR FAMILY: MEDITATION (all the Pro+ breathing and meditation sessions, as a tab) ==== */
@@ -23677,6 +23688,11 @@ document.addEventListener('click',function(e){
     food:['food','Food for healing','Eat enough protein (dal, paneer, eggs, curd), fruit and vegetables, and drink 2 to 3 litres of water a day to help muscles heal.'],
     sun:['sun','Strong bones','15 minutes of morning sun and calcium-rich food (milk, curd, ragi) keep bones strong, especially after 50.']
   };
+  /* who is in each daily-life photo (m man, f woman, n nobody); the pain finder never shows the other sex */
+  var PFCARESEX = {bags:'m',bathroom:'n',breathe:'f',cold:'m',doctor:'m',food:'n',getup:'f',heat:'f',lift:'m',massage:'f',phone:'m',pillow:'f',shoes:'f',sit:'f',sleep:'m',stairs:'m',sun:'x',walk:'x',friends:'x'};
+  /* photos made for one sex only: assets/pain/day/<id>-<m|f>.webp */
+  var PFCAREG = {'breathe-m':1,'getup-m':1,'heat-m':1,'massage-m':1,'phone-f':1,'pillow-m':1,'shoes-m':1,'sit-m':1,'sleep-f':1,'sun-f':1,'sun-m':1,'walk-f':1,'walk-m':1};
+  var PFDAYI = {sleep:'🛏️',pillow:'🛏️',sit:'🪑',phone:'📱',lift:'📦',bags:'🛍️',stairs:'🪜',shoes:'👟',walk:'🚶',getup:'🛏️',massage:'💆',breathe:'🌬️',food:'🥗',sun:'☀️'};
   var PFDAYR = {
     neck:['pillow','phone','sit','breathe','massage'], shoulder:['sleep','bags','lift','massage','walk'], chest:['sleep','lift','breathe','walk'],
     upperback:['phone','sit','bags','massage','breathe'], arm:['lift','bags','massage','food'], elbow:['lift','bags','massage','food'], forearm:['phone','lift','massage','food'],

@@ -35,6 +35,7 @@
   function tlHtml(){
     var st = tlSt(), h = gSub('Training','more'), m = st.mid ? gFind('members',st.mid) : null;
     h += '<div class="ghead2"><h3>Training library</h3><p>Exercises, diets, yoga and MMA with female and male photos. Pick what a member should do and eat, and send it straight to their KDN Fitness app.</p></div>';
+    if(typeof proPainHtml==='function') h += '<div class="tlpain">'+proPainHtml('For you and your members')+'</div>';
     if(m) h += '<div class="tlfor">'+gAvatar(m,'sm')+'<span>Choosing for <b>'+esc(m.name)+'</b></span><button type="button" class="glink" data-g="x-tlfor" data-id="">Change</button></div>';
     h += '<div class="gseg tlseg" role="tablist">'+[['ex','Exercises'],['di','Diets'],['yo','Yoga'],['ma','MMA'],['pl','Plans']].map(function(x){ return '<button type="button" role="tab" aria-selected="'+(st.seg===x[0])+'" class="'+(st.seg===x[0]?'on':'')+'" data-g="x-tlseg" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div>';
     if(st.seg==='pl') return h + tlPlansHtml();

@@ -99,9 +99,11 @@
   };
   var PF = null;
   function pfNew(){ return {step:1,face:'f',region:'',side:'',mu:'',view:0,spot:'',type:'',when:[],since:'',sev:'',flags:[],none:false,tab:'plan'}; }
-  function pfG(){ return (typeof fg==='function' ? fg() : 'm')==='f' ? 'f' : 'm'; }
-  function pfOk(){ return (typeof fPro==='function' && fPro()) || (typeof snOk==='function' && snOk()) || (typeof licPlan==='function' && licPlan()==='par'); }
-  function pfImg(id){ return 'assets/pain/'+id+'.webp?v='+(PFV[id]||1); }
+  /* strictly the profile's own gender: a man's profile sees only the man, a woman's only the woman (never the library's figure switch) */
+  function pfG(){ return (typeof gOf==='function' ? gOf() : 'm')==='f' ? 'f' : 'm'; }
+  /* open on Pro / Family plans, for gym and trainer members (mem) and for gym owners (gym) */
+  function pfOk(){ var lp = typeof licPlan==='function' ? licPlan() : ''; return (typeof fPro==='function' && fPro()) || (typeof snOk==='function' && snOk()) || lp==='par' || ((lp==='mem' || lp==='gym') && typeof licensed==='function' && licensed()); }
+  function pfImg(id){ var k = id+'-'+pfG(); return 'assets/pain/'+k+'.webp?v='+(PFV[k]||1); }
   var PFV = {};
   function pfFig(face,g){ return 'assets/pain/fig-'+(g||pfG())+'-'+face+'.webp?v=1'; }
   /* a point on the figure: [x%, y%] for the person's right (r) or left (l) side */
@@ -245,14 +247,18 @@
     o.innerHTML = '<div class="pf-in">'+top+'<div class="pf-main">'+h+'</div>'+nav+'</div>';
     if(PF.step===1) pfBodyWire();
   }
-  function pfCare(id,ttl,txt){ var pic = (typeof CAREHAS!=='undefined' && CAREHAS[id]) ? 'assets/care/'+id+'.webp?v='+CAREHAS[id] : '';
+  function pfCare(id,ttl,txt){ var pic = pfCarePic(id);
     return '<div class="pf-care">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+ttl+'</b>'+(txt?'<p>'+txt+'</p>':'')+'</div></div>'; }
   function pfExPics(id){ var g = pfG();
-    if(g==='f' && typeof EXPHF!=='undefined' && EXPHF[id]) return ['assets/ex/'+id+'-f-start.webp?v='+EXPHF[id],'assets/ex/'+id+'-f-end.webp?v='+EXPHF[id]];
-    if(typeof EXPH!=='undefined' && EXPH[id]) return ['assets/ex/'+id+'-start.webp?v='+EXPH[id],'assets/ex/'+id+'-end.webp?v='+EXPH[id]];
-    return null; }
+    if(g==='f') return (typeof EXPHF!=='undefined' && EXPHF[id]) ? ['assets/ex/'+id+'-f-start.webp?v='+EXPHF[id],'assets/ex/'+id+'-f-end.webp?v='+EXPHF[id]] : null;
+    return (typeof EXPH!=='undefined' && EXPH[id]) ? ['assets/ex/'+id+'-start.webp?v='+EXPH[id],'assets/ex/'+id+'-end.webp?v='+EXPH[id]] : null; }
+  /* daily-life photo for this profile only: a photo of the other sex is never shown */
+  function pfCarePic(id){ var g = pfG(), k = id+'-'+g;
+    if(typeof PFCAREG!=='undefined' && PFCAREG[k]) return 'assets/pain/day/'+k+'.webp?v='+PFCAREG[k];
+    var w = typeof PFCARESEX!=='undefined' ? PFCARESEX[id] : null;
+    return (w==='n' || w===g) && typeof CAREHAS!=='undefined' && CAREHAS[id] ? 'assets/care/'+id+'.webp?v='+CAREHAS[id] : ''; }
   function pfExList(){
-    var s = pfSp(), g = snG(), out = [];
+    var s = pfSp(), g = pfG(), out = [];
     (s.x||[]).forEach(function(id){ var m = SNM.filter(function(x){ return x[0]===id; })[0]; if(m && snHas(id,g)) out.push({sn:1,id:id,n:m[2],tag:m[1]==='yoga'?'Gentle yoga':'Gentle',dose:snDose(m),pics:[snSrc(id,g,'start'),snSrc(id,g,'end')]}); });
     (PFX2[PF.region+'.'+PF.spot]||[]).forEach(function(id){ var e = PFEX[id], p = pfExPics(id); if(e && p) out.push({id:id,n:e[0],tag:e[1],dose:e[2],pics:p}); });
     return out;
@@ -311,8 +317,8 @@
         +'<section class="pf-sec"><h3><span class="pf-si">🚫</span> Avoid for now</h3><ul class="pf-no">'+s.a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
     } else if(PF.tab==='day'){
       var cards = (PFDAYR[PF.region]||[]).map(function(k){ return PFDAY[k]; }).filter(Boolean);
-      body = '<div class="pf-days">'+cards.map(function(c){ var pic = (typeof CAREHAS!=='undefined' && CAREHAS[c[0]]) ? 'assets/care/'+c[0]+'.webp?v='+CAREHAS[c[0]] : '';
-          return '<div class="pf-day">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></div></div>'; }).join('')+'</div>'
+      body = '<div class="pf-days">'+cards.map(function(c){ var pic = pfCarePic(c[0]);
+          return '<div class="pf-day">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'<span class="pf-dayi" aria-hidden="true">'+((typeof PFDAYI!=='undefined' && PFDAYI[c[0]])||'✓')+'</span>')+'<div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></div></div>'; }).join('')+'</div>'
         +(tips.length ? '<section class="pf-sec"><h3><span class="pf-si">⏰</span> For the times it is worse</h3><ul class="pf-do">'+tips.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>' : '')
         +'<section class="pf-sec"><h3><span class="pf-si">💊</span> Pain relief</h3><p>A pain-relief gel or tablet can help you keep moving. Many tablets do not suit people with stomach, kidney, heart or blood-pressure problems, or during pregnancy, so ask your pharmacist or doctor which one is safe for you.</p></section>';
     } else {
@@ -363,11 +369,11 @@
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && PF){ var v = document.querySelector('.pfexv'); if(v){ v.parentNode.removeChild(v); return; } pfClose(); } });
   /* the Pro+ card */
-  function proPainHtml(){
+  function proPainHtml(tag){
     var g = pfG(), d = [['lowb',''],['ham','l'],['infra','r']].map(function(x,i){ var p = pfPt('b',x[0],x[1]); return '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
       +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g)+'" alt="" loading="lazy">'+d+'</span></span>'
-      +'<span class="pptx"><small>Pro+ · New</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
+      +'<span class="pptx"><small>'+(tag||'Pro+ · New')+'</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
       +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>';
   }
   /* ==== FOR YOUR FAMILY: MEDITATION (all the Pro+ breathing and meditation sessions, as a tab) ==== */

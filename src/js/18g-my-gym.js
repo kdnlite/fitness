@@ -72,7 +72,7 @@
   function mgPaint(){
     var r = $('mygymroot'); if(!r) return;
     var st = mgState();
-    r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+'</div>';
+    r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+(typeof proPainHtml==='function' ? '<div class="mg-pain">'+proPainHtml(st==='in' ? 'Included for members' : 'Free · New')+'</div>' : '')+'</div>';
   }
   function mgPage(){ mgPaint(); var o = gpGet(); if(o && o.tok) gpLoad(true); }
   /* Home card for a member: their gym or trainer, what was sent today, and the newest message. Taps open My gym. */
@@ -276,13 +276,13 @@
     if(!el || !(typeof isMem==='function' && isMem())) { if(el) el.classList.remove('memlk'); return; }
     el.classList.add('memlk');
     var lk = '<i class="prlk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>';
-    Array.prototype.forEach.call(el.querySelectorAll('button,a,[data-pro],[data-coach]'),function(b){ if(b.querySelector('.prlk')) return; b.classList.add('islk'); b.setAttribute('aria-disabled','true'); b.insertAdjacentHTML('beforeend',lk); Array.prototype.forEach.call(b.querySelectorAll('.prgo,.pcgo'),function(g){ g.textContent = 'Locked'; }); });
+    Array.prototype.forEach.call(el.querySelectorAll('button,a,[data-pro],[data-coach]'),function(b){ if(b.querySelector('.prlk') || b.closest('.prpain')) return; b.classList.add('islk'); b.setAttribute('aria-disabled','true'); b.insertAdjacentHTML('beforeend',lk); Array.prototype.forEach.call(b.querySelectorAll('.prgo,.pcgo'),function(g){ g.textContent = 'Locked'; }); });
     var bd = el.querySelector('.prh-badge'); if(bd) bd.textContent = 'Locked';
     var sm = el.querySelector('.prt-tx small'); if(sm) sm.textContent = 'Not part of your '+((gpGet()||{}).kind==='tr'?'trainer':'gym')+' member plan';
   }
   document.addEventListener('click',function(e){
     var h = e.target.closest && e.target.closest('#prohub'); if(!h || !h.classList.contains('memlk')) return;
-    if(!e.target.closest('button,a,[data-pro],[data-coach],label,input')) return;
+    if(!e.target.closest('button,a,[data-pro],[data-coach],label,input') || e.target.closest('.prpain')) return;  /* the pain finder stays open for gym and trainer members */
     e.preventDefault(); e.stopPropagation(); if(e.stopImmediatePropagation) e.stopImmediatePropagation();
     if(typeof buzz==='function') buzz();
     if(typeof toast==='function') toast('Locked. Pro+ is not part of your '+((gpGet()||{}).kind==='tr'?'trainer':'gym')+' member plan.');

@@ -165,7 +165,8 @@
 .pf-tag.t-st{color:#1F6FB2}.pf-tag.t-sg{color:#8A6D2F}.pf-tag.t-mo{color:#6D4AB3}.pf-tag.t-mv,.pf-tag.t-ge{color:#1E7A3C}
 .pf-days{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .pf-day{display:flex;gap:12px;align-items:stretch;padding:10px;border-radius:20px;background:#fff;border:1px solid #EEF0F3;box-shadow:0 4px 12px rgba(15,26,46,.04)}
-.pf-day img{width:120px;min-height:96px;object-fit:cover;border-radius:14px;flex:none}
+.pf-day img{width:120px;min-height:96px;object-fit:cover;object-position:50% 20%;border-radius:14px;flex:none}
+.pf-dayi{width:120px;min-height:96px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(145deg,#17223A,#0B1220);box-shadow:inset 0 0 0 1px rgba(233,207,156,.35)}
 .pf-day b{display:block;font-size:16.5px;margin:2px 0 4px}.pf-day p{margin:0;font-size:14.5px;line-height:1.45;color:#33405A}
 .pf-doc{padding:16px;border-radius:20px;background:#FFF5F3;border:1px solid rgba(179,38,30,.22);margin-bottom:10px}
 .pf-doc .pf-care b{color:#B3261E;font-size:20px}
@@ -191,3 +192,6 @@
 @media (max-width:360px){ .pf-chips{grid-template-columns:1fr 1fr} .pfb-go{padding:0 12px;font-size:14px} .pf-tabs button{font-size:11.5px} }
 .ppbox{top:9%;bottom:7%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px rgba(233,207,156,.55),0 10px 20px rgba(0,0,0,.35)}
 .pf-cards.c3{grid-template-columns:repeat(3,1fr)!important}.pf-cards.c3 .pf-card{padding:12px 10px;min-height:128px}.pf-cards.c3 .pf-card b{font-size:15px}.pf-cards.c3 .pf-card small{font-size:12.5px}
+
+/* pain finder card in My gym and the gym manager's training library */
+.mg-pain,.tlpain{margin:14px 0 16px}.mg-pain .prpain,.tlpain .prpain{margin-top:0}
