@@ -65,6 +65,8 @@
   };
   /* the muscle drawn for each spot that has no muscle of its own on the map */
   var PFSPMU = {knee_below:'knee',knee_in:'knee',knee_out:'knee',knee_above:'knee',ribs:'lat',chestside:'pec',bicep_low:'bicep',abs_low:'abs',shin_in:'shin',piri:'glute'};
+  /* the structure under each close-up spot that has no muscle of its own */
+  var PFSPN = {knee_below:'Kneecap tendon (patellar tendon)',knee_in:'Inner knee ligament and joint',knee_out:'Outer knee ligament and IT band',knee_above:'Thigh tendon above the kneecap',ribs:'Muscles between the ribs',chestside:'Serratus and rib muscles',bicep_low:'Lower biceps tendon',abs_low:'Lower stomach muscles',shin_in:'Inner edge of the shin bone',piri:'Piriformis (deep buttock muscle)'};
   /* what each muscle or part does, shown on the guide */
   var PFFN = {
     neck:'Your neck muscles hold up and turn your head, about 5 kg, all day. Looking down at a phone makes them work up to 4 times harder.',
