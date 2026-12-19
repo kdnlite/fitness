@@ -1,0 +1,23 @@
+/* 3D body (49c-body3d.js) */
+.avbox.b3box{-webkit-mask-image:none!important;mask-image:none!important;animation:none!important;transform:none!important;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.avbox.b3box:active{cursor:grabbing}
+.b3cv{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;outline:0}
+.b3load{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2.5px solid rgba(233,207,156,.25);border-top-color:#e9cf9c;animation:b3spin .8s linear infinite}
+@keyframes b3spin{to{transform:rotate(360deg)}}
+.planhero.lux .bjmini3 .avbox.b3box{inset:-6px -14% 4px -14%}
+.bjmini3 .avbox.b3box{inset:0 -12% 0 -12%}
+.bjhome.top .avbox.b3box{top:2%;bottom:3%;left:-12%;right:-12%}
+.bjstage .avbox.b3box{inset:0}
+/* week slider on the plan (Track) and in the full-screen body view: a silver ball you slide week by week */
+.jslide{position:relative;margin:30px 2px 6px;height:24px}
+.jslide input,.bjwk input{-webkit-appearance:none;appearance:none;width:100%;height:24px;margin:0;background:transparent;cursor:pointer;position:relative;z-index:1;touch-action:pan-y}
+.jslide input::-webkit-slider-runnable-track,.bjwk input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#b8934a 0,#e9cf9c var(--p,0%),rgba(255,255,255,.28) var(--p,0%),rgba(255,255,255,.28) 100%)}
+.jslide input::-moz-range-track,.bjwk input::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#b8934a 0,#e9cf9c var(--p,0%),rgba(255,255,255,.28) var(--p,0%),rgba(255,255,255,.28) 100%)}
+.jslide input::-webkit-slider-thumb,.bjwk input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff 0,#e8ebf0 30%,#aeb5c1 70%,#8a92a0 100%);box-shadow:0 2px 6px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.18)}
+.jslide input::-moz-range-thumb,.bjwk input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#fff 0,#e8ebf0 30%,#aeb5c1 70%,#8a92a0 100%);box-shadow:0 2px 6px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.18)}
+.jslide input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.jslide .e{position:absolute;right:0;top:7px;width:10px;height:10px;border-radius:50%;background:#E9CF9C;box-shadow:0 0 0 4px rgba(233,207,156,.25);pointer-events:none;z-index:0}
+.jsl-b{position:absolute;bottom:100%;margin-bottom:2px;transform:translateX(0);white-space:nowrap;font-size:11.5px;line-height:1;padding:5px 9px;border-radius:20px;background:rgba(10,16,32,.72);border:1px solid rgba(233,207,156,.45);color:#fff;pointer-events:none;font-variant-numeric:tabular-nums}
+.jsl-b b{color:#E9CF9C}
+.bjwk{flex:0 0 auto;padding:0 2px}
+.bjeta{display:block;margin-top:6px;font-size:12px;color:rgba(255,255,255,.65)}
