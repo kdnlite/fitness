@@ -138,7 +138,7 @@
   function pfFaceHtml(face){
     var hits = pfHits(face), sel = PF.mu && PFMU[PF.mu][0]===face ? hits.filter(function(h){ return h.k===PF.mu && h.side===PF.side; })[0] : null;
     return '<div class="pfb-face pfb-'+face+'" data-face="'+face+'"><img src="'+pfFig(face)+'" alt="'+(face==='f'?'Front':'Back')+' of the body" draggable="false">'
-      +'<svg class="pfb-svg" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">'+PFDEFS+(sel ? pfEll(face,sel.k,sel.side,sel.x,sel.y,'pf-mu on') : '')+'</svg>'
+      +'<svg class="pfb-svg" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">'+PFDEFS+(sel ? pfEll(face,sel.k,sel.side,sel.x,sel.y,'pf-mu on',1.15) : '')+'</svg>'
       +hits.map(function(h){ var m = PFMU[h.k], on = sel && sel===h;
         return '<button type="button" class="pfb-dot'+(on?' on':'')+'" style="left:'+h.x+'%;top:'+h.y+'%" data-pfmu="'+h.k+'" data-pfside="'+h.side+'" aria-label="'+esc((h.side?pfSideWord(h.side)+' ':'')+m[2]+', '+m[3])+'"><i></i></button>'; }).join('')
       +'</div>';
@@ -149,9 +149,11 @@
     var p = key ? pfPt(face,key,'r') : [50,50], W = size*5.2, H = W*1.5;
     return 'background-image:url('+pfFig(face)+');background-size:'+W.toFixed(0)+'px '+H.toFixed(0)+'px;background-position:'+(-(p[0]/100*W-size/2)).toFixed(1)+'px '+(-(p[1]/100*H-size/2)).toFixed(1)+'px';
   }
+  function pfThumbAt(face,key,side,size){ var p = pfPt(face,key,side)||[50,50], W = size*4.6, H = W*1.5;
+    return 'background-image:url('+pfFig(face)+');background-size:'+W.toFixed(0)+'px '+H.toFixed(0)+'px;background-position:'+(-(p[0]/100*W-size/2)).toFixed(1)+'px '+(-(p[1]/100*H-size/2)).toFixed(1)+'px'; }
   function pfBodyHtml(){
     var mu = PF.mu ? PFMU[PF.mu] : null;
-    var card = mu ? '<div class="pfb-pick"><span class="pfb-pi" style="'+pfThumb(mu[4],54)+'"></span><span class="pfb-pt"><small>'+(PF.side?esc(pfSideWord(PF.side))+' side · ':'')+esc(PFR[mu[4]].n)+'</small><b>'+esc(mu[2])+'</b><em>'+esc(mu[3])+'</em></span><button type="button" class="pfb-go" data-pf="next">This is it ›</button></div>'
+    var card = mu ? '<div class="pfb-pick"><span class="pfb-pi" style="'+pfThumbAt(mu[0],PF.mu,PF.side,54)+'"></span><span class="pfb-pt"><small>'+(PF.side?esc(pfSideWord(PF.side))+' side · ':'')+esc(PFR[mu[4]].n)+'</small><b>'+esc(mu[2])+'</b><em>'+esc(mu[3])+'</em></span><button type="button" class="pfb-go" data-pf="next">This is it ›</button></div>'
       : '<div class="pfb-pick pfb-empty"><span class="pfb-hand">👆</span><span class="pfb-pt"><b>Tap the exact spot that hurts</b><em>The muscle lights up and shows its name. Swipe or tap Back to see the back.</em></span></div>';
     return '<div class="pfb"><div class="pfb-seg" role="tablist"><button type="button" data-pfturn="f" class="'+(PF.face==='f'?'on':'')+'">Front</button><button type="button" data-pfturn="b" class="'+(PF.face==='b'?'on':'')+'">Back</button><i class="pfb-segi"></i></div>'
       +'<div class="pfb-stage" id="pfbst"><div class="pfb-glow"></div><div class="pfb-flip'+(PF.face==='b'?' back':'')+'" id="pfbflip">'+pfFaceHtml('f')+pfFaceHtml('b')+'</div><span class="pfb-hint">⟲ Swipe to turn</span></div>'
@@ -199,7 +201,7 @@
     var x0 = 100, x1 = 0, y0 = 100, y1 = 0; keys.forEach(function(s){ var p = pts[s]; x0 = Math.min(x0,p[0]); x1 = Math.max(x1,p[0]); y0 = Math.min(y0,p[1]); y1 = Math.max(y1,p[1]); });
     var CH = opts.ch||125, CY = opts.cy||CH/2;  /* container height and where the spot should sit, in % of its width */
     var pad = opts.still ? 11 : 9, w = x1-x0+pad*2, h = (y1-y0)+pad*2/1.5;
-    var s = Math.max(1.5,Math.min(opts.smax||(opts.still?3.4:4.2),100/w,(CH/1.5)/h)), cx = (x0+x1)/2, cy = (y0+y1)/2;
+    var s = Math.max(1.5,Math.min(opts.smax||(opts.still?3.4:(keys.length<2?2.8:3.8)),100/w,(CH/1.5)/h)), cx = (x0+x1)/2, cy = (y0+y1)/2;
     var left = Math.max(-(s-1)*100,Math.min(0,-(cx/100*s-.5)*100)), top = Math.max(-(150*s-CH),Math.min(0,-(cy/100*150*s-CY)));
     var ell = sel && pts[sel] ? pfEll(face,V.at[sel][1],side,pts[sel][0],pts[sel][1],'pf-mu on',PFMU[V.at[sel][1]]?1:.7) : '';
     return '<div class="pfz'+(opts.still?' still':'')+'"><div class="pfz-in" style="width:'+(s*100).toFixed(1)+'%;left:'+left.toFixed(1)+'%;top:'+top.toFixed(1)+'cqw"><img src="'+pfFig(face)+'" alt="'+esc(R.n)+'" draggable="false">'
