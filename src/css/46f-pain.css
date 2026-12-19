@@ -195,3 +195,5 @@
 
 /* pain finder card in My gym and the gym manager's training library */
 .mg-pain,.tlpain{margin:14px 0 16px}.mg-pain .prpain,.tlpain .prpain{margin-top:0}
+/* the KDN Coach overlay is also called .kc: keep the small kcal badges (.meta .kc) in the page flow, so they don't become an invisible full-screen layer that blocks taps */
+.meta .kc{position:static;inset:auto;z-index:auto;opacity:1;transform:none;flex-direction:row;transition:none}
