@@ -109,6 +109,9 @@
     var link = function(){ var w = window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener'); if(!w) location.href = 'https://wa.me/?text='+encodeURIComponent(txt); };
     drawn.then(function(blob){
       if(!blob){ link(); return; }
+      if(/[?&]pvcard=1/.test(location.search) && /\.pages\.dev$/.test(location.hostname)){   /* test copy only: show the picture and the text instead of sharing */
+        var ov = document.createElement('div'); ov.className = 'gc-test'; ov.innerHTML = '<img alt="Card picture" src="'+URL.createObjectURL(blob)+'"><pre>'+esc(txt)+'</pre>'; ov.addEventListener('click',function(){ ov.remove(); }); document.body.appendChild(ov); return;
+      }
       if(typeof NATIVE!=='undefined' && NATIVE && typeof NP!=='undefined' && NP.Filesystem && NP.Share){
         nBlobB64(blob).then(function(b64){ return NP.Filesystem.writeFile({path:fn,data:b64,directory:'CACHE'}); }).then(function(r){ return NP.Share.share({title:d.name, text:txt, files:[r.uri], dialogTitle:'Share on WhatsApp'}); }).catch(function(e){ if(!/cancel/i.test(String(e && (e.message||e)))) link(); });
         return;
