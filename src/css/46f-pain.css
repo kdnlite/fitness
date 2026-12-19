@@ -208,3 +208,38 @@
 .pf-opt.on .pf-ot small{color:#E9CF9C}
 .pf-opt.on .pf-oth{box-shadow:0 0 0 2px #0B1220,0 0 0 4px #E9CF9C,0 6px 14px -6px rgba(0,0,0,.6)}
 .pf-opt.on .pf-rad{border-color:#E9CF9C;background:radial-gradient(circle,#E9CF9C 0 40%,transparent 44%)}
+
+/* inside your body: anatomy picture with pulsing muscle rings */
+.pfan-pic{position:relative;overflow:hidden;background:#fff;border-radius:18px}
+.pfan-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pfan-pic.lg{aspect-ratio:1/1;margin:10px 0 14px;box-shadow:0 0 0 1px #EAE3D2,0 14px 30px -18px rgba(11,18,32,.45);animation:pfanin .6s ease both}
+.pfan-pic.sm{width:86px;height:86px;flex:none;border-radius:16px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #E2CC97}
+.pfan-pin{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:radial-gradient(circle,rgba(255,45,61,.55) 0 35%,rgba(255,45,61,0) 70%);box-shadow:0 0 0 2px #fff;animation:pfanpulse 1.8s ease-in-out infinite;display:flex;align-items:center;justify-content:center}
+.pfan-pin b{width:20px;height:20px;border-radius:50%;background:#0B1220;color:#E9CF9C;font:800 11px/20px inherit;text-align:center;box-shadow:0 0 0 2px #E9CF9C}
+.pfan-pic.sm .pfan-pin{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:0 0 0 1.5px #fff}
+.pfan-pic.sm .pfan-pin b{display:none}
+.pfan-scan{position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(180deg,rgba(233,207,156,0),rgba(233,207,156,.35),rgba(233,207,156,0));animation:pfanscan 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes pfanpulse{0%,100%{transform:scale(.85);opacity:.85}50%{transform:scale(1.25);opacity:1}}
+@keyframes pfanscan{0%{top:-30%}60%,100%{top:110%}}
+@keyframes pfanin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pfan-mini{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:10px 14px 10px 10px;border:0;border-radius:22px;background:linear-gradient(135deg,#17223A,#0B1220);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1.5px rgba(201,167,98,.55),0 14px 26px -16px rgba(11,18,32,.7);animation:pfanin .5s ease both}
+.pfan-mt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pfan-mt small{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#E9CF9C;font-weight:800}
+.pfan-mt b{font-size:16px;line-height:1.3}
+.pfan-mt em{font-style:normal;font-size:13px;color:#C9D1E0}
+.pfan-cap{margin:0;color:#56627A;font-size:14px}
+.pfan-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pfan-list li{display:flex;gap:12px;padding:12px;border-radius:18px;background:#FBFAF7;border:1px solid #EFE8D8}
+.pfan-n{width:26px;height:26px;flex:none;border-radius:50%;background:#0B1220;color:#E9CF9C;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #E9CF9C}
+.pfan-list b{font-size:16px}.pfan-list p{margin:3px 0 0;font-size:14px;line-height:1.45;color:#33405A}
+.pfan-list .pfan-hurt{color:#8A3A2B}
+.pfan-h4{margin:18px 0 10px;font-size:17px}
+.pfan-story{list-style:none;margin:0;padding:0 0 0 6px;position:relative;display:flex;flex-direction:column;gap:12px}
+.pfan-story:before{content:'';position:absolute;left:24px;top:20px;bottom:20px;width:2px;background:linear-gradient(#E9CF9C,#C9A762)}
+.pfan-story li{position:relative;display:flex;gap:12px;align-items:flex-start;opacity:0;animation:pfanin .5s ease forwards}
+.pfan-si{width:38px;height:38px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #E9CF9C,0 6px 14px -8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:18px;z-index:1}
+.pfan-story small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8A6D2F;font-weight:800}
+.pfan-story p{margin:2px 0 0;font-size:14.5px;line-height:1.45;color:#1B2742}
+.pfanv .pfexc{max-height:88vh;overflow:auto}
+.pfanv .pfan{border:0;box-shadow:none;padding:0;background:none}
+@media (prefers-reduced-motion:reduce){.pfan-pin,.pfan-scan,.pfan-story li,.pfan-mini,.pfan-pic.lg{animation:none;opacity:1}}

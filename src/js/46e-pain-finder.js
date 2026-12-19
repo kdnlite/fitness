@@ -221,6 +221,7 @@
         +(paired ? '<div class="pf-side"><button type="button" data-pfsd="r" class="'+(PF.side==='r'?'on':'')+'">Right</button><button type="button" data-pfsd="l" class="'+(PF.side==='l'?'on':'')+'">Left</button></div>' : '')+'</div>';
     }
     h += pfZoom(PF.region,PF.view,{spot:PF.spot})+'</div>';
+    if(PF.spot && typeof pfAnatMini==='function') h += pfAnatMini();
     h += '<div class="pf-opts">'+Object.keys(R.s).map(function(k){ var s = R.s[k], at = V.at[k], mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '';
       return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-oth" style="'+pfOptThumb(k,58)+'"><i></i></span><span class="pf-ot"><b>'+esc(s.n)+'</b>'+(at&&PFSPN[at[1]]?'<small>'+esc(PFSPN[at[1]])+'</small>':mk&&PFMU[mk]?'<small>'+esc(PFMU[mk][3])+'</small>':(at?'':'<small>The whole area</small>'))+'</span><span class="pf-rad"></span></button>'; }).join('')+'</div>';
     return h;
@@ -248,6 +249,7 @@
     else if(PF.step===5) h = '<h2>Since when?</h2><div class="pf-seg3">'+PFSINCE.map(function(w){ return '<button type="button" class="'+(PF.since===w[0]?'on':'')+'" data-pfset="since" data-v="'+w[0]+'">'+esc(w[1])+'</button>'; }).join('')+'</div><h3 class="pf-h3">How bad is it?</h3>'+pfCards(PFSEV,'sev');
     else if(PF.step===6) h = '<h2>A quick safety check</h2><p class="pf-sub">Do you have any of these? Tap all that are true.</p>'+pfCards(PFFLAG,'flags',1)+'<button type="button" class="pf-none'+(PF.none?' on':'')+'" data-pfnone="1"><i>✓</i> None of these</button>';
     else h = pfAdvice();
+    if(PF.step>=3 && PF.step<=PFSTEPS && typeof pfAnatMini==='function') h = pfAnatMini()+h;
     var ok = PF.step===1 ? !!PF.region : PF.step===2 ? !!PF.spot : PF.step===3 ? !!PF.type : PF.step===4 ? PF.when.length>0 : PF.step===5 ? !!(PF.since&&PF.sev) : PF.step===6 ? (PF.flags.length>0||PF.none) : true;
     var nav = PF.step<=PFSTEPS ? '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="back"'+(PF.step===1?' disabled':'')+'>‹ Back</button><button type="button" class="pf-btn pf-next" data-pf="next"'+(ok?'':' disabled')+'>'+(PF.step===PFSTEPS?'See my guide':'Next')+' <span>›</span></button></div>'
       : '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="again">Another pain</button><button type="button" class="pf-btn pf-next" data-pf="close">Done <span>✓</span></button></div>';
@@ -312,6 +314,7 @@
       d.slice(3).forEach(function(x){ st3.push(x); }); st3.push('Add the strengthening exercises, a little more each week.'); st3.push('Go back to sport or the gym slowly: start with about half your usual weight or distance.');
       body = '<section class="pf-sec"><h3><span class="pf-si">💡</span> What is going on</h3><p>'+esc(s.w)+'</p>'+(PFTXT[PF.type]?'<p>'+esc(PFTXT[PF.type])+'</p>':'')
         +(PFFN[PF.region]?'<div class="pf-fn"><b>About this part</b><span>'+esc(PFFN[PF.region])+'</span></div>':'')+'</section>'
+        +(typeof pfAnatFull==='function' ? pfAnatFull() : '')
         +(heat ? '<section class="pf-sec pf-sec0">'+pfCare(heat, heat==='cold'?'🧊 Cold pack':'🔥 Warm compress', heat==='cold'?'Ice or a cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day. Never put ice on bare skin.':'A hot water bag or warm towel for 15 to 20 minutes, 2 or 3 times a day. Wrap it in a cloth; not too hot, and never while sleeping.')+'</section>' : '')
         +(PF.since==='long' ? '<div class="pf-note">You have had this pain for more than 6 weeks, so stage 3 (strength) matters most now, ideally with a physiotherapist.</div>' : '')
         +'<section class="pf-sec"><h3><span class="pf-si">🗓️</span> Your recovery plan</h3><ol class="pf-tl">'
