@@ -6311,6 +6311,17 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .mg-pain,.tlpain{margin:14px 0 16px}.mg-pain .prpain,.tlpain .prpain{margin-top:0}
 /* the KDN Coach overlay is also called .kc: keep the small kcal badges (.meta .kc) in the page flow, so they don't become an invisible full-screen layer that blocks taps */
 .meta .kc{position:static;inset:auto;z-index:auto;opacity:1;transform:none;flex-direction:row;transition:none}
+
+/* step 2 choices: premium cards with a round photo of the exact spot */
+.pf-opt{padding:10px 14px 10px 10px;border-radius:22px;min-height:78px;background:linear-gradient(180deg,#fff,#FBFAF7);border:1px solid #EAE3D2;box-shadow:0 6px 16px -10px rgba(15,26,46,.25)}
+.pf-oth{position:relative;width:58px;height:58px;flex:none;border-radius:50%;background-color:#F4F1EA;background-repeat:no-repeat;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #E2CC97,0 6px 12px -6px rgba(0,0,0,.35)}
+.pf-oth i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#dc2626;border:2px solid #fff;box-shadow:0 0 0 3px rgba(220,38,38,.25);display:var(--dot,block)}
+.pf-opt .pf-ot{flex:1}
+.pf-opt .pf-rad{margin-left:auto}
+.pf-opt.on{background:linear-gradient(135deg,#17223A,#0B1220);border-color:#C9A762;color:#fff;box-shadow:0 0 0 2px rgba(201,167,98,.55),0 14px 26px -14px rgba(11,18,32,.7)}
+.pf-opt.on .pf-ot small{color:#E9CF9C}
+.pf-opt.on .pf-oth{box-shadow:0 0 0 2px #0B1220,0 0 0 4px #E9CF9C,0 6px 14px -6px rgba(0,0,0,.6)}
+.pf-opt.on .pf-rad{border-color:#E9CF9C;background:radial-gradient(circle,#E9CF9C 0 40%,transparent 44%)}
 /* Tablets and small laptops: use the screen width instead of a narrow phone column */
 @media (min-width:820px){
   body:not(.onland):not(.gymmode) .wrap,
@@ -23334,8 +23345,15 @@ document.addEventListener('click',function(e){
     }
     h += pfZoom(PF.region,PF.view,{spot:PF.spot})+'</div>';
     h += '<div class="pf-opts">'+Object.keys(R.s).map(function(k){ var s = R.s[k], at = V.at[k], mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '';
-      return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-rad"></span><span class="pf-ot"><b>'+esc(s.n)+'</b>'+(at&&PFSPN[at[1]]?'<small>'+esc(PFSPN[at[1]])+'</small>':mk&&PFMU[mk]?'<small>'+esc(PFMU[mk][3])+'</small>':(at?'':'<small>The whole area</small>'))+'</span></button>'; }).join('')+'</div>';
+      return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-oth" style="'+pfOptThumb(k,58)+'"><i></i></span><span class="pf-ot"><b>'+esc(s.n)+'</b>'+(at&&PFSPN[at[1]]?'<small>'+esc(PFSPN[at[1]])+'</small>':mk&&PFMU[mk]?'<small>'+esc(PFMU[mk][3])+'</small>':(at?'':'<small>The whole area</small>'))+'</span><span class="pf-rad"></span></button>'; }).join('')+'</div>';
     return h;
+  }
+  /* round photo of the exact spot, for each choice in step 2 */
+  function pfOptThumb(k,size){
+    var V = PFVIEW[PF.region], at = V.at[k]; if(!at) return pfThumb(PF.region,size)+';--dot:none';
+    var face = V.v[at[0]][0];
+    if(face.indexOf('img:')===0){ var W = size*2.6, H = W*1.25, p = at[1]; return 'background-image:url('+pfImg(face.slice(4))+');background-size:'+W.toFixed(0)+'px '+H.toFixed(0)+'px;background-position:'+(-(p[0]/100*W-size/2)).toFixed(1)+'px '+(-(p[1]/100*H-size/2)).toFixed(1)+'px'; }
+    return pfThumbAt(face,at[1],PF.side||'r',size);
   }
   function pfCards(list,key,multi){
     return '<div class="pf-cards'+(list.length===3?' c3':'')+'">'+list.map(function(t){ var on = multi ? PF[key].indexOf(t[0])>=0 : PF[key]===t[0];
