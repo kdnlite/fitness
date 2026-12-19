@@ -47,9 +47,10 @@
   if(PV){ try{ var pfq = new URLSearchParams(location.search); if(pfq.get('pvg')==='f'){ var pp = JSON.parse(localStorage.getItem('kdn.profile.v1')||'{}'); pp.gender='female'; pp.name='Anaya'; localStorage.setItem('kdn.profile.v1',JSON.stringify(pp)); } if(pfq.get('pvpf')) setTimeout(function(){ try{ var v = pfq.get('pvpf'), m = /^guide:(\w+)\.(\w+)\.?([rl]?)$/.exec(v);
       if(m){ pfOpen(''); PF.region = m[1]; PF.spot = m[2]; PF.side = m[3]||''; var at = PFVIEW[m[1]].at[m[2]]; PF.view = at ? at[0] : 0; PF.type = pfq.get('pvt')||'sharp'; PF.when = ['move']; PF.since = 'new'; PF.sev = 'mod'; PF.none = true; PF.step = 7; PF.tab = pfq.get('pvtab')||'plan'; pfRender(); }
       else pfOpen(v==='1'?'':v); }catch(e){} },1800); }catch(e){} }
-  /* test copy only: &pvgain=1 makes the sample plan 78 to 83 kg, &pvbj=1 opens the 3D body journey, &pvtab=plan opens Track */
+  /* test copy only: &pvgain=1 makes the sample plan 78 to 83 kg, &pvkg=96&pvlose=20 a weight-loss plan, &pvbj=1 opens the 3D body journey, &pvtab=plan opens Track */
   if(PV){ try{ var bq = new URLSearchParams(location.search);
     if(bq.get('pvgain')){ var bp = JSON.parse(localStorage.getItem('kdn.profile.v1')||'{}'); bp.goal = 'gain'; bp.amt = 5; bp.weeks = 19; localStorage.setItem('kdn.profile.v1',JSON.stringify(bp)); }
+    if(bq.get('pvkg')){ var bk = JSON.parse(localStorage.getItem('kdn.profile.v1')||'{}'); bk.weight = +bq.get('pvkg'); bk.goal = 'lose'; bk.amt = +(bq.get('pvlose')||10); localStorage.setItem('kdn.profile.v1',JSON.stringify(bk)); }
     if(bq.get('pvbj')) setTimeout(function(){ try{ bjOpen(); }catch(e){} },2200);
   }catch(e){} }
   /* test copy only: ?pvw=360 narrows the Gym Manager home to a phone width, ?pvs=song-id picks the song shown */

@@ -32,18 +32,22 @@
   }
 
   /* ---- 3D body (49c-body3d.js): the real shape for a weight and height; the photo turntable above is kept only for phones without 3D ---- */
-  var AV3 = {};
-  function b3On(){ return typeof B3!=='undefined' && B3.supported(); }
+  /* functions, not vars: the home card is drawn at start-up, before this part of the file (and 49c) has run */
+  function av3(){ return av3.s || (av3.s = {}); }
+  function b3On(){
+    if(b3On.ok==null){ try{ var c = document.createElement('canvas'); b3On.ok = !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }catch(e){ b3On.ok = false; } }
+    return b3On.ok;
+  }
   /* a body box for kg on this plan (d from bjData) */
   function avAny(d,id,kg){
     if(!b3On()) return avImgs(d.g,id,bjBmi(d,kg),d.h);
-    AV3[id] = {g:d.g, kg:kg, cm:d.h};
+    av3()[id] = {g:d.g, kg:kg, cm:d.h};
     return '<div class="avbox b3box" id="'+id+'"><i class="b3load" aria-hidden="true"></i></div>';
   }
   function avWire(box,d,getKg){
     if(!box || box.__w3) return; box.__w3 = 1;
     if(!box.classList.contains('b3box')){ avSpin(box,d.g,function(){ return bjBmi(d,getKg()); }); return; }
-    var sp = AV3[box.id] || {g:d.g, kg:getKg(), cm:d.h}, my = myOn();
+    var sp = av3()[box.id] || {g:d.g, kg:getKg(), cm:d.h}, my = myOn();
     box.__h = B3.view(box,{g: my ? MY.g : sp.g, kg: sp.kg, cm: sp.cm, mu: my ? MY.mu : bjMu(d), arm: my ? MY.arm : 0, tex: my ? MY.tex : null, hair: my ? 0 : null, bun: !my,
       onReady: function(){ var l = box.querySelector('.b3load'); if(l) l.remove(); },
       onFail: function(){ box.classList.remove('b3box'); box.innerHTML = avImgs(d.g,box.id+'x',bjBmi(d,sp.kg),d.h).replace(/^<div[^>]*>|<\/div>$/g,''); box.__w3 = 0; avSpin(box,d.g,function(){ return bjBmi(d,getKg()); }); }});
@@ -176,7 +180,7 @@
     var d = bjData(); if(!d) return;
     ['bjhav','bjav','bjpav'].forEach(function(id){ var b = document.getElementById(id); if(!b) return;
       if(b.__h && b.__h.destroy) b.__h.destroy();
-      var kg = AV3[id] ? AV3[id].kg : bjNow(d), w = document.createElement('div'); w.innerHTML = avAny(d,id,kg); var nb = w.firstChild; b.parentNode.replaceChild(nb,b);
+      var kg = av3()[id] ? av3()[id].kg : bjNow(d), w = document.createElement('div'); w.innerHTML = avAny(d,id,kg); var nb = w.firstChild; b.parentNode.replaceChild(nb,b);
       avWire(nb,d,function(){ return bjNow(d); }); nb.__w = 1; });
   }
   myLoad().then(function(ok){ if(ok) myRefresh(); });

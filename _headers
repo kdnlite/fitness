@@ -15,3 +15,8 @@
 
 /kdn-live.js
   Cache-Control: public, max-age=300
+
+# Body finder for the 3D character (MediaPipe pose, Apache-2.0). Not in the app package; the app loads it from kdnfitness.com.
+/mp/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=2592000

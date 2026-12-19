@@ -8,6 +8,6 @@ The Body journey character (Pro+) is a real 3D body, drawn on the phone with thr
 - `three-entry.js` lists the parts of three.js the app uses. Rebuild `assets/vendor/three-kdn.min.js` with
   `npm i three@0.187.0 esbuild && npx esbuild three-entry.js --bundle --minify --format=esm --outfile=three-kdn.min.js`.
 - `src/js/49c-body3d.js` reads the files, shapes the body, draws it and turns it under the finger.
-- `src/js/49d-body-photo.js` makes a character from 4 photos: finds the body in each photo (MediaPipe pose,
-  loaded from jsDelivr / Google; the photos never leave the phone), picks the body shape whose outline matches
+- `src/js/49d-body-photo.js` makes a character from 4 photos: finds the body in each photo (MediaPipe pose 1.5.0, files in /mp,
+  served from kdnfitness.com and left out of the phone app; the photos never leave the phone), picks the body shape whose outline matches
   the photos at the person's own weight and height, then paints the photos onto that 3D body.

@@ -7,15 +7,15 @@
         not painted from the wrong photo), with your face lined up on the face. The plain wall is never used.
      Because the paint sits on the 3D body, the body itself gets thinner or heavier with your plan, not the picture. */
   var BP = (function(){
-    var MPV = '1.5.0', MPB = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@'+MPV;
-    var MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/latest/pose_landmarker_full.task';
+    /* MediaPipe tasks-vision 1.5.0 + pose_landmarker_full, kept in /mp on kdnfitness.com (not inside the phone app, which loads them from the website) */
+    var MPB = ((window.Capacitor || window.KDN_APP) ? 'https://kdnfitness.com' : '')+'/mp', MODEL = MPB+'/pose_landmarker_full.task';
     var TS = 1024, WORK = 960, LM = null;
     function sleep(){ return new Promise(function(ok){ setTimeout(ok,0); }); }
     function fail(msg){ var e = new Error(msg); e.user = msg; throw e; }
     function landmarker(){
       if(LM) return LM;
-      LM = import(MPB+'/vision_bundle.mjs').then(function(V){
-        return V.FilesetResolver.forVisionTasks(MPB+'/wasm').then(function(fs){
+      LM = import(MPB+'/vision_bundle.mjs?v=150').then(function(V){
+        return V.FilesetResolver.forVisionTasks(MPB).then(function(fs){
           var mk = function(dg){ return V.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL, delegate:dg}, runningMode:'IMAGE', numPoses:1, outputSegmentationMasks:true, minPoseDetectionConfidence:0.4}); };
           return mk('GPU').catch(function(){ return mk('CPU'); });
         });
@@ -30,7 +30,7 @@
         im.onerror = function(){ URL.revokeObjectURL(u); no(new Error('img')); }; im.src = u; });
     }
     /* body outline: smooth the finder's mask, keep the biggest piece (you), shrink it 2 px so no wall colour is kept at the edge */
-    function cleanMask(raw,W,H){
+    function cleanMask(raw,W,H,px){
       var N = W*H, m = new Uint8Array(N), i, x, y;
       for(i=0;i<N;i++) m[i] = raw[i]>0.5 ? 1 : 0;
       var lab = new Int32Array(N), Q = new Int32Array(N), best = 0, bestN = 0, id = 0;
@@ -40,9 +40,32 @@
           if(qy>0 && m[q-W] && !lab[q-W]){ lab[q-W] = id; Q[qt++] = q-W; } if(qy<H-1 && m[q+W] && !lab[q+W]){ lab[q+W] = id; Q[qt++] = q+W; } }
         if(cnt>bestN){ bestN = cnt; best = id; } }
       for(i=0;i<N;i++) m[i] = lab[i]===best ? 1 : 0;
+      if(px) wallOff(m,px,W,H);
       var full = m.slice(), e = m;
       for(var k=0;k<2;k++){ var n2 = e.slice(); for(y=1;y<H-1;y++) for(x=1;x<W-1;x++){ i = y*W+x; if(e[i] && (!e[i-1] || !e[i+1] || !e[i-W] || !e[i+W])) n2[i] = 0; } e = n2; }
       return {full:full, core:e, n:bestN};
+    }
+    /* the finder's outline can take in a few pixels of wall (a green or white line round you, the gap between arm and body):
+       learn the wall and floor colours from the photo's edges, then remove wall-coloured pixels near the outline and in closed gaps */
+    function wallOff(m,p,W,H){
+      var bins = {}, tot = 0, x, y, i, k;
+      var add = function(q){ var key = (p[q*4]>>4)+'_'+(p[q*4+1]>>4)+'_'+(p[q*4+2]>>4); bins[key] = (bins[key]||0)+1; tot++; };
+      for(x=0;x<W;x+=2){ add(x); add(W+x); add((H-1)*W+x); add((H-2)*W+x); } for(y=0;y<H;y+=2){ add(y*W); add(y*W+1); add(y*W+W-1); add(y*W+W-2); }
+      var keys = Object.keys(bins).sort(function(a,b){ return bins[b]-bins[a]; }), pal = [], acc = 0;
+      for(k=0;k<keys.length && acc<tot*0.85 && pal.length<16;k++){ acc += bins[keys[k]]; var c = keys[k].split('_'); pal.push([+c[0]*16+8,+c[1]*16+8,+c[2]*16+8]); }
+      var near = function(q,t){ var r = p[q*4], g = p[q*4+1], b = p[q*4+2]; for(var j=0;j<pal.length;j++){ if(Math.abs(r-pal[j][0])+Math.abs(g-pal[j][1])+Math.abs(b-pal[j][2])<t) return true; } return false; };
+      /* 1. from the outline inward, at most 14 px */
+      var N = W*H, dist = new Int16Array(N).fill(-1), Q = new Int32Array(N), qh = 0, qt = 0;
+      for(i=0;i<N;i++){ if(!m[i]) continue; x = i%W; y = (i/W)|0; if(x===0 || y===0 || x===W-1 || y===H-1 || !m[i-1] || !m[i+1] || !m[i-W] || !m[i+W]){ if(near(i,60)){ dist[i] = 0; Q[qt++] = i; } } }
+      while(qh<qt){ var q = Q[qh++], qx = q%W, qy = (q/W)|0; m[q] = 0; if(dist[q]>=14) continue;
+        var nb = [qx>0?q-1:-1, qx<W-1?q+1:-1, qy>0?q-W:-1, qy<H-1?q+W:-1];
+        for(k=0;k<4;k++){ var r = nb[k]; if(r<0 || !m[r] || dist[r]>=0) continue; if(near(r,60)){ dist[r] = dist[q]+1; Q[qt++] = r; } } }
+      /* 2. closed gaps (between arm and body) that are clearly wall */
+      var seen = new Uint8Array(N), list = new Int32Array(N), area = 0; for(i=0;i<N;i++) if(m[i]) area++;
+      for(i=0;i<N;i++){ if(!m[i] || seen[i] || !near(i,34)) continue; var n = 0; qh = qt = 0; Q[qt++] = i; seen[i] = 1;
+        while(qh<qt){ var a = Q[qh++]; list[n++] = a; var ax = a%W, ay = (a/W)|0, nb2 = [ax>0?a-1:-1, ax<W-1?a+1:-1, ay>0?a-W:-1, ay<H-1?a+W:-1];
+          for(k=0;k<4;k++){ var b2 = nb2[k]; if(b2<0 || seen[b2] || !m[b2] || !near(b2,34)) continue; seen[b2] = 1; Q[qt++] = b2; } }
+        if(n>=40 && n<area*0.04) for(k=0;k<n;k++) m[list[k]] = 0; }
     }
     /* every wall pixel takes the colour of the nearest body pixel, so a point that falls just outside your outline still gets your colour */
     function fillOut(img,core,W,H){
@@ -59,10 +82,10 @@
       var M = raw; if(mw!==W || mh!==H){ M = new Float32Array(W*H); for(var y=0;y<H;y++) for(var x=0;x<W;x++) M[y*W+x] = raw[Math.min(mh-1,(y*mh/H)|0)*mw+Math.min(mw-1,(x*mw/W)|0)]; }
       var L = r.landmarks[0].map(function(p){ return {x:p.x*W, y:p.y*H, v:p.visibility==null?1:p.visibility}; });
       try{ mk.close(); }catch(e){}
-      var c = cleanMask(M,W,H); if(c.n < W*H*0.03) fail('The '+name+' photo is too far away or too dark. Please take it again closer, in good light.');
+      var img = cv.getContext('2d').getImageData(0,0,W,H), c = cleanMask(M,W,H,img.data); if(c.n < W*H*0.03) fail('The '+name+' photo is too far away or too dark. Please take it again closer, in good light.');
       var minY = H, maxY = 0, i; for(i=0;i<W*H;i++) if(c.full[i]){ var yy = (i/W)|0; if(yy<minY) minY = yy; if(yy>maxY) maxY = yy; }
       if(minY<2 || maxY>H-3) fail('In the '+name+' photo part of your body is cut off. Please keep your head and feet inside the photo.');
-      var img = cv.getContext('2d').getImageData(0,0,W,H); fillOut(img,c.core,W,H);
+      fillOut(img,c.core,W,H);
       return {W:W, H:H, L:L, mask:c.full, core:c.core, img:img.data, top:minY, bot:maxY, name:name};
     }
     /* each view: which way the camera looks and how a 3D point lands in the photo (person faces +z, their left is +x) */
@@ -109,6 +132,13 @@
     function levels(B,P){
       var sh = B3.kp(B,P,'left_shoulder')[1], hp = B3.kp(B,P,'left_hip')[1], kn = B3.kp(B,P,'left_knee')[1];
       return [['chest',hp+0.72*(sh-hp),1], ['waist',hp+0.42*(sh-hp),1.4], ['belly',hp+0.22*(sh-hp),1.4], ['hips',hp,1.2], ['thigh',hp-0.3*(hp-kn),1]];
+    }
+    /* where your arms are in a photo (thick lines along shoulder, elbow, wrist, hand): body points never take arm colours and arm points never take body colours */
+    function armMask(ph){
+      var c = document.createElement('canvas'); c.width = ph.W; c.height = ph.H; var x = c.getContext('2d'), L = ph.L;
+      x.strokeStyle = '#fff'; x.lineCap = 'round'; x.lineJoin = 'round'; x.lineWidth = Math.max(6,0.095*ph.T.s);
+      [[11,13,15,19],[12,14,16,20]].forEach(function(a){ if(L[a[1]].v<0.3 && L[a[2]].v<0.3) return; x.beginPath(); x.moveTo((L[a[0]].x*2+L[a[1]].x)/3,(L[a[0]].y*2+L[a[1]].y)/3); for(var i=1;i<a.length;i++) x.lineTo(L[a[i]].x,L[a[i]].y); x.stroke(); });
+      var d = x.getImageData(0,0,ph.W,ph.H).data, m = new Uint8Array(ph.W*ph.H); for(var i=0;i<m.length;i++) m[i] = d[i*4+3]>100 ? 1 : 0; ph.arm = m;
     }
     /* raster helpers */
     function zbuf(ph,v,B,P){
@@ -158,13 +188,14 @@
         prog('Building your 3D body', 0.62);
         var P = B3.shape(B,best.p), N = B3.finish(B,P,{hair:0}), top = 0, k;
         for(k=1;k<P.length;k+=3) if(P[k]>top) top = P[k];
-        var ff = align(phs.front,'front',P,B,top).f; order.forEach(function(v){ if(v!=='front') align(phs[v],v,P,B,top,ff); zbuf(phs[v],v,B,P); });
+        var ff = align(phs.front,'front',P,B,top).f; order.forEach(function(v){ if(v!=='front') align(phs[v],v,P,B,top,ff); zbuf(phs[v],v,B,P); armMask(phs[v]); });
         /* your face on the model's face: line up the eyes and the nose in the front photo */
         var F = phs.front, L = F.L, me = B3.kp(B,P,'left_eye'), re = B3.kp(B,P,'right_eye'), mn = B3.kp(B,P,'nose');
         var pe = toImg(F,'front',(me[0]+re[0])/2,(me[1]+re[1])/2,(me[2]+re[2])/2), pd = Math.hypot.apply(null,(function(){ var a = toImg(F,'front',me[0],me[1],me[2]), b = toImg(F,'front',re[0],re[1],re[2]); return [a[0]-b[0],a[1]-b[1]]; })());
         var pn = toImg(F,'front',mn[0],mn[1],mn[2]), fe = {x:(L[2].x+L[5].x)/2, y:(L[2].y+L[5].y)/2}, fd = Math.hypot(L[2].x-L[5].x,L[2].y-L[5].y), fn = L[0];
         var fs = (pd>2 && fd>2) ? Math.max(0.6,Math.min(1.6,fd/pd)) : 1, fsy = Math.abs(pn[1]-pe[1])>1 ? Math.max(0.6,Math.min(1.6,(fn.y-fe.y)/(pn[1]-pe[1]))) : fs;
         var neckY = B3.kp(B,P,'left_shoulder')[1]+0.03, chinY = mn[1]-0.05;
+        if(/pvdbg/.test(location.search)) window.__bp = {phs:phs, P:P, B:B, best:best, toImg:toImg, order:order};
         return {P:P, N:N, best:best, face:{pe:pe, fe:fe, s:fs, sy:fsy, neckY:neckY, chinY:chinY}};
       }).then(function(st){
         prog('Painting your photos on your 3D body', 0.68);
@@ -177,19 +208,20 @@
             var s0 = fs[t*3], s1 = fs[t*3+1], s2 = fs[t*3+2], u0 = uv[s0*2]*TS, v0 = (1-uv[s0*2+1])*TS, u1 = uv[s1*2]*TS, v1 = (1-uv[s1*2+1])*TS, u2 = uv[s2*2]*TS, v2 = (1-uv[s2*2+1])*TS;
             var x0 = Math.max(0,Math.floor(Math.min(u0,u1,u2))), x1 = Math.min(TS-1,Math.ceil(Math.max(u0,u1,u2))), y0 = Math.max(0,Math.floor(Math.min(v0,v1,v2))), y1 = Math.min(TS-1,Math.ceil(Math.max(v0,v1,v2)));
             var dd = (v1-v2)*(u0-u2)+(u2-u1)*(v0-v2); if(Math.abs(dd)<1e-9) continue;
-            var a = map[s0]*3, b = map[s1]*3, c = map[s2]*3;
+            var a = map[s0]*3, b = map[s1]*3, c = map[s2]*3, tArm = (B.arm[map[s0]]+B.arm[map[s1]]+B.arm[map[s2]])/765;
             for(var yy=y0;yy<=y1;yy++) for(var xx=x0;xx<=x1;xx++){
               var px = xx+.5, py = yy+.5, l1 = ((v1-v2)*(px-u2)+(u2-u1)*(py-v2))/dd, l2 = ((v2-v0)*(px-u2)+(u0-u2)*(py-v2))/dd, l3 = 1-l1-l2;
               if(l1<-0.02 || l2<-0.02 || l3<-0.02) continue;
               var X = l1*P[a]+l2*P[b]+l3*P[c], Y = l1*P[a+1]+l2*P[b+1]+l3*P[c+1], Z = l1*P[a+2]+l2*P[b+2]+l3*P[c+2];
               var nx = l1*N[a]+l2*N[b]+l3*N[c], ny = l1*N[a+1]+l2*N[b+1]+l3*N[c+1], nz = l1*N[a+2]+l2*N[b+2]+l3*N[c+2], nl = Math.hypot(nx,ny,nz)||1; nx/=nl; nz/=nl;
               col[0] = col[1] = col[2] = 0; var ws = 0;
-              for(var vi=0;vi<4;vi++){ var v = VV[vi], dv = VIEWS[v].d, dot = -(dv[0]*nx+dv[2]*nz); if(dot<=0.05) continue;
+              for(var vi=0;vi<4;vi++){ var v = VV[vi], dv = VIEWS[v].d, dot = dv[0]*nx+dv[2]*nz; if(dot<=0.05) continue;   /* d points from the body to the camera */
                 var ph = phs[v], q = toImg(ph,v,X,Y,Z);
                 if(v==='front' && Y>fc.neckY){ var k = Math.max(0,Math.min(1,(Y-fc.neckY)/Math.max(0.02,fc.chinY-fc.neckY)));
                   var fu = fc.fe.x+(q[0]-fc.pe[0])*fc.s, fv = fc.fe.y+(q[1]-fc.pe[1])*fc.sy; q = [q[0]+(fu-q[0])*k, q[1]+(fv-q[1])*k]; }
                 var qi = Math.round(q[1])*ph.W+Math.round(q[0]); if(q[0]<0 || q[1]<0 || q[0]>=ph.W || q[1]>=ph.H) continue;
                 if(ph.Z[qi]-depth(v,X,Y,Z) > 0.02) continue;   /* something is in front of this point in this photo */
+                if(tArm<0.3 ? ph.arm[qi] : (tArm>0.7 && v!=='front' && v!=='back' && !ph.arm[qi])) continue;
                 var w = dot*dot*dot; sample(ph,q[0],q[1],col,w); ws += w; }
               if(ws>0){ var o = (yy*TS+xx)*4; D[o] = col[0]/ws; D[o+1] = col[1]/ws; D[o+2] = col[2]/ws; D[o+3] = 255; cov[yy*TS+xx] = 1; }
             }
@@ -204,7 +236,7 @@
           for(i=0;i<TS*TS;i++) if(cov[i]) Q[qt++] = i;
           while(qh<qt){ var q = Q[qh++], qx = q%TS, qy = (q/TS)|0, nb = [qx>0?q-1:-1, qx<TS-1?q+1:-1, qy>0?q-TS:-1, qy<TS-1?q+TS:-1];
             for(var k=0;k<4;k++){ var r = nb[k]; if(r<0 || cov[r]) continue; cov[r] = 1; D[r*4] = D[q*4]; D[r*4+1] = D[q*4+1]; D[r*4+2] = D[q*4+2]; D[r*4+3] = 255; Q[qt++] = r; } }
-          x.putImageData(out,0,0);
+          x.putImageData(out,0,0); if(window.__bp) window.__bp.tex = cv.toDataURL('image/png');
           /* game-character finish: cleaner colours, a little more contrast */
           var c2 = document.createElement('canvas'); c2.width = c2.height = TS; var x2 = c2.getContext('2d');
           try{ x2.filter = 'saturate(1.15) contrast(1.07)'; }catch(e){}

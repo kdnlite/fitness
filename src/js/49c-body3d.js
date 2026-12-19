@@ -119,7 +119,7 @@
         ren = new T.WebGLRenderer({antialias:true, alpha:true, powerPreference:'low-power'});
         ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1)); ren.outputColorSpace = T.SRGBColorSpace; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.08;
         var cv = ren.domElement; cv.className = 'b3cv'; cv.setAttribute('aria-hidden','true'); el.appendChild(cv);
-        scene = new T.Scene(); cam = new T.PerspectiveCamera(22,1,0.05,20);
+        scene = new T.Scene(); cam = new T.PerspectiveCamera(18,1,0.05,30);
         scene.add(new T.HemisphereLight(0xfff6ea,0x3b3328,1.35));
         var key = new T.DirectionalLight(0xfff1de,2.1); key.position.set(1.6,2.6,2.8); scene.add(key);
         var rim = new T.DirectionalLight(0xe9c88a,1.9); rim.position.set(-2.2,2.2,-2.6); scene.add(rim);
@@ -151,7 +151,7 @@
         ren.setSize(w,h,false); cam.aspect = w/h;
         var bh = (H.top||1.75)*1.1, tf = Math.tan(cam.fov*Math.PI/360), dist = Math.max(bh/(2*tf), (0.75)/(2*tf*cam.aspect));
         if(o.zoom) dist /= o.zoom;
-        cam.position.set(0,bh*0.5+0.06,dist); cam.lookAt(0,bh*0.47,0); cam.updateProjectionMatrix();
+        cam.position.set(0,bh*0.52,dist); cam.lookAt(0,bh*0.47,0); cam.updateProjectionMatrix();
       }
       function apply(){
         var q = H.pending.q, ms = H.pending.ms; H.pending = null;
@@ -189,6 +189,7 @@
         el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
       }
       LIVE.push(H);
+      if(!view.sweep) view.sweep = setInterval(function(){ for(var i=LIVE.length-1;i>=0;i--){ var h = LIVE[i]; if(h.dead || !h.el.isConnected){ if(!h.dead) h.destroy(); LIVE.splice(i,1); } } },3000);
       return H;
     }
     return {supported:supported, body:body, shape:shape, solve:solve, height:height, volume:volume, kgOf:kgOf, normals:normals, finish:finish, kp:kp, view:view, three:three, meta:meta, live:LIVE};
