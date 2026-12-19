@@ -278,7 +278,7 @@
         return '<div><small>Week '+wk+'</small><b>'+r1(wt)+' kg</b></div>';
       }).join('')+'</div>';
     }
-    return '<div class="journey"><div class="jrow"><div><small>Now</small><b>'+r1(d.weight)+' kg</b></div><div class="jm">'+esc(mid)+'</div><div class="je"><small>Target</small><b>'+tw+' kg</b></div></div>'+(r.weeks>0 ? '<div class="jslide" data-wks="'+Math.max(1,Math.round(r.weeks))+'" data-a="'+r1(d.weight)+'" data-b="'+tw+'"><span class="jsl-b" style="left:0%">Now · <b>'+r1(d.weight)+' kg</b></span><input type="range" min="0" max="'+Math.max(1,Math.round(r.weeks))+'" step="0.05" value="0" aria-label="Slide to see your weight in any week of the plan" style="--p:0%"><i class="e" aria-hidden="true"></i></div>' : '<div class="jtrack" aria-hidden="true"><i class="s"></i><i class="e"></i></div>')+'
+    return '<div class="journey"><div class="jrow"><div><small>Now</small><b>'+r1(d.weight)+' kg</b></div><div class="jm">'+esc(mid)+'</div><div class="je"><small>Target</small><b>'+tw+' kg</b></div></div>'+(r.weeks>0 ? '<div class="jslide" data-wks="'+Math.max(1,Math.round(r.weeks))+'" data-a="'+r1(d.weight)+'" data-b="'+tw+'"><span class="jsl-b" style="left:0%">Now · <b>'+r1(d.weight)+' kg</b></span><input type="range" min="0" max="'+Math.max(1,Math.round(r.weeks))+'" step="0.05" value="0" aria-label="Slide to see your weight in any week of the plan" style="--p:0%"><i class="e" aria-hidden="true"></i></div>' : '<div class="jtrack" aria-hidden="true"><i class="s"></i><i class="e"></i></div>')+
       (kindTxt ? '<span class="pk '+r.kind+'">'+kindTxt+'</span>' : '')+miles+'<p class="jnote">'+esc(note)+'</p></div>';
   }
   function goalLine(d){
