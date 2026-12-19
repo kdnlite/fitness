@@ -8922,7 +8922,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
   /* ==== Preview helper for screenshots (test copy only) ====
      Works only on the test copy (*.pages.dev) and on this computer (localhost), never on kdnfitness.com or in the apps.
      ?pv=ind   a person on the Individual plan (home page)
-     ?pv=pro   a person on the Professional plan; add &pvpf=1 to open the pain finder (&pvg=f for the woman)
+     ?pv=pro   a person on the Professional plan; add &pvpf=1 to open the pain finder, &pvpf=guide:knee.cap.r to open a guide (&pvtab=ex|day|doc), &pvg=f for the woman
      ?pv=gym   a member who joined a gym with a gym code (My gym page)
      ?pv=tr    a client who joined a trainer with a trainer code (My trainer page)
      ?pv=own   a gym owner on the Gym plan (opens Gym Manager)
@@ -8965,7 +8965,9 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
     }catch(e){}
     return pv;
   })();
-  if(PV){ try{ var pfq = new URLSearchParams(location.search); if(pfq.get('pvg')==='f'){ var pp = JSON.parse(localStorage.getItem('kdn.profile.v1')||'{}'); pp.gender='female'; pp.name='Anaya'; localStorage.setItem('kdn.profile.v1',JSON.stringify(pp)); } if(pfq.get('pvpf')) setTimeout(function(){ try{ pfOpen(pfq.get('pvpf')==='1'?'':pfq.get('pvpf')); }catch(e){} },1800); }catch(e){} }
+  if(PV){ try{ var pfq = new URLSearchParams(location.search); if(pfq.get('pvg')==='f'){ var pp = JSON.parse(localStorage.getItem('kdn.profile.v1')||'{}'); pp.gender='female'; pp.name='Anaya'; localStorage.setItem('kdn.profile.v1',JSON.stringify(pp)); } if(pfq.get('pvpf')) setTimeout(function(){ try{ var v = pfq.get('pvpf'), m = /^guide:(\w+)\.(\w+)\.?([rl]?)$/.exec(v);
+      if(m){ pfOpen(''); PF.region = m[1]; PF.spot = m[2]; PF.side = m[3]||''; var at = PFVIEW[m[1]].at[m[2]]; PF.view = at ? at[0] : 0; PF.type = pfq.get('pvt')||'sharp'; PF.when = ['move']; PF.since = 'new'; PF.sev = 'mod'; PF.none = true; PF.step = 7; PF.tab = pfq.get('pvtab')||'plan'; pfRender(); }
+      else pfOpen(v==='1'?'':v); }catch(e){} },1800); }catch(e){} }
   /* test copy only: ?pvw=360 narrows the Gym Manager home to a phone width, ?pvs=song-id picks the song shown */
   if(PV){ try{ var pq = new URLSearchParams(location.search), pw = +pq.get('pvw') || 0, ps = pq.get('pvs') || '';
     if(pw>=300 && pw<=600){ var st = document.createElement('style'); st.textContent = 'body.gymmode #gymroot{max-width:'+pw+'px!important;margin:0 auto!important;outline:1px dashed #d33}'; document.head.appendChild(st); }
