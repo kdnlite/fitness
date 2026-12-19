@@ -172,7 +172,11 @@
   })();
 
   /* after every render: entrance animation and number count-up, once per tab */
+  /* gym card on the phone home: the whole address on one line, the letters shrink until it fits */
+  function gAdrFit(){ var b = document.querySelector('#gymroot .gqt-li.adr b'); if(!b || !b.clientWidth) return; b.style.fontSize = ''; var fs = parseFloat(getComputedStyle(b).fontSize)||13, n = 0; while(b.scrollWidth > b.clientWidth+1 && fs > 9 && n++ < 30){ fs -= .5; b.style.fontSize = fs+'px'; } }
+  window.addEventListener('resize',function(){ clearTimeout(gAdrFit.t); gAdrFit.t = setTimeout(gAdrFit,150); });
   function gAfterRender(){
+    setTimeout(gAdrFit,0);
     if(gS.view!=='dash'){ gS.fxKey = null; return; }
     gIdleReset();
     gNavSlide();

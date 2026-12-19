@@ -34,3 +34,15 @@ em.gnrow{display:inline-flex;align-items:center;justify-content:center;min-width
 @media (max-width:1023px){
   body.gymmode .ghome>.gsec-td{display:none!important}
 }
+
+/* phone home gym card: smaller address (one line), phone and email a little smaller, closer under the name; See plans in the corner */
+@media (max-width:1023px){
+  body.gymmode .ghome>.gqt{gap:10px}
+  body.gymmode .gqt .gqt-in{gap:7px}
+  body.gymmode .gqt .gqt-li{align-items:center;gap:9px}
+  body.gymmode .gqt .gqt-li svg{width:26px;height:26px;padding:6px}
+  body.gymmode .gqt .gqt-li b{padding-top:0;font-size:clamp(.8rem,3.6vw,.9rem);line-height:1.3}
+  body.gymmode .gqt .gqt-li.adr b{display:block;-webkit-line-clamp:unset;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(.7rem,3.1vw,.8rem);flex:1 1 auto}
+  .gqt-plans{flex:none;align-self:flex-end;margin:0 0 -4px 2px;padding:6px 2px;border:0;background:none;cursor:pointer;font:inherit;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:#F2D48A;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+  .gqt-plans:active{opacity:.7}
+}
