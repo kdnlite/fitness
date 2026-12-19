@@ -23278,7 +23278,11 @@ document.addEventListener('click',function(e){
   }
   function pfClose(){ var o = $('pfov'); if(!o) return; o.classList.remove('open'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },200); PF = null; }
   function pfSp(){ var R = PFR[PF.region]; return R && R.s[PF.spot]; }
-  function pfSideName(){ return PF.side==='r' ? 'Right ' : PF.side==='l' ? 'Left ' : ''; }
+  /* a side word only for parts that come in pairs (not the middle of the neck or back) */
+  function pfSideName(){
+    if(PF.region && PFVIEW[PF.region] && !pfRegPaired(PF.region)) return '';
+    if(PF.spot && PFVIEW[PF.region]){ var V = PFVIEW[PF.region], a = V.at[PF.spot]; if(a && typeof a[1]==='string' && !pfPair(V.v[a[0]][0],a[1])) return ''; }
+    return PF.side==='r' ? 'Right ' : PF.side==='l' ? 'Left ' : ''; }
   /* the highlighted muscle: an ellipse in a 100 x 150 box (the photo is 2:3) */
   function pfEll(face,key,side,x,y,cls,scale){
     var mk = PFMU[key] ? key : PFSPMU[key], m = PFMU[mk]; if(!m) return '';
