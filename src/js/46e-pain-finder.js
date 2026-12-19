@@ -126,7 +126,7 @@
     if(m[1]==='p' && ((face==='f' && side==='l') || (face==='b' && side==='r'))) rot = -rot;
     return '<ellipse class="'+(cls||'pf-mu')+'" cx="'+x+'" cy="'+(y*1.5)+'" rx="'+rx.toFixed(2)+'" ry="'+ry.toFixed(2)+'" transform="rotate('+rot+' '+x+' '+(y*1.5)+')"/>';
   }
-  var PFDEFS = '<defs><radialGradient id="pfgr"><stop offset="0" stop-color="#ff3b30" stop-opacity=".78"/><stop offset=".65" stop-color="#e11d2e" stop-opacity=".45"/><stop offset="1" stop-color="#b3121f" stop-opacity=".1"/></radialGradient></defs>';
+  var PFDEFS = '<defs><radialGradient id="pfgr"><stop offset="0" stop-color="#ff2d3d" stop-opacity=".85"/><stop offset=".7" stop-color="#e11d2e" stop-opacity=".55"/><stop offset="1" stop-color="#b3121f" stop-opacity=".25"/></radialGradient></defs>';
   /* all the muscles you can tap on one side of the body */
   function pfHits(face){
     var g = pfG(), out = [];
@@ -182,6 +182,7 @@
     var at = PFVIEW[m[4]].at[m[5]]; if(at) PF.view = at[0];
     if(navigator.vibrate) try{ navigator.vibrate(8); }catch(er){}
     var m0 = document.querySelector('.pf-main'), y = m0 ? m0.scrollTop : 0; pfRender(); m0 = document.querySelector('.pf-main'); if(m0) m0.scrollTop = y;
+    var pk = document.querySelector('.pfb-pick'); if(pk && m0){ var r = pk.getBoundingClientRect(), mr = m0.getBoundingClientRect(); if(r.bottom>mr.bottom-4) m0.scrollTo({top:m0.scrollTop+(r.bottom-mr.bottom)+12,behavior:'smooth'}); }
   }
   /* zoomed photo of one part, with the exact spots (step 2 and the guide) */
   function pfRegPaired(region){ var V = PFVIEW[region]; return Object.keys(V.at).some(function(s){ var a = V.at[s], f = V.v[a[0]][0]; return typeof a[1]==='string' && f.indexOf('img:')<0 && pfPair(f,a[1]); }); }

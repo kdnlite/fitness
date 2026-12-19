@@ -6133,7 +6133,7 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pfb-seg button.on{color:#F1DCAE}
 .pfb-segi{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:linear-gradient(135deg,#17223A,#0B1220);box-shadow:0 4px 10px rgba(11,18,32,.3),inset 0 -2px 0 #C9A762;transition:transform .35s cubic-bezier(.5,0,.2,1)}
 .pfb-seg button.on:last-of-type ~ .pfb-segi{transform:translateX(100%)}
-.pfb-stage{position:relative;width:min(84vw,380px,calc((100vh - 330px) * .6667));min-width:220px;aspect-ratio:2/3;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pfb-stage{position:relative;width:min(84vw,380px,calc((100dvh - 420px) * .6667));min-width:220px;aspect-ratio:2/3;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .pfb-glow{position:absolute;left:10%;right:10%;top:10%;bottom:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(201,167,98,.22),transparent);filter:blur(8px)}
 .pfb-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,0,.2,1)}
 .pfb-flip.back{transform:rotateY(180deg)}
@@ -6141,12 +6141,12 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pfb-b{transform:rotateY(180deg)}
 .pfb-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
 .pfb-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.pf-mu{fill:url(#pfgr);stroke:#e11d2e;stroke-width:.45;stroke-dasharray:1.2 .8;opacity:0}
+.pf-mu{fill:url(#pfgr);stroke:#ff2d3d;stroke-width:.55;opacity:0;filter:drop-shadow(0 0 1.2px rgba(255,45,61,.9))}
 .pf-mu.on{opacity:1;transform-box:fill-box;transform-origin:center;animation:pfmu 1.8s ease-in-out infinite}
-@keyframes pfmu{0%,100%{opacity:.95}50%{opacity:.6}}
-.pfb-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pfb-dot i{position:absolute;inset:9px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 0 1.5px rgba(201,167,98,.95),0 2px 5px rgba(0,0,0,.35);transition:transform .2s}
-.pfb-dot.on i{inset:6px;background:#e11d2e;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(225,29,46,.35);animation:pfring 1.4s infinite}
+@keyframes pfmu{0%,100%{opacity:1}50%{opacity:.72}}
+.pfb-dot{position:absolute;width:26px;height:26px;min-width:0!important;min-height:0!important;margin:-13px 0 0 -13px;border:0;background:none!important;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:none!important}
+.pfb-dot i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 1.5px rgba(201,167,98,.95),0 1px 4px rgba(0,0,0,.35);transition:transform .2s}
+.pfb-dot.on i{width:14px;height:14px;margin:-7px 0 0 -7px;background:#e11d2e;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(225,29,46,.35);animation:pfring 1.4s infinite}
 .pfb-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;font-weight:800;color:#7A5C1E;background:rgba(255,255,255,.92);padding:5px 11px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.08);pointer-events:none}
 @keyframes pfring{0%{box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(225,29,46,.6)}100%{box-shadow:0 0 0 3px #fff,0 0 0 18px rgba(225,29,46,0)}}
 .pfb-pick{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:20px;background:#fff;border:1px solid #EDE3CC;box-shadow:0 10px 24px -14px rgba(15,26,46,.35);animation:pfup .3s ease-out}
@@ -6176,10 +6176,10 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pfz-in{position:absolute;aspect-ratio:2/3;transition:left .45s,top .45s,width .45s}
 .pfz-img .pfz-in{aspect-ratio:4/5}
 .pfz-in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.pfz-spot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pfz-spot i{position:absolute;inset:13px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 0 0 1.5px #C9A762,0 4px 10px rgba(0,0,0,.35);transition:transform .2s}
+.pfz-spot{position:absolute;width:48px;height:48px;min-width:0!important;min-height:0!important;box-shadow:none!important;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pfz-spot i{position:absolute;left:13px;top:13px;width:22px;height:22px;box-sizing:border-box;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 0 0 1.5px #C9A762,0 4px 10px rgba(0,0,0,.35);transition:transform .2s}
 .pfz-spot:hover i{transform:scale(1.12)}
-.pfz-spot.on i{inset:12px;background:#e11d2e;border-color:#fff;box-shadow:0 0 0 3px rgba(225,29,46,.25);animation:pfring2 1.3s infinite}
+.pfz-spot.on i{left:12px;top:12px;width:24px;height:24px;background:#e11d2e;border-color:#fff;box-shadow:0 0 0 3px rgba(225,29,46,.25);animation:pfring2 1.3s infinite}
 @keyframes pfring2{0%{box-shadow:0 0 0 0 rgba(225,29,46,.7)}100%{box-shadow:0 0 0 20px rgba(225,29,46,0)}}
 .pfz-dot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#e11d2e;border:3px solid #fff;animation:pfring2 1.3s infinite}
 .pf-opts{display:flex;flex-direction:column;gap:9px}
@@ -23228,7 +23228,7 @@ document.addEventListener('click',function(e){
     if(m[1]==='p' && ((face==='f' && side==='l') || (face==='b' && side==='r'))) rot = -rot;
     return '<ellipse class="'+(cls||'pf-mu')+'" cx="'+x+'" cy="'+(y*1.5)+'" rx="'+rx.toFixed(2)+'" ry="'+ry.toFixed(2)+'" transform="rotate('+rot+' '+x+' '+(y*1.5)+')"/>';
   }
-  var PFDEFS = '<defs><radialGradient id="pfgr"><stop offset="0" stop-color="#ff3b30" stop-opacity=".78"/><stop offset=".65" stop-color="#e11d2e" stop-opacity=".45"/><stop offset="1" stop-color="#b3121f" stop-opacity=".1"/></radialGradient></defs>';
+  var PFDEFS = '<defs><radialGradient id="pfgr"><stop offset="0" stop-color="#ff2d3d" stop-opacity=".85"/><stop offset=".7" stop-color="#e11d2e" stop-opacity=".55"/><stop offset="1" stop-color="#b3121f" stop-opacity=".25"/></radialGradient></defs>';
   /* all the muscles you can tap on one side of the body */
   function pfHits(face){
     var g = pfG(), out = [];
@@ -23284,6 +23284,7 @@ document.addEventListener('click',function(e){
     var at = PFVIEW[m[4]].at[m[5]]; if(at) PF.view = at[0];
     if(navigator.vibrate) try{ navigator.vibrate(8); }catch(er){}
     var m0 = document.querySelector('.pf-main'), y = m0 ? m0.scrollTop : 0; pfRender(); m0 = document.querySelector('.pf-main'); if(m0) m0.scrollTop = y;
+    var pk = document.querySelector('.pfb-pick'); if(pk && m0){ var r = pk.getBoundingClientRect(), mr = m0.getBoundingClientRect(); if(r.bottom>mr.bottom-4) m0.scrollTo({top:m0.scrollTop+(r.bottom-mr.bottom)+12,behavior:'smooth'}); }
   }
   /* zoomed photo of one part, with the exact spots (step 2 and the guide) */
   function pfRegPaired(region){ var V = PFVIEW[region]; return Object.keys(V.at).some(function(s){ var a = V.at[s], f = V.v[a[0]][0]; return typeof a[1]==='string' && f.indexOf('img:')<0 && pfPair(f,a[1]); }); }
