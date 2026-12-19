@@ -6095,104 +6095,6 @@ html.dk .par-paycard{background:#132a24;border-color:rgba(63,122,100,.5)} html.d
 .ps-row{width:100%}
 .ps-spin{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;border-radius:50%;border:2.5px solid rgba(27,39,66,.25);border-top-color:#1B2742;animation:psspin .8s linear infinite}
 @keyframes psspin{to{transform:rotate(360deg)}}
-/* ===== pain finder ===== */
-.pfov{position:fixed;inset:0;z-index:8800;background:linear-gradient(180deg,#F8F4EC,#EFE7D8);opacity:0;transform:translateY(18px);transition:opacity .22s,transform .22s;color:#1B2742}
-.pfov.open{opacity:1;transform:none}
-.pf-in{height:100%;display:flex;flex-direction:column;max-width:680px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
-.pf-top{display:flex;align-items:center;gap:12px}
-.pf-x{width:46px;height:46px;border-radius:50%;border:0;background:#1B2742;color:#fff;font-size:27px;cursor:pointer;flex:none}
-.pf-steps{flex:1;display:flex;gap:5px}.pf-steps i{flex:1;height:8px;border-radius:8px;background:#e2d7c1}.pf-steps i.on{background:#C9A762}.pf-steps i.done{background:#2f5d50}
-.pf-sn{font-size:14px;font-weight:800;color:#6b5a32;white-space:nowrap}
-.pf-main{flex:1;overflow:auto;padding:12px 2px 10px;-webkit-overflow-scrolling:touch}
-.pf-main h2{margin:4px 0 6px;font-size:27px;line-height:1.2;color:#1B2742}
-.pf-sub{margin:0 0 12px;font-size:17px;color:#55606e}
-.pf-h3{font-size:20px;margin:18px 0 10px}
-/* 3D body */
-.pf3{display:flex;flex-direction:column;align-items:center;gap:10px}
-.pf3-stage{position:relative;width:min(78vw,360px);aspect-ratio:2/3;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transition:transform .55s cubic-bezier(.6,0,.3,1),opacity .55s}
-.pf3-stage:active{cursor:grabbing}
-.pf3-glow{position:absolute;left:8%;right:8%;top:6%;bottom:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(201,167,98,.35),transparent);filter:blur(6px)}
-.pf3-box{position:absolute;inset:0;perspective:900px}
-.pf3-box .avim{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .12s;pointer-events:none;filter:drop-shadow(0 18px 18px rgba(27,39,66,.25))}
-.pf3-box .avim.on{opacity:1}
-.pf3-floor{position:absolute;left:22%;right:22%;bottom:4%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(27,39,66,.35),transparent)}
-.pf3-hint{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:13px;font-weight:700;color:#6b5a32;background:rgba(255,255,255,.8);padding:4px 10px;border-radius:20px;white-space:nowrap}
-.pf3-dots{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .18s}
-.pf3-stage[data-show="f"] .pf3-dots[data-face="f"],.pf3-stage[data-show="b"] .pf3-dots[data-face="b"]{opacity:1;pointer-events:auto}
-.pf3-dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer}
-.pf3-dot i{position:absolute;inset:11px;border-radius:50%;background:#C9A762;border:3px solid #fff;box-shadow:0 0 0 0 rgba(201,167,98,.7),0 4px 10px rgba(0,0,0,.3);animation:pf3p 2s infinite}
-.pf3-dot.sm i{inset:13px}
-.pf3-dot:hover i,.pf3-dot:focus-visible i{background:#dc2626}
-@keyframes pf3p{0%{box-shadow:0 0 0 0 rgba(201,167,98,.7),0 4px 10px rgba(0,0,0,.3)}70%{box-shadow:0 0 0 14px rgba(201,167,98,0),0 4px 10px rgba(0,0,0,.3)}100%{box-shadow:0 0 0 0 rgba(201,167,98,0),0 4px 10px rgba(0,0,0,.3)}}
-.pf3-stage.zoom{transform-origin:var(--zx) var(--zy);transform:scale(3.2);opacity:0}
-.pf3-face{display:flex;background:#fff;border-radius:30px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.pf3-face button{min-width:110px;min-height:46px;border:0;border-radius:26px;background:none;font:inherit;font-size:17px;font-weight:800;color:#1B2742;cursor:pointer}
-.pf3-face button.on{background:#1B2742;color:#F1DCAE}
-.pf-or{text-align:center;margin:16px 0 8px;font-size:15px;color:#6b5a32;font-weight:700}
-.pf-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pf-chip{display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;border-radius:16px;border:2px solid #e3d6b8;background:#fff;font:inherit;font-size:17px;font-weight:700;color:#1B2742;cursor:pointer;text-align:left}
-.pf-chip span{font-size:24px}.pf-chip.on{border-color:#2f5d50;background:#eef6f1}
-/* HD photo with spots */
-.pf-photo{margin-bottom:12px}
-.pf-vtabs{display:flex;gap:6px;margin-bottom:8px}
-.pf-vtabs button{flex:1;min-height:46px;border-radius:14px;border:2px solid #e3d6b8;background:#fff;font:inherit;font-size:16px;font-weight:800;color:#1B2742;cursor:pointer}
-.pf-vtabs button.on{background:#1B2742;color:#F1DCAE;border-color:#1B2742}
-.pf-pimg{position:relative;max-width:calc(56vh * .8);margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px -14px rgba(27,39,66,.45);animation:pfin .45s ease-out}
-.pf-pimg img{display:block;width:100%;height:auto}
-@keyframes pfin{from{transform:scale(1.15);opacity:0}to{transform:none;opacity:1}}
-.pf-spot{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;background:none;padding:0;cursor:pointer}
-.pf-spot i{position:absolute;inset:12px;border-radius:50%;background:rgba(255,255,255,.35);border:4px solid #fff;box-shadow:0 0 0 2px rgba(27,39,66,.35),0 4px 12px rgba(0,0,0,.35)}
-.pf-spot.on i{background:#dc2626;border-color:#fff;animation:pfring 1.3s infinite}
-@keyframes pfring{0%{box-shadow:0 0 0 0 rgba(220,38,38,.75),0 4px 12px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 22px rgba(220,38,38,0),0 4px 12px rgba(0,0,0,.35)}}
-.pf-opts{display:flex;flex-direction:column;gap:10px}
-.pf-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:14px 16px;border-radius:18px;border:2px solid #e3d6b8;background:#fff;font:inherit;font-size:18px;font-weight:700;color:#1B2742;text-align:left;cursor:pointer}
-.pf-opt.on{border-color:#2f5d50;background:#eef6f1;box-shadow:0 0 0 3px rgba(47,93,80,.15)}
-.pf-rad{width:26px;height:26px;border-radius:50%;border:2.5px solid #b9a77f;flex:none}
-.pf-opt.on .pf-rad{border-color:#2f5d50;background:radial-gradient(circle,#2f5d50 0 45%,transparent 50%)}
-.pf-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pf-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 14px;border-radius:20px;border:2px solid #e3d6b8;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#1B2742;min-height:120px}
-.pf-card.on{border-color:#2f5d50;background:#eef6f1;box-shadow:0 0 0 3px rgba(47,93,80,.15)}
-.pf-ic{font-size:34px}.pf-card b{font-size:17px;line-height:1.25}.pf-card small{font-size:14px;line-height:1.3;color:#5d6672}
-.pf-tick{position:absolute;right:12px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #d8cba9;display:grid;place-items:center;font-style:normal;font-weight:900;color:transparent}
-.pf-card.on .pf-tick{background:#2f5d50;border-color:#2f5d50;color:#fff}
-.pf-none{width:100%;margin-top:12px;min-height:60px;border-radius:18px;border:2px solid #2f5d50;background:#fff;font:inherit;font-size:19px;font-weight:800;color:#2f5d50;cursor:pointer}
-.pf-none.on{background:#2f5d50;color:#fff}
-.pf-nav{display:flex;gap:10px;padding-top:10px}
-.pf-nav .btn{flex:1;min-height:60px;font-size:18px;border-radius:18px;white-space:nowrap}
-.pf-next{background:linear-gradient(135deg,#2f5d50,#3f7a64)!important;border-color:#2f5d50!important;color:#fff!important}
-.pf-next:disabled{opacity:.4}
-/* result */
-.pf-urgent{padding:16px;border-radius:20px;background:#B3261E;color:#fff;margin-bottom:12px}
-.pf-urgent h3{margin:0 0 6px;font-size:20px}.pf-urgent p{margin:6px 0;font-size:17px;line-height:1.45;font-weight:700}
-.pf-res{border-radius:24px;overflow:hidden;background:linear-gradient(135deg,#1B2742,#2f5d50);color:#fff;margin-bottom:12px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
-.pf-rimg{position:relative;height:240px;overflow:hidden;container-type:inline-size;--t:clamp(calc(240px - 125cqw),calc(120px - var(--y) * 1.25cqw),0px)}
-.pf-rimg img{position:absolute;left:0;width:100%;height:auto;top:var(--t)}
-.pf-rdot{position:absolute;top:calc(var(--t) + var(--y) * 1.25cqw);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#dc2626;border:4px solid #fff;animation:pfring 1.3s infinite}
-.pf-rtx{padding:14px 16px 16px}
-.pf-rtx small{font-size:13px;letter-spacing:.05em;text-transform:uppercase;opacity:.8}
-.pf-rtx span{display:block;margin-top:6px;font-size:15px;color:#F1DCAE;font-weight:700}
-.pf-rtx h2{color:#fff!important;margin:2px 0 0!important;font-size:24px!important}
-.pf-sec{padding:16px;border-radius:20px;background:#fff;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
-.pf-sec h3{margin:0 0 8px;font-size:20px;color:#1B2742;display:flex;gap:8px;align-items:center}
-.pf-sec p{margin:0 0 8px;font-size:17px;line-height:1.55;color:#33413c}
-.pf-small{font-size:15px!important;color:#6b7280!important}
-.pf-sec ul{margin:0;padding:0;list-style:none}
-.pf-sec li{position:relative;padding:8px 0 8px 34px;font-size:17px;line-height:1.5;color:#33413c;border-bottom:1px solid #f0ead9}
-.pf-sec li:last-child{border-bottom:0}
-.pf-do li:before{content:'✓';position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:#2f5d50;color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center}
-.pf-no li:before{content:'✕';position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:#B3261E;color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}
-.pf-care{display:flex;gap:14px;align-items:center}
-.pf-care img{width:120px;height:96px;object-fit:cover;border-radius:16px;flex:none}
-.pf-care b{display:block;font-size:19px;margin-bottom:4px}.pf-care p{margin:0}
-.pf-exs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.pf-ex{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 0 8px;border:0;border-radius:16px;overflow:hidden;background:#f6f3ea;font:inherit;text-align:left;cursor:pointer;color:#1B2742}
-.pf-ex img{width:100%;aspect-ratio:1;object-fit:cover}.pf-ex b{font-size:14px;padding:0 8px;line-height:1.2}.pf-ex small{font-size:12px;padding:0 8px;opacity:.75}
-.pf-ex i{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;background:rgba(27,39,66,.8);color:#fff;font-style:normal;font-size:13px;display:grid;place-items:center}
-.pf-doc{padding:16px;border-radius:20px;background:#fff4f1;border:2px solid rgba(179,38,30,.3);margin-bottom:8px}
-.pf-doc .pf-care b{color:#B3261E;font-size:21px}
-.pf-doc p{margin:10px 0 0;font-size:17px;line-height:1.5;color:#3a2a28}
-.pf-red{font-weight:700;color:#8f1d16!important}
-.pf-fine{font-size:13px!important;opacity:.7}
 /* Pro+ card */
 .prpain{display:flex;align-items:stretch;gap:0;width:100%;margin-top:12px;padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#3b2a12 0,#1B2742 55%,#0f1729 100%);box-shadow:0 16px 34px -16px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(233,207,156,.35)}
 .ppimg{position:relative;width:38%;flex:none;background:radial-gradient(closest-side,rgba(233,207,156,.35),transparent)}
@@ -6210,7 +6112,198 @@ html.dk .par-paycard{background:#132a24;border-color:rgba(63,122,100,.5)} html.d
 .snmtips{margin-top:14px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05)}
 .snmtips b{font-size:17px}.snmtips ul{margin:6px 0 0;padding-left:20px}.snmtips li{font-size:16px;line-height:1.5;margin:4px 0}
 html.dk .snmtips{background:#131C30;color:#e8edf5}
-@media (min-width:700px){ .pf-cards{grid-template-columns:repeat(3,1fr)} .pf-chips{grid-template-columns:repeat(3,1fr)} }
+/* ===== pain finder (white, navy and gold) ===== */
+.pfov{position:fixed;inset:0;z-index:8800;background:#F6F7FA;opacity:0;transform:translateY(18px);transition:opacity .22s,transform .22s;color:#0F1A2E;-webkit-font-smoothing:antialiased}
+.pfov.open{opacity:1;transform:none}
+.pf-in{height:100%;display:flex;flex-direction:column;max-width:680px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
+.pf-top{display:flex;align-items:center;gap:12px}
+.pf-x{width:44px;height:44px;border-radius:14px;border:1px solid #E4E7EC;background:#fff;color:#0F1A2E;font-size:26px;line-height:1;cursor:pointer;flex:none;box-shadow:0 2px 6px rgba(15,26,46,.06)}
+.pf-steps{flex:1;display:flex;gap:5px}.pf-steps i{flex:1;height:6px;border-radius:6px;background:#E4E7EC;transition:background .3s}
+.pf-steps i.on{background:linear-gradient(90deg,#E9CF9C,#C9A762)}.pf-steps i.done{background:#0F1A2E}
+.pf-sn{font-size:13px;font-weight:800;color:#8A6D2F;white-space:nowrap;letter-spacing:.02em}
+.pf-main{flex:1;overflow:auto;padding:14px 2px 12px;-webkit-overflow-scrolling:touch}
+.pf-main h2{margin:2px 0 6px;font-size:26px;line-height:1.2;color:#0F1A2E;letter-spacing:-.01em}
+.pf-sub{margin:0 0 14px;font-size:16px;color:#5B6576}
+.pf-lbl{display:inline-block;padding:6px 12px;border-radius:20px;background:#FBF5E8;color:#7A5C1E!important;font-weight:700;font-size:14px!important}
+.pf-h3{font-size:19px;margin:20px 0 10px}
+/* step 1: the body */
+.pfb{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pfb-seg{position:relative;display:flex;background:#fff;border:1px solid #E4E7EC;border-radius:16px;padding:4px;box-shadow:0 2px 8px rgba(15,26,46,.05)}
+.pfb-seg button{position:relative;z-index:1;min-width:112px;min-height:42px;border:0;border-radius:12px;background:none;font:inherit;font-size:16px;font-weight:800;color:#5B6576;cursor:pointer;transition:color .25s}
+.pfb-seg button.on{color:#F1DCAE}
+.pfb-segi{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:linear-gradient(135deg,#17223A,#0B1220);box-shadow:0 4px 10px rgba(11,18,32,.3),inset 0 -2px 0 #C9A762;transition:transform .35s cubic-bezier(.5,0,.2,1)}
+.pfb-seg button.on:last-of-type ~ .pfb-segi{transform:translateX(100%)}
+.pfb-stage{position:relative;width:min(84vw,380px,calc((100vh - 330px) * .6667));min-width:220px;aspect-ratio:2/3;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pfb-glow{position:absolute;left:10%;right:10%;top:10%;bottom:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(201,167,98,.22),transparent);filter:blur(8px)}
+.pfb-flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.pfb-flip.back{transform:rotateY(180deg)}
+.pfb-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(15,26,46,.35),0 0 0 1px rgba(15,26,46,.05)}
+.pfb-b{transform:rotateY(180deg)}
+.pfb-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.pfb-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.pf-mu{fill:url(#pfgr);stroke:#e11d2e;stroke-width:.45;stroke-dasharray:1.2 .8;opacity:0}
+.pf-mu.on{opacity:1;transform-box:fill-box;transform-origin:center;animation:pfmu 1.8s ease-in-out infinite}
+@keyframes pfmu{0%,100%{opacity:.95}50%{opacity:.6}}
+.pfb-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pfb-dot i{position:absolute;inset:9px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 0 1.5px rgba(201,167,98,.95),0 2px 5px rgba(0,0,0,.35);transition:transform .2s}
+.pfb-dot.on i{inset:6px;background:#e11d2e;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(225,29,46,.35);animation:pfring 1.4s infinite}
+.pfb-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;font-weight:800;color:#7A5C1E;background:rgba(255,255,255,.92);padding:5px 11px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.08);pointer-events:none}
+@keyframes pfring{0%{box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(225,29,46,.6)}100%{box-shadow:0 0 0 3px #fff,0 0 0 18px rgba(225,29,46,0)}}
+.pfb-pick{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:20px;background:#fff;border:1px solid #EDE3CC;box-shadow:0 10px 24px -14px rgba(15,26,46,.35);animation:pfup .3s ease-out}
+@keyframes pfup{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.pfb-pi{width:54px;height:54px;border-radius:16px;flex:none;background-color:#fff;box-shadow:0 0 0 2px #C9A762,0 4px 10px rgba(0,0,0,.12);background-repeat:no-repeat}
+.pfb-hand{width:54px;height:54px;border-radius:16px;flex:none;display:grid;place-items:center;font-size:26px;background:#FBF5E8}
+.pfb-pt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pfb-pt small{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#8A6D2F}
+.pfb-pt b{font-size:17px;line-height:1.25}.pfb-pt em{font-style:normal;font-size:13.5px;color:#5B6576;line-height:1.3}
+.pfb-go{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:800;color:#F1DCAE;background:linear-gradient(135deg,#17223A,#0B1220);box-shadow:0 6px 14px -4px rgba(11,18,32,.5),inset 0 -2px 0 #C9A762;cursor:pointer;white-space:nowrap}
+.pf-or{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-size:13px;color:#8A6D2F;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.pf-or:before,.pf-or:after{content:'';flex:1;height:1px;background:#E4E7EC}
+.pf-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pf-chip{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 12px 8px 8px;border-radius:18px;border:1px solid #E4E7EC;background:#fff;font:inherit;color:#0F1A2E;cursor:pointer;text-align:left;box-shadow:0 2px 6px rgba(15,26,46,.04);transition:transform .15s,box-shadow .2s,border-color .2s}
+.pf-chip:active{transform:scale(.97)}
+.pf-chip b{font-size:15.5px;font-weight:800}
+.pf-cth{width:44px;height:44px;border-radius:13px;flex:none;background-color:#F2F3F6;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px rgba(15,26,46,.06)}
+.pf-chip.on{border-color:#C9A762;box-shadow:0 0 0 3px rgba(201,167,98,.22)}
+/* step 2: zoomed part */
+.pf-photo{margin-bottom:14px}
+.pf-vbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.pf-vtabs,.pf-side{display:flex;background:#fff;border:1px solid #E4E7EC;border-radius:14px;padding:3px;gap:2px}
+.pf-vtabs button,.pf-side button{min-height:38px;padding:0 14px;border:0;border-radius:11px;background:none;font:inherit;font-size:14.5px;font-weight:800;color:#5B6576;cursor:pointer}
+.pf-vtabs button.on,.pf-side button.on{background:linear-gradient(135deg,#17223A,#0B1220);color:#F1DCAE;box-shadow:inset 0 -2px 0 #C9A762}
+.pfz{position:relative;width:min(100%,calc(52vh * .8));margin:0 auto;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:#fff;container-type:inline-size;box-shadow:0 18px 40px -18px rgba(15,26,46,.4),0 0 0 1px rgba(15,26,46,.05);animation:pfin .45s ease-out}
+@keyframes pfin{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}
+.pfz-in{position:absolute;aspect-ratio:2/3;transition:left .45s,top .45s,width .45s}
+.pfz-img .pfz-in{aspect-ratio:4/5}
+.pfz-in>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.pfz-spot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pfz-spot i{position:absolute;inset:13px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 0 0 1.5px #C9A762,0 4px 10px rgba(0,0,0,.35);transition:transform .2s}
+.pfz-spot:hover i{transform:scale(1.12)}
+.pfz-spot.on i{inset:12px;background:#e11d2e;border-color:#fff;box-shadow:0 0 0 3px rgba(225,29,46,.25);animation:pfring2 1.3s infinite}
+@keyframes pfring2{0%{box-shadow:0 0 0 0 rgba(225,29,46,.7)}100%{box-shadow:0 0 0 20px rgba(225,29,46,0)}}
+.pfz-dot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#e11d2e;border:3px solid #fff;animation:pfring2 1.3s infinite}
+.pf-opts{display:flex;flex-direction:column;gap:9px}
+.pf-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:12px 14px;border-radius:18px;border:1px solid #E4E7EC;background:#fff;font:inherit;color:#0F1A2E;text-align:left;cursor:pointer;box-shadow:0 2px 6px rgba(15,26,46,.04);transition:border-color .2s,box-shadow .2s,transform .15s}
+.pf-opt:active{transform:scale(.985)}
+.pf-ot{display:flex;flex-direction:column;gap:2px}.pf-ot b{font-size:16.5px;line-height:1.3}.pf-ot small{font-size:13px;color:#8A6D2F;font-weight:700}
+.pf-opt.on{border-color:#C9A762;background:linear-gradient(135deg,#fff,#FFFBF2);box-shadow:0 0 0 3px rgba(201,167,98,.22),0 8px 18px -10px rgba(122,92,30,.35)}
+.pf-rad{width:24px;height:24px;border-radius:50%;border:2px solid #C8CDD6;flex:none;transition:all .2s}
+.pf-opt.on .pf-rad{border-color:#0B1220;background:radial-gradient(circle,#C9A762 0 38%,#0B1220 42% 100%)}
+/* steps 3 to 6: answer cards */
+.pf-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:20px;border:1px solid #E4E7EC;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#0F1A2E;min-height:118px;box-shadow:0 2px 8px rgba(15,26,46,.05);transition:border-color .2s,box-shadow .2s,transform .15s}
+.pf-card:active{transform:scale(.97)}
+.pf-card.on{border-color:#C9A762;background:linear-gradient(160deg,#fff,#FFF8EA);box-shadow:0 0 0 3px rgba(201,167,98,.22),0 10px 22px -12px rgba(122,92,30,.4)}
+.pf-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:25px;background:#F4F5F8;transition:background .2s}
+.pf-card.on .pf-ic{background:linear-gradient(135deg,#17223A,#0B1220);box-shadow:inset 0 -2px 0 #C9A762}
+.pf-card b{font-size:16px;line-height:1.25}.pf-card small{font-size:13.5px;line-height:1.3;color:#5B6576}
+.pf-tick{position:absolute;right:12px;top:12px;width:24px;height:24px;border-radius:50%;border:2px solid #DADFE6;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;color:transparent;transition:all .2s}
+.pf-card.on .pf-tick{background:#0B1220;border-color:#0B1220;color:#E9CF9C}
+.pf-seg3{display:flex;flex-direction:column;gap:9px}
+.pf-seg3 button{min-height:58px;padding:0 16px;border-radius:18px;border:1px solid #E4E7EC;background:#fff;font:inherit;font-size:16.5px;font-weight:800;color:#0F1A2E;text-align:left;cursor:pointer;box-shadow:0 2px 6px rgba(15,26,46,.04)}
+.pf-seg3 button.on{background:linear-gradient(135deg,#17223A,#0B1220);color:#F1DCAE;border-color:#0B1220;box-shadow:inset 0 -3px 0 #C9A762,0 10px 20px -10px rgba(11,18,32,.6)}
+.pf-none{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;min-height:58px;border-radius:18px;border:1.5px solid #0B1220;background:#fff;font:inherit;font-size:17px;font-weight:800;color:#0B1220;cursor:pointer}
+.pf-none i{font-style:normal;width:24px;height:24px;border-radius:50%;border:2px solid #0B1220;display:grid;place-items:center;font-size:13px;color:transparent}
+.pf-none.on{background:linear-gradient(135deg,#17223A,#0B1220);color:#F1DCAE;box-shadow:inset 0 -3px 0 #C9A762}
+.pf-none.on i{background:#C9A762;border-color:#C9A762;color:#0B1220}
+/* bottom buttons */
+.pf-nav{display:flex;gap:10px;padding-top:10px}
+.pf-btn{flex:1;min-height:56px;border-radius:18px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .15s,opacity .2s}
+.pf-btn:active{transform:scale(.98)}
+.pf-btn.ghost{flex:.6;border:1px solid #E4E7EC;background:#fff;color:#0F1A2E}
+.pf-btn.ghost:disabled{opacity:.4}
+.pf-next{border:0;color:#F1DCAE;background:linear-gradient(135deg,#1E2A44,#0B1220);box-shadow:0 10px 22px -8px rgba(11,18,32,.6),inset 0 -3px 0 #C9A762}
+.pf-next span{display:inline-block;margin-left:4px;color:#E9CF9C}
+.pf-next:disabled{opacity:.35;box-shadow:none}
+/* the guide */
+.pf-urgent{padding:16px;border-radius:20px;background:linear-gradient(135deg,#B3261E,#8F1D16);color:#fff;margin-bottom:12px;box-shadow:0 12px 26px -12px rgba(179,38,30,.6)}
+.pf-urgent h3{margin:0 0 6px;font-size:19px}.pf-urgent p{margin:6px 0;font-size:16px;line-height:1.45;font-weight:700}
+.pf-hero{position:relative;border-radius:26px;overflow:hidden;margin-bottom:12px;background:#0B1220;box-shadow:0 18px 40px -18px rgba(11,18,32,.6)}
+.pf-hero .pfz{width:100%;max-width:none;aspect-ratio:4/3.4;border-radius:0;box-shadow:none;animation:none}
+.pf-htx{position:absolute;left:0;right:0;bottom:0;padding:60px 16px 16px;background:linear-gradient(180deg,transparent,rgba(11,18,32,.82) 45%,#0B1220);color:#fff}
+.pf-htx small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#E9CF9C}
+.pf-hmu{display:inline-block;margin:6px 0 0 8px;padding:3px 9px;border-radius:10px;background:rgba(233,207,156,.16);border:1px solid rgba(233,207,156,.4);font-size:12px;font-weight:800;color:#F1DCAE;vertical-align:1px}
+.pf-hof{display:block;margin-top:8px;font-size:14px;color:rgba(255,255,255,.75);font-weight:700}
+.pf-htx h2{color:#fff!important;margin:2px 0 0!important;font-size:23px!important;line-height:1.25!important}
+.pf-hchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pf-hchips i{font-style:normal;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff}
+.pf-hchips i.sv-mild{background:rgba(52,168,83,.3)}.pf-hchips i.sv-mod{background:rgba(245,158,11,.32)}.pf-hchips i.sv-bad{background:rgba(225,29,46,.4)}
+.pf-tabs{position:sticky;top:-14px;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:0 -2px 12px;border-radius:18px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #E4E7EC;box-shadow:0 6px 16px -10px rgba(15,26,46,.25)}
+.pf-tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:6px 2px;border:0;border-radius:14px;background:none;font:inherit;font-size:12.5px;font-weight:800;color:#5B6576;cursor:pointer}
+.pf-tabs button span{font-size:19px}
+.pf-tabs button.on{background:linear-gradient(135deg,#17223A,#0B1220);color:#F1DCAE;box-shadow:inset 0 -2px 0 #C9A762}
+.pf-tabs em{position:absolute;top:4px;right:8px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#C9A762;color:#0B1220;font-style:normal;font-size:11px;line-height:18px}
+.pf-tabs em.r{background:#e11d2e;color:#fff}
+.pf-tbody{animation:pfup .25s ease-out}
+.pf-sec{padding:16px;border-radius:20px;background:#fff;margin-bottom:10px;border:1px solid #EEF0F3;box-shadow:0 4px 14px rgba(15,26,46,.04)}
+.pf-sec h3{margin:0 0 10px;font-size:18px;color:#0F1A2E;display:flex;gap:10px;align-items:center}
+.pf-si{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:#FBF5E8;flex:none}
+.pf-sec p{margin:0 0 8px;font-size:16px;line-height:1.55;color:#33405A}
+.pf-fn{display:flex;flex-direction:column;gap:3px;margin-top:6px;padding:12px 14px;border-radius:14px;background:#F6F7FA;border-left:3px solid #C9A762}
+.pf-fn b{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#8A6D2F}.pf-fn span{font-size:15px;line-height:1.5;color:#33405A}
+.pf-note{padding:12px 14px;border-radius:16px;background:#FFF8EA;border:1px solid #EDE3CC;color:#5C4517;font-size:15px;line-height:1.5;font-weight:700;margin-bottom:10px}
+.pf-small{font-size:14px!important;color:#6B7280!important}
+.pf-sec ul{margin:0;padding:0;list-style:none}
+.pf-sec>ul>li{position:relative;padding:9px 0 9px 34px;font-size:16px;line-height:1.5;color:#33405A;border-bottom:1px solid #F1F2F5}
+.pf-sec>ul>li:last-child{border-bottom:0}
+.pf-do>li:before{content:'✓';position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:#0B1220;color:#E9CF9C;font-size:12px;font-weight:900;display:grid;place-items:center}
+.pf-no>li:before{content:'✕';position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:#FDECEC;color:#B3261E;font-size:12px;font-weight:900;display:grid;place-items:center}
+.pf-q>li:before{content:'?';position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:#FBF5E8;color:#8A6D2F;font-size:13px;font-weight:900;display:grid;place-items:center}
+.pf-tl{list-style:none;margin:0;padding:0;position:relative}
+.pf-tl:before{content:'';position:absolute;left:17px;top:18px;bottom:18px;width:2px;background:linear-gradient(#C9A762,#E4E7EC)}
+.pf-tl>li{position:relative;display:flex;gap:12px;padding:6px 0 12px}
+.pf-tln{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;color:#F1DCAE;background:linear-gradient(135deg,#17223A,#0B1220);box-shadow:0 0 0 4px #fff,inset 0 -2px 0 #C9A762}
+.pf-tl small{display:block;font-size:12.5px;font-weight:800;color:#8A6D2F;text-transform:uppercase;letter-spacing:.05em}
+.pf-tl b{display:block;font-size:17px;margin:1px 0 4px}
+.pf-tl ul li{position:relative;padding:4px 0 4px 16px;font-size:15px;line-height:1.45;color:#33405A}
+.pf-tl ul li:before{content:'';position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:#C9A762}
+.pf-care{display:flex;gap:14px;align-items:center}
+.pf-care img{width:118px;height:94px;object-fit:cover;border-radius:16px;flex:none}
+.pf-care b{display:block;font-size:18px;margin-bottom:4px}.pf-care p{margin:0}
+.pf-light{padding:14px;border-radius:20px;background:#fff;border:1px solid #EEF0F3;margin-bottom:12px}
+.pf-light b{font-size:15px}.pf-light small{display:block;margin-top:8px;font-size:13.5px;color:#5B6576;line-height:1.4}
+.pf-lt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.pf-lt span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;font-size:12.5px;font-weight:800;text-align:center}
+.pf-lt i{font-style:normal;font-size:17px}
+.pf-lt .g{background:#E8F6EC;color:#1E7A3C}.pf-lt .a{background:#FFF4DE;color:#A26200}.pf-lt .r{background:#FDECEC;color:#B3261E}
+.pf-exs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.pf-ex{display:flex;flex-direction:column;gap:3px;padding:0 0 10px;border:1px solid #EEF0F3;border-radius:18px;overflow:hidden;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#0F1A2E;box-shadow:0 4px 12px rgba(15,26,46,.05);transition:transform .15s}
+.pf-ex:active{transform:scale(.97)}
+.pf-exi{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#1a1d24}
+.pf-exi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-exi img.e2{animation:pfx 3.2s ease-in-out infinite}
+@keyframes pfx{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
+.pf-ex b{font-size:14.5px;padding:6px 10px 0;line-height:1.25}.pf-ex small{font-size:12.5px;padding:0 10px;color:#5B6576;line-height:1.3}
+.pf-play{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(11,18,32,.8);color:#E9CF9C;font-style:normal;font-size:12px;display:grid;place-items:center}
+.pf-tag{position:absolute;left:8px;top:8px;padding:4px 8px;border-radius:9px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.03em;background:rgba(255,255,255,.92);color:#0F1A2E}
+.pf-tag.t-st{color:#1F6FB2}.pf-tag.t-sg{color:#8A6D2F}.pf-tag.t-mo{color:#6D4AB3}.pf-tag.t-mv,.pf-tag.t-ge{color:#1E7A3C}
+.pf-days{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.pf-day{display:flex;gap:12px;align-items:stretch;padding:10px;border-radius:20px;background:#fff;border:1px solid #EEF0F3;box-shadow:0 4px 12px rgba(15,26,46,.04)}
+.pf-day img{width:120px;min-height:96px;object-fit:cover;border-radius:14px;flex:none}
+.pf-day b{display:block;font-size:16.5px;margin:2px 0 4px}.pf-day p{margin:0;font-size:14.5px;line-height:1.45;color:#33405A}
+.pf-doc{padding:16px;border-radius:20px;background:#FFF5F3;border:1px solid rgba(179,38,30,.22);margin-bottom:10px}
+.pf-doc .pf-care b{color:#B3261E;font-size:20px}
+.pf-doc p{margin:10px 0 0;font-size:16px;line-height:1.5;color:#3a2a28}
+.pf-red{font-weight:700;color:#8f1d16!important}
+.pf-fine{font-size:13px!important;opacity:.7;line-height:1.45;margin:8px 4px}
+/* a library exercise, opened from the guide */
+.pfexv{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;background:rgba(11,18,32,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .18s}
+.pfexv.open{opacity:1}
+.pfexc{position:relative;width:100%;max-width:640px;max-height:92%;overflow:auto;background:#fff;border-radius:26px 26px 0 0;padding:14px 16px max(18px,env(safe-area-inset-bottom));transform:translateY(20px);transition:transform .22s}
+.pfexv.open .pfexc{transform:none}
+.pfexx{position:absolute;right:12px;top:12px;z-index:2}
+.pfexp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:44px}
+.pfexp figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#1a1d24;aspect-ratio:4/3}
+.pfexp img{width:100%;height:100%;object-fit:cover}
+.pfexp figcaption{position:absolute;left:8px;bottom:8px;padding:3px 9px;border-radius:9px;background:rgba(11,18,32,.8);color:#E9CF9C;font-size:12px;font-weight:800}
+.pfext{position:relative;padding-top:12px}
+.pfext .pf-tag{position:static;display:inline-block;background:#F4F5F8}
+.pfext h3{margin:8px 0 2px;font-size:22px}
+.pfexd{margin:0 0 10px;font-weight:800;color:#8A6D2F}
+.pfext ol{margin:0 0 10px;padding-left:22px}.pfext ol li{font-size:16px;line-height:1.5;margin:6px 0;color:#33405A}
+@media (min-width:700px){ .pf-cards{grid-template-columns:repeat(3,1fr)} .pf-chips{grid-template-columns:repeat(4,1fr)} .pf-exs{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:360px){ .pf-chips{grid-template-columns:1fr 1fr} .pfb-go{padding:0 12px;font-size:14px} .pf-tabs button{font-size:11.5px} }
+.ppbox{top:9%;bottom:7%;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px rgba(233,207,156,.55),0 10px 20px rgba(0,0,0,.35)}
 /* Tablets and small laptops: use the screen width instead of a narrow phone column */
 @media (min-width:820px){
   body:not(.onland):not(.gymmode) .wrap,
@@ -8828,6 +8921,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
   /* ==== Preview helper for screenshots (test copy only) ====
      Works only on the test copy (*.pages.dev) and on this computer (localhost), never on kdnfitness.com or in the apps.
      ?pv=ind   a person on the Individual plan (home page)
+     ?pv=pro   a person on the Professional plan; add &pvpf=1 to open the pain finder (&pvg=f for the woman)
      ?pv=gym   a member who joined a gym with a gym code (My gym page)
      ?pv=tr    a client who joined a trainer with a trainer code (My trainer page)
      ?pv=own   a gym owner on the Gym plan (opens Gym Manager)
@@ -8841,14 +8935,14 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
     var PROF = JSON.stringify({name:'Aarav',weight:78,height:175,age:28,gender:'male',diet:'veg',goal:'lose',amt:8,tmode:'safe',budget:'mid',loc:'gym',level:'beginner',days:4,weeks:16,motion:'later'});
     var pv = '', pvj = ''; try{ var q = new URLSearchParams(location.search); pv = q.get('pv') || ''; pvj = q.get('pvj') || ''; }catch(e){}
     if(/^(gym|tr)$/.test(pvj)){ try{ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.start.v1','1'); localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.profile.v1',PROF); localStorage.removeItem('kdn.lic.v1'); }catch(e){} PVJ = pvj; }
-    if(!/^(ind|gym|tr|own|clear|gymp|trp)$/.test(pv)) return '';
+    if(!/^(ind|pro|gym|tr|own|clear|gymp|trp)$/.test(pv)) return '';
     try{
       if(pv==='clear'){ localStorage.clear(); return ''; }
       var now = Date.now(), day = 86400000;
       localStorage.setItem('kdn.theme','light'); localStorage.setItem('kdn.start.v1','1');
       localStorage.setItem('kdn.profile.v1',PROF);
       if(pv==='own'){ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.lic.v1',JSON.stringify({plan:'gym',start:now-2*day,end:now+28*day})); setTimeout(function(){ try{ show('s-gym'); }catch(e){} },1500); }
-      else if(pv==='ind'){ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.lic.v1',JSON.stringify({plan:'ind',start:now-2*day,end:now+28*day})); }
+      else if(pv==='ind' || pv==='pro'){ localStorage.removeItem('kdn.gp.v1'); localStorage.setItem('kdn.lic.v1',JSON.stringify({plan:pv,start:now-2*day,end:now+28*day})); }
       else {
         localStorage.removeItem('kdn.lic.v1');
         if(pv==='gymp' || pv==='trp'){ var tp = pv==='trp'; localStorage.setItem('kdn.gp.v1',JSON.stringify({code: tp ? 'ROHIT21' : 'CURL205', tok:'previewtoken00m', pv:1, pending:true, kind: tp ? 'tr' : 'gym', gym: tp ? 'Rohit Verma' : 'Curl Fitness', me:'Aarav Sharma', city: tp ? 'Personal trainer · Gurugram' : 'Sector 14, Gurugram', info: tp ? {phone:'98110 54321', email:'rohit.trainer@gmail.com', address:'Sector 56, Gurugram'} : {address:'SCO 21, Sector 14, Gurugram, Haryana', phone:'98100 12345', phone2:'0124 400 1234', email:'hello@curlfitness.in'}, req:now-600000})); return pv; }
@@ -8870,6 +8964,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
     }catch(e){}
     return pv;
   })();
+  if(PV){ try{ var pfq = new URLSearchParams(location.search); if(pfq.get('pvg')==='f'){ var pp = JSON.parse(localStorage.getItem('kdn.profile.v1')||'{}'); pp.gender='female'; pp.name='Anaya'; localStorage.setItem('kdn.profile.v1',JSON.stringify(pp)); } if(pfq.get('pvpf')) setTimeout(function(){ try{ pfOpen(pfq.get('pvpf')==='1'?'':pfq.get('pvpf')); }catch(e){} },1800); }catch(e){} }
   /* test copy only: ?pvw=360 narrows the Gym Manager home to a phone width, ?pvs=song-id picks the song shown */
   if(PV){ try{ var pq = new URLSearchParams(location.search), pw = +pq.get('pvw') || 0, ps = pq.get('pvs') || '';
     if(pw>=300 && pw<=600){ var st = document.createElement('style'); st.textContent = 'body.gymmode #gymroot{max-width:'+pw+'px!important;margin:0 auto!important;outline:1px dashed #d33}'; document.head.appendChild(st); }
@@ -23006,18 +23101,12 @@ document.addEventListener('click',function(e){
   (function(){ var h = document.querySelector('#s-senior .snhero'); if(!h || $('par-have')) return; var a = document.createElement('button'); a.type = 'button'; a.id = 'par-have'; a.className = 'par-have'; a.textContent = 'Got a family code? Join as a family member'; a.addEventListener('click',function(){ parAsk(); }); h.parentNode.insertBefore(a,h.nextSibling); })();
   /* ==== FAMILY SHARING END ==== */
   /* ==== PAIN FINDER (Pro+ and menu) ====
-     1. Turn the 3D body and tap the part that hurts.  2. On a close-up HD photo of that part, tap exactly where.
+     1. Tap the exact muscle on the KDN model photo (front and back, plain underwear like an anatomy chart; map in 46e1).
+     2. On a zoomed view of that part, tap exactly where.
      3. What the pain feels like.  4. When it is worse.  5. Since when and how bad.  6. A quick safety check.
      Then: what it often is, the home care doctors and physiotherapists recommend (based on NHS self-care advice),
      gentle exercises, what to avoid, and when to see a doctor. Big text and buttons for people over 50. Not a diagnosis. */
   var PFDOC = 'If the pain is not better in 2 to 3 days, or it gets worse, please see a doctor.';
-  /* 3D body hotspots, % of the 640x960 renders. f = front, b = back. Side = the person's own right / left. 5th item = small dot */
-  var PFHOT = {
-    m:{f:[['neck',49.7,16,''],['shoulder',33.6,21.4,'r'],['shoulder',65.6,21.4,'l'],['elbow',29.7,34.9,'r'],['elbow',70.3,34.9,'l'],['wrist',25.8,48.4,'r'],['wrist',73.4,48.4,'l'],['hip',38.3,49,'r'],['hip',61.7,49,'l'],['knee',39.8,65,'r'],['knee',60,65,'l'],['foot',37.5,85,'r'],['foot',62.5,85,'l']],
-       b:[['neck',50,15,''],['upperback',50,27.6,''],['shoulder',34.4,21.9,'l'],['shoulder',65.6,21.9,'r'],['lowback',50,40,''],['elbow',30,35.4,'l'],['elbow',70,35.4,'r'],['lowback',42,49,'l',1],['lowback',57.8,49,'r',1],['knee',40.3,66.7,'l',1],['knee',60.6,66.7,'r',1],['foot',37.5,87,'l',1],['foot',63.3,87,'r',1]]},
-    f:{f:[['neck',49.7,17.7,''],['shoulder',36.7,21.4,'r'],['shoulder',63.3,21.4,'l'],['elbow',32,36,'r'],['elbow',68,36,'l'],['wrist',26.5,49,'r'],['wrist',73.4,49,'l'],['hip',40,45.8,'r'],['hip',61,45.8,'l'],['knee',40.3,65.6,'r'],['knee',61,65.6,'l'],['foot',38,83.3,'r'],['foot',61.7,83.3,'l']],
-       b:[['neck',49.7,16.7,''],['upperback',49.7,29,''],['shoulder',37.5,21.9,'l'],['shoulder',62.5,21.9,'r'],['lowback',49.7,40,''],['elbow',32,36,'l'],['elbow',67.5,36,'r'],['lowback',42,45.8,'l',1],['lowback',57.8,45.8,'r',1],['knee',41,64.6,'l',1],['knee',60,64.6,'r',1],['foot',38.3,85.4,'l',1],['foot',61.7,85.4,'r',1]]}
-  };
   /* The parts. v: close-up photos [file, tab name]. s: spots. spot: v photo index (-1 list only), n name, c what it often is, w why,
      d home care (doctor / physio recommended), x gentle exercises (senior ids), a avoid, r red flag, h heat|cold */
   var PFR = {
@@ -23082,18 +23171,6 @@ document.addEventListener('click',function(e){
       toe:{v:0,n:'Big toe joint',c:'Bunion, big toe arthritis, or gout',w:'Pain at the big toe joint is often a bunion or wear of the joint. If it came suddenly and is red, hot and very painful, it is likely gout.',d:['Wide, soft shoes with room for the toes.','Cold pack for a hot, swollen joint; drink enough water.'],x:['wristankle'],a:['Tight, pointed shoes.'],r:'A suddenly red, hot, very painful toe needs a doctor (gout or infection).',h:'cold'}
     }}
   };
-  /* spots on the close-up photos: region: [[spot id, photo index, x%, y%], ...] */
-  var PFPT = {
-    knee:[['back',1,27,49],['cap',0,29,47],['below',0,29,58],['inner',0,41,52],['outer',0,16.5,50],['above',0,29,36]],
-    lowback:[['mid',0,50,52],['side',0,37,52],['sij',0,43,64],['tail',0,50,67],['buttock',0,36,76]],
-    upperback:[['between',0,50,55],['blade',0,37,60],['spine',0,50,75],['ribs',0,31,84]],
-    neck:[['skull',0,50,42],['back',0,50,56],['side',0,37.5,54],['base',0,73,69]],
-    shoulder:[['top',0,50,24],['front',0,44,36],['outer',0,24,45],['blade',1,57,52]],
-    elbow:[['outer',0,46.5,47],['inner',0,61,42]],
-    wrist:[['thumbside',0,37,34],['tingle',0,49,47],['thumbbase',0,33,51],['fingers',0,52,73]],
-    foot:[['heel',0,50,84],['arch',0,44,58],['ball',0,54,32],['toe',0,45,21],['achilles',1,8,68],['ankle',1,26,67]],
-    hip:[['outer',0,44,35],['groin',0,64,30],['buttock',0,31,40],['thigh',0,44,56]]
-  };
   var PFTYPE = [
     ['ache','😣','Dull, constant ache','Aches most of the time'],
     ['sharp','⚡','Sharp when I move','Certain movements hurt'],
@@ -23123,11 +23200,16 @@ document.addEventListener('click',function(e){
     injury:'Pain that began with a fall or a twist can be a sprain, and sometimes a crack in the bone.'
   };
   var PF = null;
-  function pfNew(){ return {step:1,face:'f',ang:0,region:'',side:'',view:0,spot:'',type:'',when:[],since:'',sev:'',flags:[],none:false}; }
+  function pfNew(){ return {step:1,face:'f',region:'',side:'',mu:'',view:0,spot:'',type:'',when:[],since:'',sev:'',flags:[],none:false,tab:'plan'}; }
   function pfG(){ return (typeof fg==='function' ? fg() : 'm')==='f' ? 'f' : 'm'; }
   function pfOk(){ return (typeof fPro==='function' && fPro()) || (typeof snOk==='function' && snOk()) || (typeof licPlan==='function' && licPlan()==='par'); }
   function pfImg(id){ return 'assets/pain/'+id+'.webp?v='+(PFV[id]||1); }
   var PFV = {};
+  function pfFig(face,g){ return 'assets/pain/fig-'+(g||pfG())+'-'+face+'.webp?v=1'; }
+  /* a point on the figure: [x%, y%] for the person's right (r) or left (l) side */
+  function pfPt(face,key,side,g){ var p = (PFXY[g||pfG()][face]||{})[key]; if(!p) return null; return p.length===2 ? [p[0],p[1]] : side==='l' ? [p[1],p[2]] : [p[0],p[2]]; }
+  function pfPair(face,key){ var p = PFXY[pfG()][face][key]; return !!(p && p.length===3); }
+  function pfSideWord(side){ return side==='r' ? 'Right' : side==='l' ? 'Left' : ''; }
   function pfOpen(region){
     if(!pfOk()){ if(typeof openPlans==='function') openPlans(); else show('s-pay'); return; }
     PF = pfNew();
@@ -23139,67 +23221,142 @@ document.addEventListener('click',function(e){
   function pfClose(){ var o = $('pfov'); if(!o) return; o.classList.remove('open'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },200); PF = null; }
   function pfSp(){ var R = PFR[PF.region]; return R && R.s[PF.spot]; }
   function pfSideName(){ return PF.side==='r' ? 'Right ' : PF.side==='l' ? 'Left ' : ''; }
-  /* step 1: the 3D body you can turn; hotspots show on the front and the back */
+  /* the highlighted muscle: an ellipse in a 100 x 150 box (the photo is 2:3) */
+  function pfEll(face,key,side,x,y,cls,scale){
+    var mk = PFMU[key] ? key : PFSPMU[key], m = PFMU[mk]; if(!m) return '';
+    var k = (pfG()==='f' ? .9 : 1)*(scale||1), rx = m[6]*k, ry = m[7]*k, rot = m[8];
+    if(m[1]==='p' && ((face==='f' && side==='l') || (face==='b' && side==='r'))) rot = -rot;
+    return '<ellipse class="'+(cls||'pf-mu')+'" cx="'+x+'" cy="'+(y*1.5)+'" rx="'+rx.toFixed(2)+'" ry="'+ry.toFixed(2)+'" transform="rotate('+rot+' '+x+' '+(y*1.5)+')"/>';
+  }
+  var PFDEFS = '<defs><radialGradient id="pfgr"><stop offset="0" stop-color="#ff3b30" stop-opacity=".78"/><stop offset=".65" stop-color="#e11d2e" stop-opacity=".45"/><stop offset="1" stop-color="#b3121f" stop-opacity=".1"/></radialGradient></defs>';
+  /* all the muscles you can tap on one side of the body */
+  function pfHits(face){
+    var g = pfG(), out = [];
+    Object.keys(PFMU).forEach(function(k){ var m = PFMU[k]; if(m[0]!==face) return; var p = PFXY[g][face][k]; if(!p) return;
+      if(p.length===2) out.push({k:k,side:'',x:p[0],y:p[1]}); else { out.push({k:k,side:'r',x:p[0],y:p[2]}); out.push({k:k,side:'l',x:p[1],y:p[2]}); } });
+    return out;
+  }
+  /* step 1: the body photo, front and back, every muscle can be tapped */
+  function pfFaceHtml(face){
+    var hits = pfHits(face), sel = PF.mu && PFMU[PF.mu][0]===face ? hits.filter(function(h){ return h.k===PF.mu && h.side===PF.side; })[0] : null;
+    return '<div class="pfb-face pfb-'+face+'" data-face="'+face+'"><img src="'+pfFig(face)+'" alt="'+(face==='f'?'Front':'Back')+' of the body" draggable="false">'
+      +'<svg class="pfb-svg" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">'+PFDEFS+(sel ? pfEll(face,sel.k,sel.side,sel.x,sel.y,'pf-mu on') : '')+'</svg>'
+      +hits.map(function(h){ var m = PFMU[h.k], on = sel && sel===h;
+        return '<button type="button" class="pfb-dot'+(on?' on':'')+'" style="left:'+h.x+'%;top:'+h.y+'%" data-pfmu="'+h.k+'" data-pfside="'+h.side+'" aria-label="'+esc((h.side?pfSideWord(h.side)+' ':'')+m[2]+', '+m[3])+'"><i></i></button>'; }).join('')
+      +'</div>';
+  }
+  function pfThumb(region,size){
+    var V = PFVIEW[region], g = pfG(), key = null, face = 'f';
+    Object.keys(V.at).some(function(s){ var a = V.at[s], v = V.v[a[0]]; if(v[0].indexOf('img:')===0) return false; face = v[0]; key = a[1]; return true; });
+    var p = key ? pfPt(face,key,'r') : [50,50], W = size*5.2, H = W*1.5;
+    return 'background-image:url('+pfFig(face)+');background-size:'+W.toFixed(0)+'px '+H.toFixed(0)+'px;background-position:'+(-(p[0]/100*W-size/2)).toFixed(1)+'px '+(-(p[1]/100*H-size/2)).toFixed(1)+'px';
+  }
   function pfBodyHtml(){
-    var g = pfG(), vs = ['front','fr','right','br','back','bl','left','fl'], h = '';
-    vs.forEach(function(v,i){ h += '<img class="avim" data-st="1" data-a="'+(i*45)+'" src="'+avSrc(g,1,v)+'" alt="" draggable="false" decoding="async">'; });
-    var dots = ['f','b'].map(function(face){ return '<div class="pf3-dots" data-face="'+face+'">'+PFHOT[g][face].map(function(p){ var R = PFR[p[0]];
-      return '<button type="button" class="pf3-dot'+(p[4]?' sm':'')+'" style="left:'+p[1]+'%;top:'+p[2]+'%" data-pfreg="'+p[0]+'" data-pfside="'+p[3]+'" data-pfface="'+face+'" aria-label="'+esc((p[3]==='r'?'Right ':p[3]==='l'?'Left ':'')+R.n)+'"><i></i></button>'; }).join('')+'</div>'; }).join('');
-    return '<div class="pf3"><div class="pf3-stage" id="pf3" data-show="f"><div class="pf3-glow"></div><div class="avbox pf3-box" id="pf3box">'+h+'</div>'+dots+'<div class="pf3-floor"></div><span class="pf3-hint">⟲ Drag to turn</span></div>'
-      +'<div class="pf3-face"><button type="button" data-pfturn="f" class="on">Front</button><button type="button" data-pfturn="b">Back</button></div></div>'
-      +'<p class="pf-or">or pick the part</p><div class="pf-chips">'+Object.keys(PFR).map(function(k){ var R = PFR[k]; return '<button type="button" class="pf-chip'+(PF.region===k?' on':'')+'" data-pfreg="'+k+'"><span>'+R.ic+'</span>'+esc(R.n)+'</button>'; }).join('')+'</div>';
+    var mu = PF.mu ? PFMU[PF.mu] : null;
+    var card = mu ? '<div class="pfb-pick"><span class="pfb-pi" style="'+pfThumb(mu[4],54)+'"></span><span class="pfb-pt"><small>'+(PF.side?esc(pfSideWord(PF.side))+' side · ':'')+esc(PFR[mu[4]].n)+'</small><b>'+esc(mu[2])+'</b><em>'+esc(mu[3])+'</em></span><button type="button" class="pfb-go" data-pf="next">This is it ›</button></div>'
+      : '<div class="pfb-pick pfb-empty"><span class="pfb-hand">👆</span><span class="pfb-pt"><b>Tap the exact spot that hurts</b><em>The muscle lights up and shows its name. Swipe or tap Back to see the back.</em></span></div>';
+    return '<div class="pfb"><div class="pfb-seg" role="tablist"><button type="button" data-pfturn="f" class="'+(PF.face==='f'?'on':'')+'">Front</button><button type="button" data-pfturn="b" class="'+(PF.face==='b'?'on':'')+'">Back</button><i class="pfb-segi"></i></div>'
+      +'<div class="pfb-stage" id="pfbst"><div class="pfb-glow"></div><div class="pfb-flip'+(PF.face==='b'?' back':'')+'" id="pfbflip">'+pfFaceHtml('f')+pfFaceHtml('b')+'</div><span class="pfb-hint">⟲ Swipe to turn</span></div>'
+      +card+'</div>'
+      +'<p class="pf-or">or choose the part</p><div class="pf-chips">'+PFORD.map(function(k){ var R = PFR[k]; return '<button type="button" class="pf-chip'+(PF.region===k&&!PF.mu?' on':'')+'" data-pfreg="'+k+'"><span class="pf-cth" style="'+pfThumb(k,44)+'"></span><b>'+esc(R.n)+'</b></button>'; }).join('')+'</div>';
   }
-  function pfSpin(){
-    var st = $('pf3'), box = $('pf3box'); if(!st || !box) return; var g = pfG(), x0 = null, last = 0;
-    var paint = function(){ avPaint(box,g,avB()[1],PF.ang); var a = ((PF.ang%360)+360)%360; st.setAttribute('data-show',(a<20||a>340) ? 'f' : (a>160&&a<200) ? 'b' : ''); };
-    var anim = function(to,ms){ var from = PF.ang, base = Math.round((from-to)/360)*360+to, t0 = performance.now(); PF.face = to ? 'b' : 'f'; pfFaceBtns();
-      (function step(t){ if(!PF) return; var k = Math.min(1,(t-t0)/ms); PF.ang = from+(base-from)*(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2); paint(); if(k<1) requestAnimationFrame(step); else { PF.ang = base; paint(); } })(t0); };
-    st.addEventListener('pointerdown',function(e){ if(e.target.closest('.pf3-dot')) return; x0 = e.clientX; last = e.clientX; if(st.setPointerCapture) st.setPointerCapture(e.pointerId); });
-    st.addEventListener('pointermove',function(e){ if(x0==null) return; var dx = e.clientX-last; last = e.clientX; PF.ang -= dx*0.6; paint(); });
-    var up = function(){ if(x0==null) return; x0 = null; var a = ((PF.ang%360)+360)%360; anim((a>90&&a<270) ? 180 : 0, 300); };
-    st.addEventListener('pointerup',up); st.addEventListener('pointercancel',up);
-    PF.turnTo = function(face){ anim(face==='b' ? 180 : 0, 800); };
-    paint();
+  function pfBodyWire(){
+    var st = $('pfbst'); if(!st) return; var x0 = null, y0 = 0, t0 = 0;
+    st.addEventListener('pointerdown',function(e){ x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); });
+    st.addEventListener('pointerup',function(e){ if(x0==null) return; var dx = e.clientX-x0, dy = e.clientY-y0; x0 = null;
+      if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ pfTurn(PF.face==='f'?'b':'f'); return; }
+      if(Math.abs(dx)<12 && Math.abs(dy)<12) pfTapBody(e); });
   }
-  function pfFaceBtns(){ Array.prototype.forEach.call(document.querySelectorAll('[data-pfturn]'),function(b){ b.classList.toggle('on',b.getAttribute('data-pfturn')===PF.face); }); }
-  /* step 2: HD close-up photo of the part, with the exact spots */
-  function pfPartHtml(){
-    var R = PFR[PF.region], pts = (PFPT[PF.region]||[]).filter(function(p){ return p[1]===PF.view; });
-    var h = '<div class="pf-photo">'+(R.v.length>1?'<div class="pf-vtabs">'+R.v.map(function(v,i){ return '<button type="button" data-pfview="'+i+'" class="'+(PF.view===i?'on':'')+'">'+esc(v[1])+'</button>'; }).join('')+'</div>':'')
-      +'<div class="pf-pimg"><img src="'+pfImg(R.v[PF.view][0])+'" alt="'+esc(R.n)+'">'
-      +pts.map(function(p){ var s = R.s[p[0]]; return '<button type="button" class="pf-spot'+(PF.spot===p[0]?' on':'')+'" style="left:'+p[2]+'%;top:'+p[3]+'%" data-pfspot="'+p[0]+'" aria-label="'+esc(s.n)+'"><i></i></button>'; }).join('')
+  function pfTurn(face){ if(!PF || PF.face===face) return; PF.face = face; var fl = $('pfbflip'); if(fl) fl.classList.toggle('back',face==='b');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pfturn]'),function(b){ b.classList.toggle('on',b.getAttribute('data-pfturn')===face); }); }
+  /* a tap anywhere on the body picks the nearest muscle */
+  function pfTapBody(e){
+    var fc = document.querySelector('.pfb-'+PF.face); if(!fc) return; var r = fc.getBoundingClientRect(); if(!r.width) return;
+    var x = (e.clientX-r.left)/r.width*100, y = (e.clientY-r.top)/r.height*100, best = null, bd = 1e9;
+    var dot = e.target.closest && e.target.closest('[data-pfmu]');
+    if(dot){ best = {k:dot.getAttribute('data-pfmu'),side:dot.getAttribute('data-pfside')}; }
+    else pfHits(PF.face).forEach(function(h){ var d = Math.pow(h.x-x,2)+Math.pow((h.y-y)*1.5,2); if(d<bd){ bd = d; best = h; } });
+    if(!best || (!dot && bd>110)) return;
+    pfPickMu(best.k,best.side);
+  }
+  function pfPickMu(k,side){
+    var m = PFMU[k]; PF.mu = k; PF.side = side||''; PF.region = m[4]; PF.spot = m[5]; PF.view = 0;
+    var at = PFVIEW[m[4]].at[m[5]]; if(at) PF.view = at[0];
+    if(navigator.vibrate) try{ navigator.vibrate(8); }catch(er){}
+    var m0 = document.querySelector('.pf-main'), y = m0 ? m0.scrollTop : 0; pfRender(); m0 = document.querySelector('.pf-main'); if(m0) m0.scrollTop = y;
+  }
+  /* zoomed photo of one part, with the exact spots (step 2 and the guide) */
+  function pfRegPaired(region){ var V = PFVIEW[region]; return Object.keys(V.at).some(function(s){ var a = V.at[s], f = V.v[a[0]][0]; return typeof a[1]==='string' && f.indexOf('img:')<0 && pfPair(f,a[1]); }); }
+  function pfZoom(region,vi,opts){
+    opts = opts||{}; var V = PFVIEW[region], R = PFR[region], vw = V.v[vi], face = vw[0], side = PF.side||'r', sel = opts.spot;
+    var spots = Object.keys(V.at).filter(function(s){ return V.at[s][0]===vi && R.s[s]; });
+    if(face.indexOf('img:')===0){
+      return '<div class="pfz pfz-img"><div class="pfz-in" style="left:0;top:0;width:100%"><img src="'+pfImg(face.slice(4))+'" alt="'+esc(R.n)+'">'
+        +(opts.still ? '' : spots.map(function(s){ var p = V.at[s][1]; return '<button type="button" class="pfz-spot'+(sel===s?' on':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%" data-pfspot="'+s+'" aria-label="'+esc(R.s[s].n)+'"><i></i></button>'; }).join(''))
+        +(opts.still && sel && V.at[sel] && V.at[sel][0]===vi ? '<i class="pfz-dot" style="left:'+V.at[sel][1][0]+'%;top:'+V.at[sel][1][1]+'%"></i>' : '')+'</div></div>';
+    }
+    var pts = {}; spots.forEach(function(s){ var p = pfPt(face,V.at[s][1],side); if(p) pts[s] = p; });
+    var keys = opts.still && sel && pts[sel] ? [sel] : Object.keys(pts); if(!keys.length) return '';
+    var x0 = 100, x1 = 0, y0 = 100, y1 = 0; keys.forEach(function(s){ var p = pts[s]; x0 = Math.min(x0,p[0]); x1 = Math.max(x1,p[0]); y0 = Math.min(y0,p[1]); y1 = Math.max(y1,p[1]); });
+    var pad = opts.still ? 11 : 9, w = x1-x0+pad*2, h = (y1-y0)+pad*2/1.5;
+    var s = Math.max(1.5,Math.min(opts.still?3.4:4.2,100/w,83.33/h)), cx = (x0+x1)/2, cy = (y0+y1)/2;
+    var left = Math.max(-(s-1)*100,Math.min(0,-(cx/100*s-.5)*100)), top = Math.max(-(150*s-125),Math.min(0,-(cy/100*150*s-62.5)));
+    var ell = sel && pts[sel] ? pfEll(face,V.at[sel][1],side,pts[sel][0],pts[sel][1],'pf-mu on',PFMU[V.at[sel][1]]?1:.7) : '';
+    return '<div class="pfz'+(opts.still?' still':'')+'"><div class="pfz-in" style="width:'+(s*100).toFixed(1)+'%;left:'+left.toFixed(1)+'%;top:'+top.toFixed(1)+'cqw"><img src="'+pfFig(face)+'" alt="'+esc(R.n)+'" draggable="false">'
+      +'<svg class="pfb-svg" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">'+PFDEFS+ell+'</svg>'
+      +(opts.still ? (sel && pts[sel] ? '<i class="pfz-dot" style="left:'+pts[sel][0]+'%;top:'+pts[sel][1]+'%"></i>' : '')
+        : Object.keys(pts).map(function(k){ var p = pts[k]; return '<button type="button" class="pfz-spot'+(sel===k?' on':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%" data-pfspot="'+k+'" aria-label="'+esc(R.s[k].n)+'"><i></i></button>'; }).join(''))
       +'</div></div>';
-    h += '<div class="pf-opts">'+Object.keys(R.s).map(function(k){ var s = R.s[k]; return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-rad"></span>'+esc(s.n)+'</button>'; }).join('')+'</div>';
+  }
+  function pfPartHtml(){
+    var R = PFR[PF.region], V = PFVIEW[PF.region], paired = pfRegPaired(PF.region);
+    if(paired && !PF.side) PF.side = 'r';
+    var h = '<div class="pf-photo">';
+    if(V.v.length>1 || paired){
+      h += '<div class="pf-vbar">'+(V.v.length>1 ? '<div class="pf-vtabs">'+V.v.map(function(v,i){ return '<button type="button" data-pfview="'+i+'" class="'+(PF.view===i?'on':'')+'">'+esc(v[1])+'</button>'; }).join('')+'</div>' : '<span></span>')
+        +(paired ? '<div class="pf-side"><button type="button" data-pfsd="r" class="'+(PF.side==='r'?'on':'')+'">Right</button><button type="button" data-pfsd="l" class="'+(PF.side==='l'?'on':'')+'">Left</button></div>' : '')+'</div>';
+    }
+    h += pfZoom(PF.region,PF.view,{spot:PF.spot})+'</div>';
+    h += '<div class="pf-opts">'+Object.keys(R.s).map(function(k){ var s = R.s[k], at = V.at[k], mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '';
+      return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-rad"></span><span class="pf-ot"><b>'+esc(s.n)+'</b>'+(mk&&PFMU[mk]?'<small>'+esc(PFMU[mk][3])+'</small>':(at?'':'<small>The whole area</small>'))+'</span></button>'; }).join('')+'</div>';
     return h;
   }
   function pfCards(list,key,multi){
     return '<div class="pf-cards">'+list.map(function(t){ var on = multi ? PF[key].indexOf(t[0])>=0 : PF[key]===t[0];
-      return '<button type="button" class="pf-card'+(on?' on':'')+'" data-pfset="'+key+'" data-v="'+t[0]+'"'+(multi?' data-multi="1"':'')+'><span class="pf-ic">'+t[1]+'</span><b>'+esc(t[2])+'</b>'+(t[3]?'<small>'+esc(t[3])+'</small>':'')+(multi?'<i class="pf-tick">✓</i>':'')+'</button>'; }).join('')+'</div>';
+      return '<button type="button" class="pf-card'+(on?' on':'')+'" data-pfset="'+key+'" data-v="'+t[0]+'"'+(multi?' data-multi="1"':'')+'><span class="pf-ic">'+t[1]+'</span><b>'+esc(t[2])+'</b>'+(t[3]?'<small>'+esc(t[3])+'</small>':'')+'<i class="pf-tick">✓</i></button>'; }).join('')+'</div>';
   }
   var PFSTEPS = 6;
+  function pfLabel(){ var R = PFR[PF.region], s = pfSp(); return s ? pfSideName()+R.n+' · '+s.n : ''; }
   function pfRender(){
-    var o = $('pfov'); if(!o || !PF) return; var h = '', R = PFR[PF.region], s = pfSp(), lbl = s ? pfSideName()+R.n+' · '+s.n : '';
+    var o = $('pfov'); if(!o || !PF) return; var h = '', R = PFR[PF.region], s = pfSp(), lbl = pfLabel();
     var top = '<div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps">'+[1,2,3,4,5,6].map(function(i){ return '<i class="'+(i<PF.step?'done':i===PF.step?'on':'')+'"></i>'; }).join('')+'</div><span class="pf-sn">'+(PF.step<=PFSTEPS?'Step '+PF.step+' of '+PFSTEPS:'Your guide')+'</span></div>';
-    if(PF.step===1) h = '<h2>Where does it hurt?</h2><p class="pf-sub">Turn the body and tap the painful part.</p>'+pfBodyHtml();
-    else if(PF.step===2) h = '<h2>Exactly where in your '+esc((pfSideName()+R.n).toLowerCase())+'?</h2><p class="pf-sub">Tap the exact spot on the photo, or choose below.</p>'+pfPartHtml();
-    else if(PF.step===3) h = '<h2>What does the pain feel like?</h2><p class="pf-sub">'+esc(lbl)+'</p>'+pfCards(PFTYPE,'type');
+    if(PF.step===1) h = '<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle.</p>'+pfBodyHtml();
+    else if(PF.step===2) h = '<h2>Exactly where in your '+esc((pfSideName()+R.n).toLowerCase())+'?</h2><p class="pf-sub">Tap the spot on the photo, or choose below.</p>'+pfPartHtml();
+    else if(PF.step===3) h = '<h2>What does the pain feel like?</h2><p class="pf-sub pf-lbl">'+esc(lbl)+'</p>'+pfCards(PFTYPE,'type');
     else if(PF.step===4) h = '<h2>When is it worse?</h2><p class="pf-sub">Tap all that are true.</p>'+pfCards(PFWHEN,'when',1);
-    else if(PF.step===5) h = '<h2>Since when?</h2><div class="pf-opts big">'+PFSINCE.map(function(w){ return '<button type="button" class="pf-opt'+(PF.since===w[0]?' on':'')+'" data-pfset="since" data-v="'+w[0]+'"><span class="pf-rad"></span>'+esc(w[1])+'</button>'; }).join('')+'</div><h3 class="pf-h3">How bad is it?</h3>'+pfCards(PFSEV,'sev');
-    else if(PF.step===6) h = '<h2>A quick safety check</h2><p class="pf-sub">Do you have any of these? Tap all that are true.</p>'+pfCards(PFFLAG,'flags',1)+'<button type="button" class="pf-none'+(PF.none?' on':'')+'" data-pfnone="1">✓ None of these</button>';
+    else if(PF.step===5) h = '<h2>Since when?</h2><div class="pf-seg3">'+PFSINCE.map(function(w){ return '<button type="button" class="'+(PF.since===w[0]?'on':'')+'" data-pfset="since" data-v="'+w[0]+'">'+esc(w[1])+'</button>'; }).join('')+'</div><h3 class="pf-h3">How bad is it?</h3>'+pfCards(PFSEV,'sev');
+    else if(PF.step===6) h = '<h2>A quick safety check</h2><p class="pf-sub">Do you have any of these? Tap all that are true.</p>'+pfCards(PFFLAG,'flags',1)+'<button type="button" class="pf-none'+(PF.none?' on':'')+'" data-pfnone="1"><i>✓</i> None of these</button>';
     else h = pfAdvice();
     var ok = PF.step===1 ? !!PF.region : PF.step===2 ? !!PF.spot : PF.step===3 ? !!PF.type : PF.step===4 ? PF.when.length>0 : PF.step===5 ? !!(PF.since&&PF.sev) : PF.step===6 ? (PF.flags.length>0||PF.none) : true;
-    var nav = PF.step<=PFSTEPS ? '<div class="pf-nav"><button type="button" class="btn ghost" data-pf="back"'+(PF.step===1?' disabled':'')+'>‹ Back</button><button type="button" class="btn pf-next" data-pf="next"'+(ok?'':' disabled')+'>'+(PF.step===PFSTEPS?'See my guide ›':'Next ›')+'</button></div>'
-      : '<div class="pf-nav"><button type="button" class="btn ghost" data-pf="again">Another pain</button><button type="button" class="btn pf-next" data-pf="close">Done</button></div>';
+    var nav = PF.step<=PFSTEPS ? '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="back"'+(PF.step===1?' disabled':'')+'>‹ Back</button><button type="button" class="pf-btn pf-next" data-pf="next"'+(ok?'':' disabled')+'>'+(PF.step===PFSTEPS?'See my guide':'Next')+' <span>›</span></button></div>'
+      : '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="again">Another pain</button><button type="button" class="pf-btn pf-next" data-pf="close">Done <span>✓</span></button></div>';
     o.innerHTML = '<div class="pf-in">'+top+'<div class="pf-main">'+h+'</div>'+nav+'</div>';
-    if(PF.step===1){ var keep = PF.face; PF.ang = keep==='b' ? 180 : 0; pfSpin(); pfFaceBtns(); }
+    if(PF.step===1) pfBodyWire();
   }
   function pfCare(id,ttl,txt){ var pic = (typeof CAREHAS!=='undefined' && CAREHAS[id]) ? 'assets/care/'+id+'.webp?v='+CAREHAS[id] : '';
-    return '<div class="pf-care">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+ttl+'</b><p>'+txt+'</p></div></div>'; }
-  function pfAdvice(){
-    var R = PFR[PF.region], s = pfSp(), g = snG(), w = PF.when, fl = PF.flags;
-    var heat = (PF.type==='swell'||PF.type==='injury'||(PF.since==='new'&&PF.type==='sharp')) ? 'cold' : PF.type==='tingle' ? '' : (s.h||'heat');
-    var exs = (s.x||[]).map(function(id){ return SNM.filter(function(m){ return m[0]===id; })[0]; }).filter(function(m){ return m && snHas(m[0],g); });
-    var urgent = [], soon = [];
+    return '<div class="pf-care">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+ttl+'</b>'+(txt?'<p>'+txt+'</p>':'')+'</div></div>'; }
+  function pfExPics(id){ var g = pfG();
+    if(g==='f' && typeof EXPHF!=='undefined' && EXPHF[id]) return ['assets/ex/'+id+'-f-start.webp?v='+EXPHF[id],'assets/ex/'+id+'-f-end.webp?v='+EXPHF[id]];
+    if(typeof EXPH!=='undefined' && EXPH[id]) return ['assets/ex/'+id+'-start.webp?v='+EXPH[id],'assets/ex/'+id+'-end.webp?v='+EXPH[id]];
+    return null; }
+  function pfExList(){
+    var s = pfSp(), g = snG(), out = [];
+    (s.x||[]).forEach(function(id){ var m = SNM.filter(function(x){ return x[0]===id; })[0]; if(m && snHas(id,g)) out.push({sn:1,id:id,n:m[2],tag:m[1]==='yoga'?'Gentle yoga':'Gentle',dose:snDose(m),pics:[snSrc(id,g,'start'),snSrc(id,g,'end')]}); });
+    (PFX2[PF.region+'.'+PF.spot]||[]).forEach(function(id){ var e = PFEX[id], p = pfExPics(id); if(e && p) out.push({id:id,n:e[0],tag:e[1],dose:e[2],pics:p}); });
+    return out;
+  }
+  function pfFlags(){
+    var s = pfSp(), w = PF.when, fl = PF.flags, urgent = [], soon = [];
     if(fl.indexOf('chest')>=0) urgent.push('Chest pain, breathlessness or sweating: call an ambulance (112) now.');
     if(fl.indexOf('bladder')>=0) urgent.push('New trouble passing urine or stool with this pain: go to a hospital emergency today.');
     if(fl.indexOf('weak')>=0) urgent.push('Weakness or spreading numbness: see a doctor today.');
@@ -23209,26 +23366,72 @@ document.addEventListener('click',function(e){
     if(w.indexOf('night')>=0 && w.indexOf('always')>=0) soon.push('Pain that is there all the time and wakes you at night should be checked by a doctor.');
     if(PF.sev==='bad') soon.push('Severe pain that stops your daily work: see a doctor within a day or two.');
     if(s.r) soon.push(s.r);
-    var tip = [];
+    return {urgent:urgent,soon:soon};
+  }
+  function pfTips(){ var w = PF.when, tip = [];
     if(w.indexOf('morning')>=0) tip.push('Mornings: before getting out of bed, gently move the painful part 10 times under the blanket.');
     if(w.indexOf('sit')>=0) tip.push('Stand up and walk for 2 minutes after every 30 minutes of sitting. Set a phone reminder.');
     if(w.indexOf('stairs')>=0) tip.push('On stairs use the handrail. Going up, lead with the good leg; coming down, lead with the painful leg.');
     if(w.indexOf('night')>=0) tip.push('At night, use pillows to support the painful part. Gentle warmth before bed helps.');
     if(w.indexOf('move')>=0) tip.push('Do the movements that hurt less often, slower and with less weight, but do not stop moving altogether.');
-    var vi = s.v>=0 ? s.v : 0, pt = (PFPT[PF.region]||[]).filter(function(p){ return p[0]===PF.spot && p[1]===vi; })[0];
-    return (urgent.length ? '<div class="pf-urgent"><h3>🚨 Please get medical help</h3>'+urgent.map(function(u){ return '<p>'+esc(u)+'</p>'; }).join('')+'</div>' : '')
-      +'<div class="pf-res"><div class="pf-rimg" style="--y:'+(pt?pt[3]:50)+'"><img src="'+pfImg(R.v[vi][0])+'" alt="">'+(pt?'<i class="pf-rdot" style="left:'+pt[2]+'%"></i>':'')+'</div>'
-        +'<div class="pf-rtx"><small>'+esc(pfSideName()+R.n)+' · '+esc(s.n)+'</small><span>Often this is</span><h2>'+esc(s.c)+'</h2></div></div>'
-      +'<section class="pf-sec"><h3><span>💡</span> What is going on</h3><p>'+esc(s.w)+'</p><p>'+esc(PFTXT[PF.type])+'</p></section>'
-      +(heat ? '<section class="pf-sec pf-sec0">'+pfCare(heat, heat==='cold'?'🧊 Cold pack':'🔥 Warm compress', heat==='cold'?'Ice or a cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day. Never put ice on bare skin.':'A hot water bag or warm towel for 15 to 20 minutes, 2 or 3 times a day. Wrap it in a cloth; not too hot, and never while sleeping.')+'</section>' : '')
-      +'<section class="pf-sec"><h3><span>✅</span> What doctors recommend at home</h3><ul class="pf-do">'+s.d.concat(tip).map(function(d){ return '<li>'+esc(d)+'</li>'; }).join('')+'</ul></section>'
-      +(exs.length ? '<section class="pf-sec"><h3><span>🧘</span> Gentle exercises for this</h3><p class="pf-small">Slow and easy. Mild discomfort is OK; stop if the pain gets sharp.</p><div class="pf-exs">'+exs.map(function(m){ return '<button type="button" class="pf-ex" data-sn="'+m[0]+'"><img src="'+snSrc(m[0],g,'end')+'" alt="" loading="lazy"><b>'+esc(m[2])+'</b><small>'+esc(snDose(m))+'</small><i>▶</i></button>'; }).join('')+'</div></section>' : '')
-      +'<section class="pf-sec"><h3><span>🚫</span> Avoid for now</h3><ul class="pf-no">'+s.a.map(function(d){ return '<li>'+esc(d)+'</li>'; }).join('')+'</ul></section>'
-      +'<section class="pf-sec"><h3><span>💊</span> Pain relief</h3><p>A pain-relief gel or tablet can help you keep moving. After 50, many tablets do not suit people with stomach, kidney, heart or blood-pressure problems, so ask your pharmacist or doctor which one is safe for you.</p></section>'
-      +'<section class="pf-doc">'+pfCare('doctor','🩺 When to see a doctor','')
+    return tip; }
+  function pfHeat(){ var s = pfSp(); return (PF.type==='swell'||PF.type==='injury'||(PF.since==='new'&&PF.type==='sharp')) ? 'cold' : PF.type==='tingle' ? '' : (s.h||'heat'); }
+  var PFTAGS = {Stretch:'st',Mobility:'mo',Strengthen:'sg',Move:'mv',Gentle:'ge','Gentle yoga':'ge'};
+  function pfAdvice(){
+    var R = PFR[PF.region], s = pfSp(), V = PFVIEW[PF.region], at = V.at[PF.spot], heat = pfHeat(), F = pfFlags(), tips = pfTips(), exs = pfExList();
+    var vi = at ? at[0] : 0, mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '', mname = mk && PFMU[mk] ? PFMU[mk][3] : '';
+    var sevW = {mild:'Mild',mod:'Moderate',bad:'Severe'}[PF.sev]||'', sinceW = (PFSINCE.filter(function(x){ return x[0]===PF.since; })[0]||['',''])[1];
+    var typeW = (PFTYPE.filter(function(x){ return x[0]===PF.type; })[0]||['','',''])[2];
+    var hero = '<div class="pf-hero">'+(at ? pfZoom(PF.region,vi,{spot:PF.spot,still:1}) : pfZoom(PF.region,0,{still:1}))
+      +'<div class="pf-htx"><small>'+esc(pfSideName()+R.n)+' · '+esc(s.n)+'</small>'+(mname?'<span class="pf-hmu">'+esc(mname)+'</span>':'')+'<span class="pf-hof">Often this is</span><h2>'+esc(s.c)+'</h2>'
+      +'<div class="pf-hchips">'+(typeW?'<i>'+esc(typeW)+'</i>':'')+(sinceW?'<i>'+esc(sinceW)+'</i>':'')+(sevW?'<i class="sv-'+PF.sev+'">'+esc(sevW)+'</i>':'')+'</div></div></div>';
+    var urg = F.urgent.length ? '<div class="pf-urgent"><h3>🚨 Please get medical help</h3>'+F.urgent.map(function(u){ return '<p>'+esc(u)+'</p>'; }).join('')+'</div>' : '';
+    var tabs = [['plan','📋','Your plan'],['ex','🏋️','Exercises'],['day','🏠','Daily life'],['doc','🩺','Doctor']];
+    var tb = '<div class="pf-tabs" role="tablist">'+tabs.map(function(t){ return '<button type="button" role="tab" data-pftab="'+t[0]+'" class="'+(PF.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+(t[0]==='ex'&&exs.length?'<em>'+exs.length+'</em>':'')+(t[0]==='doc'&&F.soon.length?'<em class="r">'+F.soon.length+'</em>':'')+'</button>'; }).join('')+'</div>';
+    var body = '';
+    if(PF.tab==='plan'){
+      var d = s.d.slice(), st1 = [], st2 = [], st3 = [];
+      st1.push(heat==='cold' ? 'Cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day.' : heat==='heat' ? 'Warm compress (hot water bag in a towel), 15 to 20 minutes, 2 or 3 times a day.' : 'Rest the hand or limb in a comfortable position; avoid what brings on the tingling.');
+      st1.push('Relative rest: avoid only what hurts, keep the rest of your body moving.'); if(d[0]) st1.push(d[0]);
+      d.slice(1,3).forEach(function(x){ st2.push(x); }); st2.push('Start the gentle exercises in the Exercises tab, slowly, once a day.');
+      d.slice(3).forEach(function(x){ st3.push(x); }); st3.push('Add the strengthening exercises, a little more each week.'); st3.push('Go back to sport or the gym slowly: start with about half your usual weight or distance.');
+      body = '<section class="pf-sec"><h3><span class="pf-si">💡</span> What is going on</h3><p>'+esc(s.w)+'</p>'+(PFTXT[PF.type]?'<p>'+esc(PFTXT[PF.type])+'</p>':'')
+        +(PFFN[PF.region]?'<div class="pf-fn"><b>About this part</b><span>'+esc(PFFN[PF.region])+'</span></div>':'')+'</section>'
+        +(heat ? '<section class="pf-sec pf-sec0">'+pfCare(heat, heat==='cold'?'🧊 Cold pack':'🔥 Warm compress', heat==='cold'?'Ice or a cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day. Never put ice on bare skin.':'A hot water bag or warm towel for 15 to 20 minutes, 2 or 3 times a day. Wrap it in a cloth; not too hot, and never while sleeping.')+'</section>' : '')
+        +(PF.since==='long' ? '<div class="pf-note">You have had this pain for more than 6 weeks, so stage 3 (strength) matters most now, ideally with a physiotherapist.</div>' : '')
+        +'<section class="pf-sec"><h3><span class="pf-si">🗓️</span> Your recovery plan</h3><ol class="pf-tl">'
+        +[['1','Days 1 to 3','Calm it down',st1],['2','Day 4 to week 2','Move it gently',st2],['3','Week 2 to 6','Make it strong',st3]].map(function(t){ return '<li><span class="pf-tln">'+t[0]+'</span><div><small>'+t[1]+'</small><b>'+t[2]+'</b><ul>'+t[3].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></li>'; }).join('')+'</ol></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">✅</span> What doctors recommend at home</h3><ul class="pf-do">'+s.d.concat(tips).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
+    } else if(PF.tab==='ex'){
+      body = '<div class="pf-light"><b>Pain rule for exercise</b><div class="pf-lt"><span class="g"><i>0–3</i>Fine, carry on</span><span class="a"><i>4–5</i>Go easier</span><span class="r"><i>6+</i>Stop</span></div><small>Mild discomfort that settles by the next morning is OK. Sharp pain is not.</small></div>'
+        +(exs.length ? '<div class="pf-exs">'+exs.map(function(m){ return '<button type="button" class="pf-ex" '+(m.sn?'data-sn="'+m.id+'"':'data-pfex="'+m.id+'"')+'><span class="pf-exi"><img src="'+m.pics[0]+'" alt="" loading="lazy"><img class="e2" src="'+m.pics[1]+'" alt="" loading="lazy"><i class="pf-tag t-'+(PFTAGS[m.tag]||'ge')+'">'+esc(m.tag)+'</i><i class="pf-play">▶</i></span><b>'+esc(m.n)+'</b><small>'+esc(m.dose)+'</small></button>'; }).join('')+'</div>'
+          : '<section class="pf-sec"><p>For this kind of pain, rest from what brings it on and follow the home care in Your plan. A physiotherapist can give you the right exercises.</p></section>')
+        +'<section class="pf-sec"><h3><span class="pf-si">🚫</span> Avoid for now</h3><ul class="pf-no">'+s.a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
+    } else if(PF.tab==='day'){
+      var cards = (PFDAYR[PF.region]||[]).map(function(k){ return PFDAY[k]; }).filter(Boolean);
+      body = '<div class="pf-days">'+cards.map(function(c){ var pic = (typeof CAREHAS!=='undefined' && CAREHAS[c[0]]) ? 'assets/care/'+c[0]+'.webp?v='+CAREHAS[c[0]] : '';
+          return '<div class="pf-day">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></div></div>'; }).join('')+'</div>'
+        +(tips.length ? '<section class="pf-sec"><h3><span class="pf-si">⏰</span> For the times it is worse</h3><ul class="pf-do">'+tips.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>' : '')
+        +'<section class="pf-sec"><h3><span class="pf-si">💊</span> Pain relief</h3><p>A pain-relief gel or tablet can help you keep moving. Many tablets do not suit people with stomach, kidney, heart or blood-pressure problems, or during pregnancy, so ask your pharmacist or doctor which one is safe for you.</p></section>';
+    } else {
+      var who = PFWHO[PF.region]||['physio',''];
+      body = '<section class="pf-doc">'+pfCare('doctor','🩺 When to see a doctor','')
         +(PF.since==='long' ? '<p><b>You have had this pain for more than 6 weeks. Please show it to a doctor or physiotherapist to find the exact cause.</b></p>' : '<p><b>'+PFDOC+'</b></p>')
-        +soon.map(function(r){ return '<p class="pf-red">⚠️ '+esc(r)+'</p>'; }).join('')
-        +'<p class="pf-fine">Advice based on NHS self-care guidance and common physiotherapy practice. It is general information to help at home, not a diagnosis, and does not replace your doctor.</p></section>';
+        +F.soon.map(function(r){ return '<p class="pf-red">⚠️ '+esc(r)+'</p>'; }).join('')+'</section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">👩‍⚕️</span> Who to see</h3><p>'+esc(who[1])+'</p></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">🔎</span> What the doctor may do</h3><ul class="pf-do"><li>Ask how it started and what makes it better or worse, then examine and move the area.</li><li>An X-ray, ultrasound or MRI only if needed. Most muscle and joint pain does not need a scan.</li><li>Give you a plan of exercises. For most muscle and joint pain this is the main treatment.</li></ul></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">❓</span> Questions to ask</h3><ul class="pf-q"><li>What is causing my pain?</li><li>Which exercises should I do, and how often?</li><li>What should I avoid, and for how long?</li><li>When can I go back to the gym or sport?</li></ul></section>'
+        +'<p class="pf-fine">Advice based on NHS self-care guidance and common physiotherapy practice. It is general information to help at home, not a diagnosis, and does not replace your doctor.</p>';
+    }
+    return urg+hero+tb+'<div class="pf-tbody">'+body+'</div>';
+  }
+  /* a KDN library exercise, opened inside the pain finder */
+  function pfExOpen(id){
+    var e = PFEX[id], p = pfExPics(id); if(!e || !p) return;
+    var v = document.createElement('div'); v.className = 'pfexv'; v.setAttribute('role','dialog'); v.setAttribute('aria-label',e[0]);
+    v.innerHTML = '<div class="pfexc"><button type="button" class="pf-x pfexx" data-pfexx="1" aria-label="Close">×</button><div class="pfexp"><figure><img src="'+p[0]+'" alt=""><figcaption>Start</figcaption></figure><figure><img src="'+p[1]+'" alt=""><figcaption>Finish</figcaption></figure></div>'
+      +'<div class="pfext"><i class="pf-tag t-'+(PFTAGS[e[1]]||'ge')+'">'+esc(e[1])+'</i><h3>'+esc(e[0])+'</h3><p class="pfexd">'+esc(e[2])+'</p><ol>'+e[3].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol><p class="pf-small">Move slowly and breathe. Stop if the pain gets sharp.</p></div></div>';
+    $('pfov').appendChild(v); requestAnimationFrame(function(){ v.classList.add('open'); });
   }
   function pfSet(k,v,multi){
     if(multi){ var a = PF[k], i = a.indexOf(v); if(i>=0) a.splice(i,1); else a.push(v); if(k==='flags') PF.none = false; }
@@ -23238,32 +23441,32 @@ document.addEventListener('click',function(e){
   document.addEventListener('click',function(e){
     var st = e.target.closest && e.target.closest('[data-pfstart]'); if(st){ pfOpen(st.getAttribute('data-pfstart')||''); return; }
     if(!PF || !e.target.closest || !e.target.closest('#pfov')) return;
+    if(e.target.closest('[data-pfexx]') || e.target.classList.contains('pfexv')){ var v = document.querySelector('.pfexv'); if(v){ v.classList.remove('open'); setTimeout(function(){ if(v.parentNode) v.parentNode.removeChild(v); },180); } return; }
+    if(e.target.closest('#pfbst')) return;  /* taps on the body are handled by pointer events */
+    var ex = e.target.closest('[data-pfex]'); if(ex){ pfExOpen(ex.getAttribute('data-pfex')); return; }
+    var tb = e.target.closest('[data-pftab]'); if(tb){ PF.tab = tb.getAttribute('data-pftab'); pfRender(); var mm = document.querySelector('.pf-main'), tt = document.querySelector('.pf-tabs'); if(mm && tt) mm.scrollTop = Math.max(0,tt.offsetTop-70); return; }
     var rg = e.target.closest('[data-pfreg]');
-    if(rg){ var reg = rg.getAttribute('data-pfreg'), face = rg.getAttribute('data-pfface');
-      PF.region = reg; PF.side = rg.getAttribute('data-pfside')||''; PF.spot = ''; PF.view = 0;
-      if(face==='b'){ var names = PFR[reg].v.map(function(v){ return v[1]; }), vb = names.indexOf('Back'); if(vb<0 && reg==='foot') vb = 1; if(vb>0) PF.view = vb; }
-      if(face){ var stg = $('pf3'); if(stg){ stg.style.setProperty('--zx',rg.style.left); stg.style.setProperty('--zy',rg.style.top); stg.classList.add('zoom'); }
-        setTimeout(function(){ if(PF){ PF.step = 2; pfRender(); } },560); }
-      else { PF.step = 2; pfRender(); }
-      return; }
-    var tn = e.target.closest('[data-pfturn]'); if(tn){ if(PF.turnTo) PF.turnTo(tn.getAttribute('data-pfturn')); return; }
-    var vw = e.target.closest('[data-pfview]'); if(vw){ PF.view = +vw.getAttribute('data-pfview'); pfRender(); return; }
-    var sp = e.target.closest('[data-pfspot]'); if(sp){ PF.spot = sp.getAttribute('data-pfspot'); var s = pfSp(); if(s && s.v>=0) PF.view = s.v; pfSet('spot',PF.spot); return; }
+    if(rg){ PF.region = rg.getAttribute('data-pfreg'); PF.mu = ''; PF.side = ''; PF.spot = ''; PF.view = 0; PF.step = 2; pfRender(); return; }
+    var tn = e.target.closest('[data-pfturn]'); if(tn){ pfTurn(tn.getAttribute('data-pfturn')); return; }
+    var sd = e.target.closest('[data-pfsd]'); if(sd){ PF.side = sd.getAttribute('data-pfsd'); pfSet('side',PF.side); return; }
+    var vw = e.target.closest('[data-pfview]'); if(vw){ PF.view = +vw.getAttribute('data-pfview'); pfSet('view',PF.view); return; }
+    var sp = e.target.closest('[data-pfspot]'); if(sp){ PF.spot = sp.getAttribute('data-pfspot'); var at = PFVIEW[PF.region].at[PF.spot]; if(at) PF.view = at[0]; pfSet('spot',PF.spot); return; }
     var se = e.target.closest('[data-pfset]'); if(se){ pfSet(se.getAttribute('data-pfset'),se.getAttribute('data-v'),se.hasAttribute('data-multi')); return; }
-    if(e.target.closest('[data-pfnone]')){ PF.flags = []; PF.none = true; pfRender(); return; }
+    if(e.target.closest('[data-pfnone]')){ PF.flags = []; PF.none = true; pfSet('none',true); return; }
     var b = e.target.closest('[data-pf]'); if(!b) return; var a = b.getAttribute('data-pf');
     if(a==='close') pfClose();
-    else if(a==='back'){ PF.step = Math.max(1,PF.step-1); pfRender(); }
-    else if(a==='next'){ PF.step++; pfRender(); var m = document.querySelector('.pf-main'); if(m) m.scrollTop = 0; }
+    else if(a==='back'){ PF.step = Math.max(1,PF.step-1); if(PF.step===1){ PF.face = PFMU[PF.mu] ? PFMU[PF.mu][0] : PF.face; } pfRender(); }
+    else if(a==='next'){ PF.step++; PF.tab = 'plan'; pfRender(); var m = document.querySelector('.pf-main'); if(m) m.scrollTop = 0; }
     else if(a==='again'){ PF = pfNew(); pfRender(); }
   });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && PF){ var v = document.querySelector('.pfexv'); if(v){ v.parentNode.removeChild(v); return; } pfClose(); } });
   /* the Pro+ card */
   function proPainHtml(){
-    var g = pfG();
+    var g = pfG(), d = [['lowb',''],['ham','l'],['infra','r']].map(function(x,i){ var p = pfPt('b',x[0],x[1]); return '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
-      +'<span class="ppimg"><span class="ppbox"><img src="'+avSrc(g,1,'back')+'" alt="" loading="lazy"><i class="ppd" style="left:50%;top:40%"></i><i class="ppd d2" style="left:'+(g==='f'?41:40.3)+'%;top:'+(g==='f'?64.6:66.7)+'%"></i><i class="ppd d3" style="left:'+(g==='f'?37.5:34.4)+'%;top:22%"></i></span></span>'
-      +'<span class="pptx"><small>Pro+ · New</small><b>Pain finder</b><em>Show exactly where it hurts on a 3D body. Get the home care doctors recommend, and know when to see one.</em>'
-      +'<span class="pcmeta">🎯 Knee · Back · Neck · Shoulder · Hip · Foot · Hand</span><i class="pcgo">Find my pain ›</i></span></button>';
+      +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g)+'" alt="" loading="lazy">'+d+'</span></span>'
+      +'<span class="pptx"><small>Pro+ · New</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
+      +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>';
   }
   /* ==== FOR YOUR FAMILY: MEDITATION (all the Pro+ breathing and meditation sessions, as a tab) ==== */
   var _snRenderPF = snRender; snRender = function(){
@@ -23283,6 +23486,214 @@ document.addEventListener('click',function(e){
     var c = $('sncare'); if(c) c.innerHTML = '';
   };
   /* ==== PAIN FINDER END ==== */
+  /* Pain finder muscle map (made from the new KDN figure photos; x,y are % of the 1024x1536 photo).
+     PFMU: id -> [face f|b, c centre | p pair, place name, muscle, region, spot, ellipse rx, ry (% of photo width), tilt deg]
+     PFXY[g][face][id]: centre [x,y] or pair [x of the person's RIGHT side, x of the LEFT side, y] */
+  var PFMU = {"neckf":["f","c","Front of the neck","Sternocleidomastoid (neck muscle)","neck","side",3,4,0],"trapf":["f","p","Top of the shoulder, by the neck","Upper trapezius","neck","base",4.2,2.4,-18],"acj":["f","p","Top of the shoulder (bony point)","AC joint (collarbone joint)","shoulder","top",2,1.6,0],"fdelt":["f","p","Front of the shoulder","Front deltoid and biceps tendon","shoulder","front",3,4.2,0],"sdelt":["f","p","Outer shoulder","Side deltoid and rotator cuff","shoulder","outer",2.6,4.2,8],"pec":["f","p","Chest","Pectoralis major (chest muscle)","chest","pec",6.2,4.4,0],"stern":["f","c","Breastbone","Rib joints at the breastbone","chest","sternum",1.8,5,0],"bicep":["f","p","Front of the upper arm","Biceps","arm","biceps",2.8,6,12],"elbin":["f","p","Inner elbow","Forearm flexor tendon","elbow","inner",1.8,2,0],"elbout":["f","p","Outer elbow","Forearm extensor tendon","elbow","outer",1.8,2,0],"fflex":["f","p","Front of the forearm","Forearm flexor muscles","forearm","flex",2.5,6,14],"wrist":["f","p","Wrist and palm","Wrist tendons and median nerve","wrist","tingle",2.6,3,10],"abs":["f","c","Stomach muscles","Rectus abdominis (six-pack)","abs","rectus",5.6,9,0],"oblq":["f","p","Side of the stomach","Obliques","abs","oblique",2.4,6,0],"groin":["f","p","Lower belly, near the groin","Inguinal area","abs","groin",3,1.8,-25],"hipf":["f","p","Front of the hip","Hip flexors (iliopsoas)","hip","groin",3,3,0],"hipo":["f","p","Outer hip","Outer hip tendons (gluteus medius)","hip","outer",2.4,3.4,0],"quad":["f","p","Front of the thigh","Quadriceps","thigh","quad",4.4,10,3],"add":["f","p","Inner thigh","Adductors (groin muscles)","thigh","add",2.4,7,-4],"itb":["f","p","Outer thigh","IT band (outer thigh band)","hip","thigh",1.8,9,2],"knee":["f","p","Knee","Kneecap and knee joint","knee","cap",3.4,3.4,0],"shin":["f","p","Front of the shin","Tibialis anterior and shin bone","leg","shin",2.4,9,0],"ankle":["f","p","Ankle","Ankle ligaments","foot","ankle",2.6,2,0],"toe":["f","p","Big toe","Big toe joint","foot","toe",1.6,1.4,0],"skull":["b","c","Base of the skull","Suboccipital muscles","neck","skull",4,1.8,0],"neckb":["b","c","Back of the neck","Neck muscles and joints","neck","back",3,3.4,0],"trapb":["b","p","Top of the shoulder, by the neck","Upper trapezius","neck","base",5,2.4,18],"rdelt":["b","p","Back of the shoulder","Rear deltoid","shoulder","blade",3,4.2,0],"infra":["b","p","On the shoulder blade","Infraspinatus (rotator cuff)","upperback","blade",4.4,4,0],"rhomb":["b","c","Between the shoulder blades","Rhomboids and middle trapezius","upperback","between",3.6,5.4,0],"tspine":["b","c","Middle of the spine","Upper back (thoracic) spine","upperback","spine",1.8,6,0],"lat":["b","p","Side of the back, under the armpit","Latissimus dorsi (lats)","upperback","lat",3.2,7,-10],"tricep":["b","p","Back of the upper arm","Triceps","arm","triceps",2.8,6,-12],"olec":["b","p","Point of the elbow","Elbow point (olecranon)","elbow","point",1.6,1.6,0],"fext":["b","p","Back of the forearm","Forearm extensor muscles","forearm","ext",2.5,6,-14],"lowb":["b","c","Lower back, middle","Lower back muscles and spine","lowback","mid",4.6,4,0],"ql":["b","p","Lower back, one side","Quadratus lumborum","lowback","side",2.2,4,0],"sij":["b","p","Dimple above the buttock","Sacroiliac joint","lowback","sij",1.5,1.5,0],"tail":["b","c","Tailbone","Coccyx","lowback","tail",1.5,1.6,0],"gmed":["b","p","Upper outer buttock","Gluteus medius","glute","med",3,2.6,0],"glute":["b","p","Buttock","Gluteus maximus","glute","max",6,5,0],"ham":["b","p","Back of the thigh","Hamstrings","thigh","ham",4,9.5,-2],"pknee":["b","p","Back of the knee","Back of the knee (popliteal area)","knee","back",3,2.4,0],"calf":["b","p","Calf","Calf muscles (gastrocnemius, soleus)","leg","calf",3.6,8,0],"achil":["b","p","Back of the heel, above the shoe","Achilles tendon","foot","achilles",1.3,3.6,0],"heel":["b","p","Under the heel","Plantar fascia (heel)","foot","heel",2.2,1.6,0]};
+  var PFXY = {"m":{"f":{"neckf":[50,16],"trapf":[40,60,17.5],"acj":[35,65,18.8],"fdelt":[32.5,67.5,22],"sdelt":[29.5,70.5,23.5],"pec":[42,58,23.5],"stern":[50,24.5],"bicep":[30,70.3,28.5],"elbin":[30.5,69.5,34],"elbout":[26.5,73.5,33.5],"fflex":[26.5,73.5,38.5],"wrist":[23,77,45.5],"abs":[50,31],"oblq":[39.8,60.2,34.5],"groin":[43.5,56.5,40],"hipf":[41.5,58.5,46.5],"hipo":[35.5,64.5,46],"quad":[40,60.5,54],"add":[46.5,53.5,52],"itb":[35.5,64.5,55],"knee":[39.8,59.7,63],"shin":[38.5,61.5,74],"ankle":[36,64,87],"toe":[40.5,59.5,89.8],"knee_above":[39.6,59.8,59.5],"knee_below":[39.8,59.7,66.5],"knee_in":[43.5,56,63.5],"knee_out":[35.8,63.6,63],"wrist_thumbbase":[20.5,79.5,47.5],"wrist_palm":[21.5,78.5,48],"wrist_thumbside":[21.5,78.5,45],"wrist_fingers":[21,79,51],"ankle_front":[38.5,61.5,86],"chestside":[36.5,63.5,27],"bicep_low":[29,71,32],"abs_low":[50,37.5],"shin_in":[41.5,58.5,76]},"b":{"skull":[50,13],"neckb":[50,15.8],"trapb":[59,41,17.5],"rdelt":[69,31,22.5],"infra":[60,40,23.5],"rhomb":[50,24.5],"tspine":[50,30],"lat":[61.5,38.5,30],"tricep":[71,29,27.5],"olec":[73.5,26.5,34],"fext":[76,24,38.5],"lowb":[50,37],"ql":[55.5,44.5,37],"sij":[53.5,46.5,41],"tail":[50,43.8],"glute":[57.5,42.5,46.5],"gmed":[63.5,36.5,43.5],"ham":[60.5,39.5,54],"pknee":[60.5,39.5,63.5],"calf":[61.5,38.5,72],"achil":[62,38,85.5],"heel":[62.5,37.5,89.5],"ribs":[63,37,33.5],"piri":[54.5,45.5,44]}},"f":{"f":{"neckf":[50,16],"trapf":[42,58,18.5],"acj":[37,63,19.5],"fdelt":[34.5,65.5,22.5],"sdelt":[31.5,68.5,23.5],"pec":[43,57,24.5],"stern":[50,23],"bicep":[32,68,28.3],"elbin":[31,69,34.5],"elbout":[27.5,72.5,34],"fflex":[27,73,38.5],"wrist":[25,75,46.5],"abs":[50,34.5],"oblq":[41,59,35.5],"groin":[44,56,39.8],"hipf":[42,58,46.5],"hipo":[36.5,63.5,46],"quad":[40.5,59.5,55],"add":[46.5,53.5,54],"itb":[36.5,63.5,56],"knee":[40.5,59.5,63.5],"shin":[39.5,60.5,75],"ankle":[37,63,87],"toe":[41,59,90.3],"knee_above":[40.5,59.5,60.5],"knee_below":[40.5,59.5,67],"knee_in":[44,56,64],"knee_out":[36.8,63.2,64],"wrist_thumbbase":[21.5,78.5,48.5],"wrist_palm":[23,77,49.5],"wrist_thumbside":[23,77,46.5],"wrist_fingers":[23,77,53],"ankle_front":[39,61,86.5],"chestside":[38,62,27.5],"bicep_low":[31,69,32.5],"abs_low":[50,38.3],"shin_in":[42,58,77]},"b":{"skull":[50,12.5],"neckb":[50,15.5],"trapb":[57.5,42.5,19],"rdelt":[67.5,32.5,23],"infra":[60,40,24],"rhomb":[50,25],"tspine":[50,32.5],"lat":[61.5,38.5,31.5],"tricep":[70,30,28],"olec":[72,28,35],"fext":[74.5,25.5,39],"lowb":[50,37.5],"ql":[55.5,44.5,37],"sij":[53.5,46.5,41.5],"tail":[50,44],"glute":[58,42,47],"gmed":[63,37,43.5],"ham":[60.5,39.5,56],"pknee":[60.5,39.5,65],"calf":[61.5,38.5,73.5],"achil":[62,38,86],"heel":[62,38,90],"ribs":[62,38,34.5],"piri":[55,45,44.5]}}};
+  /* ==== PAIN FINDER: more parts, gym exercises with photos, daily-life care and doctor guide ====
+     General self-care information (NHS self-care advice and common physiotherapy practice). Not a diagnosis. */
+  /* new parts of the body, same format as PFR (n name, ic icon, s spots: n place, c what it often is, w why, d home care,
+     x gentle exercises (50+ ids), a avoid, r warning sign, h heat|cold) */
+  var PFR2 = {
+    chest:{n:'Chest', ic:'🫁', s:{
+      pec:{n:'Chest muscle',c:'Strained chest muscle (pectoral strain)',w:'Pain in the chest muscle that gets worse when you push, lift, reach the arm back or press on the spot usually comes from a strained pectoral muscle. It often follows bench press, push-ups, dips or lifting something heavy.',d:['Rest from pushing and heavy lifting for 1 to 2 weeks, but keep the arm moving gently.','Cold pack for 10 to 15 minutes, 2 or 3 times a day for the first 2 to 3 days.','After 3 days, a warm compress before gentle stretching.','Gentle doorway chest stretch: only a mild pull, never sharp pain.','Go back to push-ups and pressing slowly: light weight first, more each week.'],x:['wallpush','bladesqueeze','armcircle'],a:['Bench press, dips and push-ups until it stops hurting.','Sleeping on the painful side.'],r:'Chest pain that feels tight, heavy or crushing, spreads to the arm, jaw or back, or comes with breathlessness, sweating or feeling sick is an emergency: call 112 at once.',h:'cold'},
+      sternum:{n:'On the breastbone',c:'Inflamed rib cartilage (costochondritis)',w:'Sharp or aching pain at the breastbone, tender when you press on it and worse with deep breaths, coughing or twisting, is often irritated cartilage where the ribs join the breastbone. It is harmless and settles by itself, but it can take a few weeks.',d:['Warm compress on the area for 15 minutes, 2 or 3 times a day.','Avoid the activity that started it (heavy lifting, hard workouts, repeated coughing) for a while.','Slow, comfortable breathing; gentle chest and shoulder stretches.','Sleep on your back with a pillow under the knees if lying on the side hurts.'],x:['bladesqueeze','shoulderroll','anulom'],a:['Heavy pressing and pull-ups for now.','Carrying heavy bags.'],r:'Any new chest pain with breathlessness, sweating, sickness, or pain spreading to the arm or jaw: call 112. Do not wait to see if it is the cartilage.',h:'heat'},
+      side:{n:'Side of the chest, under the armpit',c:'Strained muscle on the side of the chest (serratus or rib muscles)',w:'Pain on the side of the chest near the armpit, worse when you reach, twist, cough or breathe in deeply, is usually a strained muscle between or over the ribs, after reaching, lifting or a hard cough.',d:['Warm compress for 15 minutes.','Slow, deep breaths a few times an hour to keep the ribs moving.','Gentle side bends and shoulder rolls.'],x:['chairside','shoulderroll','anulom'],a:['Sudden twisting and reaching overhead.'],r:'See a doctor if it follows a fall or blow, or comes with fever, cough or breathlessness.',h:'heat'}
+    }},
+    arm:{n:'Upper arm', ic:'💪', s:{
+      biceps:{n:'Front of the upper arm',c:'Strained biceps muscle',w:'Pain in the front of the upper arm, worse when you bend the elbow against weight, carry or curl, is usually a strained biceps after lifting or curling too much.',d:['Rest from curls, pull-ups and heavy carrying for 1 to 2 weeks.','Cold pack for 10 to 15 minutes in the first 2 to 3 days.','Gentle elbow bending and straightening without weight.','Light curls again only when it no longer hurts, then build up slowly.'],x:['armraise','armcircle'],a:['Heavy curls, chin-ups and carrying with bent arms.'],h:'cold'},
+      bicepslow:{n:'Lower biceps, just above the elbow',c:'Strain of the lower biceps tendon',w:'Pain at the front of the elbow crease, worse when turning the palm up or lifting, usually comes from the lower biceps tendon being overloaded.',d:['Rest from lifting with the palm up.','Cold pack for 10 to 15 minutes.','Lift with both hands, close to the body.'],x:['armraise','wristankle'],a:['Heavy curls and lifting with the palm up.'],r:'If you felt a sudden pop at the front of the elbow, with bruising or a bulge higher up the arm, see a doctor the same day.',h:'cold'},
+      triceps:{n:'Back of the upper arm',c:'Strained triceps',w:'Pain at the back of the upper arm, worse when you straighten the elbow against weight (push-ups, dips, pressing), is usually a strained triceps.',d:['Rest from push-ups, dips and pressing for 1 to 2 weeks.','Cold pack for 10 to 15 minutes in the first days.','Gentle arm movement and stretches without pain.'],x:['armraise','wallpush'],a:['Dips, close-grip push-ups and heavy pushdowns.'],h:'cold'}
+    }},
+    forearm:{n:'Forearm', ic:'🦾', s:{
+      flex:{n:'Front of the forearm (palm side)',c:'Overused forearm muscles (often with golfer’s elbow)',w:'Aching on the palm side of the forearm, worse when gripping, carrying or bending the wrist, comes from overused forearm muscles. Long gripping, typing, heavy pulling and hanging work them hard.',d:['Take breaks from gripping every 20 to 30 minutes.','Cold pack after use; warm water soaks for stiffness.','Gentle wrist stretches and light wrist curls as it settles.'],x:['wristankle','armraise'],a:['Long, tight gripping and heavy carrying in that hand.'],r:'See a doctor if the hand goes numb, weak or cold.',h:'cold'},
+      ext:{n:'Back of the forearm',c:'Overused forearm muscles (often with tennis elbow)',w:'Aching on the back of the forearm, worse when gripping, typing, using a mouse or lifting with the palm down, is overuse of the muscles that lift the wrist.',d:['Lift with the palm facing up and use both hands.','Cold pack for 10 to 15 minutes, a few times a day.','Keep the wrist straight when typing; raise the screen and lower the keyboard.','Gentle reverse wrist curls with a light bottle once it settles.'],x:['wristankle'],a:['Wringing clothes and long mouse work without breaks.'],h:'cold'}
+    }},
+    abs:{n:'Stomach', ic:'⬛', s:{
+      rectus:{n:'Stomach muscles, upper or middle',c:'Strained stomach muscle',w:'Pain in the stomach muscles that is worse when you sit up, cough, laugh or twist, and tender when you press on it, is usually a strained muscle from crunches, lifting or a hard cough.',d:['Rest from sit-ups, crunches and heavy lifting for 1 to 2 weeks.','Hold a pillow against the stomach when you cough or sneeze.','Warm compress for 15 minutes after the first 2 days.','Start again with gentle breathing and pelvic tilts.'],x:['pelvictilt','anulom'],a:['Sit-ups, crunches and leg raises for now.'],r:'Pain that does not change when you move, or comes with fever, vomiting, a hard swollen belly, blood in stool or urine, or pain after eating, is not a muscle: see a doctor today.',h:'heat'},
+      lower:{n:'Lower stomach, below the belly button',c:'Strained lower stomach muscle',w:'Pain in the lower stomach muscles, worse with leg raises, sit-ups or getting out of bed, is usually a muscle strain.',d:['Roll onto your side to get out of bed.','Rest from leg raises and crunches for 1 to 2 weeks.','Warm compress after the first 2 days; gentle pelvic tilts.'],x:['pelvictilt','kneechest'],a:['Leg raises and hanging knee raises.'],r:'Pain low in the belly with fever, vomiting, burning urine, or, in women, unusual bleeding or a missed period, needs a doctor today.',h:'heat'},
+      oblique:{n:'Side of the stomach',c:'Strained side stomach muscle (obliques)',w:'Pain at the side of the stomach, worse when you twist, bend sideways or cough, is usually a strained oblique muscle from twisting, throwing, cricket or racket sports.',d:['Avoid twisting and side bending for 1 to 2 weeks.','Warm compress after the first 2 days.','Gentle side stretches only when they do not hurt.'],x:['chairside','pelvictilt'],a:['Russian twists, side bends and wood chops for now.'],r:'Pain on one side with fever, or pain spreading to the back with burning urine, can be the kidney: see a doctor.',h:'heat'},
+      groin:{n:'Lower belly, near the groin crease',c:'Groin strain, or a hernia',w:'Pain where the belly meets the top of the thigh is often a strained muscle or tendon. If you see or feel a soft bulge there that gets bigger when you cough, strain or stand, it can be a hernia, which a doctor should check.',d:['Rest from sprinting, kicking and heavy lifting.','Cold pack for 10 to 15 minutes in the first days.','Do not lift heavy things or strain on the toilet; drink water and eat fibre.'],x:['pelvictilt','kneechest'],a:['Heavy lifting and straining.'],r:'A bulge in the groin that is painful, red or will not go back in, especially with vomiting: go to a hospital today.',h:'cold'}
+    }},
+    thigh:{n:'Thigh', ic:'🍗', s:{
+      quad:{n:'Front of the thigh',c:'Strained or bruised thigh muscle (quadriceps)',w:'Pain in the front of the thigh, worse when you kick, sprint, squat or climb stairs, is usually a strained quadriceps muscle, or a bruise from a knock. Soreness on both thighs 1 to 2 days after a hard workout is normal muscle soreness.',d:['First 2 to 3 days: rest from running and kicking, cold pack for 15 minutes every 2 to 3 hours.','Then gentle walking and the quad stretch below.','Slowly build up squats and lunges over 2 to 4 weeks.','For normal workout soreness: easy walking, stretching and sleep help most.'],x:['kneeext','sitstand','quadset'],a:['Sprinting, jumping and deep squats until it feels normal.','Massage on a fresh bruise.'],r:'A big, hard, very painful swelling after a knock, or pain that gets worse instead of better, needs a doctor.',h:'cold'},
+      add:{n:'Inner thigh',c:'Groin strain (adductor strain)',w:'Pain on the inner thigh, worse when you bring the legs together, change direction quickly, kick or step wide, is a strain of the groin (adductor) muscles. Common in football, cricket and wide squats.',d:['Rest from sprinting, kicking and side steps for 1 to 2 weeks.','Cold pack for 15 minutes in the first days.','Squeeze a pillow between the knees for 5 seconds, 10 times, if it does not hurt.','Gentle side lunge stretch as it improves.'],x:['sideleg','legback'],a:['Wide sumo squats and side lunges for now.'],h:'cold'},
+      ham:{n:'Back of the thigh',c:'Hamstring strain',w:'Pain at the back of the thigh, worse when you bend forward, run fast or straighten the leg, is a hamstring strain. It often starts suddenly while sprinting or kicking.',d:['First 2 to 3 days: rest from running, cold pack for 15 minutes every 2 to 3 hours.','Then easy walking and gentle hamstring stretches, never into sharp pain.','Strengthen slowly: bridges first, then hamstring curls.','Warm up well before running again.'],x:['setu50','legback','kneechest'],a:['Sprinting and deep forward bends until it is strong again.'],r:'If you felt a sudden pop with big bruising at the back of the thigh, or you cannot walk normally, see a doctor.',h:'cold'}
+    }},
+    leg:{n:'Lower leg', ic:'🦵', s:{
+      shin:{n:'Front of the shin, outer side',c:'Tight shin muscle (tibialis anterior)',w:'Aching in the muscle on the outer front of the shin, worse when walking fast, uphill or lifting the toes, is usually a tired, tight shin muscle.',d:['Walk on flat ground and cut down speed for a while.','Warm compress and gentle massage on the muscle.','Toe raises and ankle circles.'],x:['wristankle','heelraise'],a:['Walking or running fast downhill for now.'],h:'heat'},
+      shinin:{n:'Inner edge of the shin bone',c:'Shin splints (medial tibial stress)',w:'Aching along the inner edge of the shin bone, worse during and after running or jumping, is shin splints: the bone and its lining are overloaded, often after increasing running too fast, or with worn shoes.',d:['Cut down running and jumping for 2 to 4 weeks; walk, cycle or swim instead.','Cold pack for 15 minutes after activity.','Good cushioned running shoes; run on softer ground.','Build back up slowly: add no more than 10% a week.'],x:['heelraise','wristankle','heeltoe'],a:['Running on hard roads and jumping.'],r:'Pain at one exact spot on the bone that hurts even when resting or at night can be a stress fracture: see a doctor.',h:'cold'},
+      calf:{n:'Calf',c:'Calf strain or a tight calf',w:'Pain in the calf, worse when you push off, walk uphill or rise on the toes, is usually a strained or tight calf muscle. A sudden sharp pain while running or jumping is often a small tear.',d:['First 2 to 3 days: rest, cold pack for 15 minutes, raise the leg.','Then gentle walking and calf stretches against a wall.','Heel raises, slowly, as it gets better.'],x:['heelraise','wristankle','seatedmarch'],a:['Running and jumping until heel raises feel normal.'],r:'A swollen, warm, red or very tender calf, especially after a long journey, bed rest or surgery, can be a blood clot: see a doctor today. With breathlessness or chest pain, call 112.',h:'cold'}
+    }},
+    glute:{n:'Buttock', ic:'🍑', s:{
+      max:{n:'Buttock',c:'Strained or tight buttock muscle (gluteus maximus)',w:'Aching in the buttock, worse when climbing stairs, running uphill, squatting or after long sitting, is usually a tired or strained gluteus maximus.',d:['Short walks; stand up every 30 minutes when sitting.','Warm compress for 15 minutes.','Gentle knee-to-chest and bridge exercises.'],x:['kneechest','setu50','legback'],a:['Long sitting on hard seats.'],h:'heat'},
+      med:{n:'Upper outer buttock',c:'Gluteus medius strain or tendon pain',w:'Pain on the upper, outer part of the buttock, worse standing on one leg, walking far, climbing stairs or lying on that side, is usually the gluteus medius muscle or its tendon.',d:['Do not lie on the painful side; pillow between the knees.','Avoid standing with your weight on one hip or crossing the legs.','Side leg raises and clamshells to strengthen it.'],x:['sideleg','setu50','legback'],a:['Lying on that side.','Sitting cross-legged.'],h:'heat'},
+      piri:{n:'Deep in the middle of the buttock',c:'Tight deep buttock muscle (piriformis), can feel like sciatica',w:'A deep ache in the middle of the buttock, sometimes with tingling down the back of the thigh, worse when sitting long or climbing stairs, can come from a tight piriformis muscle pressing near the sciatic nerve.',d:['Do not sit for more than 30 minutes; avoid sitting on a wallet.','Warm compress on the buttock.','Gentle figure-4 and knee-to-chest stretches.'],x:['kneechest','setu50','pelvictilt'],a:['Long driving or sitting without breaks.'],r:'See a doctor urgently if the leg goes weak or numb, the area between the legs feels numb, or you have trouble passing urine or stool.',h:'heat'}
+    }}
+  };
+  var PFR2SP = {upperback:{lat:{n:'Side of the back, under the armpit',c:'Strained lats (latissimus dorsi)',w:'Pain on the side of the back below the armpit, worse when you pull, reach overhead or do pull-ups and rows, is usually a strained lat muscle.',d:['Rest from pull-ups, rows and heavy pulling for 1 to 2 weeks.','Cold pack for 10 to 15 minutes in the first days, then warmth.','Gentle side stretches and arm circles.'],x:['chairside','armraise','bladesqueeze'],a:['Pull-ups and heavy lat pulldowns for now.'],h:'cold'}}};
+  Object.keys(PFR2).forEach(function(k){ PFR[k] = PFR2[k]; });
+  Object.keys(PFR2SP).forEach(function(k){ Object.keys(PFR2SP[k]).forEach(function(s){ PFR[k].s[s] = PFR2SP[k][s]; }); });
+  /* the order of the parts in the "choose the part" grid, top of the body to the feet */
+  var PFORD = ['neck','shoulder','chest','upperback','arm','elbow','forearm','wrist','abs','lowback','hip','glute','thigh','knee','leg','foot'];
+  /* where each spot sits on the new figure photos: view index and map id (or x,y on an old close-up photo) */
+  var PFVIEW = {
+    knee:{v:[['f','Front'],['b','Back']],at:{cap:[0,'knee'],below:[0,'knee_below'],inner:[0,'knee_in'],outer:[0,'knee_out'],above:[0,'knee_above'],back:[1,'pknee']}},
+    lowback:{v:[['b','Back']],at:{mid:[0,'lowb'],side:[0,'ql'],sij:[0,'sij'],tail:[0,'tail'],buttock:[0,'glute']}},
+    upperback:{v:[['b','Back']],at:{between:[0,'rhomb'],blade:[0,'infra'],spine:[0,'tspine'],ribs:[0,'ribs'],lat:[0,'lat']}},
+    neck:{v:[['b','Back'],['f','Front']],at:{skull:[0,'skull'],back:[0,'neckb'],base:[0,'trapb'],side:[1,'neckf']}},
+    shoulder:{v:[['f','Front'],['b','Back']],at:{top:[0,'acj'],front:[0,'fdelt'],outer:[0,'sdelt'],blade:[1,'rdelt']}},
+    elbow:{v:[['f','Front'],['b','Back']],at:{outer:[0,'elbout'],inner:[0,'elbin'],point:[1,'olec']}},
+    wrist:{v:[['img:wrist','Palm close-up'],['f','Body']],at:{thumbside:[0,[37,34]],tingle:[0,[49,47]],thumbbase:[0,[33,51]],fingers:[0,[52,73]]}},
+    hip:{v:[['f','Front'],['b','Back']],at:{outer:[0,'hipo'],groin:[0,'hipf'],thigh:[0,'itb'],buttock:[1,'glute']}},
+    foot:{v:[['f','Front'],['b','Back'],['img:sole','Sole']],at:{toe:[0,'toe'],ankle:[0,'ankle'],heel:[1,'heel'],achilles:[1,'achil'],arch:[2,[44,58]],ball:[2,[54,32]]}},
+    chest:{v:[['f','Front']],at:{pec:[0,'pec'],sternum:[0,'stern'],side:[0,'chestside']}},
+    arm:{v:[['f','Front'],['b','Back']],at:{biceps:[0,'bicep'],bicepslow:[0,'bicep_low'],triceps:[1,'tricep']}},
+    forearm:{v:[['f','Front'],['b','Back']],at:{flex:[0,'fflex'],ext:[1,'fext']}},
+    abs:{v:[['f','Front']],at:{rectus:[0,'abs'],lower:[0,'abs_low'],oblique:[0,'oblq'],groin:[0,'groin']}},
+    thigh:{v:[['f','Front'],['b','Back']],at:{quad:[0,'quad'],add:[0,'add'],ham:[1,'ham']}},
+    leg:{v:[['f','Front'],['b','Back']],at:{shin:[0,'shin'],shinin:[0,'shin_in'],calf:[1,'calf']}},
+    glute:{v:[['b','Back']],at:{max:[0,'glute'],med:[0,'gmed'],piri:[0,'piri']}}
+  };
+  /* the muscle drawn for each spot that has no muscle of its own on the map */
+  var PFSPMU = {knee_below:'knee',knee_in:'knee',knee_out:'knee',knee_above:'knee',ribs:'lat',chestside:'pec',bicep_low:'bicep',abs_low:'abs',shin_in:'shin',piri:'glute'};
+  /* what each muscle or part does, shown on the guide */
+  var PFFN = {
+    neck:'Your neck muscles hold up and turn your head, about 5 kg, all day. Looking down at a phone makes them work up to 4 times harder.',
+    shoulder:'The shoulder is the most mobile joint in the body. Four small rotator cuff muscles hold the ball in its socket while the deltoid lifts the arm.',
+    chest:'The chest muscle (pectoralis major) pushes the arm forward and across the body: push-ups, pressing, hugging, pushing a door.',
+    upperback:'The upper back muscles hold your shoulder blades in place and keep you standing tall. Slouching keeps them stretched and tired.',
+    arm:'The biceps bends the elbow and turns the palm up. The triceps at the back straightens the elbow when you push.',
+    elbow:'The forearm muscles that grip and lift the wrist all start at two small bony points on either side of the elbow, which is why gripping can hurt the elbow.',
+    forearm:'The forearm muscles move the wrist and fingers. They work every time you grip, type, carry or lift.',
+    wrist:'Nine tendons and a nerve pass through a narrow tunnel at the wrist to move the fingers and give them feeling.',
+    abs:'The stomach muscles (six-pack and the obliques at the sides) bend and twist the trunk and protect the lower back.',
+    lowback:'The lower back carries most of your upper body weight. Strong back, stomach and buttock muscles share the load.',
+    hip:'The hip is a deep ball-and-socket joint. The hip flexors lift the leg; the outer hip muscles keep the pelvis level when you walk.',
+    glute:'The buttock muscles are the strongest in the body. They push you up stairs, out of a chair and forward when you walk or run.',
+    thigh:'The quadriceps at the front straighten the knee, the hamstrings at the back bend it, and the inner thigh muscles pull the legs together.',
+    knee:'The knee is a hinge joint held by four main ligaments, with the kneecap gliding in a groove on the thigh bone. Strong thigh muscles protect it.',
+    leg:'The calf muscles lift your heel with every step, carrying up to 3 times your body weight when you run. The shin muscle lifts the toes.',
+    foot:'Each foot has 26 bones and a strong band under the sole (plantar fascia) that acts like a spring when you walk.'
+  };
+  /* gym and home exercises from the KDN library (photos in assets/ex), with simple steps */
+  var PFEX = {
+    standingquadstretch:['Standing quad stretch','Stretch','Hold 30 seconds, 2 to 3 times each leg',['Stand tall, hold a wall or chair for balance.','Bend one knee and hold the ankle behind you.','Keep the knees together and gently push the hip forward.','Feel a stretch in the front of the thigh, not pain in the knee.']],
+    standinghamstringstretch:['Standing hamstring stretch','Stretch','Hold 30 seconds, 2 to 3 times each leg',['Put one heel on a low step with the leg straight.','Keep the back straight and lean forward from the hips.','Stop at a gentle pull at the back of the thigh.']],
+    hipflexorstretch:['Hip flexor stretch','Stretch','Hold 30 seconds, 2 to 3 times each side',['Kneel on one knee on a soft mat, other foot in front.','Squeeze the buttock of the back leg and move the hips forward a little.','Feel the stretch at the front of the hip. Keep the back straight.']],
+    childspose:['Child’s pose','Stretch','Hold 5 to 8 slow breaths, 3 times',['Kneel and sit back on your heels.','Fold forward and stretch the arms in front.','Let the forehead rest on the mat and breathe slowly.']],
+    catcow:['Cat-cow','Mobility','8 to 10 slow rounds',['Start on hands and knees.','Breathe in, let the belly drop and look up a little.','Breathe out, round the back up and tuck the chin.','Move slowly, only as far as is comfortable.']],
+    cobrapose:['Cobra stretch','Mobility','Hold 3 to 5 breaths, 5 times',['Lie on your front, hands under the shoulders.','Gently push the chest up, hips stay on the floor.','Only go as high as is comfortable for the lower back.']],
+    birddog:['Bird dog','Strengthen','8 to 10 each side, 2 rounds',['Start on hands and knees, back flat.','Stretch one arm forward and the opposite leg back.','Hold 3 seconds without twisting the hips, then switch.']],
+    deadbug:['Dead bug','Strengthen','8 to 10 each side, 2 rounds',['Lie on your back, arms up, knees bent over the hips.','Press the lower back gently into the floor.','Slowly lower one arm and the opposite leg, then switch.']],
+    bridge:['Glute bridge','Strengthen','10 to 12 times, 2 to 3 rounds',['Lie on your back, knees bent, feet flat.','Squeeze the buttocks and lift the hips until the body is in a line.','Hold 2 seconds at the top, lower slowly.']],
+    singlelegglutebridge:['Single-leg bridge','Strengthen','8 to 10 each leg, 2 rounds',['Lie on your back, one foot flat, other leg straight up or out.','Push through the heel and lift the hips.','Keep the hips level, lower slowly.']],
+    clamshell:['Clamshell','Strengthen','12 to 15 each side, 2 rounds',['Lie on your side, knees bent, feet together.','Keep the feet touching and lift the top knee.','Do not roll the hips back. Lower slowly.']],
+    sidelyinglegraise:['Side-lying leg raise','Strengthen','10 to 12 each side, 2 rounds',['Lie on your side, bottom knee bent for balance.','Lift the top leg straight up, toes facing forward.','Lower slowly without letting the hips roll back.']],
+    plank:['Plank','Strengthen','Hold 20 to 40 seconds, 3 times',['Forearms on the floor, elbows under the shoulders.','Lift the body in a straight line from head to heels.','Squeeze the stomach and buttocks. Breathe normally.']],
+    sideplank:['Side plank','Strengthen','Hold 15 to 30 seconds each side, 2 to 3 times',['Lie on your side, elbow under the shoulder.','Lift the hips so the body is in a straight line.','Start with the knees bent if it is too hard.']],
+    wallsit:['Wall sit','Strengthen','Hold 20 to 40 seconds, 3 times',['Lean your back on a wall, feet a step forward.','Slide down until the knees are bent, only as far as is comfortable.','Keep the knees over the ankles.']],
+    calfraiseonastep:['Calf raise on a step','Strengthen','12 to 15 times, 2 to 3 rounds',['Stand with the balls of the feet on a step, hold a rail.','Rise up on the toes, then lower the heels slowly below the step.','Go slowly: 2 seconds up, 3 seconds down.']],
+    seatedcalfraise:['Seated calf raise','Strengthen','15 times, 2 to 3 rounds',['Sit on a chair, feet flat.','Lift both heels as high as you can.','Lower slowly. Add a weight on the knees later.']],
+    tibialisraise:['Toe raise (shin)','Strengthen','15 to 20 times, 2 rounds',['Lean your back on a wall, heels a step away.','Lift the toes and front of the feet up.','Lower slowly. You will feel the front of the shin working.']],
+    bandpullapart:['Band pull-apart','Strengthen','12 to 15 times, 2 to 3 rounds',['Hold a resistance band in front at shoulder height.','Pull the hands apart, squeezing the shoulder blades together.','Return slowly. Keep the shoulders down.']],
+    cablefacepull:['Face pull','Strengthen','12 to 15 times, 2 to 3 rounds',['Set a rope at face height on the cable machine.','Pull the rope towards your face, elbows high and wide.','Squeeze the shoulder blades, then return slowly. Use a light weight.']],
+    reversesnowangel:['Reverse snow angel','Strengthen','8 to 10 slow times, 2 rounds',['Lie face down, arms by your sides, palms down.','Lift the arms a little and sweep them in a big arc over your head.','Keep the neck long and move slowly.']],
+    wallslide:['Wall slide','Mobility','10 slow times, 2 rounds',['Stand with your back and arms against a wall, elbows bent.','Slide the arms up the wall as far as is comfortable.','Keep the lower back and wrists touching the wall.']],
+    proneyraise:['Prone Y raise','Strengthen','10 times, 2 rounds',['Lie face down, arms forward in a Y shape, thumbs up.','Lift the arms a little off the floor using the upper back.','Hold 2 seconds, lower slowly.']],
+    pronetraise:['Prone T raise','Strengthen','10 times, 2 rounds',['Lie face down, arms out to the sides like a T.','Squeeze the shoulder blades and lift the arms a little.','Hold 2 seconds, lower slowly.']],
+    superman:['Superman','Strengthen','8 to 10 times, 2 rounds',['Lie face down, arms forward.','Gently lift the arms, chest and legs a little off the floor.','Hold 2 to 3 seconds. Do not strain the neck.']],
+    dumbbellwristcurl:['Wrist curl','Strengthen','15 times, 2 rounds',['Rest the forearm on your thigh, palm up, holding a light weight.','Curl the wrist up, then lower slowly.','Start very light: a water bottle is enough.']],
+    reversewristcurl:['Reverse wrist curl','Strengthen','15 times, 2 rounds',['Rest the forearm on your thigh, palm down, holding a light weight.','Lift the back of the hand up, then lower slowly (3 seconds).','This helps tennis elbow; keep it light.']],
+    towelwring:['Towel twist','Strengthen','10 twists each way, 2 rounds',['Hold a rolled towel with both hands.','Twist it as if wringing water out, then the other way.','Only as hard as is comfortable.']],
+    hammercurl:['Hammer curl','Strengthen','10 to 12 times, 2 to 3 rounds',['Hold light dumbbells with palms facing each other.','Bend the elbows and lift the weights, elbows by your sides.','Lower slowly. Start light when coming back from pain.']],
+    inclinepushup:['Incline push-up','Strengthen','8 to 12 times, 2 rounds',['Put your hands on a table, bench or wall.','Lower the chest slowly, body in a straight line.','Push back up. The higher the hands, the easier it is.']],
+    isometricchestsqueezes:['Chest squeeze','Strengthen','Hold 10 seconds, 5 times',['Press the palms together in front of the chest.','Squeeze for 10 seconds at a level that does not hurt.','Relax and repeat.']],
+    towelhamstringcurl:['Towel hamstring curl','Strengthen','8 to 10 times, 2 rounds',['Lie on your back, heels on a towel on a smooth floor.','Lift the hips into a bridge.','Pull the heels in towards you, then slide them out slowly.']],
+    cossacksquat:['Side lunge stretch','Stretch','6 to 8 slow each side, 2 rounds',['Stand with the feet wide.','Shift the weight to one side and bend that knee, other leg straight.','Feel the stretch on the inner thigh of the straight leg. Go only as low as is comfortable.']],
+    sumosquat:['Wide squat','Strengthen','10 to 12 times, 2 rounds',['Stand with the feet wide and toes turned out.','Sit down and back, knees following the toes.','Stand up by squeezing the buttocks.']],
+    pallofpress:['Pallof press','Strengthen','10 each side, 2 rounds',['Hold a band or cable at chest height, standing side-on.','Press the hands straight forward and hold 2 seconds without twisting.','Bring them back slowly.']],
+    reversecrunch:['Reverse crunch','Strengthen','10 times, 2 rounds',['Lie on your back, knees bent over the hips.','Use the lower stomach to curl the hips a little off the floor.','Lower slowly. Do not swing the legs.']],
+    hollowbodyhold:['Hollow hold','Strengthen','Hold 15 to 30 seconds, 3 times',['Lie on your back, press the lower back into the floor.','Lift the shoulders and legs a little.','Bend the knees to make it easier.']],
+    trianglepose:['Triangle pose','Stretch','Hold 5 breaths each side',['Stand with the feet wide, front toes forward.','Reach forward, then lower the hand to the shin.','Lift the other arm up and open the chest.']],
+    downwarddog:['Downward dog','Stretch','Hold 5 breaths, 3 times',['Start on hands and knees.','Lift the hips up and back into an upside-down V.','Bend the knees if the back of the legs is tight.']],
+    windshieldwipers:['Windshield wipers','Mobility','8 each side, 2 rounds',['Lie on your back, knees bent, feet wide.','Let both knees fall slowly to one side, then the other.','Keep the shoulders on the floor.']],
+    bandedlateralwalk:['Band side walk','Strengthen','10 steps each way, 2 to 3 rounds',['Put a mini band above the knees.','Bend the knees a little and step to the side.','Keep the toes forward and the band tight.']],
+    stepup:['Step-up','Strengthen','10 each leg, 2 rounds',['Stand in front of a low step.','Step up with one foot and stand tall.','Step down slowly. Use a rail if needed.']],
+    splitsquat:['Split squat','Strengthen','8 to 10 each leg, 2 rounds',['Stand with one foot forward, one back.','Lower the back knee towards the floor.','Push up through the front heel. Go only as low as is comfortable.']],
+    glutebridgemarch:['Bridge march','Strengthen','8 each leg, 2 rounds',['Lift into a glute bridge.','Lift one foot a little off the floor, then the other.','Keep the hips level and high.']],
+    legextensionmachine:['Leg extension','Strengthen','12 times, 2 to 3 rounds',['Sit on the machine with the pad on the lower shin.','Straighten the knees slowly and squeeze the thigh.','Lower in 3 seconds. Use a light weight.']],
+    dumbbellsidebend:['Side bend','Strengthen','10 each side, 2 rounds',['Stand tall with a light weight in one hand.','Bend slowly to that side, then come back up using the side of the stomach.','Do not twist forward or back.']],
+    walk:['Easy walk','Move','10 to 20 minutes a day',['Walk on flat ground at an easy pace.','Short walks often are better than one long walk.','Stop and rest if the pain gets sharp.']],
+    cycle:['Easy cycling','Move','10 to 20 minutes',['Cycle on a static bike with low resistance.','Set the seat so the knee is only slightly bent at the bottom.','Keep it easy and smooth.']]
+  };
+  /* KDN library exercises for each spot (shown with photos after the gentle 50+ exercises) */
+  var PFX2 = {
+    'knee.cap':['wallsit','legextensionmachine','stepup','cycle'], 'knee.below':['wallsit','legextensionmachine','cycle'], 'knee.inner':['bridge','clamshell','cycle'],
+    'knee.outer':['clamshell','bandedlateralwalk','sidelyinglegraise'], 'knee.above':['wallsit','standingquadstretch','cycle'], 'knee.back':['standinghamstringstretch','bridge','seatedcalfraise'],
+    'knee.whole':['cycle','wallsit','stepup'],
+    'lowback.mid':['catcow','birddog','childspose','bridge'], 'lowback.side':['windshieldwipers','childspose','sideplank'], 'lowback.sij':['bridge','birddog','hipflexorstretch'],
+    'lowback.buttock':['childspose','bridge','walk'], 'lowback.tail':['walk','catcow'],
+    'upperback.between':['bandpullapart','wallslide','pronetraise','catcow'], 'upperback.blade':['bandpullapart','reversesnowangel','wallslide'], 'upperback.spine':['catcow','childspose','reversesnowangel'],
+    'upperback.ribs':['childspose','trianglepose'], 'upperback.lat':['childspose','downwarddog','wallslide'],
+    'neck.back':['wallslide','pronetraise'], 'neck.side':['wallslide'], 'neck.base':['bandpullapart','wallslide','proneyraise'], 'neck.skull':['wallslide'],
+    'shoulder.front':['wallslide','bandpullapart'], 'shoulder.outer':['wallslide','bandpullapart','cablefacepull'], 'shoulder.top':['wallslide'], 'shoulder.blade':['bandpullapart','reversesnowangel','cablefacepull'], 'shoulder.stiff':['wallslide'],
+    'elbow.outer':['reversewristcurl','towelwring','dumbbellwristcurl'], 'elbow.inner':['dumbbellwristcurl','towelwring'], 'elbow.point':[],
+    'wrist.tingle':[], 'wrist.thumbside':[], 'wrist.thumbbase':[], 'wrist.fingers':['towelwring'],
+    'hip.outer':['clamshell','sidelyinglegraise','bridge'], 'hip.groin':['hipflexorstretch','bridge','cycle'], 'hip.buttock':['bridge','childspose'], 'hip.thigh':['clamshell','sidelyinglegraise'],
+    'foot.heel':['calfraiseonastep','seatedcalfraise'], 'foot.arch':['seatedcalfraise','calfraiseonastep'], 'foot.ball':['seatedcalfraise'], 'foot.achilles':['calfraiseonastep','seatedcalfraise'], 'foot.ankle':['calfraiseonastep','tibialisraise'], 'foot.toe':[],
+    'chest.pec':['isometricchestsqueezes','inclinepushup','wallslide'], 'chest.sternum':['wallslide','childspose'], 'chest.side':['trianglepose','childspose'],
+    'arm.biceps':['hammercurl'], 'arm.bicepslow':['hammercurl'], 'arm.triceps':['inclinepushup'],
+    'forearm.flex':['dumbbellwristcurl','towelwring'], 'forearm.ext':['reversewristcurl','towelwring'],
+    'abs.rectus':['deadbug','plank','hollowbodyhold'], 'abs.lower':['deadbug','reversecrunch'], 'abs.oblique':['pallofpress','sideplank','dumbbellsidebend'], 'abs.groin':['bridge','walk'],
+    'thigh.quad':['standingquadstretch','wallsit','legextensionmachine'], 'thigh.add':['cossacksquat','sumosquat','bridge'], 'thigh.ham':['standinghamstringstretch','bridge','towelhamstringcurl'],
+    'leg.shin':['tibialisraise','calfraiseonastep'], 'leg.shinin':['seatedcalfraise','calfraiseonastep','tibialisraise'], 'leg.calf':['seatedcalfraise','calfraiseonastep','walk'],
+    'glute.max':['bridge','glutebridgemarch','childspose'], 'glute.med':['clamshell','sidelyinglegraise','bandedlateralwalk'], 'glute.piri':['bridge','windshieldwipers','childspose']
+  };
+  /* daily life: photo cards for each part [photo, title, text] */
+  var PFDAY = {
+    sleep:['sleep','Sleep position','Lie on your side with a pillow between the knees, or on your back with a pillow under the knees. Avoid sleeping on the painful side and on your stomach.'],
+    pillow:['pillow','Support with pillows','Use pillows to support the sore part at night and when resting, so the muscles can relax.'],
+    sit:['sit','Sitting and work','Sit tall with the back supported and feet flat. Stand up and move for 2 minutes after every 30 minutes of sitting.'],
+    phone:['phone','Phone and screens','Hold the phone at eye level and keep the screen at eye height. Looking down for long strains the neck and upper back.'],
+    lift:['lift','Lifting safely','Bend the knees, keep the back straight and the load close to your body. Do not twist while lifting.'],
+    bags:['bags','Carrying','Split the load between both hands, or use a backpack on both shoulders. Keep bags light for now.'],
+    stairs:['stairs','Stairs','Use the handrail. Going up, lead with the good leg; coming down, lead with the painful leg.'],
+    shoes:['shoes','Good shoes','Wear cushioned shoes with good arch support, at home too. Avoid flat chappals, high heels and worn-out shoes.'],
+    walk:['walk','Keep moving','Short, easy walks a few times a day keep the muscles and joints healthy. Movement is one of the best treatments for most pain.'],
+    getup:['getup','Getting out of bed','Roll onto your side, push up with your arms and sit for a moment before you stand.'],
+    massage:['massage','Gentle massage','A gentle massage with oil or a pain-relief gel can ease tight muscles. Never press hard on a fresh injury or a swollen joint.'],
+    breathe:['breathe','Relax and breathe','Stress tightens muscles. Slow breathing for 2 minutes (in for 4, out for 6) helps the body relax.'],
+    food:['food','Food for healing','Eat enough protein (dal, paneer, eggs, curd), fruit and vegetables, and drink 2 to 3 litres of water a day to help muscles heal.'],
+    sun:['sun','Strong bones','15 minutes of morning sun and calcium-rich food (milk, curd, ragi) keep bones strong, especially after 50.']
+  };
+  var PFDAYR = {
+    neck:['pillow','phone','sit','breathe','massage'], shoulder:['sleep','bags','lift','massage','walk'], chest:['sleep','lift','breathe','walk'],
+    upperback:['phone','sit','bags','massage','breathe'], arm:['lift','bags','massage','food'], elbow:['lift','bags','massage','food'], forearm:['phone','lift','massage','food'],
+    wrist:['phone','lift','massage','food'], abs:['getup','lift','breathe','food'], lowback:['sleep','sit','lift','getup','walk'], hip:['sleep','sit','stairs','shoes','walk'],
+    glute:['sit','stairs','sleep','walk','massage'], thigh:['stairs','walk','massage','food'], knee:['stairs','shoes','walk','sit','food'], leg:['shoes','walk','massage','food'],
+    foot:['shoes','walk','stairs','massage','sun']
+  };
+  /* which doctor helps most, and what they may check */
+  var PFWHO = {
+    neck:['physio','A physiotherapist for posture, exercises and gentle manual therapy. An orthopaedic doctor if pain or numbness goes down the arm.'],
+    shoulder:['physio','A physiotherapist first. An orthopaedic (shoulder) doctor if the arm cannot be lifted, after a fall, or if it does not improve in 6 weeks.'],
+    chest:['gp','A general doctor (GP) first, to rule out the heart and lungs. Then a physiotherapist for a muscle strain.'],
+    upperback:['physio','A physiotherapist. A doctor first if the pain came after a fall, or comes with fever or breathlessness.'],
+    arm:['physio','A physiotherapist or a sports medicine doctor. An orthopaedic doctor the same day if you felt a pop with bruising.'],
+    elbow:['physio','A physiotherapist for a strengthening plan. An orthopaedic doctor if there is numbness, or no improvement in 6 to 8 weeks.'],
+    forearm:['physio','A physiotherapist. A doctor if the hand goes numb, weak or cold.'],
+    wrist:['ortho','An orthopaedic or hand doctor for numbness, weakness or a fall on the hand. A physiotherapist for exercises and splints.'],
+    abs:['gp','A general doctor (GP) first, to check it is the muscle and not the stomach, kidney or a hernia.'],
+    lowback:['physio','A physiotherapist for most back pain. A doctor quickly for leg weakness, numbness, or bladder or bowel trouble.'],
+    hip:['physio','A physiotherapist first. An orthopaedic doctor if walking becomes difficult or the hip is stiff and painful every day.'],
+    glute:['physio','A physiotherapist. A doctor if pain goes down the leg with weakness or numbness.'],
+    thigh:['physio','A physiotherapist or sports medicine doctor. A doctor if there is a big swelling after a knock.'],
+    knee:['physio','A physiotherapist for exercises. An orthopaedic doctor for a locked knee, giving way, big swelling, or after a twist with a pop.'],
+    leg:['physio','A physiotherapist for strains and shin splints. A doctor the same day for a swollen, warm, red calf.'],
+    foot:['physio','A physiotherapist or podiatrist for heel and arch pain. A doctor for a suspected fracture, gout, or any foot pain with diabetes.']
+  };
   /* ---------- Home photo: your own photo (gallery or camera), a cute animal, or the KDN athlete ---------- */
   /* functions, not vars: home is drawn on start-up before this part of the file has run */
   function avKey(){ return 'kdn.avatar.v1'; }

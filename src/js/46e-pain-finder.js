@@ -1,16 +1,10 @@
   /* ==== PAIN FINDER (Pro+ and menu) ====
-     1. Turn the 3D body and tap the part that hurts.  2. On a close-up HD photo of that part, tap exactly where.
+     1. Tap the exact muscle on the KDN model photo (front and back, plain underwear like an anatomy chart; map in 46e1).
+     2. On a zoomed view of that part, tap exactly where.
      3. What the pain feels like.  4. When it is worse.  5. Since when and how bad.  6. A quick safety check.
      Then: what it often is, the home care doctors and physiotherapists recommend (based on NHS self-care advice),
      gentle exercises, what to avoid, and when to see a doctor. Big text and buttons for people over 50. Not a diagnosis. */
   var PFDOC = 'If the pain is not better in 2 to 3 days, or it gets worse, please see a doctor.';
-  /* 3D body hotspots, % of the 640x960 renders. f = front, b = back. Side = the person's own right / left. 5th item = small dot */
-  var PFHOT = {
-    m:{f:[['neck',49.7,16,''],['shoulder',33.6,21.4,'r'],['shoulder',65.6,21.4,'l'],['elbow',29.7,34.9,'r'],['elbow',70.3,34.9,'l'],['wrist',25.8,48.4,'r'],['wrist',73.4,48.4,'l'],['hip',38.3,49,'r'],['hip',61.7,49,'l'],['knee',39.8,65,'r'],['knee',60,65,'l'],['foot',37.5,85,'r'],['foot',62.5,85,'l']],
-       b:[['neck',50,15,''],['upperback',50,27.6,''],['shoulder',34.4,21.9,'l'],['shoulder',65.6,21.9,'r'],['lowback',50,40,''],['elbow',30,35.4,'l'],['elbow',70,35.4,'r'],['lowback',42,49,'l',1],['lowback',57.8,49,'r',1],['knee',40.3,66.7,'l',1],['knee',60.6,66.7,'r',1],['foot',37.5,87,'l',1],['foot',63.3,87,'r',1]]},
-    f:{f:[['neck',49.7,17.7,''],['shoulder',36.7,21.4,'r'],['shoulder',63.3,21.4,'l'],['elbow',32,36,'r'],['elbow',68,36,'l'],['wrist',26.5,49,'r'],['wrist',73.4,49,'l'],['hip',40,45.8,'r'],['hip',61,45.8,'l'],['knee',40.3,65.6,'r'],['knee',61,65.6,'l'],['foot',38,83.3,'r'],['foot',61.7,83.3,'l']],
-       b:[['neck',49.7,16.7,''],['upperback',49.7,29,''],['shoulder',37.5,21.9,'l'],['shoulder',62.5,21.9,'r'],['lowback',49.7,40,''],['elbow',32,36,'l'],['elbow',67.5,36,'r'],['lowback',42,45.8,'l',1],['lowback',57.8,45.8,'r',1],['knee',41,64.6,'l',1],['knee',60,64.6,'r',1],['foot',38.3,85.4,'l',1],['foot',61.7,85.4,'r',1]]}
-  };
   /* The parts. v: close-up photos [file, tab name]. s: spots. spot: v photo index (-1 list only), n name, c what it often is, w why,
      d home care (doctor / physio recommended), x gentle exercises (senior ids), a avoid, r red flag, h heat|cold */
   var PFR = {
@@ -75,18 +69,6 @@
       toe:{v:0,n:'Big toe joint',c:'Bunion, big toe arthritis, or gout',w:'Pain at the big toe joint is often a bunion or wear of the joint. If it came suddenly and is red, hot and very painful, it is likely gout.',d:['Wide, soft shoes with room for the toes.','Cold pack for a hot, swollen joint; drink enough water.'],x:['wristankle'],a:['Tight, pointed shoes.'],r:'A suddenly red, hot, very painful toe needs a doctor (gout or infection).',h:'cold'}
     }}
   };
-  /* spots on the close-up photos: region: [[spot id, photo index, x%, y%], ...] */
-  var PFPT = {
-    knee:[['back',1,27,49],['cap',0,29,47],['below',0,29,58],['inner',0,41,52],['outer',0,16.5,50],['above',0,29,36]],
-    lowback:[['mid',0,50,52],['side',0,37,52],['sij',0,43,64],['tail',0,50,67],['buttock',0,36,76]],
-    upperback:[['between',0,50,55],['blade',0,37,60],['spine',0,50,75],['ribs',0,31,84]],
-    neck:[['skull',0,50,42],['back',0,50,56],['side',0,37.5,54],['base',0,73,69]],
-    shoulder:[['top',0,50,24],['front',0,44,36],['outer',0,24,45],['blade',1,57,52]],
-    elbow:[['outer',0,46.5,47],['inner',0,61,42]],
-    wrist:[['thumbside',0,37,34],['tingle',0,49,47],['thumbbase',0,33,51],['fingers',0,52,73]],
-    foot:[['heel',0,50,84],['arch',0,44,58],['ball',0,54,32],['toe',0,45,21],['achilles',1,8,68],['ankle',1,26,67]],
-    hip:[['outer',0,44,35],['groin',0,64,30],['buttock',0,31,40],['thigh',0,44,56]]
-  };
   var PFTYPE = [
     ['ache','😣','Dull, constant ache','Aches most of the time'],
     ['sharp','⚡','Sharp when I move','Certain movements hurt'],
@@ -116,11 +98,16 @@
     injury:'Pain that began with a fall or a twist can be a sprain, and sometimes a crack in the bone.'
   };
   var PF = null;
-  function pfNew(){ return {step:1,face:'f',ang:0,region:'',side:'',view:0,spot:'',type:'',when:[],since:'',sev:'',flags:[],none:false}; }
+  function pfNew(){ return {step:1,face:'f',region:'',side:'',mu:'',view:0,spot:'',type:'',when:[],since:'',sev:'',flags:[],none:false,tab:'plan'}; }
   function pfG(){ return (typeof fg==='function' ? fg() : 'm')==='f' ? 'f' : 'm'; }
   function pfOk(){ return (typeof fPro==='function' && fPro()) || (typeof snOk==='function' && snOk()) || (typeof licPlan==='function' && licPlan()==='par'); }
   function pfImg(id){ return 'assets/pain/'+id+'.webp?v='+(PFV[id]||1); }
   var PFV = {};
+  function pfFig(face,g){ return 'assets/pain/fig-'+(g||pfG())+'-'+face+'.webp?v=1'; }
+  /* a point on the figure: [x%, y%] for the person's right (r) or left (l) side */
+  function pfPt(face,key,side,g){ var p = (PFXY[g||pfG()][face]||{})[key]; if(!p) return null; return p.length===2 ? [p[0],p[1]] : side==='l' ? [p[1],p[2]] : [p[0],p[2]]; }
+  function pfPair(face,key){ var p = PFXY[pfG()][face][key]; return !!(p && p.length===3); }
+  function pfSideWord(side){ return side==='r' ? 'Right' : side==='l' ? 'Left' : ''; }
   function pfOpen(region){
     if(!pfOk()){ if(typeof openPlans==='function') openPlans(); else show('s-pay'); return; }
     PF = pfNew();
@@ -132,67 +119,142 @@
   function pfClose(){ var o = $('pfov'); if(!o) return; o.classList.remove('open'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },200); PF = null; }
   function pfSp(){ var R = PFR[PF.region]; return R && R.s[PF.spot]; }
   function pfSideName(){ return PF.side==='r' ? 'Right ' : PF.side==='l' ? 'Left ' : ''; }
-  /* step 1: the 3D body you can turn; hotspots show on the front and the back */
+  /* the highlighted muscle: an ellipse in a 100 x 150 box (the photo is 2:3) */
+  function pfEll(face,key,side,x,y,cls,scale){
+    var mk = PFMU[key] ? key : PFSPMU[key], m = PFMU[mk]; if(!m) return '';
+    var k = (pfG()==='f' ? .9 : 1)*(scale||1), rx = m[6]*k, ry = m[7]*k, rot = m[8];
+    if(m[1]==='p' && ((face==='f' && side==='l') || (face==='b' && side==='r'))) rot = -rot;
+    return '<ellipse class="'+(cls||'pf-mu')+'" cx="'+x+'" cy="'+(y*1.5)+'" rx="'+rx.toFixed(2)+'" ry="'+ry.toFixed(2)+'" transform="rotate('+rot+' '+x+' '+(y*1.5)+')"/>';
+  }
+  var PFDEFS = '<defs><radialGradient id="pfgr"><stop offset="0" stop-color="#ff3b30" stop-opacity=".78"/><stop offset=".65" stop-color="#e11d2e" stop-opacity=".45"/><stop offset="1" stop-color="#b3121f" stop-opacity=".1"/></radialGradient></defs>';
+  /* all the muscles you can tap on one side of the body */
+  function pfHits(face){
+    var g = pfG(), out = [];
+    Object.keys(PFMU).forEach(function(k){ var m = PFMU[k]; if(m[0]!==face) return; var p = PFXY[g][face][k]; if(!p) return;
+      if(p.length===2) out.push({k:k,side:'',x:p[0],y:p[1]}); else { out.push({k:k,side:'r',x:p[0],y:p[2]}); out.push({k:k,side:'l',x:p[1],y:p[2]}); } });
+    return out;
+  }
+  /* step 1: the body photo, front and back, every muscle can be tapped */
+  function pfFaceHtml(face){
+    var hits = pfHits(face), sel = PF.mu && PFMU[PF.mu][0]===face ? hits.filter(function(h){ return h.k===PF.mu && h.side===PF.side; })[0] : null;
+    return '<div class="pfb-face pfb-'+face+'" data-face="'+face+'"><img src="'+pfFig(face)+'" alt="'+(face==='f'?'Front':'Back')+' of the body" draggable="false">'
+      +'<svg class="pfb-svg" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">'+PFDEFS+(sel ? pfEll(face,sel.k,sel.side,sel.x,sel.y,'pf-mu on') : '')+'</svg>'
+      +hits.map(function(h){ var m = PFMU[h.k], on = sel && sel===h;
+        return '<button type="button" class="pfb-dot'+(on?' on':'')+'" style="left:'+h.x+'%;top:'+h.y+'%" data-pfmu="'+h.k+'" data-pfside="'+h.side+'" aria-label="'+esc((h.side?pfSideWord(h.side)+' ':'')+m[2]+', '+m[3])+'"><i></i></button>'; }).join('')
+      +'</div>';
+  }
+  function pfThumb(region,size){
+    var V = PFVIEW[region], g = pfG(), key = null, face = 'f';
+    Object.keys(V.at).some(function(s){ var a = V.at[s], v = V.v[a[0]]; if(v[0].indexOf('img:')===0) return false; face = v[0]; key = a[1]; return true; });
+    var p = key ? pfPt(face,key,'r') : [50,50], W = size*5.2, H = W*1.5;
+    return 'background-image:url('+pfFig(face)+');background-size:'+W.toFixed(0)+'px '+H.toFixed(0)+'px;background-position:'+(-(p[0]/100*W-size/2)).toFixed(1)+'px '+(-(p[1]/100*H-size/2)).toFixed(1)+'px';
+  }
   function pfBodyHtml(){
-    var g = pfG(), vs = ['front','fr','right','br','back','bl','left','fl'], h = '';
-    vs.forEach(function(v,i){ h += '<img class="avim" data-st="1" data-a="'+(i*45)+'" src="'+avSrc(g,1,v)+'" alt="" draggable="false" decoding="async">'; });
-    var dots = ['f','b'].map(function(face){ return '<div class="pf3-dots" data-face="'+face+'">'+PFHOT[g][face].map(function(p){ var R = PFR[p[0]];
-      return '<button type="button" class="pf3-dot'+(p[4]?' sm':'')+'" style="left:'+p[1]+'%;top:'+p[2]+'%" data-pfreg="'+p[0]+'" data-pfside="'+p[3]+'" data-pfface="'+face+'" aria-label="'+esc((p[3]==='r'?'Right ':p[3]==='l'?'Left ':'')+R.n)+'"><i></i></button>'; }).join('')+'</div>'; }).join('');
-    return '<div class="pf3"><div class="pf3-stage" id="pf3" data-show="f"><div class="pf3-glow"></div><div class="avbox pf3-box" id="pf3box">'+h+'</div>'+dots+'<div class="pf3-floor"></div><span class="pf3-hint">⟲ Drag to turn</span></div>'
-      +'<div class="pf3-face"><button type="button" data-pfturn="f" class="on">Front</button><button type="button" data-pfturn="b">Back</button></div></div>'
-      +'<p class="pf-or">or pick the part</p><div class="pf-chips">'+Object.keys(PFR).map(function(k){ var R = PFR[k]; return '<button type="button" class="pf-chip'+(PF.region===k?' on':'')+'" data-pfreg="'+k+'"><span>'+R.ic+'</span>'+esc(R.n)+'</button>'; }).join('')+'</div>';
+    var mu = PF.mu ? PFMU[PF.mu] : null;
+    var card = mu ? '<div class="pfb-pick"><span class="pfb-pi" style="'+pfThumb(mu[4],54)+'"></span><span class="pfb-pt"><small>'+(PF.side?esc(pfSideWord(PF.side))+' side · ':'')+esc(PFR[mu[4]].n)+'</small><b>'+esc(mu[2])+'</b><em>'+esc(mu[3])+'</em></span><button type="button" class="pfb-go" data-pf="next">This is it ›</button></div>'
+      : '<div class="pfb-pick pfb-empty"><span class="pfb-hand">👆</span><span class="pfb-pt"><b>Tap the exact spot that hurts</b><em>The muscle lights up and shows its name. Swipe or tap Back to see the back.</em></span></div>';
+    return '<div class="pfb"><div class="pfb-seg" role="tablist"><button type="button" data-pfturn="f" class="'+(PF.face==='f'?'on':'')+'">Front</button><button type="button" data-pfturn="b" class="'+(PF.face==='b'?'on':'')+'">Back</button><i class="pfb-segi"></i></div>'
+      +'<div class="pfb-stage" id="pfbst"><div class="pfb-glow"></div><div class="pfb-flip'+(PF.face==='b'?' back':'')+'" id="pfbflip">'+pfFaceHtml('f')+pfFaceHtml('b')+'</div><span class="pfb-hint">⟲ Swipe to turn</span></div>'
+      +card+'</div>'
+      +'<p class="pf-or">or choose the part</p><div class="pf-chips">'+PFORD.map(function(k){ var R = PFR[k]; return '<button type="button" class="pf-chip'+(PF.region===k&&!PF.mu?' on':'')+'" data-pfreg="'+k+'"><span class="pf-cth" style="'+pfThumb(k,44)+'"></span><b>'+esc(R.n)+'</b></button>'; }).join('')+'</div>';
   }
-  function pfSpin(){
-    var st = $('pf3'), box = $('pf3box'); if(!st || !box) return; var g = pfG(), x0 = null, last = 0;
-    var paint = function(){ avPaint(box,g,avB()[1],PF.ang); var a = ((PF.ang%360)+360)%360; st.setAttribute('data-show',(a<20||a>340) ? 'f' : (a>160&&a<200) ? 'b' : ''); };
-    var anim = function(to,ms){ var from = PF.ang, base = Math.round((from-to)/360)*360+to, t0 = performance.now(); PF.face = to ? 'b' : 'f'; pfFaceBtns();
-      (function step(t){ if(!PF) return; var k = Math.min(1,(t-t0)/ms); PF.ang = from+(base-from)*(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2); paint(); if(k<1) requestAnimationFrame(step); else { PF.ang = base; paint(); } })(t0); };
-    st.addEventListener('pointerdown',function(e){ if(e.target.closest('.pf3-dot')) return; x0 = e.clientX; last = e.clientX; if(st.setPointerCapture) st.setPointerCapture(e.pointerId); });
-    st.addEventListener('pointermove',function(e){ if(x0==null) return; var dx = e.clientX-last; last = e.clientX; PF.ang -= dx*0.6; paint(); });
-    var up = function(){ if(x0==null) return; x0 = null; var a = ((PF.ang%360)+360)%360; anim((a>90&&a<270) ? 180 : 0, 300); };
-    st.addEventListener('pointerup',up); st.addEventListener('pointercancel',up);
-    PF.turnTo = function(face){ anim(face==='b' ? 180 : 0, 800); };
-    paint();
+  function pfBodyWire(){
+    var st = $('pfbst'); if(!st) return; var x0 = null, y0 = 0, t0 = 0;
+    st.addEventListener('pointerdown',function(e){ x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); });
+    st.addEventListener('pointerup',function(e){ if(x0==null) return; var dx = e.clientX-x0, dy = e.clientY-y0; x0 = null;
+      if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){ pfTurn(PF.face==='f'?'b':'f'); return; }
+      if(Math.abs(dx)<12 && Math.abs(dy)<12) pfTapBody(e); });
   }
-  function pfFaceBtns(){ Array.prototype.forEach.call(document.querySelectorAll('[data-pfturn]'),function(b){ b.classList.toggle('on',b.getAttribute('data-pfturn')===PF.face); }); }
-  /* step 2: HD close-up photo of the part, with the exact spots */
-  function pfPartHtml(){
-    var R = PFR[PF.region], pts = (PFPT[PF.region]||[]).filter(function(p){ return p[1]===PF.view; });
-    var h = '<div class="pf-photo">'+(R.v.length>1?'<div class="pf-vtabs">'+R.v.map(function(v,i){ return '<button type="button" data-pfview="'+i+'" class="'+(PF.view===i?'on':'')+'">'+esc(v[1])+'</button>'; }).join('')+'</div>':'')
-      +'<div class="pf-pimg"><img src="'+pfImg(R.v[PF.view][0])+'" alt="'+esc(R.n)+'">'
-      +pts.map(function(p){ var s = R.s[p[0]]; return '<button type="button" class="pf-spot'+(PF.spot===p[0]?' on':'')+'" style="left:'+p[2]+'%;top:'+p[3]+'%" data-pfspot="'+p[0]+'" aria-label="'+esc(s.n)+'"><i></i></button>'; }).join('')
+  function pfTurn(face){ if(!PF || PF.face===face) return; PF.face = face; var fl = $('pfbflip'); if(fl) fl.classList.toggle('back',face==='b');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pfturn]'),function(b){ b.classList.toggle('on',b.getAttribute('data-pfturn')===face); }); }
+  /* a tap anywhere on the body picks the nearest muscle */
+  function pfTapBody(e){
+    var fc = document.querySelector('.pfb-'+PF.face); if(!fc) return; var r = fc.getBoundingClientRect(); if(!r.width) return;
+    var x = (e.clientX-r.left)/r.width*100, y = (e.clientY-r.top)/r.height*100, best = null, bd = 1e9;
+    var dot = e.target.closest && e.target.closest('[data-pfmu]');
+    if(dot){ best = {k:dot.getAttribute('data-pfmu'),side:dot.getAttribute('data-pfside')}; }
+    else pfHits(PF.face).forEach(function(h){ var d = Math.pow(h.x-x,2)+Math.pow((h.y-y)*1.5,2); if(d<bd){ bd = d; best = h; } });
+    if(!best || (!dot && bd>110)) return;
+    pfPickMu(best.k,best.side);
+  }
+  function pfPickMu(k,side){
+    var m = PFMU[k]; PF.mu = k; PF.side = side||''; PF.region = m[4]; PF.spot = m[5]; PF.view = 0;
+    var at = PFVIEW[m[4]].at[m[5]]; if(at) PF.view = at[0];
+    if(navigator.vibrate) try{ navigator.vibrate(8); }catch(er){}
+    var m0 = document.querySelector('.pf-main'), y = m0 ? m0.scrollTop : 0; pfRender(); m0 = document.querySelector('.pf-main'); if(m0) m0.scrollTop = y;
+  }
+  /* zoomed photo of one part, with the exact spots (step 2 and the guide) */
+  function pfRegPaired(region){ var V = PFVIEW[region]; return Object.keys(V.at).some(function(s){ var a = V.at[s], f = V.v[a[0]][0]; return typeof a[1]==='string' && f.indexOf('img:')<0 && pfPair(f,a[1]); }); }
+  function pfZoom(region,vi,opts){
+    opts = opts||{}; var V = PFVIEW[region], R = PFR[region], vw = V.v[vi], face = vw[0], side = PF.side||'r', sel = opts.spot;
+    var spots = Object.keys(V.at).filter(function(s){ return V.at[s][0]===vi && R.s[s]; });
+    if(face.indexOf('img:')===0){
+      return '<div class="pfz pfz-img"><div class="pfz-in" style="left:0;top:0;width:100%"><img src="'+pfImg(face.slice(4))+'" alt="'+esc(R.n)+'">'
+        +(opts.still ? '' : spots.map(function(s){ var p = V.at[s][1]; return '<button type="button" class="pfz-spot'+(sel===s?' on':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%" data-pfspot="'+s+'" aria-label="'+esc(R.s[s].n)+'"><i></i></button>'; }).join(''))
+        +(opts.still && sel && V.at[sel] && V.at[sel][0]===vi ? '<i class="pfz-dot" style="left:'+V.at[sel][1][0]+'%;top:'+V.at[sel][1][1]+'%"></i>' : '')+'</div></div>';
+    }
+    var pts = {}; spots.forEach(function(s){ var p = pfPt(face,V.at[s][1],side); if(p) pts[s] = p; });
+    var keys = opts.still && sel && pts[sel] ? [sel] : Object.keys(pts); if(!keys.length) return '';
+    var x0 = 100, x1 = 0, y0 = 100, y1 = 0; keys.forEach(function(s){ var p = pts[s]; x0 = Math.min(x0,p[0]); x1 = Math.max(x1,p[0]); y0 = Math.min(y0,p[1]); y1 = Math.max(y1,p[1]); });
+    var pad = opts.still ? 11 : 9, w = x1-x0+pad*2, h = (y1-y0)+pad*2/1.5;
+    var s = Math.max(1.5,Math.min(opts.still?3.4:4.2,100/w,83.33/h)), cx = (x0+x1)/2, cy = (y0+y1)/2;
+    var left = Math.max(-(s-1)*100,Math.min(0,-(cx/100*s-.5)*100)), top = Math.max(-(150*s-125),Math.min(0,-(cy/100*150*s-62.5)));
+    var ell = sel && pts[sel] ? pfEll(face,V.at[sel][1],side,pts[sel][0],pts[sel][1],'pf-mu on',PFMU[V.at[sel][1]]?1:.7) : '';
+    return '<div class="pfz'+(opts.still?' still':'')+'"><div class="pfz-in" style="width:'+(s*100).toFixed(1)+'%;left:'+left.toFixed(1)+'%;top:'+top.toFixed(1)+'cqw"><img src="'+pfFig(face)+'" alt="'+esc(R.n)+'" draggable="false">'
+      +'<svg class="pfb-svg" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true">'+PFDEFS+ell+'</svg>'
+      +(opts.still ? (sel && pts[sel] ? '<i class="pfz-dot" style="left:'+pts[sel][0]+'%;top:'+pts[sel][1]+'%"></i>' : '')
+        : Object.keys(pts).map(function(k){ var p = pts[k]; return '<button type="button" class="pfz-spot'+(sel===k?' on':'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%" data-pfspot="'+k+'" aria-label="'+esc(R.s[k].n)+'"><i></i></button>'; }).join(''))
       +'</div></div>';
-    h += '<div class="pf-opts">'+Object.keys(R.s).map(function(k){ var s = R.s[k]; return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-rad"></span>'+esc(s.n)+'</button>'; }).join('')+'</div>';
+  }
+  function pfPartHtml(){
+    var R = PFR[PF.region], V = PFVIEW[PF.region], paired = pfRegPaired(PF.region);
+    if(paired && !PF.side) PF.side = 'r';
+    var h = '<div class="pf-photo">';
+    if(V.v.length>1 || paired){
+      h += '<div class="pf-vbar">'+(V.v.length>1 ? '<div class="pf-vtabs">'+V.v.map(function(v,i){ return '<button type="button" data-pfview="'+i+'" class="'+(PF.view===i?'on':'')+'">'+esc(v[1])+'</button>'; }).join('')+'</div>' : '<span></span>')
+        +(paired ? '<div class="pf-side"><button type="button" data-pfsd="r" class="'+(PF.side==='r'?'on':'')+'">Right</button><button type="button" data-pfsd="l" class="'+(PF.side==='l'?'on':'')+'">Left</button></div>' : '')+'</div>';
+    }
+    h += pfZoom(PF.region,PF.view,{spot:PF.spot})+'</div>';
+    h += '<div class="pf-opts">'+Object.keys(R.s).map(function(k){ var s = R.s[k], at = V.at[k], mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '';
+      return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-rad"></span><span class="pf-ot"><b>'+esc(s.n)+'</b>'+(mk&&PFMU[mk]?'<small>'+esc(PFMU[mk][3])+'</small>':(at?'':'<small>The whole area</small>'))+'</span></button>'; }).join('')+'</div>';
     return h;
   }
   function pfCards(list,key,multi){
     return '<div class="pf-cards">'+list.map(function(t){ var on = multi ? PF[key].indexOf(t[0])>=0 : PF[key]===t[0];
-      return '<button type="button" class="pf-card'+(on?' on':'')+'" data-pfset="'+key+'" data-v="'+t[0]+'"'+(multi?' data-multi="1"':'')+'><span class="pf-ic">'+t[1]+'</span><b>'+esc(t[2])+'</b>'+(t[3]?'<small>'+esc(t[3])+'</small>':'')+(multi?'<i class="pf-tick">✓</i>':'')+'</button>'; }).join('')+'</div>';
+      return '<button type="button" class="pf-card'+(on?' on':'')+'" data-pfset="'+key+'" data-v="'+t[0]+'"'+(multi?' data-multi="1"':'')+'><span class="pf-ic">'+t[1]+'</span><b>'+esc(t[2])+'</b>'+(t[3]?'<small>'+esc(t[3])+'</small>':'')+'<i class="pf-tick">✓</i></button>'; }).join('')+'</div>';
   }
   var PFSTEPS = 6;
+  function pfLabel(){ var R = PFR[PF.region], s = pfSp(); return s ? pfSideName()+R.n+' · '+s.n : ''; }
   function pfRender(){
-    var o = $('pfov'); if(!o || !PF) return; var h = '', R = PFR[PF.region], s = pfSp(), lbl = s ? pfSideName()+R.n+' · '+s.n : '';
+    var o = $('pfov'); if(!o || !PF) return; var h = '', R = PFR[PF.region], s = pfSp(), lbl = pfLabel();
     var top = '<div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps">'+[1,2,3,4,5,6].map(function(i){ return '<i class="'+(i<PF.step?'done':i===PF.step?'on':'')+'"></i>'; }).join('')+'</div><span class="pf-sn">'+(PF.step<=PFSTEPS?'Step '+PF.step+' of '+PFSTEPS:'Your guide')+'</span></div>';
-    if(PF.step===1) h = '<h2>Where does it hurt?</h2><p class="pf-sub">Turn the body and tap the painful part.</p>'+pfBodyHtml();
-    else if(PF.step===2) h = '<h2>Exactly where in your '+esc((pfSideName()+R.n).toLowerCase())+'?</h2><p class="pf-sub">Tap the exact spot on the photo, or choose below.</p>'+pfPartHtml();
-    else if(PF.step===3) h = '<h2>What does the pain feel like?</h2><p class="pf-sub">'+esc(lbl)+'</p>'+pfCards(PFTYPE,'type');
+    if(PF.step===1) h = '<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle.</p>'+pfBodyHtml();
+    else if(PF.step===2) h = '<h2>Exactly where in your '+esc((pfSideName()+R.n).toLowerCase())+'?</h2><p class="pf-sub">Tap the spot on the photo, or choose below.</p>'+pfPartHtml();
+    else if(PF.step===3) h = '<h2>What does the pain feel like?</h2><p class="pf-sub pf-lbl">'+esc(lbl)+'</p>'+pfCards(PFTYPE,'type');
     else if(PF.step===4) h = '<h2>When is it worse?</h2><p class="pf-sub">Tap all that are true.</p>'+pfCards(PFWHEN,'when',1);
-    else if(PF.step===5) h = '<h2>Since when?</h2><div class="pf-opts big">'+PFSINCE.map(function(w){ return '<button type="button" class="pf-opt'+(PF.since===w[0]?' on':'')+'" data-pfset="since" data-v="'+w[0]+'"><span class="pf-rad"></span>'+esc(w[1])+'</button>'; }).join('')+'</div><h3 class="pf-h3">How bad is it?</h3>'+pfCards(PFSEV,'sev');
-    else if(PF.step===6) h = '<h2>A quick safety check</h2><p class="pf-sub">Do you have any of these? Tap all that are true.</p>'+pfCards(PFFLAG,'flags',1)+'<button type="button" class="pf-none'+(PF.none?' on':'')+'" data-pfnone="1">✓ None of these</button>';
+    else if(PF.step===5) h = '<h2>Since when?</h2><div class="pf-seg3">'+PFSINCE.map(function(w){ return '<button type="button" class="'+(PF.since===w[0]?'on':'')+'" data-pfset="since" data-v="'+w[0]+'">'+esc(w[1])+'</button>'; }).join('')+'</div><h3 class="pf-h3">How bad is it?</h3>'+pfCards(PFSEV,'sev');
+    else if(PF.step===6) h = '<h2>A quick safety check</h2><p class="pf-sub">Do you have any of these? Tap all that are true.</p>'+pfCards(PFFLAG,'flags',1)+'<button type="button" class="pf-none'+(PF.none?' on':'')+'" data-pfnone="1"><i>✓</i> None of these</button>';
     else h = pfAdvice();
     var ok = PF.step===1 ? !!PF.region : PF.step===2 ? !!PF.spot : PF.step===3 ? !!PF.type : PF.step===4 ? PF.when.length>0 : PF.step===5 ? !!(PF.since&&PF.sev) : PF.step===6 ? (PF.flags.length>0||PF.none) : true;
-    var nav = PF.step<=PFSTEPS ? '<div class="pf-nav"><button type="button" class="btn ghost" data-pf="back"'+(PF.step===1?' disabled':'')+'>‹ Back</button><button type="button" class="btn pf-next" data-pf="next"'+(ok?'':' disabled')+'>'+(PF.step===PFSTEPS?'See my guide ›':'Next ›')+'</button></div>'
-      : '<div class="pf-nav"><button type="button" class="btn ghost" data-pf="again">Another pain</button><button type="button" class="btn pf-next" data-pf="close">Done</button></div>';
+    var nav = PF.step<=PFSTEPS ? '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="back"'+(PF.step===1?' disabled':'')+'>‹ Back</button><button type="button" class="pf-btn pf-next" data-pf="next"'+(ok?'':' disabled')+'>'+(PF.step===PFSTEPS?'See my guide':'Next')+' <span>›</span></button></div>'
+      : '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="again">Another pain</button><button type="button" class="pf-btn pf-next" data-pf="close">Done <span>✓</span></button></div>';
     o.innerHTML = '<div class="pf-in">'+top+'<div class="pf-main">'+h+'</div>'+nav+'</div>';
-    if(PF.step===1){ var keep = PF.face; PF.ang = keep==='b' ? 180 : 0; pfSpin(); pfFaceBtns(); }
+    if(PF.step===1) pfBodyWire();
   }
   function pfCare(id,ttl,txt){ var pic = (typeof CAREHAS!=='undefined' && CAREHAS[id]) ? 'assets/care/'+id+'.webp?v='+CAREHAS[id] : '';
-    return '<div class="pf-care">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+ttl+'</b><p>'+txt+'</p></div></div>'; }
-  function pfAdvice(){
-    var R = PFR[PF.region], s = pfSp(), g = snG(), w = PF.when, fl = PF.flags;
-    var heat = (PF.type==='swell'||PF.type==='injury'||(PF.since==='new'&&PF.type==='sharp')) ? 'cold' : PF.type==='tingle' ? '' : (s.h||'heat');
-    var exs = (s.x||[]).map(function(id){ return SNM.filter(function(m){ return m[0]===id; })[0]; }).filter(function(m){ return m && snHas(m[0],g); });
-    var urgent = [], soon = [];
+    return '<div class="pf-care">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+ttl+'</b>'+(txt?'<p>'+txt+'</p>':'')+'</div></div>'; }
+  function pfExPics(id){ var g = pfG();
+    if(g==='f' && typeof EXPHF!=='undefined' && EXPHF[id]) return ['assets/ex/'+id+'-f-start.webp?v='+EXPHF[id],'assets/ex/'+id+'-f-end.webp?v='+EXPHF[id]];
+    if(typeof EXPH!=='undefined' && EXPH[id]) return ['assets/ex/'+id+'-start.webp?v='+EXPH[id],'assets/ex/'+id+'-end.webp?v='+EXPH[id]];
+    return null; }
+  function pfExList(){
+    var s = pfSp(), g = snG(), out = [];
+    (s.x||[]).forEach(function(id){ var m = SNM.filter(function(x){ return x[0]===id; })[0]; if(m && snHas(id,g)) out.push({sn:1,id:id,n:m[2],tag:m[1]==='yoga'?'Gentle yoga':'Gentle',dose:snDose(m),pics:[snSrc(id,g,'start'),snSrc(id,g,'end')]}); });
+    (PFX2[PF.region+'.'+PF.spot]||[]).forEach(function(id){ var e = PFEX[id], p = pfExPics(id); if(e && p) out.push({id:id,n:e[0],tag:e[1],dose:e[2],pics:p}); });
+    return out;
+  }
+  function pfFlags(){
+    var s = pfSp(), w = PF.when, fl = PF.flags, urgent = [], soon = [];
     if(fl.indexOf('chest')>=0) urgent.push('Chest pain, breathlessness or sweating: call an ambulance (112) now.');
     if(fl.indexOf('bladder')>=0) urgent.push('New trouble passing urine or stool with this pain: go to a hospital emergency today.');
     if(fl.indexOf('weak')>=0) urgent.push('Weakness or spreading numbness: see a doctor today.');
@@ -202,26 +264,72 @@
     if(w.indexOf('night')>=0 && w.indexOf('always')>=0) soon.push('Pain that is there all the time and wakes you at night should be checked by a doctor.');
     if(PF.sev==='bad') soon.push('Severe pain that stops your daily work: see a doctor within a day or two.');
     if(s.r) soon.push(s.r);
-    var tip = [];
+    return {urgent:urgent,soon:soon};
+  }
+  function pfTips(){ var w = PF.when, tip = [];
     if(w.indexOf('morning')>=0) tip.push('Mornings: before getting out of bed, gently move the painful part 10 times under the blanket.');
     if(w.indexOf('sit')>=0) tip.push('Stand up and walk for 2 minutes after every 30 minutes of sitting. Set a phone reminder.');
     if(w.indexOf('stairs')>=0) tip.push('On stairs use the handrail. Going up, lead with the good leg; coming down, lead with the painful leg.');
     if(w.indexOf('night')>=0) tip.push('At night, use pillows to support the painful part. Gentle warmth before bed helps.');
     if(w.indexOf('move')>=0) tip.push('Do the movements that hurt less often, slower and with less weight, but do not stop moving altogether.');
-    var vi = s.v>=0 ? s.v : 0, pt = (PFPT[PF.region]||[]).filter(function(p){ return p[0]===PF.spot && p[1]===vi; })[0];
-    return (urgent.length ? '<div class="pf-urgent"><h3>🚨 Please get medical help</h3>'+urgent.map(function(u){ return '<p>'+esc(u)+'</p>'; }).join('')+'</div>' : '')
-      +'<div class="pf-res"><div class="pf-rimg" style="--y:'+(pt?pt[3]:50)+'"><img src="'+pfImg(R.v[vi][0])+'" alt="">'+(pt?'<i class="pf-rdot" style="left:'+pt[2]+'%"></i>':'')+'</div>'
-        +'<div class="pf-rtx"><small>'+esc(pfSideName()+R.n)+' · '+esc(s.n)+'</small><span>Often this is</span><h2>'+esc(s.c)+'</h2></div></div>'
-      +'<section class="pf-sec"><h3><span>💡</span> What is going on</h3><p>'+esc(s.w)+'</p><p>'+esc(PFTXT[PF.type])+'</p></section>'
-      +(heat ? '<section class="pf-sec pf-sec0">'+pfCare(heat, heat==='cold'?'🧊 Cold pack':'🔥 Warm compress', heat==='cold'?'Ice or a cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day. Never put ice on bare skin.':'A hot water bag or warm towel for 15 to 20 minutes, 2 or 3 times a day. Wrap it in a cloth; not too hot, and never while sleeping.')+'</section>' : '')
-      +'<section class="pf-sec"><h3><span>✅</span> What doctors recommend at home</h3><ul class="pf-do">'+s.d.concat(tip).map(function(d){ return '<li>'+esc(d)+'</li>'; }).join('')+'</ul></section>'
-      +(exs.length ? '<section class="pf-sec"><h3><span>🧘</span> Gentle exercises for this</h3><p class="pf-small">Slow and easy. Mild discomfort is OK; stop if the pain gets sharp.</p><div class="pf-exs">'+exs.map(function(m){ return '<button type="button" class="pf-ex" data-sn="'+m[0]+'"><img src="'+snSrc(m[0],g,'end')+'" alt="" loading="lazy"><b>'+esc(m[2])+'</b><small>'+esc(snDose(m))+'</small><i>▶</i></button>'; }).join('')+'</div></section>' : '')
-      +'<section class="pf-sec"><h3><span>🚫</span> Avoid for now</h3><ul class="pf-no">'+s.a.map(function(d){ return '<li>'+esc(d)+'</li>'; }).join('')+'</ul></section>'
-      +'<section class="pf-sec"><h3><span>💊</span> Pain relief</h3><p>A pain-relief gel or tablet can help you keep moving. After 50, many tablets do not suit people with stomach, kidney, heart or blood-pressure problems, so ask your pharmacist or doctor which one is safe for you.</p></section>'
-      +'<section class="pf-doc">'+pfCare('doctor','🩺 When to see a doctor','')
+    return tip; }
+  function pfHeat(){ var s = pfSp(); return (PF.type==='swell'||PF.type==='injury'||(PF.since==='new'&&PF.type==='sharp')) ? 'cold' : PF.type==='tingle' ? '' : (s.h||'heat'); }
+  var PFTAGS = {Stretch:'st',Mobility:'mo',Strengthen:'sg',Move:'mv',Gentle:'ge','Gentle yoga':'ge'};
+  function pfAdvice(){
+    var R = PFR[PF.region], s = pfSp(), V = PFVIEW[PF.region], at = V.at[PF.spot], heat = pfHeat(), F = pfFlags(), tips = pfTips(), exs = pfExList();
+    var vi = at ? at[0] : 0, mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '', mname = mk && PFMU[mk] ? PFMU[mk][3] : '';
+    var sevW = {mild:'Mild',mod:'Moderate',bad:'Severe'}[PF.sev]||'', sinceW = (PFSINCE.filter(function(x){ return x[0]===PF.since; })[0]||['',''])[1];
+    var typeW = (PFTYPE.filter(function(x){ return x[0]===PF.type; })[0]||['','',''])[2];
+    var hero = '<div class="pf-hero">'+(at ? pfZoom(PF.region,vi,{spot:PF.spot,still:1}) : pfZoom(PF.region,0,{still:1}))
+      +'<div class="pf-htx"><small>'+esc(pfSideName()+R.n)+' · '+esc(s.n)+'</small>'+(mname?'<span class="pf-hmu">'+esc(mname)+'</span>':'')+'<span class="pf-hof">Often this is</span><h2>'+esc(s.c)+'</h2>'
+      +'<div class="pf-hchips">'+(typeW?'<i>'+esc(typeW)+'</i>':'')+(sinceW?'<i>'+esc(sinceW)+'</i>':'')+(sevW?'<i class="sv-'+PF.sev+'">'+esc(sevW)+'</i>':'')+'</div></div></div>';
+    var urg = F.urgent.length ? '<div class="pf-urgent"><h3>🚨 Please get medical help</h3>'+F.urgent.map(function(u){ return '<p>'+esc(u)+'</p>'; }).join('')+'</div>' : '';
+    var tabs = [['plan','📋','Your plan'],['ex','🏋️','Exercises'],['day','🏠','Daily life'],['doc','🩺','Doctor']];
+    var tb = '<div class="pf-tabs" role="tablist">'+tabs.map(function(t){ return '<button type="button" role="tab" data-pftab="'+t[0]+'" class="'+(PF.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+(t[0]==='ex'&&exs.length?'<em>'+exs.length+'</em>':'')+(t[0]==='doc'&&F.soon.length?'<em class="r">'+F.soon.length+'</em>':'')+'</button>'; }).join('')+'</div>';
+    var body = '';
+    if(PF.tab==='plan'){
+      var d = s.d.slice(), st1 = [], st2 = [], st3 = [];
+      st1.push(heat==='cold' ? 'Cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day.' : heat==='heat' ? 'Warm compress (hot water bag in a towel), 15 to 20 minutes, 2 or 3 times a day.' : 'Rest the hand or limb in a comfortable position; avoid what brings on the tingling.');
+      st1.push('Relative rest: avoid only what hurts, keep the rest of your body moving.'); if(d[0]) st1.push(d[0]);
+      d.slice(1,3).forEach(function(x){ st2.push(x); }); st2.push('Start the gentle exercises in the Exercises tab, slowly, once a day.');
+      d.slice(3).forEach(function(x){ st3.push(x); }); st3.push('Add the strengthening exercises, a little more each week.'); st3.push('Go back to sport or the gym slowly: start with about half your usual weight or distance.');
+      body = '<section class="pf-sec"><h3><span class="pf-si">💡</span> What is going on</h3><p>'+esc(s.w)+'</p>'+(PFTXT[PF.type]?'<p>'+esc(PFTXT[PF.type])+'</p>':'')
+        +(PFFN[PF.region]?'<div class="pf-fn"><b>About this part</b><span>'+esc(PFFN[PF.region])+'</span></div>':'')+'</section>'
+        +(heat ? '<section class="pf-sec pf-sec0">'+pfCare(heat, heat==='cold'?'🧊 Cold pack':'🔥 Warm compress', heat==='cold'?'Ice or a cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day. Never put ice on bare skin.':'A hot water bag or warm towel for 15 to 20 minutes, 2 or 3 times a day. Wrap it in a cloth; not too hot, and never while sleeping.')+'</section>' : '')
+        +(PF.since==='long' ? '<div class="pf-note">You have had this pain for more than 6 weeks, so stage 3 (strength) matters most now, ideally with a physiotherapist.</div>' : '')
+        +'<section class="pf-sec"><h3><span class="pf-si">🗓️</span> Your recovery plan</h3><ol class="pf-tl">'
+        +[['1','Days 1 to 3','Calm it down',st1],['2','Day 4 to week 2','Move it gently',st2],['3','Week 2 to 6','Make it strong',st3]].map(function(t){ return '<li><span class="pf-tln">'+t[0]+'</span><div><small>'+t[1]+'</small><b>'+t[2]+'</b><ul>'+t[3].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></li>'; }).join('')+'</ol></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">✅</span> What doctors recommend at home</h3><ul class="pf-do">'+s.d.concat(tips).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
+    } else if(PF.tab==='ex'){
+      body = '<div class="pf-light"><b>Pain rule for exercise</b><div class="pf-lt"><span class="g"><i>0–3</i>Fine, carry on</span><span class="a"><i>4–5</i>Go easier</span><span class="r"><i>6+</i>Stop</span></div><small>Mild discomfort that settles by the next morning is OK. Sharp pain is not.</small></div>'
+        +(exs.length ? '<div class="pf-exs">'+exs.map(function(m){ return '<button type="button" class="pf-ex" '+(m.sn?'data-sn="'+m.id+'"':'data-pfex="'+m.id+'"')+'><span class="pf-exi"><img src="'+m.pics[0]+'" alt="" loading="lazy"><img class="e2" src="'+m.pics[1]+'" alt="" loading="lazy"><i class="pf-tag t-'+(PFTAGS[m.tag]||'ge')+'">'+esc(m.tag)+'</i><i class="pf-play">▶</i></span><b>'+esc(m.n)+'</b><small>'+esc(m.dose)+'</small></button>'; }).join('')+'</div>'
+          : '<section class="pf-sec"><p>For this kind of pain, rest from what brings it on and follow the home care in Your plan. A physiotherapist can give you the right exercises.</p></section>')
+        +'<section class="pf-sec"><h3><span class="pf-si">🚫</span> Avoid for now</h3><ul class="pf-no">'+s.a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
+    } else if(PF.tab==='day'){
+      var cards = (PFDAYR[PF.region]||[]).map(function(k){ return PFDAY[k]; }).filter(Boolean);
+      body = '<div class="pf-days">'+cards.map(function(c){ var pic = (typeof CAREHAS!=='undefined' && CAREHAS[c[0]]) ? 'assets/care/'+c[0]+'.webp?v='+CAREHAS[c[0]] : '';
+          return '<div class="pf-day">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></div></div>'; }).join('')+'</div>'
+        +(tips.length ? '<section class="pf-sec"><h3><span class="pf-si">⏰</span> For the times it is worse</h3><ul class="pf-do">'+tips.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>' : '')
+        +'<section class="pf-sec"><h3><span class="pf-si">💊</span> Pain relief</h3><p>A pain-relief gel or tablet can help you keep moving. Many tablets do not suit people with stomach, kidney, heart or blood-pressure problems, or during pregnancy, so ask your pharmacist or doctor which one is safe for you.</p></section>';
+    } else {
+      var who = PFWHO[PF.region]||['physio',''];
+      body = '<section class="pf-doc">'+pfCare('doctor','🩺 When to see a doctor','')
         +(PF.since==='long' ? '<p><b>You have had this pain for more than 6 weeks. Please show it to a doctor or physiotherapist to find the exact cause.</b></p>' : '<p><b>'+PFDOC+'</b></p>')
-        +soon.map(function(r){ return '<p class="pf-red">⚠️ '+esc(r)+'</p>'; }).join('')
-        +'<p class="pf-fine">Advice based on NHS self-care guidance and common physiotherapy practice. It is general information to help at home, not a diagnosis, and does not replace your doctor.</p></section>';
+        +F.soon.map(function(r){ return '<p class="pf-red">⚠️ '+esc(r)+'</p>'; }).join('')+'</section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">👩‍⚕️</span> Who to see</h3><p>'+esc(who[1])+'</p></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">🔎</span> What the doctor may do</h3><ul class="pf-do"><li>Ask how it started and what makes it better or worse, then examine and move the area.</li><li>An X-ray, ultrasound or MRI only if needed. Most muscle and joint pain does not need a scan.</li><li>Give you a plan of exercises. For most muscle and joint pain this is the main treatment.</li></ul></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">❓</span> Questions to ask</h3><ul class="pf-q"><li>What is causing my pain?</li><li>Which exercises should I do, and how often?</li><li>What should I avoid, and for how long?</li><li>When can I go back to the gym or sport?</li></ul></section>'
+        +'<p class="pf-fine">Advice based on NHS self-care guidance and common physiotherapy practice. It is general information to help at home, not a diagnosis, and does not replace your doctor.</p>';
+    }
+    return urg+hero+tb+'<div class="pf-tbody">'+body+'</div>';
+  }
+  /* a KDN library exercise, opened inside the pain finder */
+  function pfExOpen(id){
+    var e = PFEX[id], p = pfExPics(id); if(!e || !p) return;
+    var v = document.createElement('div'); v.className = 'pfexv'; v.setAttribute('role','dialog'); v.setAttribute('aria-label',e[0]);
+    v.innerHTML = '<div class="pfexc"><button type="button" class="pf-x pfexx" data-pfexx="1" aria-label="Close">×</button><div class="pfexp"><figure><img src="'+p[0]+'" alt=""><figcaption>Start</figcaption></figure><figure><img src="'+p[1]+'" alt=""><figcaption>Finish</figcaption></figure></div>'
+      +'<div class="pfext"><i class="pf-tag t-'+(PFTAGS[e[1]]||'ge')+'">'+esc(e[1])+'</i><h3>'+esc(e[0])+'</h3><p class="pfexd">'+esc(e[2])+'</p><ol>'+e[3].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol><p class="pf-small">Move slowly and breathe. Stop if the pain gets sharp.</p></div></div>';
+    $('pfov').appendChild(v); requestAnimationFrame(function(){ v.classList.add('open'); });
   }
   function pfSet(k,v,multi){
     if(multi){ var a = PF[k], i = a.indexOf(v); if(i>=0) a.splice(i,1); else a.push(v); if(k==='flags') PF.none = false; }
@@ -231,32 +339,32 @@
   document.addEventListener('click',function(e){
     var st = e.target.closest && e.target.closest('[data-pfstart]'); if(st){ pfOpen(st.getAttribute('data-pfstart')||''); return; }
     if(!PF || !e.target.closest || !e.target.closest('#pfov')) return;
+    if(e.target.closest('[data-pfexx]') || e.target.classList.contains('pfexv')){ var v = document.querySelector('.pfexv'); if(v){ v.classList.remove('open'); setTimeout(function(){ if(v.parentNode) v.parentNode.removeChild(v); },180); } return; }
+    if(e.target.closest('#pfbst')) return;  /* taps on the body are handled by pointer events */
+    var ex = e.target.closest('[data-pfex]'); if(ex){ pfExOpen(ex.getAttribute('data-pfex')); return; }
+    var tb = e.target.closest('[data-pftab]'); if(tb){ PF.tab = tb.getAttribute('data-pftab'); pfRender(); var mm = document.querySelector('.pf-main'), tt = document.querySelector('.pf-tabs'); if(mm && tt) mm.scrollTop = Math.max(0,tt.offsetTop-70); return; }
     var rg = e.target.closest('[data-pfreg]');
-    if(rg){ var reg = rg.getAttribute('data-pfreg'), face = rg.getAttribute('data-pfface');
-      PF.region = reg; PF.side = rg.getAttribute('data-pfside')||''; PF.spot = ''; PF.view = 0;
-      if(face==='b'){ var names = PFR[reg].v.map(function(v){ return v[1]; }), vb = names.indexOf('Back'); if(vb<0 && reg==='foot') vb = 1; if(vb>0) PF.view = vb; }
-      if(face){ var stg = $('pf3'); if(stg){ stg.style.setProperty('--zx',rg.style.left); stg.style.setProperty('--zy',rg.style.top); stg.classList.add('zoom'); }
-        setTimeout(function(){ if(PF){ PF.step = 2; pfRender(); } },560); }
-      else { PF.step = 2; pfRender(); }
-      return; }
-    var tn = e.target.closest('[data-pfturn]'); if(tn){ if(PF.turnTo) PF.turnTo(tn.getAttribute('data-pfturn')); return; }
-    var vw = e.target.closest('[data-pfview]'); if(vw){ PF.view = +vw.getAttribute('data-pfview'); pfRender(); return; }
-    var sp = e.target.closest('[data-pfspot]'); if(sp){ PF.spot = sp.getAttribute('data-pfspot'); var s = pfSp(); if(s && s.v>=0) PF.view = s.v; pfSet('spot',PF.spot); return; }
+    if(rg){ PF.region = rg.getAttribute('data-pfreg'); PF.mu = ''; PF.side = ''; PF.spot = ''; PF.view = 0; PF.step = 2; pfRender(); return; }
+    var tn = e.target.closest('[data-pfturn]'); if(tn){ pfTurn(tn.getAttribute('data-pfturn')); return; }
+    var sd = e.target.closest('[data-pfsd]'); if(sd){ PF.side = sd.getAttribute('data-pfsd'); pfSet('side',PF.side); return; }
+    var vw = e.target.closest('[data-pfview]'); if(vw){ PF.view = +vw.getAttribute('data-pfview'); pfSet('view',PF.view); return; }
+    var sp = e.target.closest('[data-pfspot]'); if(sp){ PF.spot = sp.getAttribute('data-pfspot'); var at = PFVIEW[PF.region].at[PF.spot]; if(at) PF.view = at[0]; pfSet('spot',PF.spot); return; }
     var se = e.target.closest('[data-pfset]'); if(se){ pfSet(se.getAttribute('data-pfset'),se.getAttribute('data-v'),se.hasAttribute('data-multi')); return; }
-    if(e.target.closest('[data-pfnone]')){ PF.flags = []; PF.none = true; pfRender(); return; }
+    if(e.target.closest('[data-pfnone]')){ PF.flags = []; PF.none = true; pfSet('none',true); return; }
     var b = e.target.closest('[data-pf]'); if(!b) return; var a = b.getAttribute('data-pf');
     if(a==='close') pfClose();
-    else if(a==='back'){ PF.step = Math.max(1,PF.step-1); pfRender(); }
-    else if(a==='next'){ PF.step++; pfRender(); var m = document.querySelector('.pf-main'); if(m) m.scrollTop = 0; }
+    else if(a==='back'){ PF.step = Math.max(1,PF.step-1); if(PF.step===1){ PF.face = PFMU[PF.mu] ? PFMU[PF.mu][0] : PF.face; } pfRender(); }
+    else if(a==='next'){ PF.step++; PF.tab = 'plan'; pfRender(); var m = document.querySelector('.pf-main'); if(m) m.scrollTop = 0; }
     else if(a==='again'){ PF = pfNew(); pfRender(); }
   });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && PF){ var v = document.querySelector('.pfexv'); if(v){ v.parentNode.removeChild(v); return; } pfClose(); } });
   /* the Pro+ card */
   function proPainHtml(){
-    var g = pfG();
+    var g = pfG(), d = [['lowb',''],['ham','l'],['infra','r']].map(function(x,i){ var p = pfPt('b',x[0],x[1]); return '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
-      +'<span class="ppimg"><span class="ppbox"><img src="'+avSrc(g,1,'back')+'" alt="" loading="lazy"><i class="ppd" style="left:50%;top:40%"></i><i class="ppd d2" style="left:'+(g==='f'?41:40.3)+'%;top:'+(g==='f'?64.6:66.7)+'%"></i><i class="ppd d3" style="left:'+(g==='f'?37.5:34.4)+'%;top:22%"></i></span></span>'
-      +'<span class="pptx"><small>Pro+ · New</small><b>Pain finder</b><em>Show exactly where it hurts on a 3D body. Get the home care doctors recommend, and know when to see one.</em>'
-      +'<span class="pcmeta">🎯 Knee · Back · Neck · Shoulder · Hip · Foot · Hand</span><i class="pcgo">Find my pain ›</i></span></button>';
+      +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g)+'" alt="" loading="lazy">'+d+'</span></span>'
+      +'<span class="pptx"><small>Pro+ · New</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
+      +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>';
   }
   /* ==== FOR YOUR FAMILY: MEDITATION (all the Pro+ breathing and meditation sessions, as a tab) ==== */
   var _snRenderPF = snRender; snRender = function(){
