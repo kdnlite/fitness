@@ -23212,7 +23212,7 @@ document.addEventListener('click',function(e){
   /* strictly the profile's own gender: a man's profile sees only the man, a woman's only the woman (never the library's figure switch) */
   function pfG(){ return (typeof gOf==='function' ? gOf() : 'm')==='f' ? 'f' : 'm'; }
   /* open on Pro / Family plans, for gym and trainer members (mem) and for gym owners (gym) */
-  function pfOk(){ var lp = typeof licPlan==='function' ? licPlan() : ''; return (typeof fPro==='function' && fPro()) || (typeof snOk==='function' && snOk()) || lp==='par' || ((lp==='mem' || lp==='gym') && typeof licensed==='function' && licensed()); }
+  function pfOk(){ var lp = typeof licPlan==='function' ? licPlan() : ''; return (typeof fPro==='function' && fPro()) || (typeof snOk==='function' && snOk()) || lp==='par' || (typeof isMem==='function' && isMem()) || (lp==='gym' && typeof licensed==='function' && licensed()); }
   function pfImg(id){ var k = id+'-'+pfG(); return 'assets/pain/'+k+'.webp?v='+(PFV[k]||1); }
   var PFV = {};
   function pfFig(face,g){ return 'assets/pain/fig-'+(g||pfG())+'-'+face+'.webp?v=1'; }
