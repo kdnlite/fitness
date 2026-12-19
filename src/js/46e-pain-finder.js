@@ -222,8 +222,15 @@
     }
     h += pfZoom(PF.region,PF.view,{spot:PF.spot})+'</div>';
     h += '<div class="pf-opts">'+Object.keys(R.s).map(function(k){ var s = R.s[k], at = V.at[k], mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '';
-      return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-rad"></span><span class="pf-ot"><b>'+esc(s.n)+'</b>'+(at&&PFSPN[at[1]]?'<small>'+esc(PFSPN[at[1]])+'</small>':mk&&PFMU[mk]?'<small>'+esc(PFMU[mk][3])+'</small>':(at?'':'<small>The whole area</small>'))+'</span></button>'; }).join('')+'</div>';
+      return '<button type="button" class="pf-opt'+(PF.spot===k?' on':'')+'" data-pfspot="'+k+'"><span class="pf-oth" style="'+pfOptThumb(k,58)+'"><i></i></span><span class="pf-ot"><b>'+esc(s.n)+'</b>'+(at&&PFSPN[at[1]]?'<small>'+esc(PFSPN[at[1]])+'</small>':mk&&PFMU[mk]?'<small>'+esc(PFMU[mk][3])+'</small>':(at?'':'<small>The whole area</small>'))+'</span><span class="pf-rad"></span></button>'; }).join('')+'</div>';
     return h;
+  }
+  /* round photo of the exact spot, for each choice in step 2 */
+  function pfOptThumb(k,size){
+    var V = PFVIEW[PF.region], at = V.at[k]; if(!at) return pfThumb(PF.region,size)+';--dot:none';
+    var face = V.v[at[0]][0];
+    if(face.indexOf('img:')===0){ var W = size*2.6, H = W*1.25, p = at[1]; return 'background-image:url('+pfImg(face.slice(4))+');background-size:'+W.toFixed(0)+'px '+H.toFixed(0)+'px;background-position:'+(-(p[0]/100*W-size/2)).toFixed(1)+'px '+(-(p[1]/100*H-size/2)).toFixed(1)+'px'; }
+    return pfThumbAt(face,at[1],PF.side||'r',size);
   }
   function pfCards(list,key,multi){
     return '<div class="pf-cards'+(list.length===3?' c3':'')+'">'+list.map(function(t){ var on = multi ? PF[key].indexOf(t[0])>=0 : PF[key]===t[0];
