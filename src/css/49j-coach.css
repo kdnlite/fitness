@@ -58,3 +58,12 @@
 .pftx em{font-style:normal;font-size:.9rem;opacity:.92;line-height:1.35}
 .pftx .pcgo{margin-top:8px}
 .prfam:active{transform:scale(.985)}
+/* guided workout: coach voice switch */
+.gv-bar{display:flex;gap:8px;align-items:center;margin:8px 0 2px}
+.gv-sw{flex:1;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:24px;border:1.5px solid rgba(233,207,156,.45);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer;text-align:left}
+.gv-sw i{font-style:normal;font-size:20px}.gv-sw b{flex:1;font-size:15.5px}
+.gv-knob{width:46px;height:26px;border-radius:13px;background:rgba(127,127,127,.45);position:relative;transition:background .2s;flex:none}
+.gv-knob:after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.gv-sw.on{border-color:#C9A762;background:rgba(201,167,98,.16)}
+.gv-sw.on .gv-knob{background:#2f9e6e}.gv-sw.on .gv-knob:after{transform:translateX(20px)}
+.gv-chip{min-width:48px;min-height:48px;border-radius:24px;border:1.5px solid rgba(233,207,156,.45);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
