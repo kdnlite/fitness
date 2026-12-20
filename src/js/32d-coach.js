@@ -174,8 +174,9 @@
     var PH = {learn:hi?'सीखिए':'Learn', watch:hi?'देखिए':'Watch', set:hi?'आपकी बारी':'Your turn', rest:hi?'आराम':'Rest'};
     var h = '<div class="kc-top"><button type="button" class="kc-x" data-kc="quit" aria-label="'+(hi?'बंद करें':'Close')+'">×</button>'+
       '<div class="kc-pr"><small>'+(hi?'एक्सरसाइज़ ':'Exercise ')+(KC.i+1)+(hi?' / ':' of ')+KC.items.length+'</small><span class="kc-bar"><i style="width:'+Math.round(did/Math.max(1,tot)*100)+'%"></i></span></div>'+
-      '<button type="button" class="kc-chip" data-kc="lang" aria-label="Language">'+(hi?'हिं':'EN')+'</button>'+
-      '<button type="button" class="kc-chip" data-kc="mute" aria-label="'+(pr.mute?'Voice off':'Voice on')+'">'+(pr.mute?'🔇':'🔊')+'</button></div>';
+      '</div>'+
+      '<div class="gv-bar kc-vbar"><button type="button" class="gv-sw'+(pr.mute?'':' on')+'" data-kc="mute" aria-pressed="'+(!pr.mute)+'"><i aria-hidden="true">🎧</i><b>'+(pr.mute?(hi?'कोच की आवाज़ बंद':'Coach voice off'):(hi?'कोच बोल रहे हैं':'Coach speaking'))+'</b><span class="gv-knob" aria-hidden="true"></span></button>'+
+      '<button type="button" class="gv-chip" data-kc="lang" aria-label="Language">'+(hi?'हिं':'EN')+'</button></div>';
     h += '<div class="kc-stage">'+kcFig(it.id)+'<span class="kc-ph-tag ph-'+KC.phase+'">'+PH[KC.phase]+'</span>';
     if(KC.phase==='set' || KC.phase==='rest') h += '<div class="kc-big" id="kc-big"></div>';
     h += '</div>';
@@ -350,6 +351,6 @@
     else if(a==='prev') kcGo(KC.i-1);
     else if(a==='skiprest'){ KC.skipRest = true; kcHush(); }
     else if(a==='lang'){ pr.lang = pr.lang==='hi' ? 'en' : 'hi'; kcPrefSet(pr); KC.lang = pr.lang; kcGo(KC.i); }
-    else if(a==='mute'){ pr.mute = pr.mute ? 0 : 1; kcPrefSet(pr); if(pr.mute) kcHush(); kcRender(); }
+    else if(a==='mute'){ pr.mute = pr.mute ? 0 : 1; kcPrefSet(pr); if(pr.mute){ kcHush(); kcRender(); } else kcGo(KC.i); /* on: the coach starts this exercise again from the beginning */ }
   });
   /* ==== KDN COACH END ==== */

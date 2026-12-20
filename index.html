@@ -7657,6 +7657,8 @@ body.kios.kios-gym .accard{margin-top:0}
 .gv-sw.on{border-color:#C9A762;background:rgba(201,167,98,.16)}
 .gv-sw.on .gv-knob{background:#2f9e6e}.gv-sw.on .gv-knob:after{transform:translateX(20px)}
 .gv-chip{min-width:48px;min-height:48px;border-radius:24px;border:1.5px solid rgba(233,207,156,.45);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.kc-vbar{margin:10px 0 4px}
+.kc .gv-sw,.kc .gv-chip{color:#fff}
 /* ===== Independent trainers page: white, KDN Fitness style ===== */
 #s-itrain{background:linear-gradient(180deg,#FFFDF8 0%,#FFFFFF 40%,#FBF7EE 100%);color:#1B2742}
 .it3{max-width:560px;margin:0 auto;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px}
@@ -21440,8 +21442,9 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
     var PH = {learn:hi?'सीखिए':'Learn', watch:hi?'देखिए':'Watch', set:hi?'आपकी बारी':'Your turn', rest:hi?'आराम':'Rest'};
     var h = '<div class="kc-top"><button type="button" class="kc-x" data-kc="quit" aria-label="'+(hi?'बंद करें':'Close')+'">×</button>'+
       '<div class="kc-pr"><small>'+(hi?'एक्सरसाइज़ ':'Exercise ')+(KC.i+1)+(hi?' / ':' of ')+KC.items.length+'</small><span class="kc-bar"><i style="width:'+Math.round(did/Math.max(1,tot)*100)+'%"></i></span></div>'+
-      '<button type="button" class="kc-chip" data-kc="lang" aria-label="Language">'+(hi?'हिं':'EN')+'</button>'+
-      '<button type="button" class="kc-chip" data-kc="mute" aria-label="'+(pr.mute?'Voice off':'Voice on')+'">'+(pr.mute?'🔇':'🔊')+'</button></div>';
+      '</div>'+
+      '<div class="gv-bar kc-vbar"><button type="button" class="gv-sw'+(pr.mute?'':' on')+'" data-kc="mute" aria-pressed="'+(!pr.mute)+'"><i aria-hidden="true">🎧</i><b>'+(pr.mute?(hi?'कोच की आवाज़ बंद':'Coach voice off'):(hi?'कोच बोल रहे हैं':'Coach speaking'))+'</b><span class="gv-knob" aria-hidden="true"></span></button>'+
+      '<button type="button" class="gv-chip" data-kc="lang" aria-label="Language">'+(hi?'हिं':'EN')+'</button></div>';
     h += '<div class="kc-stage">'+kcFig(it.id)+'<span class="kc-ph-tag ph-'+KC.phase+'">'+PH[KC.phase]+'</span>';
     if(KC.phase==='set' || KC.phase==='rest') h += '<div class="kc-big" id="kc-big"></div>';
     h += '</div>';
@@ -21616,7 +21619,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
     else if(a==='prev') kcGo(KC.i-1);
     else if(a==='skiprest'){ KC.skipRest = true; kcHush(); }
     else if(a==='lang'){ pr.lang = pr.lang==='hi' ? 'en' : 'hi'; kcPrefSet(pr); KC.lang = pr.lang; kcGo(KC.i); }
-    else if(a==='mute'){ pr.mute = pr.mute ? 0 : 1; kcPrefSet(pr); if(pr.mute) kcHush(); kcRender(); }
+    else if(a==='mute'){ pr.mute = pr.mute ? 0 : 1; kcPrefSet(pr); if(pr.mute){ kcHush(); kcRender(); } else kcGo(KC.i); /* on: the coach starts this exercise again from the beginning */ }
   });
   /* ==== KDN COACH END ==== */
   /* ==== GUIDED WORKOUT: COACH VOICE ON / OFF ====

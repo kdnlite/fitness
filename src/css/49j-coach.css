@@ -67,3 +67,5 @@
 .gv-sw.on{border-color:#C9A762;background:rgba(201,167,98,.16)}
 .gv-sw.on .gv-knob{background:#2f9e6e}.gv-sw.on .gv-knob:after{transform:translateX(20px)}
 .gv-chip{min-width:48px;min-height:48px;border-radius:24px;border:1.5px solid rgba(233,207,156,.45);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.kc-vbar{margin:10px 0 4px}
+.kc .gv-sw,.kc .gv-chip{color:#fff}
