@@ -26,7 +26,7 @@ fi
 echo "== 1. Copy the website into www (photos stay inside the app)"
 rm -rf www out && mkdir -p www out
 cp ../index.html ../kdn-live.js www/
-cp -r ../assets www/assets && rm -rf www/assets/vid www/assets/dvid   # demo and dish videos stream from kdnfitness.com
+cp -r ../assets www/assets && rm -rf www/assets/vid www/assets/dvid www/assets/voice   # demo and dish videos and the coach voice recordings stream from kdnfitness.com
 # Play Store size limit: music, the other videos and the full-size (-hd) photos also load from kdnfitness.com (kRem in 00-core.js).
 # The normal photos and the music thumbnails stay inside the app.
 rm -f www/assets/music/*.mp3
