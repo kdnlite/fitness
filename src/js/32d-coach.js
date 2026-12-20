@@ -89,7 +89,7 @@
     var r = typeof KCVM!=='undefined' && KCVM[id]; if(!r) return '';
     var fm = KC.g==='f', n = fm ? (r[1]||r[0]) : (r[0]||r[1]), set = (fm ? (r[1]?'ex-f':'ex-m') : (r[0]?'ex-m':'ex-f'));
     var pre = set==='ex-f' ? 'F' : 'M';
-    return KCVB+set+'/'+kcVoiceKey()+'/'+pre+('000'+n).slice(-4)+'.mp3';
+    return KCVB+set+'/'+kcVoiceKey()+'/'+pre+('000'+n).slice(-4)+'.mp3?v=2';
   }
   /* plays a recording; resolves at the end, holds while paused, stops when the session moves on; rejects 'miss' if the file is missing */
   function kcPlay(url,onTime){
@@ -118,7 +118,7 @@
     if(key==='num') c = 'N'+('0'+text).slice(-2);
     if(key==='set') c = 'S'+r;
     if(!c) return kcSay(text,lang);
-    var url = KCVB+'cl/'+kcVoiceKey()+'/'+c+'.mp3';
+    var url = KCVB+'cl/'+kcVoiceKey()+'/'+c+'.mp3?v=2';
     if(KCMISS[url]) return kcSay(key==='num' ? kcNum(+text,KC.lang==='hi') : text,lang);
     return kcPlay(url).catch(function(e){ if(e==='kc-stop') throw e; return kcSay(key==='num' ? kcNum(+text,KC.lang==='hi') : text,lang); });
   }
@@ -241,7 +241,7 @@
     var L = KC.lang==='hi' ? 'hi-IN' : 'en-IN';
     KC.set = s; KC.mode = ''; kcPhase('set');
     return kcHold()
-    .then(function(){ return s<=5 && !KCMISS[KCVB+'cl/'+kcVoiceKey()+'/S'+s+'.mp3'] ? kcLine('set', kcT('set',{s:s,n:it.sets,tg:kcTarget(it)}), L, s) : kcSay(kcT('set',{s:s,n:it.sets,tg:kcTarget(it)}), L); })
+    .then(function(){ return s<=5 && !KCMISS[KCVB+'cl/'+kcVoiceKey()+'/S'+s+'.mp3?v=2'] ? kcLine('set', kcT('set',{s:s,n:it.sets,tg:kcTarget(it)}), L, s) : kcSay(kcT('set',{s:s,n:it.sets,tg:kcTarget(it)}), L); })
     .then(function(){ kcVidRestart(); return kcLine('ready', kcT('ready'), L); })
     .then(function(){
       if(it.kind==='reps'){
@@ -267,7 +267,7 @@
       var rest = Math.max(15, it.rest || (CAL[it.id]||{}).rest || 45);
       var nx = last ? kcT('nextEx',{name:kcEx(KC.items[KC.i+1].id).n}) : kcT('nextSet',{s:s+1});
       KC.phase = 'rest'; KC.left = rest; kcRender();
-      return (KCMISS[KCVB+'cl/'+kcVoiceKey()+'/'+KCL.rest+'.mp3']===undefined ? kcLine('rest', kcT('rest',{sec:KC.lang==='hi'?kcNum(rest,1)+'':rest,nx:nx}), L) : kcSay(kcT('rest',{sec:KC.lang==='hi'?kcNum(rest,1)+'':rest,nx:nx}), L)).then(function(){ return kcCount(KC.left, false, true); });
+      return (KCMISS[KCVB+'cl/'+kcVoiceKey()+'/'+KCL.rest+'.mp3?v=2']===undefined ? kcLine('rest', kcT('rest',{sec:KC.lang==='hi'?kcNum(rest,1)+'':rest,nx:nx}), L) : kcSay(kcT('rest',{sec:KC.lang==='hi'?kcNum(rest,1)+'':rest,nx:nx}), L)).then(function(){ return kcCount(KC.left, false, true); });
     });
   }
   /* counts down KC.left, speaking at halfway, the last 10 s and 3-2-1 */

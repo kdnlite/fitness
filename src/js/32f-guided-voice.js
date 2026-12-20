@@ -9,7 +9,7 @@
   function gvUrl(id){
     var r = typeof KCVM!=='undefined' && KCVM[id]; if(!r) return '';
     var fm = fg()==='f', n = fm ? (r[1]||r[0]) : (r[0]||r[1]), set = fm ? (r[1]?'ex-f':'ex-m') : (r[0]?'ex-m':'ex-f');
-    return KCVB+set+'/'+gvVoice()+'/'+(set==='ex-f'?'F':'M')+('000'+n).slice(-4)+'.mp3';
+    return KCVB+set+'/'+gvVoice()+'/'+(set==='ex-f'?'F':'M')+('000'+n).slice(-4)+'.mp3?v=2';
   }
   function gvStop(){ try{ if(GV.aud){ GV.aud.pause(); } }catch(e){} try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} GV.playing = 0; gvBtn(); }
   function gvPlay(url,fallbackText){
@@ -49,7 +49,7 @@
     var it = gwCur();
     if(s.phase==='rest'){
       var nx = s.restNext; /* moving on to a new exercise: the recorded "next exercise" line */
-      if(nx && nx.set===1 && GV.said!==s.i+':'+nx.it.id){ GV.said = s.i+':'+nx.it.id; gvPlay(KCVB+'cl/'+gvVoice()+'/'+(s.i===s.items.length-1?'CL03':'CL01')+'.mp3'); }
+      if(nx && nx.set===1 && GV.said!==s.i+':'+nx.it.id){ GV.said = s.i+':'+nx.it.id; gvPlay(KCVB+'cl/'+gvVoice()+'/'+(s.i===s.items.length-1?'CL03':'CL01')+'.mp3?v=2'); }
       return;
     }
     var key = s.i+':'+it.id;
