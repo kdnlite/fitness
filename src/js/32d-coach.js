@@ -58,6 +58,7 @@
     }).then(function(){ if(KC && KC.tok!==tok) throw 'kc-stop'; });
   }
   function kcHush(){
+    try{ if(KCAUD) KCAUD.pause(); }catch(e){}
     try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
     try{ if(typeof kTTSStop==='function') kTTSStop(); }catch(e){}
   }
@@ -75,6 +76,52 @@
     });
   }
   function kcHold(){ return KC && KC.paused ? kcWait(150).then(kcHold) : Promise.resolve(); }
+
+
+  /* ---- recorded voices (assets/voice): real coach recordings stream from the website ----
+     Exercise guides: ex-m (male model) / ex-f (female model), voice = language + the user's gender.
+     Short coach lines (count, rest, next exercise...) are clips in assets/voice/cl/<voice>/<key>.mp3;
+     until a clip exists the phone voice says the line instead. */
+  var KCVB = (/(^|\.)kdnfitness\.com$/.test(location.hostname) ? '/' : 'https://kdnfitness.com/')+'assets/voice/';
+  var KCMISS = {}, KCAUD = null;
+  function kcVoiceKey(){ return (KC.lang==='hi'?'hi':'en')+'-'+(KC.g==='f'?'f':'m'); }
+  function kcRec(id){
+    var r = typeof KCVM!=='undefined' && KCVM[id]; if(!r) return '';
+    var fm = KC.g==='f', n = fm ? (r[1]||r[0]) : (r[0]||r[1]), set = (fm ? (r[1]?'ex-f':'ex-m') : (r[0]?'ex-m':'ex-f'));
+    var pre = set==='ex-f' ? 'F' : 'M';
+    return KCVB+set+'/'+kcVoiceKey()+'/'+pre+('000'+n).slice(-4)+'.mp3';
+  }
+  /* plays a recording; resolves at the end, holds while paused, stops when the session moves on; rejects 'miss' if the file is missing */
+  function kcPlay(url,onTime){
+    var tok = KC.tok;
+    if(kcPref().mute) return kcWait(1200);
+    if(KCMISS[url]) return Promise.reject('miss');
+    return new Promise(function(res,rej){
+      var a = KCAUD || (KCAUD = new Audio()), done = false, started = false;
+      var fin = function(ok){ if(done) return; done = true; clearInterval(iv); a.onended = a.onerror = null; ok ? res() : rej('miss'); };
+      a.preload = 'auto'; a.src = url; a.currentTime = 0;
+      a.onended = function(){ fin(true); };
+      a.onerror = function(){ KCMISS[url] = 1; fin(false); };
+      var iv = setInterval(function(){
+        if(!KC || KC.tok!==tok){ try{ a.pause(); }catch(e){} clearInterval(iv); done = true; return rej('kc-stop'); }
+        if(KC.paused){ if(!a.paused) try{ a.pause(); }catch(e){} return; }
+        if(a.paused && started && !a.ended) a.play().catch(function(){});
+        if(onTime && a.duration) onTime(a.currentTime/a.duration);
+      },200);
+      a.play().then(function(){ started = true; }).catch(function(){ /* autoplay blocked: fall back */ KCMISS[url] = 1; fin(false); });
+    }).then(function(){ if(KC && KC.tok!==tok) throw 'kc-stop'; });
+  }
+  /* a short coach line: the recorded clip if there is one, otherwise the phone voice */
+  var KCL = {first:'CL02',next:'CL01',lastEx:'CL03',ready:'CL04',good:['CL05','CL06','CL07'],half:'CL08',last:'CL09',rest:'CL10',side:'CL11',restEnd:'CL12',end:'CL13',watch:'CL14',nextSet:'CL15'};
+  function kcLine(key,text,lang,r){
+    var c = KCL[key]; if(c && typeof c!=='string') c = c[(r||0)%c.length];
+    if(key==='num') c = 'N'+('0'+text).slice(-2);
+    if(key==='set') c = 'S'+r;
+    if(!c) return kcSay(text,lang);
+    var url = KCVB+'cl/'+kcVoiceKey()+'/'+c+'.mp3';
+    if(KCMISS[url]) return kcSay(key==='num' ? kcNum(+text,KC.lang==='hi') : text,lang);
+    return kcPlay(url).catch(function(e){ if(e==='kc-stop') throw e; return kcSay(key==='num' ? kcNum(+text,KC.lang==='hi') : text,lang); });
+  }
 
   /* ---- texts ---- */
   function kcEx(id){
@@ -154,18 +201,33 @@
 
   /* ---- the session ---- */
   function kcRunEx(){
-    var tok = KC.tok, it = KC.items[KC.i], x = kcEx(it.id), c = CAL[it.id] || {};
+    var tok = KC.tok, it = KC.items[KC.i], x = kcEx(it.id), c = CAL[it.id] || {}, L = KC.lang==='hi'?'hi-IN':'en-IN', rec = kcRec(it.id);
     KC.step = -1; KC.set = 1; KC.mode = ''; kcPhase('learn');
-    return kcSay(kcT('intro',{i:KC.i+1,n:KC.items.length,name:x.n,m:x.m}), KC.lang==='hi'?'hi-IN':'en-IN')
-    .then(function(){ return x.ok ? null : kcSay(kcT('enOnly'),'hi-IN'); })
-    .then(function(){
-      var p = Promise.resolve();
-      x.st.forEach(function(s,k){ p = p.then(kcHold).then(function(){ KC.step = k; kcRender(); return kcSay(s, x.stLang); }).then(function(){ return kcWait(150); }); });
-      return p;
-    })
-    .then(function(){ KC.step = x.st.length; if(!x.mi) return null; return x.ok ? kcSay(kcT('care')+x.mi, x.stLang) : kcSay(kcT('care'),'hi-IN').then(function(){ return kcSay(x.mi,'en-IN'); }); })
+    /* a short break between exercises, then the coach line for the next one */
+    var lead = KC.i===0 ? kcLine('first', KC.lang==='hi'?'चलिए, आज का वर्कआउट शुरू करते हैं।':'Let’s begin today’s workout.', L)
+      : kcWait(1500).then(function(){ return kcLine(KC.i===KC.items.length-1?'lastEx':'next', KC.i===KC.items.length-1 ? (KC.lang==='hi'?'आज की आख़िरी एक्सरसाइज़। पूरा ज़ोर लगाइए!':'Last exercise of the day. Give it your best!') : (KC.lang==='hi'?'बहुत बढ़िया! एक छोटी सी साँस लीजिए। अगली एक्सरसाइज़ आ रही है।':'Great work! Take a short breath. Next exercise coming up.'), L); });
+    var learn = function(){
+      if(rec){
+        KC.cap = '🎧 '+x.n; KC.rec = 1; kcRender(); kcCap();
+        return kcPlay(rec,function(f){ var k = Math.min(x.st.length-1, Math.floor(f*x.st.length)); if(k!==KC.step){ KC.step = k; kcRender(); } })
+          .then(function(){ KC.rec = 0; KC.step = x.st.length; kcRender(); return kcWait(2000); })
+          .catch(function(e){ KC.rec = 0; if(e==='kc-stop') throw e; return ttsLearn(); });
+      }
+      return ttsLearn();
+    };
+    var ttsLearn = function(){
+      return kcSay(kcT('intro',{i:KC.i+1,n:KC.items.length,name:x.n,m:x.m}), L)
+      .then(function(){ return x.ok ? null : kcSay(kcT('enOnly'),'hi-IN'); })
+      .then(function(){
+        var p = Promise.resolve();
+        x.st.forEach(function(s,k){ p = p.then(kcHold).then(function(){ KC.step = k; kcRender(); return kcSay(s, x.stLang); }).then(function(){ return kcWait(150); }); });
+        return p;
+      })
+      .then(function(){ KC.step = x.st.length; if(!x.mi) return null; return x.ok ? kcSay(kcT('care')+x.mi, x.stLang) : kcSay(kcT('care'),'hi-IN').then(function(){ return kcSay(x.mi,'en-IN'); }); });
+    };
+    return lead.then(kcHold).then(function(){ return kcWait(800); }).then(learn)
     .then(kcHold)
-    .then(function(){ kcPhase('watch'); kcVidRestart(); return kcSay(kcT('watch'), KC.lang==='hi'?'hi-IN':'en-IN'); })
+    .then(function(){ kcPhase('watch'); kcVidRestart(); return kcLine('watch', kcT('watch'), L); })
     .then(function(){ return kcWait(kcVidLen()); })
     .then(function(){
       var p = Promise.resolve();
@@ -178,16 +240,16 @@
     var L = KC.lang==='hi' ? 'hi-IN' : 'en-IN';
     KC.set = s; KC.mode = ''; kcPhase('set');
     return kcHold()
-    .then(function(){ return kcSay(kcT('set',{s:s,n:it.sets,tg:kcTarget(it)}), L); })
-    .then(function(){ kcVidRestart(); return kcSay(kcT('ready'), L); })
+    .then(function(){ return s<=5 && !KCMISS[KCVB+'cl/'+kcVoiceKey()+'/S'+s+'.mp3'] ? kcLine('set', kcT('set',{s:s,n:it.sets,tg:kcTarget(it)}), L, s) : kcSay(kcT('set',{s:s,n:it.sets,tg:kcTarget(it)}), L); })
+    .then(function(){ kcVidRestart(); return kcLine('ready', kcT('ready'), L); })
     .then(function(){
       if(it.kind==='reps'){
         var goal = +it.r || 12, per = Math.max(1.6, Math.min(5, c.sr || 3)) * 1000, sides = c.side ? 2 : 1, p = Promise.resolve();
         for(var sd=0; sd<sides; sd++) (function(sd){
           p = p.then(function(){ KC.mode = 'reps'; KC.goal = goal; KC.rep = 0; KC.sideTxt = sides>1 ? (KC.lang==='hi' ? (sd?'दूसरी साइड':'पहली साइड') : (sd?'side 2':'side 1')) : ''; kcBig();
-            return sd ? kcSay(kcT('side'), L) : null; });
+            return sd ? kcLine('side', kcT('side'), L) : null; });
           for(var r=1; r<=goal; r++) (function(r){
-            p = p.then(function(){ return kcWait(per); }).then(function(){ KC.rep = r; kcBig(); buzz('tap'); return kcSay(kcNum(r,KC.lang==='hi'), L); });
+            p = p.then(function(){ return kcWait(per); }).then(function(){ KC.rep = r; kcBig(); buzz('tap'); return r<=20 ? kcLine('num', String(r), L) : kcSay(kcNum(r,KC.lang==='hi'), L); });
           })(r);
         })(sd);
         return p;
@@ -197,14 +259,14 @@
       var start = it.kind==='time' ? kcSay(kcT('cardio',{min:+it.m||10}), L) : Promise.resolve();
       return start.then(function(){ return kcCount(secs, it.kind==='time'); });
     })
-    .then(function(){ KC.mode = ''; return kcSay(kcT('good',{r:s+KC.i}), L); })
+    .then(function(){ KC.mode = ''; return kcLine('good', kcT('good',{r:s+KC.i}), L, s+KC.i); })
     .then(function(){
       var last = s>=it.sets, lastEx = KC.i>=KC.items.length-1;
       if(last && lastEx) return;
       var rest = Math.max(15, it.rest || (CAL[it.id]||{}).rest || 45);
       var nx = last ? kcT('nextEx',{name:kcEx(KC.items[KC.i+1].id).n}) : kcT('nextSet',{s:s+1});
       KC.phase = 'rest'; KC.left = rest; kcRender();
-      return kcSay(kcT('rest',{sec:KC.lang==='hi'?kcNum(rest,1)+'':rest,nx:nx}), L).then(function(){ return kcCount(KC.left, false, true); });
+      return (KCMISS[KCVB+'cl/'+kcVoiceKey()+'/'+KCL.rest+'.mp3']===undefined ? kcLine('rest', kcT('rest',{sec:KC.lang==='hi'?kcNum(rest,1)+'':rest,nx:nx}), L) : kcSay(kcT('rest',{sec:KC.lang==='hi'?kcNum(rest,1)+'':rest,nx:nx}), L)).then(function(){ return kcCount(KC.left, false, true); });
     });
   }
   /* counts down KC.left, speaking at halfway, the last 10 s and 3-2-1 */
@@ -215,12 +277,12 @@
       if(KC.left<=0) return Promise.resolve();
       return kcWait(1000).then(function(){
         if(KC.skipRest && rest){ KC.skipRest = false; KC.left = 0; kcBig(); return; }
-        KC.left--; kcBig(); var t = KC.left, say = null;
+        KC.left--; kcBig(); var t = KC.left, say = null, key = '';
         if(long && t>0 && t%300===0) say = kcT('minLeft',{min:t/60});
-        else if(!rest && !long && secs>=20 && t===Math.floor(secs/2) && !said.h){ said.h = 1; say = kcT('half'); }
-        else if(!rest && secs>=20 && t===10) say = kcT('last');
-        else if(t>0 && t<=3) say = kcNum(t,KC.lang==='hi');
-        if(say){ var w = kcSay(say,L); return (t<=3 ? Promise.resolve() : w).then(tick); }
+        else if(!rest && !long && secs>=20 && t===Math.floor(secs/2) && !said.h){ said.h = 1; say = kcT('half'); key = 'half'; }
+        else if(!rest && secs>=20 && t===10){ say = kcT('last'); key = 'last'; }
+        else if(t>0 && t<=3){ say = String(t); key = 'num'; }
+        if(say){ var w = key ? kcLine(key,say,L) : kcSay(say,L); return (t<=3 ? Promise.resolve() : w).then(tick); }
         return tick();
       });
     }
@@ -251,7 +313,7 @@
       '<button type="button" class="kc-b main" data-kc="quit">'+(hi?'बंद करें':'Close')+'</button></div>';
     snd('win'); buzz('ok'); if(typeof kConfetti==='function') setTimeout(function(){ kConfetti($('kc')); },200);
     var nm = (S && S.name) ? String(S.name).split(' ')[0] : '';
-    KC.tok++; var tk = KC.tok; kcSay(kcT('end',{name:nm}), hi?'hi-IN':'en-IN').catch(function(){});
+    KC.tok++; var tk = KC.tok; kcLine('end', kcT('end',{name:nm}), hi?'hi-IN':'en-IN').catch(function(){});
     renderHome(); if(typeof renderToday==='function' && typeof curR!=='undefined' && curR) renderToday(S,curR);
   }
   function kcOpen(){
@@ -259,6 +321,8 @@
     var items = (typeof gwItems==='function') ? gwItems() : [];
     if(!items.length){ toast(kcPref().lang==='hi' ? 'आज आराम का दिन है। कल का वर्कआउट कल यहाँ मिलेगा।' : 'Today is a rest day. Come back tomorrow for your next workout.'); return; }
     kcVoices();
+    /* unlock audio on this tap so the recordings can play later (iPhone needs this) */
+    try{ KCAUD = KCAUD || new Audio(); KCAUD.src = 'data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAACAAABIADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDV1dXV1dXV1dXV1dXV1dXV1dXV1dXV1dXV6urq6urq6urq6urq6urq6urq6urq6urq6v////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAASDs90hvAAAAAAAAAAAAAAAAAAAA//sQZAAP8AAAaQAAAAgAAA0gAAABAAABpAAAACAAADSAAAAETEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV'; var up = KCAUD.play(); if(up && up.then) up.then(function(){ try{ KCAUD.pause(); }catch(e){} }).catch(function(){}); }catch(e){}
     var pr = kcPref();
     KC = {items:items, i:0, tok:1, g:fg(), lang:pr.lang, phase:'learn', step:-1, set:1, paused:false, start:Date.now(), cap:''};
     var el = $('kc'); if(!el){ el = document.createElement('div'); el.id = 'kc'; el.className = 'kc'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','KDN Coach'); document.body.appendChild(el); }
