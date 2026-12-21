@@ -113,6 +113,7 @@
     else if(where==='music'){ if(typeof kmPage==='function') kmPage(); show('s-music'); }
     else if(where==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
     else if(where==='pain'){ pfOpen(''); }
+    else if(where==='muscles'){ if(typeof mxOpen==='function') mxOpen(); }
     else if(where==='senior'){ if(typeof snRender==='function') snRender(); show('s-senior'); }
     else if(where==='fight'){ if(typeof fRender==='function') fRender(); show('s-fight'); }
     else if(where==='about') show('s-about');

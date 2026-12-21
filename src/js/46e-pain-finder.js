@@ -320,6 +320,9 @@
   function pfDiarySave(d){ try{ localStorage.setItem(PFKEY,JSON.stringify(d.slice(0,20))); }catch(e){} }
   function pfToday(){ var d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
   function pfDayN(c){ return Math.floor((Date.now()-c.at)/864e5)+1; }
+  /* step 1 always starts a new check; an earlier check stays one tap away */
+  function pfPrevHtml(){ var c = pfActive(); if(!c || !PFR[c.region]) return ''; return '<button type="button" class="pf-prev" data-pfprev><span aria-hidden="true">📒</span><b>Your previous pain check: '+esc(PFR[c.region].n||c.region)+'</b><small>Day '+pfDayN(c)+' ›</small></button>'; }
+  document.addEventListener('click',function(e){ var b = e.target.closest && e.target.closest('[data-pfprev]'); if(!b || !PF) return; PF.step = 0; PF.dscore = -1; pfRender(); var o = $('pfov'); if(o) o.scrollTop = 0; });
   function pfActive(){ return pfDiary().filter(function(c){ return !c.end && pfDayN(c)<=14; })[0]; }
   function pfPlan(c){
     var R = PFR[c.region], s = R && R.s[c.spot]; if(!s) return [];
@@ -383,7 +386,7 @@
     var o0 = $('pfov'); if(o0 && PF && PF.step===0){ o0.innerHTML = '<div class="pf-in"><div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps"></div><span class="pf-sn">My pain diary</span></div><div class="pf-main">'+pfDiaryHtml()+'</div><div class="pf-nav"><button type="button" class="pf-btn pf-next" data-pf="newcheck">Check a new pain <span>›</span></button></div></div>'; return; }
     var o = $('pfov'); if(!o || !PF) return; var h = '', R = PFR[PF.region], s = pfSp(), lbl = pfLabel();
     var top = '<div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps">'+[1,2,3,4,5,6,7].map(function(i){ return '<i class="'+(i<PF.step?'done':i===PF.step?'on':'')+'"></i>'; }).join('')+'</div><span class="pf-sn">'+(PF.step<=PFSTEPS?'Step '+PF.step+' of '+PFSTEPS:'Your guide')+'</span></div>';
-    if(PF.step===1) h = '<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle.</p>'+pfBodyHtml();
+    if(PF.step===1) h = pfPrevHtml()+'<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle.</p>'+pfBodyHtml();
     else if(PF.step===2) h = '<h2>Exactly where in your '+esc((pfSideName()+R.n).toLowerCase())+'?</h2><p class="pf-sub">Tap the spot on the photo, or choose below.</p>'+pfPartHtml();
     else if(PF.step===3) h = '<h2>What does the pain feel like?</h2><p class="pf-sub pf-lbl">'+esc(lbl)+'</p>'+pfCards(PFTYPE,'type');
     else if(PF.step===4) h = '<h2>When is it worse?</h2><p class="pf-sub">Tap all that are true.</p>'+pfCards(PFWHEN,'when',1);
@@ -554,14 +557,15 @@
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && PF){ var v = document.querySelector('.pfexv'); if(v){ v.parentNode.removeChild(v); return; } pfClose(); } });
   /* the Pro+ card */
   function proPainHtml(tag){
-    var pc = pfActive();
-    if(pc && PFR[pc.region]){ var lastS = pc.scores && pc.scores.length ? pc.scores[pc.scores.length-1].s : -1, due = !(pc.scores||[]).some(function(x){ return x.d===pfToday(); }), g0 = pfG();
+    var pc = pfActive(), prev = '';
+    if(pc && PFR[pc.region]) prev = '<button type="button" class="prpain-prev" data-pfstart="diary"><span aria-hidden="true">📒</span><b>Previous pain: '+esc(PFR[pc.region].n||pc.region)+' · day '+pfDayN(pc)+'</b><i>Open ›</i></button>';
+    if(0){ var lastS = pc.scores && pc.scores.length ? pc.scores[pc.scores.length-1].s : -1, due = !(pc.scores||[]).some(function(x){ return x.d===pfToday(); }), g0 = pfG();
       return '<button type="button" class="prpain" data-pfstart="diary"><span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g0)+'" alt="" loading="lazy"></span></span><span class="pptx"><small>Pain finder · My diary</small><b>'+esc(PFR[pc.region].n)+' · Day '+pfDayN(pc)+'</b><em>'+esc(pc.cause)+(lastS>=0?' · pain '+lastS+'/10':'')+'</em><span class="pcmeta">'+(due?'⏰ Today’s check-in is due':'✓ Checked in today')+'</span><i class="pcgo">'+(due?'Check in ›':'Open my diary ›')+'</i></span></button>'; }
     var g = pfG(), d = [['lowb',''],['ham','l'],['infra','r']].map(function(x,i){ var p = pfPt('b',x[0],x[1]); return '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
       +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g)+'" alt="" loading="lazy">'+d+'</span></span>'
       +'<span class="pptx"><small>'+(tag||'Pro+ · New')+'</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
-      +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>';
+      +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>'+prev;
   }
   /* ==== FOR YOUR FAMILY: MEDITATION (all the Pro+ breathing and meditation sessions, as a tab) ==== */
   var _snRenderPF = snRender; snRender = function(){

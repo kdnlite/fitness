@@ -6422,6 +6422,68 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pf-hact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .pf-hact .pf-lvl,.pf-hact .pf-say{position:static}
 .pf-qa{margin:0;padding-left:20px}.pf-qa li{font-size:16px;line-height:1.5;margin:4px 0}
+/* ==== Muscle Explorer ==== */
+.mxov{background:radial-gradient(120% 60% at 50% 0%,#1e2b47 0,#0d1424 60%,#080c16 100%);color:#eef2fb;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mx-wrap{max-width:760px;margin:0 auto;padding:0 0 40px}
+.mx-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(#0d1424 70%,rgba(13,20,36,0))}
+.mx-top>div:not(.mx-seg){flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.mx-top>div:not(.mx-seg) small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#E9CF9C;font-weight:800}
+.mx-top>div:not(.mx-seg) b{font-size:20px}
+.mx-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:17px;cursor:pointer}
+.mx-seg{display:flex!important;flex-direction:row!important;flex:none;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.mx-seg button{width:auto!important;display:inline-block!important;white-space:nowrap;border:0;background:none;color:#cdd5e6;font:inherit;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer}
+.mx-seg button.on{background:linear-gradient(135deg,#F1DCAE,#C9A762);color:#1B2742}
+.mx-stage{position:relative;height:min(68vh,560px);margin:0 10px;border-radius:26px;overflow:hidden;perspective:1100px;background:#fff}
+.mx-turn{position:absolute;inset:4% 0 2%;display:flex;justify-content:center;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.4,.1,.3,1);touch-action:pan-y;cursor:grab}
+.mx-turn.drag{transition:none;cursor:grabbing}
+.mx-turn.half{transform:rotateY(90deg);transition:transform .38s cubic-bezier(.5,0,.9,.6)}
+.mx-turn.from{transform:rotateY(-90deg);transition:none}
+.mx-body{position:relative;height:100%;aspect-ratio:2/3;transition:transform .65s cubic-bezier(.55,.05,.2,1),filter .65s}
+.mx-body.fly{transform:scale(4.2);filter:blur(1px) brightness(1.2)}
+.mx-body.nt{transition:none}
+.mx-body img{width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;pointer-events:none;mix-blend-mode:multiply}
+.mx-body svg{position:absolute;inset:0;width:100%;height:100%}
+.mx-sp{fill:rgba(233,207,156,.0);stroke:rgba(233,207,156,.0);stroke-width:.5;cursor:pointer;transition:fill .25s,stroke .25s}
+.mx-stage:not(.zoomed) .mx-sp{fill:rgba(225,29,46,.12);stroke:rgba(225,29,46,.35);animation:mxbreath 3s ease-in-out infinite}
+.mx-sp:hover{fill:rgba(255,60,75,.45)}
+.mx-stage .mx-sp.on{fill:url(#pfgr);stroke:#fff;stroke-width:.7;animation:mxpulse 1.4s ease-in-out infinite}
+@keyframes mxbreath{50%{fill:rgba(225,29,46,.24)}}
+@keyframes mxpulse{50%{stroke-width:1.4;opacity:.85}}
+.mx-stage.touring .mx-ctl,.mx-stage.touring .mx-hint{opacity:.3;pointer-events:none}
+.mx-anat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 45%,#2a1418,#0d1424 75%);opacity:0;transform:scale(1.35);transition:opacity .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.mx-anat.in{opacity:1;transform:none}
+.mx-anbox{position:relative;height:78%;aspect-ratio:2/3;max-width:92%;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 30px 60px -20px #000}
+.mx-anbox img{width:100%;height:100%;object-fit:cover}
+.mx-anat.in .mx-anbox img{animation:mxkb 9s ease-in-out infinite alternate}
+@keyframes mxkb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.mx-dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(255,236,170,.9);box-shadow:0 0 0 0 rgba(255,236,170,.8);animation:mxdot 1.6s infinite;border:2px solid #fff}
+@keyframes mxdot{70%{box-shadow:0 0 0 18px rgba(255,236,170,0)}100%{box-shadow:0 0 0 0 rgba(255,236,170,0)}}
+.mx-lab{font-weight:800;font-size:16px;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:999px}
+.mx-cap{opacity:.65;font-size:12px}
+.mx-ctl{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:3}
+.mx-ctl button{border:0;font:inherit;font-size:13.5px;font-weight:700;color:#fff;background:rgba(15,26,46,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:9px 14px;border-radius:999px;cursor:pointer}
+.mx-ctl button.pri{background:linear-gradient(135deg,#F1DCAE,#C9A762);color:#1B2742}
+.mx-hint{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0;font-size:13px;font-weight:700;color:#1B2742;background:rgba(255,255,255,.85);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.mx-chips{display:flex;gap:8px;padding:14px 12px 4px;overflow-x:auto}
+.mx-chips .cb{flex:none;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#eef2fb;border-radius:999px;padding:8px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.mx-chips .cb.on{background:#E9CF9C;color:#1B2742;border-color:#E9CF9C}
+.mx-info{padding:12px 16px 4px}
+.mx-info h2{margin:4px 0 6px;font-size:22px}.mx-info h2 span{font-size:15px;opacity:.7;font-weight:600}
+.mx-info p{margin:0;opacity:.85;line-height:1.5}
+.mx-sec{margin:14px 10px 0;padding:14px 12px;border-radius:20px;background:#fff;color:#0F1A2E}
+.mx-sec h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:8px}
+.mx-sec h3 small{font-size:12px;background:#EEF1F7;border-radius:999px;padding:2px 8px;color:#4a5568}
+.mx-more{width:100%;margin-top:8px;border:1.5px solid #dfe4ee;background:#fff;border-radius:14px;padding:11px;font:inherit;font-weight:700;cursor:pointer}
+.mx-yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.mx-yc{border:0;background:#F4F6FA;border-radius:16px;padding:6px 6px 10px;display:flex;flex-direction:column;gap:6px;font:inherit;text-align:left;cursor:pointer}
+.mx-yc img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px}
+.mx-yc b{font-size:13px;padding:0 4px}
+.prmx{background:radial-gradient(120% 90% at 0% 0%,#4a1620 0,#1B2742 55%,#0f1729 100%)}
+.prpain-prev{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;border:1.5px solid rgba(27,39,66,.15);background:#fff;border-radius:16px;padding:10px 14px;font:inherit;font-size:14px;color:#1B2742;cursor:pointer;text-align:left}
+.prpain-prev b{flex:1}.prpain-prev i{font-style:normal;font-weight:800;color:#b07d1e}
+.pf-prev{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:#FFF8E8;border:1.5px solid #F1DCAE;cursor:pointer;width:100%;font:inherit;text-align:left;color:#0F1A2E}
+.pf-prev b{flex:1;font-size:14px}.pf-prev small{opacity:.7}
+@media (prefers-reduced-motion:reduce){.mx-body,.mx-turn,.mx-anat{transition:none}.mx-sp,.mx-dot,.mx-anbox img{animation:none!important}}
 /* Tablets and small laptops: use the screen width instead of a narrow phone column */
 @media (min-width:820px){
   body:not(.onland):not(.gymmode) .wrap,
@@ -8316,6 +8378,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
         <button type="button" data-go="yoga"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6M5 9l7 2 7-2M12 13l-4 7M12 13l4 7"/></svg><span><b>Yoga</b><small>Asanas with start and final pose</small></span></button>
         <button type="button" data-go="senior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4.5" r="1.8"/><path d="M11 7v6l-3 7M11 13l3 7M8 10h6M17 9v12"/></svg><span><b>For your family</b><small>Easy exercise and yoga for parents (50+)</small></span></button>
         <button type="button" data-go="pain"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg><span><b>Pain finder</b><small>Find where it hurts and how to ease it</small></span></button>
+        <button type="button" data-go="muscles"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M8 9l4 2 4-2M12 13l-3 7M12 13l3 7"/></svg><span><b>Muscle Explorer</b><small>Tap a muscle, see what trains it</small></span></button>
         <button type="button" data-go="fight"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a2 2 0 0 1 4 0v4M11 9a2 2 0 0 1 4 0v2M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-2a2 2 0 0 1 4 0"/></svg><span><b>Martial arts</b><small>Muay Thai, Kickboxing, MMA, Karate and more · Professional</small></span></button>
         <button type="button" data-go="mygym" id="m-mygym"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg><span><b>My gym</b><small>Join your gym, see your trainer and plans</small></span></button>
         <button type="button" data-go="music"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span><b>Music library</b><small>Workout, yoga and meditation music</small></span></button>
@@ -19321,6 +19384,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
     else if(where==='music'){ if(typeof kmPage==='function') kmPage(); show('s-music'); }
     else if(where==='yoga'){ if(typeof yRender==='function') yRender(); show('s-yoga'); }
     else if(where==='pain'){ pfOpen(''); }
+    else if(where==='muscles'){ if(typeof mxOpen==='function') mxOpen(); }
     else if(where==='senior'){ if(typeof snRender==='function') snRender(); show('s-senior'); }
     else if(where==='fight'){ if(typeof fRender==='function') fRender(); show('s-fight'); }
     else if(where==='about') show('s-about');
@@ -23751,6 +23815,9 @@ document.addEventListener('click',function(e){
   function pfDiarySave(d){ try{ localStorage.setItem(PFKEY,JSON.stringify(d.slice(0,20))); }catch(e){} }
   function pfToday(){ var d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
   function pfDayN(c){ return Math.floor((Date.now()-c.at)/864e5)+1; }
+  /* step 1 always starts a new check; an earlier check stays one tap away */
+  function pfPrevHtml(){ var c = pfActive(); if(!c || !PFR[c.region]) return ''; return '<button type="button" class="pf-prev" data-pfprev><span aria-hidden="true">📒</span><b>Your previous pain check: '+esc(PFR[c.region].n||c.region)+'</b><small>Day '+pfDayN(c)+' ›</small></button>'; }
+  document.addEventListener('click',function(e){ var b = e.target.closest && e.target.closest('[data-pfprev]'); if(!b || !PF) return; PF.step = 0; PF.dscore = -1; pfRender(); var o = $('pfov'); if(o) o.scrollTop = 0; });
   function pfActive(){ return pfDiary().filter(function(c){ return !c.end && pfDayN(c)<=14; })[0]; }
   function pfPlan(c){
     var R = PFR[c.region], s = R && R.s[c.spot]; if(!s) return [];
@@ -23814,7 +23881,7 @@ document.addEventListener('click',function(e){
     var o0 = $('pfov'); if(o0 && PF && PF.step===0){ o0.innerHTML = '<div class="pf-in"><div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps"></div><span class="pf-sn">My pain diary</span></div><div class="pf-main">'+pfDiaryHtml()+'</div><div class="pf-nav"><button type="button" class="pf-btn pf-next" data-pf="newcheck">Check a new pain <span>›</span></button></div></div>'; return; }
     var o = $('pfov'); if(!o || !PF) return; var h = '', R = PFR[PF.region], s = pfSp(), lbl = pfLabel();
     var top = '<div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps">'+[1,2,3,4,5,6,7].map(function(i){ return '<i class="'+(i<PF.step?'done':i===PF.step?'on':'')+'"></i>'; }).join('')+'</div><span class="pf-sn">'+(PF.step<=PFSTEPS?'Step '+PF.step+' of '+PFSTEPS:'Your guide')+'</span></div>';
-    if(PF.step===1) h = '<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle.</p>'+pfBodyHtml();
+    if(PF.step===1) h = pfPrevHtml()+'<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle.</p>'+pfBodyHtml();
     else if(PF.step===2) h = '<h2>Exactly where in your '+esc((pfSideName()+R.n).toLowerCase())+'?</h2><p class="pf-sub">Tap the spot on the photo, or choose below.</p>'+pfPartHtml();
     else if(PF.step===3) h = '<h2>What does the pain feel like?</h2><p class="pf-sub pf-lbl">'+esc(lbl)+'</p>'+pfCards(PFTYPE,'type');
     else if(PF.step===4) h = '<h2>When is it worse?</h2><p class="pf-sub">Tap all that are true.</p>'+pfCards(PFWHEN,'when',1);
@@ -23985,14 +24052,15 @@ document.addEventListener('click',function(e){
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && PF){ var v = document.querySelector('.pfexv'); if(v){ v.parentNode.removeChild(v); return; } pfClose(); } });
   /* the Pro+ card */
   function proPainHtml(tag){
-    var pc = pfActive();
-    if(pc && PFR[pc.region]){ var lastS = pc.scores && pc.scores.length ? pc.scores[pc.scores.length-1].s : -1, due = !(pc.scores||[]).some(function(x){ return x.d===pfToday(); }), g0 = pfG();
+    var pc = pfActive(), prev = '';
+    if(pc && PFR[pc.region]) prev = '<button type="button" class="prpain-prev" data-pfstart="diary"><span aria-hidden="true">📒</span><b>Previous pain: '+esc(PFR[pc.region].n||pc.region)+' · day '+pfDayN(pc)+'</b><i>Open ›</i></button>';
+    if(0){ var lastS = pc.scores && pc.scores.length ? pc.scores[pc.scores.length-1].s : -1, due = !(pc.scores||[]).some(function(x){ return x.d===pfToday(); }), g0 = pfG();
       return '<button type="button" class="prpain" data-pfstart="diary"><span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g0)+'" alt="" loading="lazy"></span></span><span class="pptx"><small>Pain finder · My diary</small><b>'+esc(PFR[pc.region].n)+' · Day '+pfDayN(pc)+'</b><em>'+esc(pc.cause)+(lastS>=0?' · pain '+lastS+'/10':'')+'</em><span class="pcmeta">'+(due?'⏰ Today’s check-in is due':'✓ Checked in today')+'</span><i class="pcgo">'+(due?'Check in ›':'Open my diary ›')+'</i></span></button>'; }
     var g = pfG(), d = [['lowb',''],['ham','l'],['infra','r']].map(function(x,i){ var p = pfPt('b',x[0],x[1]); return '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
       +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g)+'" alt="" loading="lazy">'+d+'</span></span>'
       +'<span class="pptx"><small>'+(tag||'Pro+ · New')+'</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
-      +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>';
+      +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>'+prev;
   }
   /* ==== FOR YOUR FAMILY: MEDITATION (all the Pro+ breathing and meditation sessions, as a tab) ==== */
   var _snRenderPF = snRender; snRender = function(){
@@ -24473,6 +24541,171 @@ document.addEventListener('click',function(e){
     $('pfov').appendChild(v); requestAnimationFrame(function(){ v.classList.add('open'); });
   }
   document.addEventListener('click',function(e){ var b = e.target.closest && e.target.closest('[data-pfanat]'); if(b){ e.preventDefault(); pfAnatOpen(); } });
+  /* ==== MUSCLE EXPLORER (Pro+) ====
+     A body you can turn and tap: tap a muscle, the camera flies into it and shows the muscle under the skin,
+     then lists what trains it: exercises from the library, yoga poses and stretches.
+     Uses the pain finder figures (assets/pain/fig-*), its muscle spots (PFMU / PFXY) and its anatomy art (PFAN). */
+  var MXG = [
+    {id:'shoulders', n:'Shoulders', hi:'कंधे', k:['fdelt','sdelt','rdelt'], an:'shoulder', mk:['delt','cuff'], d:'The deltoids lift the arm forward, out to the side and back. Strong shoulders protect the joint and give a wide, upright look.',
+      ex:function(e){ return e.mu==='Shoulders' && !/trap|shrug/i.test(e.n+' '+e.m); }, y:['adhomukha','gomukhasana','purvottanasana','phalakasana','vasisthasana','garudasana']},
+    {id:'chest', n:'Chest', hi:'छाती', k:['pec'], an:'chest', mk:['pec','pec2','pmin'], d:'The pectoral muscles push and hug: push-ups, pressing, pushing a door. They also open the chest when stretched.',
+      ex:function(e){ return e.mu==='Chest'; }, y:['bhujangasana','urdhvamukha','ustrasana','matsyasana','setubandhasana','chaturanga']},
+    {id:'biceps', n:'Biceps', hi:'बाइसेप्स', k:['bicep'], an:'arm', mk:['bic'], d:'The biceps bend the elbow and turn the palm up. They help in every pull and every lift towards you.',
+      ex:function(e){ return e.mu==='Biceps'; }, y:['purvottanasana','gomukhasana','vasisthasana']},
+    {id:'triceps', n:'Triceps', hi:'ट्राइसेप्स', k:['tricep'], an:'arm', mk:['tri'], d:'The triceps straighten the elbow. They are two thirds of the upper arm and power every push.',
+      ex:function(e){ return e.mu==='Triceps'; }, y:['chaturanga','bakasana','phalakasana','ashtanganamaskara']},
+    {id:'forearms', n:'Forearms', hi:'फोरआर्म', k:['fflex','fext'], an:'forearm', mk:['flex'], d:'The forearm muscles close and open the hand and move the wrist. They decide how strong your grip is.',
+      ex:function(e){ return e.mu==='Forearms'; }, y:['bakasana','phalakasana','vasisthasana']},
+    {id:'abs', n:'Abs and core', hi:'पेट और कोर', k:['abs','oblq'], an:'abs', mk:['rect','obl','obl2'], d:'The six-pack bends the trunk and the obliques twist it. Together they hold the spine steady in every movement.',
+      ex:function(e){ return e.mu==='Abs & core'; }, y:['navasana','phalakasana','vasisthasana','parivrttatrikonasana','ardhamatsyendrasana','pawanmuktasana']},
+    {id:'traps', n:'Neck and traps', hi:'गर्दन और ट्रैप्स', k:['trapf','trapb','neckb'], an:'neck', mk:['utrap','utrap2','levs'], d:'The upper trapezius lifts the shoulders and holds the head up. It gets tight with phones, laptops and stress.',
+      ex:function(e){ return /trap|shrug|neck/i.test(e.n+' '+e.m); }, y:['matsyasana','balasana','gomukhasana','garudasana','marjaryasana']},
+    {id:'upperback', n:'Upper back and lats', hi:'ऊपरी पीठ', k:['lat','rhomb','infra'], an:'upperback', mk:['lat','rhom','rhom2','mtrap'], d:'The lats pull the arms down and back; the rhomboids squeeze the shoulder blades. A strong upper back keeps you standing tall.',
+      ex:function(e){ return e.mu==='Back' && !/lower back|erector|hyperext|good ?morning/i.test(e.n+' '+e.m); }, y:['marjaryasana','bitilasana','balasana','adhomukha','shalabhasana','ardhamatsyendrasana']},
+    {id:'lowback', n:'Lower back', hi:'कमर', k:['lowb','ql'], an:'lowback', mk:['erec','erec2','ql'], d:'The erector spinae run beside the spine and keep it straight. They work in every lift and every bend.',
+      ex:function(e){ return /lower back|erector|hyperext|good ?morning|superman|bird ?dog/i.test(e.n+' '+e.m); }, y:['shalabhasana','bhujangasana','dhanurasana','balasana','suptamatsyendrasana','makarasana']},
+    {id:'glutes', n:'Glutes', hi:'ग्लूट्स', k:['glute','gmed'], an:'glute', mk:['gmax','gmed'], d:'The glutes are the strongest muscles in the body. They straighten the hips, power walking, running and climbing stairs.',
+      ex:function(e){ return e.mu==='Glutes'; }, y:['setubandhasana','utkatasana','virabhadrasana3','malasana','anandabalasana','natarajasana']},
+    {id:'quads', n:'Thighs (quads)', hi:'जांघ का अगला हिस्सा', k:['quad','add'], an:'thigh', mk:['rf','vl','vm'], d:'The quadriceps straighten the knee: standing up, squats, stairs. Strong quads protect the knees.',
+      ex:function(e){ return e.mu==='Quads'; }, y:['utkatasana','virabhadrasana1','virabhadrasana2','vajrasana','ustrasana','natarajasana']},
+    {id:'hamstrings', n:'Hamstrings', hi:'हैमस्ट्रिंग', k:['ham'], an:'thigh', mk:['bf','st'], d:'The hamstrings bend the knee and pull the hip back. Tight hamstrings often cause a stiff lower back.',
+      ex:function(e){ return e.mu==='Hamstrings'; }, y:['paschimottanasana','padahastasana','janusirsasana','prasarita','adhomukha','trikonasana']},
+    {id:'calves', n:'Calves and shins', hi:'पिंडली', k:['calf','shin'], an:'leg', mk:['gas','gas2','sol'], d:'The calves lift the heel in every step and jump. The shin muscle lifts the toes.',
+      ex:function(e){ return e.mu==='Calves'; }, y:['adhomukha','tadasana','vrikshasana','malasana','ashwasanchalanasana']},
+    {id:'hips', n:'Hips', hi:'कूल्हे', k:['hipf','hipo','itb'], an:'hip', mk:['psoas','gmed','itb'], d:'The hip flexors lift the knee; the outer hip keeps the pelvis level when you walk. They get tight from long sitting.',
+      ex:function(e){ return e.mu==='Mobility' && /hip|groin|adduct|glute|piriform|it band/i.test(e.n+' '+e.m); }, y:['baddhakonasana','malasana','ashwasanchalanasana','upavisthakonasana','gomukhasana','suptabaddhakonasana']}
+  ];
+  var MX = null;
+  function mxG(){ return MX && MX.g ? MX.g : pfG(); }
+  function mxGrp(id){ return MXG.filter(function(x){ return x.id===id; })[0]; }
+  function mxSpots(face){
+    var g = mxG(), out = [];
+    MXG.forEach(function(gr){ gr.k.forEach(function(k){
+      var m = PFMU[k]; if(!m || m[0]!==face) return;
+      (m[1]==='p' ? ['r','l'] : ['']).forEach(function(sd){ var p = pfPt(face,k,sd,g); if(p) out.push({gr:gr.id,k:k,x:p[0],y:p[1],rx:m[6],ry:m[7],rot:(m[1]==='p' && ((face==='f' && sd==='l') || (face==='b' && sd==='r'))) ? -m[8] : m[8]}); });
+    }); });
+    return out;
+  }
+  function mxFigHtml(){
+    var face = MX.face, g = mxG();
+    var ell = mxSpots(face).map(function(s){
+      var on = MX.sel===s.gr, k = g==='f' ? .9 : 1, cy = s.y*1.5;
+      return '<ellipse class="mx-sp'+(on?' on':'')+'" data-mxm="'+s.gr+'" cx="'+s.x+'" cy="'+cy+'" rx="'+(s.rx*k)+'" ry="'+(s.ry*k)+'" transform="rotate('+s.rot+' '+s.x+' '+cy+')"><title>'+esc(mxGrp(s.gr).n)+'</title></ellipse>';
+    }).join('');
+    return '<div class="mx-turn" id="mxturn"><div class="mx-body" id="mxbody"><img src="'+pfFig(face,g)+'" alt="'+(g==='f'?'Female':'Male')+' body, '+(face==='f'?'front':'back')+'" draggable="false">'
+      +'<svg viewBox="0 0 100 150" aria-hidden="false">'+PFDEFS+''+ell+'</svg></div></div>';
+  }
+  function mxAnatHtml(gr){
+    var A = PFAN[gr.an]; if(!A) return '';
+    var dots = gr.mk.map(function(k,i){ var m = A.mu[k]; if(!m) return ''; return '<i class="mx-dot" style="left:'+m[1]+'%;top:'+m[2]+'%;animation-delay:'+(i*.18)+'s"></i>'; }).join('');
+    var lab = A.mu[gr.mk[0]] ? A.mu[gr.mk[0]][0] : gr.n;
+    return '<div class="mx-anat" id="mxanat"><div class="mx-anbox"><img src="'+pfAnatImg(A.img)+'" alt="'+esc(gr.n)+' muscles under the skin">'+dots+'</div>'
+      +'<span class="mx-lab">'+esc(lab)+'</span><small class="mx-cap">'+esc(A.cap)+'</small></div>';
+  }
+  function mxList(gr){
+    var g = mxG();
+    var ids = Object.keys(EXS).filter(function(id){ var e = EXS[id]; return e && e.mu && gr.ex(e); });
+    var hasP = function(id){ return typeof ephOf==='function' && ephOf(id) ? 1 : 0; };
+    ids.sort(function(a,b){ return hasP(b)-hasP(a) || (EXS[a].lv||0)-(EXS[b].lv||0); });
+    var str = ids.filter(function(id){ return EXS[id].mu==='Mobility' || /stretch/i.test(EXS[id].n); });
+    var wk = ids.filter(function(id){ return str.indexOf(id)<0; });
+    var yo = gr.y.filter(function(id){ return typeof yHas==='function' && (yHas(id,g) || yHas(id,g==='f'?'m':'f')); });
+    var n = MX.more ? 40 : 8;
+    var h = '<div class="mx-sec"><h3>💪 Exercises <small>'+wk.length+'</small></h3>'+wk.slice(0,n).map(function(id){ return libRow(id); }).join('')
+      +(wk.length>n ? '<button type="button" class="mx-more" data-mxa="more">Show more exercises</button>' : '')+'</div>';
+    if(yo.length) h += '<div class="mx-sec"><h3>🧘 Yoga for '+esc(gr.n.toLowerCase())+' <small>'+yo.length+'</small></h3><div class="mx-yg">'+yo.map(function(id){
+      var y = YOGA.filter(function(x){ return x[0]===id; })[0], gg = yHas(id,g) ? g : (g==='f'?'m':'f');
+      return '<button type="button" class="mx-yc" data-yoga="'+id+'"><img src="'+ySrc(id,gg,'end')+'" alt="" loading="lazy"><b>'+esc(y?y[1]:id)+'</b></button>'; }).join('')+'</div></div>';
+    if(str.length) h += '<div class="mx-sec"><h3>🤸 Stretch and mobility <small>'+str.length+'</small></h3>'+str.slice(0,6).map(function(id){ return libRow(id); }).join('')+'</div>';
+    return h;
+  }
+  function mxRender(){
+    var o = $('mxov'); if(!o) return;
+    var gr = MX.sel ? mxGrp(MX.sel) : null, g = mxG();
+    o.innerHTML = '<div class="mx-wrap">'
+      +'<header class="mx-top"><button type="button" class="mx-x" data-mxa="close" aria-label="Close">✕</button><div><small>Pro+ · New</small><b>Muscle Explorer</b></div>'
+      +'<div class="mx-seg" role="group" aria-label="Body"><button type="button" data-mxa="g" data-v="m" aria-pressed="'+(g==='m')+'"'+(g==='m'?' class="on"':'')+'>Male</button><button type="button" data-mxa="g" data-v="f" aria-pressed="'+(g==='f')+'"'+(g==='f'?' class="on"':'')+'>Female</button></div></header>'
+      +'<div class="mx-stage'+(MX.zoom?' zoomed':'')+'" id="mxstage">'+mxFigHtml()+(gr && MX.zoom ? mxAnatHtml(gr) : '')
+      +'<div class="mx-ctl"><button type="button" data-mxa="flip">↻ '+(MX.face==='f'?'Back':'Front')+'</button><button type="button" data-mxa="tour">✦ 360° tour</button>'+(MX.zoom?'<button type="button" class="pri" data-mxa="out">⤢ Zoom out</button>':(gr?'<button type="button" class="pri" data-mxa="in">⤡ Look inside</button>':''))+'</div>'
+      +(gr ? '' : '<p class="mx-hint">Tap any muscle on the body</p>')+'</div>'
+      +'<div class="mx-chips scrollx">'+MXG.map(function(x){ return '<button type="button" class="cb'+(MX.sel===x.id?' on':'')+'" data-mxm="'+x.id+'" aria-pressed="'+(MX.sel===x.id)+'">'+esc(x.n)+'</button>'; }).join('')+'</div>'
+      +(gr ? '<div class="mx-info"><h2>'+esc(gr.n)+' <span lang="hi">'+gr.hi+'</span></h2><p>'+esc(gr.d)+'</p></div>'+mxList(gr)
+        : '<div class="mx-info"><h2>Find exercises for any muscle</h2><p>Tap a muscle on the body or pick one above. We fly inside to show the muscle, then list the gym and home exercises, yoga poses and stretches that work it.</p></div>')
+      +'</div>';
+    mxWire();
+  }
+  /* drag to turn the body a little (a 3D tilt); a full drag past the edge turns it around */
+  function mxWire(){
+    var t = $('mxturn'); if(!t) return;
+    var sx = null, dx = 0;
+    t.addEventListener('pointerdown',function(e){ if(MX.zoom) return; sx = e.clientX; dx = 0; t.classList.add('drag'); });
+    window.addEventListener('pointermove',mxMove = function(e){ if(sx===null) return; dx = e.clientX-sx; t.style.transform = 'rotateY('+Math.max(-70,Math.min(70,dx/3))+'deg)'; });
+    window.addEventListener('pointerup',mxUp = function(){ if(sx===null) return; sx = null; t.classList.remove('drag'); t.style.transform = ''; if(Math.abs(dx)>140) mxFlip(); });
+  }
+  var mxMove = null, mxUp = null;
+  function mxUnwire(){ if(mxMove) window.removeEventListener('pointermove',mxMove); if(mxUp) window.removeEventListener('pointerup',mxUp); mxMove = mxUp = null; }
+  function mxFlip(cb){
+    var t = $('mxturn'); if(!t){ MX.face = MX.face==='f'?'b':'f'; mxUnwire(); mxRender(); return; }
+    t.classList.add('half');
+    setTimeout(function(){ MX.face = MX.face==='f'?'b':'f'; mxUnwire(); mxRender(); var t2 = $('mxturn'); if(!t2){ if(cb) cb(); return; } t2.classList.add('from'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ t2.classList.remove('from'); if(cb) setTimeout(cb,420); }); }); },380);
+  }
+  function mxTour(){
+    if(MX.busy) return; MX.busy = 1; MX.zoom = 0; mxUnwire(); mxRender();
+    var s = $('mxstage'); if(s) s.classList.add('touring');
+    mxFlip(function(){ mxFlip(function(){ MX.busy = 0; var s2 = $('mxstage'); if(s2) s2.classList.remove('touring'); }); });
+  }
+  /* fly into the muscle: zoom the body towards it, then show the anatomy art */
+  function mxZoomIn(){
+    var gr = mxGrp(MX.sel); if(!gr) return;
+    var face = PFMU[gr.k[0]] ? PFMU[gr.k[0]][0] : 'f';
+    var go = function(){
+      var sp = mxSpots(MX.face).filter(function(s){ return s.gr===gr.id; })[0], b = $('mxbody'); if(!sp || !b){ MX.zoom = 1; mxUnwire(); mxRender(); return; }
+      b.style.transformOrigin = sp.x+'% '+(sp.y)+'%'; b.classList.add('fly');
+      setTimeout(function(){ MX.zoom = 1; mxUnwire(); mxRender(); var a = $('mxanat'); if(a) requestAnimationFrame(function(){ a.classList.add('in'); }); },650);
+    };
+    if(MX.face!==face) mxFlip(go); else go();
+  }
+  function mxZoomOut(){
+    var a = $('mxanat'); if(a) a.classList.remove('in');
+    setTimeout(function(){ MX.zoom = 0; mxUnwire(); mxRender(); var b = $('mxbody'), gr = mxGrp(MX.sel);
+      var sp = gr && mxSpots(MX.face).filter(function(s){ return s.gr===gr.id; })[0];
+      if(b && sp){ b.style.transformOrigin = sp.x+'% '+sp.y+'%'; b.classList.add('fly','nt'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ b.classList.remove('nt'); b.classList.remove('fly'); }); }); } },260);
+  }
+  function mxOpen(){
+    if(!pfOk()){ if(typeof openPlans==='function') openPlans(); else show('s-pay'); return; }
+    MX = {face:'f', g:'', sel:'', zoom:0, more:0};
+    var o = document.createElement('div'); o.className = 'pfov mxov'; o.id = 'mxov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Muscle Explorer');
+    document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
+    mxRender(); requestAnimationFrame(function(){ o.classList.add('open'); });
+  }
+  function mxClose(){ var o = $('mxov'); if(!o) return; mxUnwire(); o.classList.remove('open'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },200); MX = null; }
+  document.addEventListener('click',function(e){
+    if(e.target.closest && e.target.closest('[data-mxopen]')){ mxOpen(); return; }
+    var o = $('mxov'); if(!o || !o.contains(e.target)) return;
+    var m = e.target.closest('[data-mxm]');
+    if(m){ var id = m.getAttribute('data-mxm'), fromBody = m.tagName.toLowerCase()==='ellipse'; MX.sel = id; MX.more = 0; MX.zoom = 0; mxUnwire(); mxRender();
+      if(fromBody) setTimeout(mxZoomIn,60); else { var gr = mxGrp(id), face = PFMU[gr.k[0]][0]; if(MX.face!==face) mxFlip(); }
+      var inf = o.querySelector('.mx-info'); if(inf && !fromBody) inf.scrollIntoView({block:'nearest',behavior:'smooth'});
+      return; }
+    var b = e.target.closest('[data-mxa]'); if(!b) return;
+    var a = b.getAttribute('data-mxa');
+    if(a==='close') mxClose();
+    else if(a==='g'){ MX.g = b.getAttribute('data-v'); MX.zoom = 0; mxUnwire(); mxRender(); }
+    else if(a==='flip'){ MX.zoom = 0; mxFlip(); }
+    else if(a==='tour') mxTour();
+    else if(a==='in') mxZoomIn();
+    else if(a==='out') mxZoomOut();
+    else if(a==='more'){ MX.more = 1; var y = o.scrollTop; mxUnwire(); mxRender(); o.scrollTop = y; }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && $('mxov') && !document.querySelector('.yov')) mxClose(); });
+  /* the card on the Pro+ page, under the pain finder */
+  function mxCardHtml(){
+    var g = pfG(), d = [['pec','r'],['abs',''],['quad','l'],['fdelt','l']].map(function(x,i){ var p = pfPt('f',x[0],x[1],g); return p ? '<i class="ppd'+(i?' d'+(i%3+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>' : ''; }).join('');
+    return '<button type="button" class="prpain prmx" data-mxopen="1">'
+      +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('f',g)+'" alt="" loading="lazy">'+d+'</span></span>'
+      +'<span class="pptx"><small>Pro+ · New</small><b>Muscle Explorer</b><em>Tap any muscle on a 3D body, fly inside it, and get the exercises, yoga and stretches that train it.</em>'
+      +'<span class="pcmeta">💪 '+MXG.length+' muscle groups · male and female</span><i class="pcgo">Explore muscles ›</i></span></button>';
+  }
   /* ---------- Home photo: your own photo (gallery or camera), a cute animal, or the KDN athlete ---------- */
   /* functions, not vars: home is drawn on start-up before this part of the file has run */
   function avKey(){ return 'kdn.avatar.v1'; }
@@ -24986,6 +25219,7 @@ document.addEventListener('click',function(e){
       +'</div>';
     h += proCoachHtml();
     h += proPainHtml();
+    if(typeof mxCardHtml==='function') h += mxCardHtml();
     h += '<button type="button" class="prfam" data-pro="family"><img src="assets/img/family-portrait-1-768.webp" alt="" loading="lazy"><span class="pfsh"></span><span class="pftx"><small>Pro+ · Family</small><b>For your family</b><em>Gentle exercises, yoga and care tips for your parents. Share it with Mom, Dad and your sibling.</em><i class="pcgo">Open ›</i></span></button>';
     el.innerHTML = h;
     if(typeof memProLock==='function') memProLock(el);

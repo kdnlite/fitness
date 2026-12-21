@@ -17,6 +17,7 @@
       +'</div>';
     h += proCoachHtml();
     h += proPainHtml();
+    if(typeof mxCardHtml==='function') h += mxCardHtml();
     h += '<button type="button" class="prfam" data-pro="family"><img src="assets/img/family-portrait-1-768.webp" alt="" loading="lazy"><span class="pfsh"></span><span class="pftx"><small>Pro+ · Family</small><b>For your family</b><em>Gentle exercises, yoga and care tips for your parents. Share it with Mom, Dad and your sibling.</em><i class="pcgo">Open ›</i></span></button>';
     el.innerHTML = h;
     if(typeof memProLock==='function') memProLock(el);
