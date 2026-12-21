@@ -21415,7 +21415,7 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
      Exercise guides: ex-m (male model) / ex-f (female model), voice = language + the user's gender.
      Short coach lines (count, rest, next exercise...) are clips in assets/voice/cl/<voice>/<key>.mp3;
      until a clip exists the phone voice says the line instead. */
-  var KCVB = (/(^|\.)kdnfitness\.com$/.test(location.hostname) ? '/' : 'https://kdnfitness.com/')+'assets/voice/';
+  var KCVB = 'https://media.kdnfitness.com/assets/voice/'; /* voice files live on the media site (kdnlite/kdn-media) */
   var KCMISS = {}, KCAUD = null;
   function kcVoiceKey(){ return (KC.lang==='hi'?'hi':'en')+'-'+(KC.g==='f'?'f':'m'); }
   function kcRec(id){
