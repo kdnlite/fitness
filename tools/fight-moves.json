@@ -1329,6 +1329,97 @@
     "Single-Leg Takedown Entry",
     "full textbook execution of the Single-Leg Takedown Entry, eyes on the target, guard kept up",
     "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "backtake",
+    "i",
+    "Back Take",
+    "full textbook execution of the Back Take, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "calfkick",
+    "a",
+    "Calf Kick",
+    "full textbook execution of the Calf Kick, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "darcechokeposition",
+    "a",
+    "D'Arce Choke Position",
+    "full textbook execution of the D'Arce Choke Position, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "groundelbow",
+    "i",
+    "Ground Elbow",
+    "full textbook execution of the Ground Elbow, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "heelhookposition",
+    "a",
+    "Heel Hook Position",
+    "full textbook execution of the Heel Hook Position, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "kimuragrip",
+    "i",
+    "Kimura Grip",
+    "full textbook execution of the Kimura Grip, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "overhandright",
+    "a",
+    "Overhand Right",
+    "full textbook execution of the Overhand Right, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "spinningbackkick",
+    "a",
+    "Spinning Back Kick",
+    "full textbook execution of the Spinning Back Kick, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "sprawlandknee",
+    "i",
+    "Sprawl and Knee",
+    "full textbook execution of the Sprawl and Knee, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "suplexlift",
+    "a",
+    "Suplex Lift",
+    "full textbook execution of the Suplex Lift, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "switchknee",
+    "a",
+    "Switch Knee",
+    "full textbook execution of the Switch Knee, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "trianglechokeposition",
+    "i",
+    "Triangle Choke Position",
+    "full textbook execution of the Triangle Choke Position, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "underhookcontrol",
+    "i",
+    "Underhook Control",
+    "full textbook execution of the Underhook Control, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
    ]
   ]
  },
@@ -1475,6 +1566,216 @@
     "Crescent Kick (Mikazuki Geri)",
     "standing on the left leg, the right leg sweeping in an arc across the body at head height with the sole of the foot, hands guarding",
     "left front stance with fists guarding in front"
+   ],
+   [
+    "agezuki",
+    "i",
+    "Age Zuki (Rising Punch)",
+    "full textbook execution of the Age Zuki (Rising Punch), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "ashibarai",
+    "a",
+    "Ashi Barai (Foot Sweep)",
+    "full textbook execution of the Ashi Barai (Foot Sweep), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "haitouchi",
+    "i",
+    "Haito Uchi (Ridge Hand)",
+    "full textbook execution of the Haito Uchi (Ridge Hand), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "hizageri",
+    "b",
+    "Hiza Geri (Knee Strike)",
+    "full textbook execution of the Hiza Geri (Knee Strike), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "kagizuki",
+    "i",
+    "Kagi Zuki (Hook Punch)",
+    "full textbook execution of the Kagi Zuki (Hook Punch), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "kaitengeri",
+    "a",
+    "Kaiten Geri (Spinning Kick)",
+    "full textbook execution of the Kaiten Geri (Spinning Kick), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "kakatogeri",
+    "i",
+    "Kakato Geri (Axe Kick)",
+    "full textbook execution of the Kakato Geri (Axe Kick), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "katabassaiopening",
+    "a",
+    "Kata Bassai Opening",
+    "full textbook execution of the Kata Bassai Opening, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "kataheianshodanopening",
+    "a",
+    "Kata Heian Shodan Opening",
+    "full textbook execution of the Kata Heian Shodan Opening, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "katakankuopening",
+    "a",
+    "Kata Kanku Opening",
+    "full textbook execution of the Kata Kanku Opening, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "kiaipunch",
+    "b",
+    "Kiai Punch",
+    "full textbook execution of the Kiai Punch, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "kizamizuki",
+    "b",
+    "Kizami Zuki (Jab)",
+    "full textbook execution of the Kizami Zuki (Jab), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "kosadachi",
+    "b",
+    "Kosa Dachi (Cross Stance)",
+    "full textbook execution of the Kosa Dachi (Cross Stance), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "kumitecounter",
+    "a",
+    "Kumite Counter",
+    "full textbook execution of the Kumite Counter, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "maegerikeage",
+    "b",
+    "Mae Geri Keage",
+    "full textbook execution of the Mae Geri Keage, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "maetobigeri",
+    "i",
+    "Mae Tobi Geri",
+    "full textbook execution of the Mae Tobi Geri, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "mawashizuki",
+    "i",
+    "Mawashi Zuki",
+    "full textbook execution of the Mawashi Zuki, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "moroteuke",
+    "b",
+    "Morote Uke (Double Block)",
+    "full textbook execution of the Morote Uke (Double Block), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "nekoashidachi",
+    "b",
+    "Neko Ashi Dachi (Cat Stance)",
+    "full textbook execution of the Neko Ashi Dachi (Cat Stance), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "nidangeri",
+    "a",
+    "Nidan Geri (Double Jump Kick)",
+    "full textbook execution of the Nidan Geri (Double Jump Kick), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "nukite",
+    "i",
+    "Nukite (Spear Hand)",
+    "full textbook execution of the Nukite (Spear Hand), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "rei",
+    "b",
+    "Rei (Bow)",
+    "full textbook execution of the Rei (Bow), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "sanchindachi",
+    "b",
+    "Sanchin Dachi",
+    "full textbook execution of the Sanchin Dachi, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "shutouchiinside",
+    "i",
+    "Shuto Uchi Inside",
+    "full textbook execution of the Shuto Uchi Inside, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "shutouke",
+    "b",
+    "Shuto Uke (Knife Hand Block)",
+    "full textbook execution of the Shuto Uke (Knife Hand Block), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "teishouchi",
+    "i",
+    "Teisho Uchi (Palm Heel)",
+    "full textbook execution of the Teisho Uchi (Palm Heel), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "tobiyokogeri",
+    "a",
+    "Tobi Yoko Geri (Jumping Side Kick)",
+    "full textbook execution of the Tobi Yoko Geri (Jumping Side Kick), eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "urakenuchifront",
+    "i",
+    "Uraken Uchi Front",
+    "full textbook execution of the Uraken Uchi Front, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "ushiromawashigeri",
+    "i",
+    "Ushiro Mawashi Geri",
+    "full textbook execution of the Ushiro Mawashi Geri, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
+   ],
+   [
+    "ushirouramawashi",
+    "a",
+    "Ushiro Ura Mawashi",
+    "full textbook execution of the Ushiro Ura Mawashi, eyes on the target, guard kept up",
+    "Karate ready stance, guard up, weight balanced"
    ]
   ]
  },
