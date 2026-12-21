@@ -301,7 +301,8 @@
       ['BMI', r.bmi.toFixed(1), r.cat],
       ['Water', r.water.toFixed(1)+' L', 'per day']
     ];
-    $('stats').innerHTML = stats.map(function(x){
+    if(typeof tbHtml==='function'){ $('stats').className = 'stats tb3'; $('stats').innerHTML = tbHtml(d,r); }
+    else $('stats').innerHTML = stats.map(function(x){
       return '<div class="stat'+(x[3]?' big':'')+'"><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>';
     }).join('');
     var how = '<p class="note ok">How this is worked out: resting energy '+fmt(Math.round(r.bmr))+' kcal × 1.2 for normal life + about '+Math.round(r.wkNet)+' kcal a day of net workout energy = '+fmt(Math.round(r.tdee))+' kcal you burn. '+(r.dir==='maintain' ? 'You eat about that much.' : 'You eat '+fmt(r.gap)+' kcal a day '+(r.dir==='lose'?'less':'more')+', which is about '+(Math.round(r.rate*100)/100)+' kg a week (7,700 kcal is about 1 kg). Protein is about '+r1(r.protein/r.refKg)+' g per kg of '+(r.refKg!==d.weight?'adjusted ':'')+'body weight'+(r.protein<Math.round(r.refKg*r.gk)?' (held at 40% of your calories)':'')+'.')+'</p>';
