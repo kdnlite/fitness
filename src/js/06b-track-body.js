@@ -41,11 +41,12 @@
     var wk = r.weeks>0 ? Math.round(r.weeks) : 0;
     var chips = [];
     if(o.diet) chips.push(['🥗',tbT('Diet','डाइट'),o.diet]);
-    if(typeof goalLine==='function') chips.push(['🎯',tbT('Goal','लक्ष्य'),goalLine(d)]);
+    var gl = d.goal==='lose' ? tbT('Lose ','घटाना ')+d.amt+' kg' : d.goal==='gain' ? tbT('Gain ','बढ़ाना ')+d.amt+' kg' : tbT('Stay at ','बनाए रखें ')+d.amt+' kg';
+    chips.push(['🎯',tbT('Goal','लक्ष्य'),gl,d.goal==='maintain'?'':r1(d.weight)+' → '+r1(targetOf(d))+' kg']);
     if(wk) chips.push(['📅',tbT('Plan length','प्लान की अवधि'),wk+' '+tbT('weeks','हफ़्ते')]);
-    if(d.days) chips.push(['💪',tbT('Workouts','वर्कआउट'),d.days+' '+tbT('days a week','दिन हर हफ़्ते')]);
+    if(d.days) chips.push(['💪',tbT('Workouts','वर्कआउट'),d.days+' '+tbT('days a week','दिन / हफ़्ता')]);
     if(o.pro) chips.push(['♛',tbT('Membership','मेंबरशिप'),'Pro+ · '+tbT('Professional plan','प्रोफेशनल प्लान')]);
-    h += '<div class="tb3-chips">'+chips.map(function(c){ return '<div class="tb3-chip"><span class="tb3-ce" aria-hidden="true">'+c[0]+'</span><span><small>'+c[1]+'</small><b>'+esc(c[2])+'</b></span></div>'; }).join('')+'</div>';
+    h += '<div class="tb3-chips">'+chips.map(function(c){ return '<div class="tb3-chip"><span class="tb3-ce" aria-hidden="true">'+c[0]+'</span><span><small>'+c[1]+'</small><b>'+esc(c[2])+'</b>'+(c[3]?'<em>'+esc(c[3])+'</em>':'')+'</span></div>'; }).join('')+'</div>';
     h += '<div class="tb3-row">'+
       '<button type="button" class="tb3-orb" data-tb="food"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg></span><b>'+tbT('Add food','खाना जोड़ें')+'</b><i>'+tbT('What you ate','जो खाया')+'</i></button>'+
       '<button type="button" class="tb3-orb" data-tb="prog"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><b>'+tbT('On track?','ट्रैक पर?')+'</b><i>'+tbT('Check today','आज चेक करें')+'</i></button>'+
