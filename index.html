@@ -6357,6 +6357,71 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pfanv .pfexc{max-height:88vh;overflow:auto}
 .pfanv .pfan{border:0;box-shadow:none;padding:0;background:none}
 @media (prefers-reduced-motion:reduce){.pfan-pin,.pfan-scan,.pfan-story li,.pfan-mini,.pfan-pic.lg{animation:none;opacity:1}}
+
+/* pain finder 3: doctor questions, pain meter, result level, advisory, 7-day plan and diary */
+.pf-qs{display:flex;flex-direction:column;gap:10px}
+.pf-q{padding:14px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.pf-q p{margin:0 0 10px;font-size:18px;font-weight:700;line-height:1.35;color:#1B2742}
+.pf-q div{display:flex;gap:8px}
+.pf-q button{flex:1;min-height:50px;border-radius:14px;border:2px solid #e3d6b8;background:#fbf8f1;font:inherit;font-size:17px;font-weight:800;color:#1B2742;cursor:pointer}
+.pf-q button.on.y{background:#2f5d50;border-color:#2f5d50;color:#fff}
+.pf-q button.on.n{background:#1B2742;border-color:#1B2742;color:#F1DCAE}
+.pf-q button.on.u{background:#C9A762;border-color:#C9A762;color:#1B2742}
+.pf-meter{padding:18px 16px 12px;border-radius:22px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.06);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 14px}
+.pfm-face{font-size:54px;line-height:1}
+.pfm-num b{font-size:46px;font-weight:900;color:var(--c)}.pfm-num small{font-size:18px;color:#6b7280;margin-left:4px}
+.pf-meter input{grid-column:1/-1;width:100%;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+.pf-meter input::-webkit-slider-runnable-track{height:14px;border-radius:14px;background:linear-gradient(90deg,#2f5d50,#C9A762 50%,#B3261E)}
+.pf-meter input::-moz-range-track{height:14px;border-radius:14px;background:linear-gradient(90deg,#2f5d50,#C9A762 50%,#B3261E)}
+.pf-meter input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-12px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.pf-meter input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--c)}
+.pfm-lbl{grid-column:1/-1;display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#6b7280}
+.pf-lvl{position:absolute;left:12px;top:12px;padding:8px 12px;border-radius:20px;font-size:14px;font-weight:800;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.pf-lvl.green{background:#2f5d50}.pf-lvl.amber{background:#B7791F}.pf-lvl.red{background:#B3261E}
+.pf-say{position:absolute;right:12px;top:12px;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:rgba(255,255,255,.92);font:inherit;font-size:15px;font-weight:800;color:#1B2742;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.pf-also{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pf-also span{font-size:13px;color:#F1DCAE;font-weight:700;margin-right:2px}
+.pf-also i{font-style:normal;font-size:13.5px;padding:5px 10px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.pf-jump{position:sticky;top:-12px;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 0 4px;background:linear-gradient(180deg,#F5EFE3 80%,rgba(245,239,227,0));scrollbar-width:none}
+.pf-jump button{flex:none;min-height:42px;padding:0 16px;border-radius:21px;border:2px solid #e3d6b8;background:#fff;font:inherit;font-size:15px;font-weight:800;color:#1B2742;cursor:pointer}
+.pf-alsob{margin-top:10px;padding:12px 14px;border-radius:14px;background:#f6f3ea;border-left:4px solid #C9A762}
+.pf-alsob b{font-size:16px}.pf-alsob p{margin:4px 0 0!important;font-size:15.5px!important}
+.pf-planp .pf-pday{position:relative;padding:12px 0 12px 18px;border-left:3px solid #e3d6b8;margin-left:6px}
+.pf-pday:before{content:'';position:absolute;left:-9px;top:16px;width:15px;height:15px;border-radius:50%;background:#C9A762;border:3px solid #fff;box-shadow:0 0 0 2px #C9A762}
+.pf-pday b{display:block;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#6b5a32}
+.pf-pday span{display:block;font-size:18px;font-weight:800;margin:2px 0 4px}
+.pf-pday ul li{padding:4px 0 4px 18px!important;border:0!important;font-size:16px!important}
+.pf-pday ul li:before{content:'•';position:absolute;left:4px;color:#C9A762;font-weight:900}
+.pf-rule{font-weight:800;font-size:18px!important;color:#1B2742!important}
+.pf-adv{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.pf-adv>div{padding:12px 14px;border-radius:14px;background:#fff}
+.pf-adv small{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#6b5a32;font-weight:800;margin-bottom:4px}
+.pf-adv b{font-size:17px}.pf-adv p{margin:0!important;font-size:16px!important}
+.pf-adv ul{margin:0;padding-left:18px}.pf-adv li{font-size:16px;line-height:1.5}
+.pf-share{width:100%;margin-top:12px;min-height:56px;border:0;border-radius:16px;background:#25D366;color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+.pfd{display:flex;flex-direction:column;gap:12px}
+.pfd-top{padding:18px;border-radius:22px;background:linear-gradient(135deg,#1B2742,#2f5d50);color:#fff}
+.pfd-top small{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#F1DCAE;font-weight:800}
+.pfd-top b{display:block;font-size:22px;margin:4px 0}.pfd-top em{font-style:normal;opacity:.85;font-size:16px}
+.pfd-bars{display:flex;gap:8px;align-items:flex-end;height:130px;padding:14px;border-radius:20px;background:#fff}
+.pfd-bars span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.pfd-bars i{width:100%;max-width:38px;border-radius:10px 10px 4px 4px}
+.pfd-bars b{font-size:15px}.pfd-bars small{font-size:12px;color:#6b7280}
+.pfd-good{margin:0;padding:12px 14px;border-radius:14px;background:#eef6f1;color:#2f5d50;font-weight:800;font-size:16px}
+.pfd-info{margin:0;padding:12px 14px;border-radius:14px;background:#fff;font-size:16px}
+.pfd .pf-red{margin:0;padding:12px 14px;border-radius:14px;background:#fff4f1;font-size:16px}
+.pfd-in{display:flex;flex-direction:column;gap:10px}.pfd-in>b{font-size:19px}
+.pfd-in .btn{min-height:56px;font-size:18px;border-radius:16px}
+.pfd-plan{padding:14px 16px;border-radius:20px;background:#fff}
+.pfd-plan>b{font-size:18px}.pfd-plan ul{list-style:none;margin:8px 0 0;padding:0}
+.pfd-plan li{display:flex;gap:12px;align-items:center;padding:8px 0;font-size:16.5px;line-height:1.4;border-bottom:1px solid #f0ead9}
+.pfd-tk{flex:none;width:34px;height:34px;border-radius:10px;border:2.5px solid #C9A762;background:#fff;color:#fff;font-weight:900;font-size:17px;cursor:pointer}
+.pfd-tk.on{background:#2f5d50;border-color:#2f5d50}
+.pfd-act{display:flex;flex-direction:column;gap:8px}.pfd-act .btn{flex:1;min-height:52px;font-size:15px;border-radius:14px}
+
+.pf-hact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.pf-hact .pf-lvl,.pf-hact .pf-say{position:static}
+.pf-qa{margin:0;padding-left:20px}.pf-qa li{font-size:16px;line-height:1.5;margin:4px 0}
 /* Tablets and small laptops: use the screen width instead of a narrow phone column */
 @media (min-width:820px){
   body:not(.onland):not(.gymmode) .wrap,
@@ -23403,7 +23468,7 @@ document.addEventListener('click',function(e){
     injury:'Pain that began with a fall or a twist can be a sprain, and sometimes a crack in the bone.'
   };
   var PF = null;
-  function pfNew(){ return {step:1,face:'f',region:'',side:'',mu:'',view:0,spot:'',type:'',when:[],since:'',sev:'',flags:[],none:false,tab:'plan'}; }
+  function pfNew(){ return {step:1,face:'f',region:'',side:'',mu:'',view:0,spot:'',type:'',when:[],since:'',sev:'',score:-1,q:{},flags:[],none:false,tab:'plan'}; }
   /* strictly the profile's own gender: a man's profile sees only the man, a woman's only the woman (never the library's figure switch) */
   function pfG(){ return (typeof gOf==='function' ? gOf() : 'm')==='f' ? 'f' : 'm'; }
   /* open on Pro / Family plans, for gym and trainer members (mem) and for gym owners (gym) */
@@ -23416,9 +23481,11 @@ document.addEventListener('click',function(e){
   function pfPair(face,key){ var p = PFXY[pfG()][face][key]; return !!(p && p.length===3); }
   function pfSideWord(side){ return side==='r' ? 'Right' : side==='l' ? 'Left' : ''; }
   function pfOpen(region){
+    if(region==='diary'){ region = ''; var _dg = 1; }
     if(!pfOk()){ if(typeof openPlans==='function') openPlans(); else show('s-pay'); return; }
     PF = pfNew();
-    if(region && PFR[region]){ PF.region = region; PF.step = 2; }
+    if(_dg && pfActive()){ PF.step = 0; PF.dscore = -1; }
+    else if(region && PFR[region]){ PF.region = region; PF.step = 2; }
     var o = document.createElement('div'); o.className = 'pfov'; o.id = 'pfov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Pain finder');
     document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
     pfRender(); requestAnimationFrame(function(){ o.classList.add('open'); });
@@ -23546,22 +23613,160 @@ document.addEventListener('click',function(e){
     return '<div class="pf-cards'+(list.length===3?' c3':'')+'">'+list.map(function(t){ var on = multi ? PF[key].indexOf(t[0])>=0 : PF[key]===t[0];
       return '<button type="button" class="pf-card'+(on?' on':'')+'" data-pfset="'+key+'" data-v="'+t[0]+'"'+(multi?' data-multi="1"':'')+'><span class="pf-ic">'+t[1]+'</span><b>'+esc(t[2])+'</b>'+(t[3]?'<small>'+esc(t[3])+'</small>':'')+'<i class="pf-tick">✓</i></button>'; }).join('')+'</div>';
   }
-  var PFSTEPS = 6;
+  /* ---- doctor-style questions for each part: answers sharpen the result. y: what a "yes" adds.
+     c: also possible (cause), why; r: see a doctor sign; t: extra tip ---- */
+  var PFQ = {
+    knee:[
+      ['lock','Does the knee lock, catch or get stuck?',{c:'Torn cartilage (meniscus)',w:'Locking or catching often means a small tear of the knee cartilage. A physiotherapist or orthopaedic doctor can test for it.',r:'A knee that locks and will not straighten should be seen by a doctor.'}],
+      ['give','Does the knee give way or feel unstable?',{c:'Loose or injured ligament',w:'A knee that gives way often has a stretched or torn ligament, or weak thigh muscles.',t:'Until it is checked, avoid twisting on that leg and use a handrail.'}],
+      ['swellfast','Did it swell up within a few hours of an injury?',{c:'Injury inside the joint (ligament or cartilage)',w:'Fast swelling after an injury can mean bleeding inside the joint.',r:'Fast swelling after an injury needs a doctor within 1 to 2 days.'}],
+      ['down','Is it worse going DOWN stairs than up?',{c:'Kneecap (patellofemoral) pain',w:'Pain going down stairs and after sitting long points to the kneecap joint.',t:'Going down: lead with the painful leg, one step at a time.'}],
+      ['crunch','Do you feel grinding or crunching when you move it?',{c:'Knee osteoarthritis',w:'Grinding with stiffness and ache is common with wear of the knee.'}]
+    ],
+    lowback:[
+      ['leg','Does the pain go down the leg, below the knee?',{c:'Sciatica (pressed nerve)',w:'Pain that travels below the knee usually comes from a nerve in the lower back.'}],
+      ['bend','Is it worse when bending forward or sitting?',{c:'Disc strain',w:'Pain that is worse bending and sitting, and better walking, often comes from a lower back disc.',t:'Sit with a small cushion behind your lower back and get up every 30 minutes.'}],
+      ['standwalk','Does walking or standing make the legs ache, and sitting or bending forward ease it?',{c:'Narrowing of the spinal canal (spinal stenosis)',w:'Common after 60: legs ache or feel heavy when walking, and ease when you sit or lean on a trolley.',t:'Walk in short bits and rest sitting down; leaning slightly forward helps.'}],
+      ['stiffam','Is the back stiff for more than 30 minutes every morning, and better with exercise?',{c:'Inflammatory back pain',w:'Long morning stiffness that eases with exercise can be an inflammatory condition.',r:'Long morning stiffness for more than 3 months should be checked by a doctor (a rheumatologist).'}],
+      ['cough','Does coughing or sneezing shoot pain into the leg?',{c:'Disc pressing on a nerve',w:'Pain shooting with a cough or sneeze often means a disc is pressing on a nerve.'}]
+    ],
+    upperback:[
+      ['breath','Does it hurt more when you take a deep breath?',{c:'Rib joint or muscle strain',w:'Pain with deep breaths is often a rib joint or muscle.',r:'If breathing is hard, or you have fever or a cough, see a doctor today.'}],
+      ['posture','Is it worse after long phone, TV or desk time?',{c:'Posture strain',w:'Pain after long sitting or screen time is usually from posture.',t:'Every 30 minutes: sit tall, squeeze the shoulder blades 10 times.'}],
+      ['bone','Have you been told you have weak bones, or are you a woman over 60?',{c:'Bone weakness (osteoporosis)',w:'With weak bones, sudden upper back pain can be a small crack in a spine bone.',r:'Sudden new upper back pain with weak bones should be checked with an X-ray.'}]
+    ],
+    neck:[
+      ['arm','Does tingling, numbness or pain go into the arm or hand?',{c:'Pinched nerve in the neck',w:'Tingling down the arm usually means a nerve in the neck is pressed.',r:'Weakness in the arm or hand needs a doctor soon.'}],
+      ['dizzy','Do you feel dizzy when you turn or look up?',{c:'Neck joints or balance problem',w:'Dizziness with neck movement should be checked to find the cause.',r:'Dizziness with neck movement should be checked by a doctor.'}],
+      ['head','Do you get headaches that start at the back of the neck?',{c:'Neck headache (cervicogenic)',w:'Headaches that start in the neck come from tight muscles and stiff joints at the top of the neck.',t:'Chin tucks and a warm compress at the base of the skull help these headaches.'}],
+      ['pillow','Is it worst after waking up?',{c:'Pillow or sleeping position',w:'Morning neck pain often comes from a pillow that is too high or too flat.',t:'Use one pillow that keeps your nose in line with the middle of your chest.'}]
+    ],
+    shoulder:[
+      ['lift','Is it hard to lift the arm above your head?',{c:'Rotator cuff tendon tear or strain',w:'If you cannot lift the arm up, or it drops, a shoulder tendon may be torn.',r:'If you cannot lift the arm at all after a fall or a strain, see a doctor within a few days.'}],
+      ['nightlie','Does it hurt at night when you lie on it?',{c:'Rotator cuff problem',w:'Night pain lying on the shoulder is typical of the rotator cuff.',t:'Sleep on the other side, hugging a pillow, or on your back with a pillow under the arm.'}],
+      ['alldir','Is it stiff in every direction, even when someone else moves it?',{c:'Frozen shoulder',w:'Stiffness in every direction, even when moved by another person, points to frozen shoulder.'}],
+      ['neck','Do you also have neck pain or tingling in the arm?',{c:'Pain coming from the neck',w:'Shoulder pain with neck pain or arm tingling can come from the neck.'}],
+      ['breathless','Does it come on with walking or exertion, with breathlessness?',{c:'Heart-related pain',w:'Left shoulder pain with exertion and breathlessness can come from the heart.',r:'Shoulder pain with exertion and breathlessness: see a doctor today.'}]
+    ],
+    elbow:[
+      ['grip','Does gripping or lifting a cup hurt the elbow?',{c:'Tendon overuse (tennis or golfer’s elbow)',w:'Pain with gripping is typical of the forearm tendons.'}],
+      ['ulnar','Do the little and ring fingers tingle or go numb?',{c:'Pressed ulnar nerve (funny bone nerve)',w:'Tingling in the little and ring fingers comes from the nerve at the inner elbow.',t:'Do not lean on the elbow, and avoid sleeping with the elbow fully bent.'}],
+      ['lump','Is there a soft swelling at the back of the elbow?',{c:'Elbow bursitis',w:'A soft swelling on the point of the elbow is a swollen fluid cushion.'}]
+    ],
+    wrist:[
+      ['night','Does the hand tingle or wake you at night?',{c:'Carpal tunnel syndrome',w:'Night tingling in the thumb and first fingers is typical of carpal tunnel.',t:'A wrist splint at night, keeping the wrist straight, helps most.'}],
+      ['lump','Is there a round lump on the back or front of the wrist?',{c:'Ganglion (fluid lump)',w:'A smooth round lump is usually a harmless fluid sac called a ganglion.'}],
+      ['fall','Did it start after a fall on your hand?',{c:'Wrist fracture',w:'After a fall on the hand, wrist pain can be a broken bone, especially after 50.',r:'Wrist pain after a fall needs an X-ray.'}],
+      ['joints','Are several finger joints swollen and stiff in the morning?',{c:'Inflammatory arthritis (rheumatoid)',w:'Swollen, stiff finger joints on both hands can be rheumatoid arthritis.',r:'Swollen finger joints on both hands should be checked by a doctor.'}]
+    ],
+    hip:[
+      ['side','Does lying on that side hurt?',{c:'Outer hip tendon pain',w:'Pain lying on the side of the hip is typical of the outer hip tendons.',t:'Lie on the other side with a pillow between the knees.'}],
+      ['socks','Is it hard to put on socks or shoes?',{c:'Hip osteoarthritis',w:'Trouble with socks and shoes means the hip is stiff, typical of hip wear.',t:'Use a sock aid and a long shoehorn.'}],
+      ['limp','Do you limp when you walk?',{c:'Hip joint problem',w:'A limp means the hip joint itself is sore or weak.'}],
+      ['backleg','Do you also have lower back pain?',{c:'Pain coming from the lower back',w:'Buttock and hip pain with back pain often comes from the lower back.'}]
+    ],
+    foot:[
+      ['firststep','Is it worst with the first steps in the morning?',{c:'Plantar fasciitis',w:'Worst pain on the first steps is the classic sign of plantar fasciitis.'}],
+      ['burn','Do both feet burn, tingle or feel numb?',{c:'Nerve problem (neuropathy)',w:'Burning or numb feet on both sides is often a nerve problem, common with diabetes.',r:'Burning or numb feet: get your blood sugar checked.'}],
+      ['redtoe','Did a joint turn suddenly red, hot and very painful?',{c:'Gout',w:'A sudden red, hot, very painful joint, often the big toe, is typical of gout.',r:'A suddenly red, hot joint needs a doctor (gout or infection).'}],
+      ['diab','Do you have diabetes?',{c:'',w:'',r:'With diabetes, check your feet every day and show any foot pain, cut or colour change to a doctor.'}]
+    ]
+  };
+  /* who to see, what they may check, what to ask */
+  var PFDOCT = {
+    knee:{who:'An orthopaedic doctor or a physiotherapist',chk:'They will press and bend the knee, test the ligaments and cartilage, and may suggest a standing X-ray. An MRI is needed only if the knee locks, gives way or was injured.',ask:['Is this wear and tear, or an injury?','Which exercises are safe for me?','Should I use a knee support or a walking stick?']},
+    lowback:{who:'A general physician or an orthopaedic doctor, and a physiotherapist',chk:'They will test bending, leg strength and reflexes. Scans are usually not needed in the first 6 weeks unless there are warning signs.',ask:['Is this muscle, disc or nerve?','How long should it take to get better?','Which exercises should I do daily?']},
+    upperback:{who:'A general physician or a physiotherapist',chk:'They will check posture, the spine and breathing, and may test bone strength (a DEXA scan) after 60.',ask:['Is this posture or something else?','Should I get my bone strength checked?']},
+    neck:{who:'An orthopaedic doctor or physiotherapist; a neurologist if the arm tingles or is weak',chk:'They will check neck movement, arm strength and reflexes, and may suggest an X-ray or MRI if a nerve is pressed.',ask:['Is a nerve pressed?','What pillow and screen height should I use?']},
+    shoulder:{who:'An orthopaedic doctor or a physiotherapist',chk:'They will test how far the arm moves and how strong it is, and may suggest an ultrasound or X-ray.',ask:['Is a tendon torn?','Is this frozen shoulder?','Which exercises, and how many times a day?']},
+    elbow:{who:'An orthopaedic doctor or a physiotherapist',chk:'They will press the tendons and test grip. A nerve test may be done if fingers tingle.',ask:['Do I need a strap or a splint?','Which exercises help the tendon?']},
+    wrist:{who:'An orthopaedic or hand doctor; a nerve test (nerve conduction study) for tingling',chk:'They will check grip, numbness and the joints, and may suggest an X-ray or a nerve test.',ask:['Should I wear a splint at night?','Is this carpal tunnel or arthritis?']},
+    hip:{who:'An orthopaedic doctor or a physiotherapist',chk:'They will check how the hip moves and how you walk, and may suggest an X-ray.',ask:['Is it the joint or the tendons?','Which exercises keep the hip strong?']},
+    foot:{who:'An orthopaedic doctor or a foot specialist (podiatrist)',chk:'They will check your foot shape, shoes and walking, and may test blood sugar or uric acid.',ask:['What kind of shoes or insoles should I use?','Should I check my blood sugar or uric acid?']}
+  };
+  /* ---- pain diary: a 7-day recovery plan with a daily pain check-in, kept on this phone ---- */
+  var PFKEY = 'kdn.pain.v1';
+  function pfDiary(){ try{ var d = JSON.parse(localStorage.getItem(PFKEY)||'[]'); return Array.isArray(d) ? d : []; }catch(e){ return []; } }
+  function pfDiarySave(d){ try{ localStorage.setItem(PFKEY,JSON.stringify(d.slice(0,20))); }catch(e){} }
+  function pfToday(){ var d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+  function pfDayN(c){ return Math.floor((Date.now()-c.at)/864e5)+1; }
+  function pfActive(){ return pfDiary().filter(function(c){ return !c.end && pfDayN(c)<=14; })[0]; }
+  function pfPlan(c){
+    var R = PFR[c.region], s = R && R.s[c.spot]; if(!s) return [];
+    var cold = c.heat==='cold';
+    return [
+      {d:'Day 1 – 2', t:'Calm it down', i:[cold?'Cold pack 10 to 15 minutes, 3 times a day':'Warm compress 15 to 20 minutes, 2 to 3 times a day','Keep gently moving; short walks around the house','Avoid what hurts: '+s.a[0].replace(/\.$/,'').toLowerCase()]},
+      {d:'Day 3 – 4', t:'Start gentle exercises', i:['Do the gentle exercises once a day, slowly',s.d[0].replace(/\.$/,''),'Check in: is the pain lower than on day 1?']},
+      {d:'Day 5 – 7', t:'Build up', i:['Exercises twice a day','Walk a little longer each day','If it is not better by now, book a doctor or physiotherapist']}
+    ];
+  }
+  function pfStartPlan(){
+    var d = pfDiary(), s = pfSp(), R = PFR[PF.region];
+    d.forEach(function(c){ if(!c.end) c.end = Date.now(); });
+    var c = {id:Date.now(), at:Date.now(), region:PF.region, side:PF.side, spot:PF.spot, cause:s.c, name:pfSideName()+R.n+' · '+s.n, heat:PF.heat||'', scores:[{d:pfToday(),s:PF.score}], done:{}};
+    d.unshift(c); pfDiarySave(d); return c;
+  }
+  function pfTrend(c){
+    var sc = c.scores||[]; if(!sc.length) return '';
+    return '<div class="pfd-bars">'+sc.slice(-7).map(function(x,i){ var col = x.s>=7?'#B3261E':x.s>=4?'#C9A762':'#2f5d50'; return '<span><i style="height:'+Math.max(6,x.s*10)+'%;background:'+col+'"></i><b>'+x.s+'</b><small>D'+(i+1+Math.max(0,sc.length-7))+'</small></span>'; }).join('')+'</div>';
+  }
+  function pfAdviceDiary(c){
+    var sc = c.scores||[], first = sc[0] ? sc[0].s : 0, last = sc.length ? sc[sc.length-1].s : 0, n = pfDayN(c);
+    if(last>=8) return '<p class="pf-red">⚠️ Your pain is '+last+' out of 10. Please see a doctor soon.</p>';
+    if(n>=3 && last>=first) return '<p class="pf-red">⚠️ Day '+n+' and the pain is not better. '+PFDOC+'</p>';
+    if(last<first) return '<p class="pfd-good">👍 Getting better: '+first+' → '+last+'. Keep going with the plan.</p>';
+    return '<p class="pfd-info">Check in every day. If it is not better in 2 to 3 days, see a doctor.</p>';
+  }
+  function pfFace(v){ return v<=0?'😀':v<=2?'🙂':v<=4?'😐':v<=6?'😕':v<=8?'😣':'😫'; }
+  function pfMeter(v){
+    v = v<0 ? 5 : v; var col = v>=7?'#B3261E':v>=4?'#C9A762':'#2f5d50';
+    return '<div class="pf-meter" style="--c:'+col+'"><div class="pfm-face">'+pfFace(v)+'</div><div class="pfm-num"><b>'+v+'</b><small>/ 10</small></div>'
+      +'<input type="range" min="0" max="10" step="1" value="'+v+'" data-pfscore aria-label="Pain score from 0 to 10">'
+      +'<div class="pfm-lbl"><span>No pain</span><span>Moderate</span><span>Worst</span></div></div>';
+  }
+  function pfDiaryHtml(){
+    var c = pfActive(); if(!c) return '';
+    var n = pfDayN(c), checked = (c.scores||[]).some(function(x){ return x.d===pfToday(); }), plan = pfPlan(c), step = n<=2?0:n<=4?1:2;
+    return '<div class="pfd"><div class="pfd-top"><small>My recovery plan · Day '+n+' of 7</small><b>'+esc(c.name)+'</b><em>'+esc(c.cause)+'</em></div>'
+      +pfTrend(c)+pfAdviceDiary(c)
+      +(checked ? '' : '<div class="pfd-in"><b>How is the pain today?</b>'+pfMeter(PF.dscore>=0?PF.dscore:((c.scores||[]).slice(-1)[0]||{s:5}).s)+'<button type="button" class="btn pf-next" data-pf="checkin">Save today’s pain</button></div>')
+      +'<div class="pfd-plan"><b>Today: '+esc(plan[step].t)+'</b><ul>'+plan[step].i.map(function(x,i){ var k = pfToday()+'-'+i, on = c.done && c.done[k]; return '<li><button type="button" class="pfd-tk'+(on?' on':'')+'" data-pftask="'+k+'">'+(on?'✓':'')+'</button>'+esc(x)+'</li>'; }).join('')+'</ul></div>'
+      +'<div class="pfd-act"><button type="button" class="btn ghost" data-pf="endplan">I am better, end plan</button><button type="button" class="btn ghost" data-pf="sharedoc">Send to my doctor</button></div></div>';
+  }
+  function pfShareText(c){
+    var R = PFR[c.region], s = R.s[c.spot], sc = (c.scores||[]).map(function(x){ return x.s; }).join(', ');
+    return 'Pain summary (KDN Fitness pain finder)\nWhere: '+c.name+'\nLikely: '+c.cause+(c.type?'\nFeels: '+c.type:'')+(c.when?'\nWorse: '+c.when:'')+(c.since?'\nSince: '+c.since:'')+'\nPain scores (0-10) by day: '+sc+(c.yes?'\nAlso: '+c.yes:'')+'\nStarted plan: '+new Date(c.at).toDateString();
+  }
+  function pfShare(c){
+    var t = pfShareText(c);
+    try{ if(navigator.share){ navigator.share({text:t}).catch(function(){}); return; } }catch(e){}
+    window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+  }
+  function pfSpeak(txt){
+    try{ var ss = window.speechSynthesis; if(!ss) return; if(ss.speaking){ ss.cancel(); return; }
+      var u = new SpeechSynthesisUtterance(txt); u.lang = 'en-IN'; u.rate = .92;
+      var v = (ss.getVoices()||[]).filter(function(x){ return /en-IN/i.test(x.lang); })[0]; if(v) u.voice = v; ss.speak(u); }catch(e){}
+  }
+  var PFSTEPS = 7;
   function pfLabel(){ var R = PFR[PF.region], s = pfSp(); return s ? pfSideName()+R.n+' · '+s.n : ''; }
   function pfRender(){
+    var o0 = $('pfov'); if(o0 && PF && PF.step===0){ o0.innerHTML = '<div class="pf-in"><div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps"></div><span class="pf-sn">My pain diary</span></div><div class="pf-main">'+pfDiaryHtml()+'</div><div class="pf-nav"><button type="button" class="pf-btn pf-next" data-pf="newcheck">Check a new pain <span>›</span></button></div></div>'; return; }
     var o = $('pfov'); if(!o || !PF) return; var h = '', R = PFR[PF.region], s = pfSp(), lbl = pfLabel();
-    var top = '<div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps">'+[1,2,3,4,5,6].map(function(i){ return '<i class="'+(i<PF.step?'done':i===PF.step?'on':'')+'"></i>'; }).join('')+'</div><span class="pf-sn">'+(PF.step<=PFSTEPS?'Step '+PF.step+' of '+PFSTEPS:'Your guide')+'</span></div>';
+    var top = '<div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps">'+[1,2,3,4,5,6,7].map(function(i){ return '<i class="'+(i<PF.step?'done':i===PF.step?'on':'')+'"></i>'; }).join('')+'</div><span class="pf-sn">'+(PF.step<=PFSTEPS?'Step '+PF.step+' of '+PFSTEPS:'Your guide')+'</span></div>';
     if(PF.step===1) h = '<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle.</p>'+pfBodyHtml();
     else if(PF.step===2) h = '<h2>Exactly where in your '+esc((pfSideName()+R.n).toLowerCase())+'?</h2><p class="pf-sub">Tap the spot on the photo, or choose below.</p>'+pfPartHtml();
     else if(PF.step===3) h = '<h2>What does the pain feel like?</h2><p class="pf-sub pf-lbl">'+esc(lbl)+'</p>'+pfCards(PFTYPE,'type');
     else if(PF.step===4) h = '<h2>When is it worse?</h2><p class="pf-sub">Tap all that are true.</p>'+pfCards(PFWHEN,'when',1);
-    else if(PF.step===5) h = '<h2>Since when?</h2><div class="pf-seg3">'+PFSINCE.map(function(w){ return '<button type="button" class="'+(PF.since===w[0]?'on':'')+'" data-pfset="since" data-v="'+w[0]+'">'+esc(w[1])+'</button>'; }).join('')+'</div><h3 class="pf-h3">How bad is it?</h3>'+pfCards(PFSEV,'sev');
-    else if(PF.step===6) h = '<h2>A quick safety check</h2><p class="pf-sub">Do you have any of these? Tap all that are true.</p>'+pfCards(PFFLAG,'flags',1)+'<button type="button" class="pf-none'+(PF.none?' on':'')+'" data-pfnone="1"><i>✓</i> None of these</button>';
+    else if(PF.step===5) h = '<h2>A few questions a doctor would ask</h2><p class="pf-sub">About your '+esc(R.n.toLowerCase())+'. They make the result more accurate.</p><div class="pf-qs">'+(PFQ[PF.region]||[]).map(function(q){ var a = PF.q[q[0]];
+        return '<div class="pf-q"><p>'+esc(q[1])+'</p><div>'+[['y','Yes'],['n','No'],['u','Not sure']].map(function(x){ return '<button type="button" class="'+(a===x[0]?'on '+x[0]:'')+'" data-pfq="'+q[0]+'" data-v="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'</div></div>'; }).join('')+'</div>';
+    else if(PF.step===6) h = '<h2>How bad is it right now?</h2><p class="pf-sub">Slide to choose. 0 is no pain, 10 is the worst pain you can imagine.</p>'+pfMeter(PF.score)+'<h3 class="pf-h3">Since when?</h3><div class="pf-seg3">'+PFSINCE.map(function(w){ return '<button type="button" class="'+(PF.since===w[0]?'on':'')+'" data-pfset="since" data-v="'+w[0]+'">'+esc(w[1])+'</button>'; }).join('')+'</div>';
+    else if(PF.step===7) h = '<h2>A quick safety check</h2><p class="pf-sub">Do you have any of these? Tap all that are true.</p>'+pfCards(PFFLAG,'flags',1)+'<button type="button" class="pf-none'+(PF.none?' on':'')+'" data-pfnone="1"><i>✓</i> None of these</button>';
     else h = pfAdvice();
     if(PF.step>=3 && PF.step<=PFSTEPS && typeof pfAnatMini==='function') h = pfAnatMini()+h;
-    var ok = PF.step===1 ? !!PF.region : PF.step===2 ? !!PF.spot : PF.step===3 ? !!PF.type : PF.step===4 ? PF.when.length>0 : PF.step===5 ? !!(PF.since&&PF.sev) : PF.step===6 ? (PF.flags.length>0||PF.none) : true;
+    var qs = PFQ[PF.region]||[], qok = qs.every(function(q){ return PF.q[q[0]]; });
+    var ok = PF.step===1 ? !!PF.region : PF.step===2 ? !!PF.spot : PF.step===3 ? !!PF.type : PF.step===4 ? PF.when.length>0 : PF.step===5 ? qok : PF.step===6 ? (PF.score>=0 && !!PF.since) : PF.step===7 ? (PF.flags.length>0||PF.none) : true;
     var nav = PF.step<=PFSTEPS ? '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="back"'+(PF.step===1?' disabled':'')+'>‹ Back</button><button type="button" class="pf-btn pf-next" data-pf="next"'+(ok?'':' disabled')+'>'+(PF.step===PFSTEPS?'See my guide':'Next')+' <span>›</span></button></div>'
-      : '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="again">Another pain</button><button type="button" class="pf-btn pf-next" data-pf="close">Done <span>✓</span></button></div>';
+      : '<div class="pf-nav"><button type="button" class="pf-btn ghost" data-pf="again">Another pain</button><button type="button" class="pf-btn pf-next" data-pf="startplan">'+(PF.planned?'My diary':'Track daily')+' <span>›</span></button></div>';
     o.innerHTML = '<div class="pf-in">'+top+'<div class="pf-main">'+h+'</div>'+nav+'</div>';
     if(PF.step===1) pfBodyWire();
   }
@@ -23590,7 +23795,8 @@ document.addEventListener('click',function(e){
     if(fl.indexOf('fever')>=0) soon.push('Fever, or a red, hot area: see a doctor today, it may be an infection.');
     if(fl.indexOf('weight')>=0) soon.push('Pain with weight loss you did not try for: please see a doctor soon.');
     if(w.indexOf('night')>=0 && w.indexOf('always')>=0) soon.push('Pain that is there all the time and wakes you at night should be checked by a doctor.');
-    if(PF.sev==='bad') soon.push('Severe pain that stops your daily work: see a doctor within a day or two.');
+    if(PF.sev==='bad') soon.push('Your pain is '+PF.score+' out of 10. Severe pain that stops daily work should be seen by a doctor within a day or two.');
+    (PFQ[PF.region]||[]).forEach(function(q){ if(PF.q[q[0]]==='y' && q[2].r) soon.push(q[2].r); });
     if(s.r) soon.push(s.r);
     return {urgent:urgent,soon:soon};
   }
@@ -23603,14 +23809,22 @@ document.addEventListener('click',function(e){
     return tip; }
   function pfHeat(){ var s = pfSp(); return (PF.type==='swell'||PF.type==='injury'||(PF.since==='new'&&PF.type==='sharp')) ? 'cold' : PF.type==='tingle' ? '' : (s.h||'heat'); }
   var PFTAGS = {Stretch:'st',Mobility:'mo',Strengthen:'sg',Move:'mv',Gentle:'ge','Gentle yoga':'ge'};
+  function pfAlso(){ var s = pfSp(), also = [], tip = [];
+    (PFQ[PF.region]||[]).forEach(function(q){ if(PF.q[q[0]]!=='y') return; var y = q[2], key = y.c ? y.c.split(/[ (]/)[0].toLowerCase() : ''; if(y.c && s.c.toLowerCase().indexOf(key)<0 && also.every(function(a){ return a.c!==y.c; })) also.push(y); if(y.t) tip.push(y.t); });
+    return {also:also,tip:tip}; }
   function pfAdvice(){
-    var R = PFR[PF.region], s = pfSp(), V = PFVIEW[PF.region], at = V.at[PF.spot], heat = pfHeat(), F = pfFlags(), tips = pfTips(), exs = pfExList();
+    PF.heat = pfHeat(); var AL = pfAlso();
+    var R = PFR[PF.region], s = pfSp(), V = PFVIEW[PF.region], at = V.at[PF.spot], heat = pfHeat(), F = pfFlags(), tips = pfTips().concat(AL.tip), exs = pfExList();
     var vi = at ? at[0] : 0, mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '', mname = at && PFSPN[at[1]] ? PFSPN[at[1]] : mk && PFMU[mk] ? PFMU[mk][3] : '';
     var sevW = {mild:'Mild',mod:'Moderate',bad:'Severe'}[PF.sev]||'', sinceW = (PFSINCE.filter(function(x){ return x[0]===PF.since; })[0]||['',''])[1];
     var typeW = (PFTYPE.filter(function(x){ return x[0]===PF.type; })[0]||['','',''])[2];
+    var LV = F.urgent.length ? ['red','Get medical help now'] : (F.soon.length || PF.sev==='bad' || PF.since==='long') ? ['amber','See a doctor soon'] : ['green','Safe to start home care'];
     var hero = '<div class="pf-hero">'+pfZoom(PF.region,at?vi:0,{spot:at?PF.spot:'',still:1,ch:100,cy:34,smax:2.3})
       +'<div class="pf-htx"><small>'+esc(pfSideName()+R.n)+' · '+esc(s.n)+'</small>'+(mname?'<span class="pf-hmu">'+esc(mname)+'</span>':'')+'<span class="pf-hof">Often this is</span><h2>'+esc(s.c)+'</h2>'
-      +'<div class="pf-hchips">'+(typeW?'<i>'+esc(typeW)+'</i>':'')+(sinceW?'<i>'+esc(sinceW)+'</i>':'')+(sevW?'<i class="sv-'+PF.sev+'">'+esc(sevW)+'</i>':'')+'</div></div></div>';
+      +(AL.also.length ? '<div class="pf-also"><span>Also possible</span>'+AL.also.map(function(a){ return '<i>'+esc(a.c)+'</i>'; }).join('')+'</div>' : '')
+      +'<div class="pf-hchips">'+(typeW?'<i>'+esc(typeW)+'</i>':'')+(sinceW?'<i>'+esc(sinceW)+'</i>':'')+(PF.score>=0?'<i class="sv-'+PF.sev+'">Pain '+PF.score+'/10</i>':'')+'</div>'
+      +'<div class="pf-hact"><span class="pf-lvl '+LV[0]+'">'+(LV[0]==='green'?'✓ ':'⚠️ ')+LV[1]+'</span><button type="button" class="pf-say" data-pf="say">🔊 Listen</button></div></div></div>';
+    PF.say = 'Your '+(pfSideName()+R.n).toLowerCase()+'. Often this is '+s.c+'. '+s.w+' What to do at home: '+s.d.join(' ')+' '+PFDOC;
     var urg = F.urgent.length ? '<div class="pf-urgent"><h3>🚨 Please get medical help</h3>'+F.urgent.map(function(u){ return '<p>'+esc(u)+'</p>'; }).join('')+'</div>' : '';
     var tabs = [['plan','📋','Your plan'],['ex','🏋️','Exercises'],['day','🏠','Daily life'],['doc','🩺','Doctor']];
     var tb = '<div class="pf-tabs" role="tablist">'+tabs.map(function(t){ return '<button type="button" role="tab" data-pftab="'+t[0]+'" class="'+(PF.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+(t[0]==='ex'&&exs.length?'<em>'+exs.length+'</em>':'')+(t[0]==='doc'&&F.soon.length?'<em class="r">'+F.soon.length+'</em>':'')+'</button>'; }).join('')+'</div>';
@@ -23622,6 +23836,7 @@ document.addEventListener('click',function(e){
       d.slice(1,3).forEach(function(x){ st2.push(x); }); st2.push('Start the gentle exercises in the Exercises tab, slowly, once a day.');
       d.slice(3).forEach(function(x){ st3.push(x); }); st3.push('Add the strengthening exercises, a little more each week.'); st3.push('Go back to sport or the gym slowly: start with about half your usual weight or distance.');
       body = '<section class="pf-sec"><h3><span class="pf-si">💡</span> What is going on</h3><p>'+esc(s.w)+'</p>'+(PFTXT[PF.type]?'<p>'+esc(PFTXT[PF.type])+'</p>':'')
+        +AL.also.map(function(a){ return '<div class="pf-alsob"><b>Also possible: '+esc(a.c)+'</b><p>'+esc(a.w)+'</p></div>'; }).join('')
         +(PFFN[PF.region]?'<div class="pf-fn"><b>About this part</b><span>'+esc(PFFN[PF.region])+'</span></div>':'')+'</section>'
         +(typeof pfAnatFull==='function' ? pfAnatFull() : '')
         +(heat ? '<section class="pf-sec pf-sec0">'+pfCare(heat, heat==='cold'?'🧊 Cold pack':'🔥 Warm compress', heat==='cold'?'Ice or a cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day. Never put ice on bare skin.':'A hot water bag or warm towel for 15 to 20 minutes, 2 or 3 times a day. Wrap it in a cloth; not too hot, and never while sleeping.')+'</section>' : '')
@@ -23646,8 +23861,9 @@ document.addEventListener('click',function(e){
         +(PF.since==='long' ? '<p><b>You have had this pain for more than 6 weeks. Please show it to a doctor or physiotherapist to find the exact cause.</b></p>' : '<p><b>'+PFDOC+'</b></p>')
         +F.soon.map(function(r){ return '<p class="pf-red">⚠️ '+esc(r)+'</p>'; }).join('')+'</section>'
         +'<section class="pf-sec"><h3><span class="pf-si">👩‍⚕️</span> Who to see</h3><p>'+esc(who[1])+'</p></section>'
-        +'<section class="pf-sec"><h3><span class="pf-si">🔎</span> What the doctor may do</h3><ul class="pf-do"><li>Ask how it started and what makes it better or worse, then examine and move the area.</li><li>An X-ray, ultrasound or MRI only if needed. Most muscle and joint pain does not need a scan.</li><li>Give you a plan of exercises. For most muscle and joint pain this is the main treatment.</li></ul></section>'
-        +'<section class="pf-sec"><h3><span class="pf-si">❓</span> Questions to ask</h3><ul class="pf-q"><li>What is causing my pain?</li><li>Which exercises should I do, and how often?</li><li>What should I avoid, and for how long?</li><li>When can I go back to the gym or sport?</li></ul></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">🔎</span> What the doctor may do</h3>'+(PFDOCT[PF.region]?'<p>'+esc(PFDOCT[PF.region].chk)+'</p>':'')+'<ul class="pf-do"><li>Ask how it started and what makes it better or worse, then examine and move the area.</li><li>Give you a plan of exercises. For most muscle and joint pain this is the main treatment.</li></ul></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">❓</span> Questions to ask</h3><ul class="pf-qa">'+((PFDOCT[PF.region]||{ask:[]}).ask.concat(['Which exercises should I do, and how often?','When can I go back to the gym or sport?'])).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>'
+        +'<button type="button" class="pf-share" data-pf="sharenow">📤 Send this summary to my doctor</button>'
         +'<p class="pf-fine">Advice based on NHS self-care guidance and common physiotherapy practice. It is general information to help at home, not a diagnosis, and does not replace your doctor.</p>';
     }
     return urg+hero+tb+'<div class="pf-tbody">'+body+'</div>';
@@ -23679,16 +23895,38 @@ document.addEventListener('click',function(e){
     var vw = e.target.closest('[data-pfview]'); if(vw){ PF.view = +vw.getAttribute('data-pfview'); pfSet('view',PF.view); return; }
     var sp = e.target.closest('[data-pfspot]'); if(sp){ PF.spot = sp.getAttribute('data-pfspot'); var at = PFVIEW[PF.region].at[PF.spot]; if(at) PF.view = at[0]; pfSet('spot',PF.spot); return; }
     var se = e.target.closest('[data-pfset]'); if(se){ pfSet(se.getAttribute('data-pfset'),se.getAttribute('data-v'),se.hasAttribute('data-multi')); return; }
+    var qq = e.target.closest('[data-pfq]'); if(qq){ PF.q[qq.getAttribute('data-pfq')] = qq.getAttribute('data-v'); pfSet('q',PF.q); return; }
+    var tk = e.target.closest('[data-pftask]'); if(tk){ var d0 = pfDiary(), c0 = d0.filter(function(c){ return !c.end; })[0]; if(c0){ c0.done = c0.done||{}; var k0 = tk.getAttribute('data-pftask'); c0.done[k0] = !c0.done[k0]; pfDiarySave(d0); pfRender(); } return; }
     if(e.target.closest('[data-pfnone]')){ PF.flags = []; PF.none = true; pfSet('none',true); return; }
     var b = e.target.closest('[data-pf]'); if(!b) return; var a = b.getAttribute('data-pf');
     if(a==='close') pfClose();
     else if(a==='back'){ PF.step = Math.max(1,PF.step-1); if(PF.step===1){ PF.face = PFMU[PF.mu] ? PFMU[PF.mu][0] : PF.face; } pfRender(); }
     else if(a==='next'){ PF.step++; PF.tab = 'plan'; pfRender(); var m = document.querySelector('.pf-main'); if(m) m.scrollTop = 0; }
-    else if(a==='again'){ PF = pfNew(); pfRender(); }
+    else if(a==='again' || a==='newcheck'){ PF = pfNew(); pfRender(); }
+    else if(a==='say'){ pfSpeak(PF.say||''); }
+    else if(a==='sharenow'){ var c1 = Object.assign({at:Date.now(),region:PF.region,spot:PF.spot,name:pfSideName()+PFR[PF.region].n+' · '+pfSp().n,cause:pfSp().c,scores:[{d:pfToday(),s:PF.score}]},pfCase()); pfShare(c1); }
+    else if(a==='startplan'){ if(!PF.planned){ var c2 = pfStartPlan(), d2 = pfDiary(); Object.assign(d2[0],pfCase()); pfDiarySave(d2); PF.planned = 1; } PF.step = 0; PF.dscore = -1; pfRender(); }
+    else if(a==='checkin'){ var d3 = pfDiary(), c3 = d3.filter(function(c){ return !c.end; })[0]; if(c3){ var v3 = PF.dscore>=0 ? PF.dscore : ((c3.scores||[]).slice(-1)[0]||{s:5}).s; c3.scores = (c3.scores||[]).filter(function(x){ return x.d!==pfToday(); }); c3.scores.push({d:pfToday(),s:v3}); pfDiarySave(d3); pfRender(); } }
+    else if(a==='endplan'){ var d4 = pfDiary(); d4.forEach(function(c){ if(!c.end) c.end = Date.now(); }); pfDiarySave(d4); PF = pfNew(); pfRender(); }
+    else if(a==='sharedoc'){ var c5 = pfActive(); if(c5) pfShare(c5); }
+  });
+  function pfCase(){
+    var tl = PFTYPE.filter(function(t){ return t[0]===PF.type; })[0], wl = PFWHEN.filter(function(t){ return PF.when.indexOf(t[0])>=0; }).map(function(t){ return t[2].toLowerCase(); }).join('; ');
+    var yes = (PFQ[PF.region]||[]).filter(function(q){ return PF.q[q[0]]==='y'; }).map(function(q){ return q[1].replace(/\?$/,''); }).join('; ');
+    var si = PFSINCE.filter(function(x){ return x[0]===PF.since; })[0];
+    return {type:tl?tl[2]:'', when:wl, yes:yes, since:si?si[1]:''};
+  }
+  document.addEventListener('input',function(e){
+    var r = e.target.closest && e.target.closest('#pfov [data-pfscore]'); if(!r || !PF) return; var v = +r.value, box = r.closest('.pf-meter');
+    if(PF.step===0) PF.dscore = v; else { PF.score = v; PF.sev = v>=7?'bad':v>=4?'mod':'mild'; var nx = document.querySelector('[data-pf=next]'); if(nx) nx.disabled = !PF.since; }
+    if(box){ var col = v>=7?'#B3261E':v>=4?'#C9A762':'#2f5d50'; box.style.setProperty('--c',col); box.querySelector('.pfm-face').textContent = pfFace(v); box.querySelector('.pfm-num b').textContent = v; }
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && PF){ var v = document.querySelector('.pfexv'); if(v){ v.parentNode.removeChild(v); return; } pfClose(); } });
   /* the Pro+ card */
   function proPainHtml(tag){
+    var pc = pfActive();
+    if(pc && PFR[pc.region]){ var lastS = pc.scores && pc.scores.length ? pc.scores[pc.scores.length-1].s : -1, due = !(pc.scores||[]).some(function(x){ return x.d===pfToday(); }), g0 = pfG();
+      return '<button type="button" class="prpain" data-pfstart="diary"><span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g0)+'" alt="" loading="lazy"></span></span><span class="pptx"><small>Pain finder · My diary</small><b>'+esc(PFR[pc.region].n)+' · Day '+pfDayN(pc)+'</b><em>'+esc(pc.cause)+(lastS>=0?' · pain '+lastS+'/10':'')+'</em><span class="pcmeta">'+(due?'⏰ Today’s check-in is due':'✓ Checked in today')+'</span><i class="pcgo">'+(due?'Check in ›':'Open my diary ›')+'</i></span></button>'; }
     var g = pfG(), d = [['lowb',''],['ham','l'],['infra','r']].map(function(x,i){ var p = pfPt('b',x[0],x[1]); return '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
       +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g)+'" alt="" loading="lazy">'+d+'</span></span>'
