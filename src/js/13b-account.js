@@ -42,9 +42,35 @@
   }
   /* ---- Sign in with Google (website only: Google does not allow its button inside the app's web view) ---- */
   var GCID = '313104349880-mp8sa7pg0j2ijb97m1ae4h0l7n2ok90c.apps.googleusercontent.com';
-  function acGoogleOk(){ return !KIOS && !window.Capacitor && /^https:$/.test(location.protocol) && /(^|\.)kdnfitness\.com$/.test(location.hostname); }
+  function acGoogleWeb(){ return !KIOS && !window.Capacitor && /^https:$/.test(location.protocol) && /(^|\.)kdnfitness\.com$/.test(location.hostname); }
+  /* Android app: Google's own sign-in sheet (Credential Manager) through the SocialLogin plugin */
+  function acGooglePlug(){ return !KIOS && NATIVE && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SocialLogin; }
+  function acGoogleOk(){ return acGoogleWeb() || !!acGooglePlug(); }
+  var acGInit = null;
+  function acGoogleNative(){
+    var P = acGooglePlug(), m = $('ac-msg'); if(!P || !m) return;
+    m.hidden = false; m.className = 'ac-msg'; m.textContent = 'Opening Google…';
+    (acGInit || (acGInit = P.initialize({google:{webClientId:GCID,skipAuthOnlyAuthorizationAfterSignIn:true}})))
+      .then(function(){ return P.login({provider:'google',options:{}}); })
+      .then(function(r){
+        var t = r && r.result && (r.result.idToken || (r.result.authentication && r.result.authentication.idToken));
+        if(!t){ m.textContent = 'Google sign-in did not finish. Try again.'; m.classList.add('bad'); return; }
+        acGoogleDone({credential:t});
+      })
+      .catch(function(e){
+        acGInit = null;
+        var s = String(e && (e.message||e) || '');
+        m.textContent = /cancel/i.test(s) ? 'Google sign-in was closed.' : 'Google sign-in did not work on this phone. Log in with your email and KDN ID.';
+        m.classList.add('bad');
+      });
+  }
   function acGoogleMount(){
     var box = $('ac-g'); if(!box || box.dataset.on) return; box.dataset.on = '1';
+    if(!acGoogleWeb()){
+      box.innerHTML = '<button type="button" class="ac-gbtn" id="ac-gbtn"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>Sign in with Google</span></button>';
+      $('ac-gbtn').addEventListener('click',acGoogleNative);
+      return;
+    }
     var draw = function(){
       if(!window.google || !google.accounts || !google.accounts.id) return;
       google.accounts.id.initialize({client_id:GCID,callback:acGoogleDone,auto_select:false,cancel_on_tap_outside:true});

@@ -110,6 +110,9 @@ if [ -n "${KEYSTORE_PASSWORD:-}" ]; then
   SIGN="-Pandroid.injected.signing.store.file=$RUNNER_TEMP/kdn-upload.jks -Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD -Pandroid.injected.signing.key.alias=kdn-upload -Pandroid.injected.signing.key.password=$KEYSTORE_PASSWORD"
   ./gradlew --no-daemon --stacktrace bundleRelease $SIGN
   cp app/build/outputs/bundle/release/app-release.aab "../out/${OUTNAME}-${VN}.aab"
+  # The test APK is signed with the upload key too, so Sign in with Google works on it
+  # (Google Cloud has an Android OAuth client for the upload key's SHA-1; a debug key changes every build).
+  ./gradlew --no-daemon assembleRelease $SIGN && cp app/build/outputs/apk/release/app-release.apk "../out/${OUTNAME}-${VN}-test.apk"
   rm -f "$RUNNER_TEMP/kdn-upload.jks"
 else
   echo "== No signing password yet (GitHub secret KDN_KEYSTORE_PASSWORD): only the test APK was built"

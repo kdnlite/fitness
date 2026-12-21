@@ -22,6 +22,7 @@ json.dump(c,open('capacitor.config.json','w'),indent=2)
 p=json.load(open('package.json'))
 d=p['dependencies']
 d.pop('@capacitor/android',None)
+d.pop('@capgo/capacitor-social-login',None)   # Google sign-in: Android only for now (iPhone needs its own client and URL scheme)
 if app=='gym':
     d.pop('@capgo/capacitor-health',None)   # Gym Manager does not read steps
 else:

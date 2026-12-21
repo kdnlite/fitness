@@ -24,3 +24,5 @@ body.kios.kios-gym .accard{margin-top:0}
 .accard .ac-or::before,.accard .ac-or::after{content:"";flex:1;height:1px;background:var(--line)}
 .accard .ac-g{display:flex;justify-content:center;min-height:44px}
 .accard .ac-g[hidden],.accard .ac-or[hidden]{display:none}
+.accard .ac-gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:360px;min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:#1f1f1f;font-weight:600;font-size:15px;cursor:pointer}
+.accard .ac-gbtn:active{transform:scale(.98)}
