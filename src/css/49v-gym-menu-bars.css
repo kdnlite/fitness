@@ -1,0 +1,18 @@
+/* Gym Manager menu: each section (Main, Front desk, Grow, Training, Setup) starts with a 3D bar */
+#gymroot .gdw-s{padding:14px 0 4px}
+#gymroot .gdw-s h5.gdw-bar,.gdw-s h5.gdw-bar{position:relative;display:flex;align-items:center;gap:10px;margin:4px 8px 10px;padding:9px 14px 10px 9px;border-radius:14px;
+  font:800 .78rem var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:#FFF6E0;overflow:hidden;
+  background:linear-gradient(180deg,var(--bt,#3a4a72) 0%,var(--bm,#223055) 55%,var(--bb,#172241) 100%);
+  border:1px solid rgba(240,214,160,.55);
+  box-shadow:0 5px 0 var(--bs,#0a1020),0 10px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.25)}
+.gdw-s h5.gdw-bar::before{content:"";position:absolute;left:6px;right:6px;top:2px;height:45%;border-radius:12px 12px 40% 40%/12px 12px 8px 8px;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}
+.gdw-s h5.gdw-bar::after{content:"";flex:1;height:2px;border-radius:2px;margin-left:4px;background:linear-gradient(90deg,rgba(240,214,160,.75),rgba(240,214,160,0))}
+.gdw-bar i{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#FFF6DA 0%,#E8C77E 40%,#B48A3E 75%,#7d5d22 100%);box-shadow:0 3px 6px rgba(0,0,0,.4),inset 0 -3px 4px rgba(90,60,10,.45),inset 0 1px 1px rgba(255,255,255,.7)}
+.gdw-bar svg{width:16px;height:16px;fill:none;stroke:#3b2a0b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gdw-bar span{position:relative;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+.gdw-main{--bt:#3a4a72;--bm:#223055;--bb:#172241;--bs:#0a1020}
+.gdw-desk{--bt:#2f6f8f;--bm:#1d4f6a;--bb:#123649;--bs:#08202c}
+.gdw-grow{--bt:#3b8a5e;--bm:#24663f;--bb:#16472b;--bs:#0a2817}
+.gdw-train{--bt:#a0683a;--bm:#7a4a22;--bb:#563114;--bs:#2e1a09}
+.gdw-setup{--bt:#5b5470;--bm:#403a54;--bb:#2a253a;--bs:#15121e}
