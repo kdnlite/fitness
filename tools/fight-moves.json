@@ -1929,6 +1929,209 @@
     "Tornado Kick (Dolgae Chagi)",
     "in the air after a full spin, right leg kicking around at head height with the instep, fists guarding",
     "taekwondo fighting stance, starting to turn"
+   ],
+   [
+    "540kick",
+    "a",
+    "540 Kick",
+    "full textbook execution of the 540 Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "anklekickdrill",
+    "b",
+    "Ankle Kick Drill",
+    "full textbook execution of the Ankle Kick Drill, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "backstance",
+    "b",
+    "Back Stance (Dwitkubi)",
+    "full textbook execution of the Back Stance (Dwitkubi), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "boardbreaksidekick",
+    "a",
+    "Board Break Side Kick",
+    "full textbook execution of the Board Break Side Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "bow",
+    "b",
+    "Bow (Kyungye)",
+    "full textbook execution of the Bow (Kyungye), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "butterflykick",
+    "a",
+    "Butterfly Kick",
+    "full textbook execution of the Butterfly Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "crescentkick",
+    "i",
+    "Crescent Kick (Bandal Chagi)",
+    "full textbook execution of the Crescent Kick (Bandal Chagi), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "cutkick",
+    "i",
+    "Cut Kick",
+    "full textbook execution of the Cut Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "doubleaxekick",
+    "a",
+    "Double Axe Kick",
+    "full textbook execution of the Double Axe Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "doublejumpfrontkick",
+    "a",
+    "Double Jump Front Kick",
+    "full textbook execution of the Double Jump Front Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "doubleroundhouse",
+    "i",
+    "Double Roundhouse (Dubal Dangsang)",
+    "full textbook execution of the Double Roundhouse (Dubal Dangsang), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "fastkick",
+    "i",
+    "Fast Kick (Bitureo Chagi)",
+    "full textbook execution of the Fast Kick (Bitureo Chagi), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "flyingsidekick",
+    "a",
+    "Flying Side Kick (Twimyo Yeop Chagi)",
+    "full textbook execution of the Flying Side Kick (Twimyo Yeop Chagi), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "frontrisingkick",
+    "b",
+    "Front Rising Kick (Apcha Olligi)",
+    "full textbook execution of the Front Rising Kick (Apcha Olligi), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "handbladeblock",
+    "b",
+    "Hand Blade Block (Sonnal Makgi)",
+    "full textbook execution of the Hand Blade Block (Sonnal Makgi), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "hookkick",
+    "i",
+    "Hook Kick (Huryeo Chagi)",
+    "full textbook execution of the Hook Kick (Huryeo Chagi), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "inwardcrescent",
+    "i",
+    "Inward Crescent",
+    "full textbook execution of the Inward Crescent, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpingbackkick",
+    "a",
+    "Jumping Back Kick",
+    "full textbook execution of the Jumping Back Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpingcrescentkick",
+    "a",
+    "Jumping Crescent Kick",
+    "full textbook execution of the Jumping Crescent Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpingroundhouse",
+    "a",
+    "Jumping Roundhouse",
+    "full textbook execution of the Jumping Roundhouse, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpingspinninghookkick",
+    "a",
+    "Jumping Spinning Hook Kick",
+    "full textbook execution of the Jumping Spinning Hook Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "kneestrike",
+    "b",
+    "Knee Strike (Mureup Chigi)",
+    "full textbook execution of the Knee Strike (Mureup Chigi), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "lowsectionkick",
+    "b",
+    "Low Section Kick",
+    "full textbook execution of the Low Section Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "poomsaetaegeuk1opening",
+    "a",
+    "Poomsae Taegeuk 1 Opening",
+    "full textbook execution of the Poomsae Taegeuk 1 Opening, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "poomsaetaegeuk4opening",
+    "a",
+    "Poomsae Taegeuk 4 Opening",
+    "full textbook execution of the Poomsae Taegeuk 4 Opening, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "scissorkick",
+    "a",
+    "Scissor Kick",
+    "full textbook execution of the Scissor Kick, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "spearhand",
+    "i",
+    "Spear Hand (Pyeonsonkkeut)",
+    "full textbook execution of the Spear Hand (Pyeonsonkkeut), eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "taekwondofightingstance",
+    "b",
+    "Taekwondo Fighting Stance",
+    "full textbook execution of the Taekwondo Fighting Stance, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
+   ],
+   [
+    "walkingstancepunch",
+    "b",
+    "Walking Stance Punch",
+    "full textbook execution of the Walking Stance Punch, eyes on the target, guard kept up",
+    "Taekwondo ready stance, guard up, weight balanced"
    ]
   ]
  },
@@ -2075,6 +2278,90 @@
     "Sprawl",
     "legs shot back straight, hips pressed down to the mat, chest low, hands posted, head up",
     "standing in a low wrestling stance, hands forward"
+   ],
+   [
+    "bridgeandrollescape",
+    "b",
+    "Bridge and Roll Escape",
+    "full textbook execution of the Bridge and Roll Escape, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "butterflyguard",
+    "i",
+    "Butterfly Guard",
+    "full textbook execution of the Butterfly Guard, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "delarivaguard",
+    "i",
+    "De La Riva Guard",
+    "full textbook execution of the De La Riva Guard, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "elbowkneeescape",
+    "b",
+    "Elbow-Knee Escape",
+    "full textbook execution of the Elbow-Knee Escape, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "halfguard",
+    "i",
+    "Half Guard",
+    "full textbook execution of the Half Guard, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "hipbumpsweep",
+    "i",
+    "Hip Bump Sweep",
+    "full textbook execution of the Hip Bump Sweep, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "kneeonbelly",
+    "b",
+    "Knee on Belly",
+    "full textbook execution of the Knee on Belly, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "mount",
+    "b",
+    "Mount",
+    "full textbook execution of the Mount, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "openguard",
+    "b",
+    "Open Guard (Feet on Hips)",
+    "full textbook execution of the Open Guard (Feet on Hips), eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "scissorsweep",
+    "i",
+    "Scissor Sweep",
+    "full textbook execution of the Scissor Sweep, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "sidecontrol",
+    "b",
+    "Side Control",
+    "full textbook execution of the Side Control, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "toreandopass",
+    "i",
+    "Toreando Pass",
+    "full textbook execution of the Toreando Pass, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
    ]
   ]
  },
