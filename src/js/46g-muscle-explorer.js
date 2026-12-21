@@ -97,14 +97,16 @@
     var wk = ids.filter(function(id){ return str.indexOf(id)<0; });
     var yo = gr.y.filter(function(id){ return typeof yHas==='function' && (yHas(id,g) || yHas(id,g==='f'?'m':'f')); });
     var n = MX.more ? 40 : 8;
-    var h = '<div class="mx-sec"><h3>💪 '+(hi?'एक्सरसाइज़':'Exercises')+' <small>'+wk.length+'</small></h3>'+wk.slice(0,n).map(function(id){ return libRow(id); }).join('')
+    var h = '<div class="mx-sec"><h3>💪 '+(hi?'एक्सरसाइज़':'Exercises')+' <small>'+wk.length+'</small></h3><div class="mxwl">'+wk.slice(0,n).map(function(id){ return mxEx(id); }).join('')+'</div>'
       +(wk.length>n ? '<button type="button" class="mx-more" data-mxa="more">'+(hi?'और एक्सरसाइज़ दिखाएँ':'Show more exercises')+'</button>' : '')+'</div>';
     if(yo.length) h += '<div class="mx-sec"><h3>🧘 '+(hi?'योग':'Yoga')+' <small>'+yo.length+'</small></h3><div class="mx-yg">'+yo.map(function(id){
       var y = YOGA.filter(function(x){ return x[0]===id; })[0], gg = yHas(id,g) ? g : (g==='f'?'m':'f');
       return '<button type="button" class="mx-yc" data-yoga="'+id+'"><img src="'+ySrc(id,gg,'end')+'" alt="" loading="lazy"><b>'+esc(y?y[1]:id)+'</b></button>'; }).join('')+'</div></div>';
-    if(str.length) h += '<div class="mx-sec"><h3>🤸 '+(hi?'स्ट्रेच और मोबिलिटी':'Stretch and mobility')+' <small>'+str.length+'</small></h3>'+str.slice(0,6).map(function(id){ return libRow(id); }).join('')+'</div>';
+    if(str.length) h += '<div class="mx-sec"><h3>🤸 '+(hi?'स्ट्रेच और मोबिलिटी':'Stretch and mobility')+' <small>'+str.length+'</small></h3><div class="mxwl">'+str.slice(0,6).map(function(id){ return mxEx(id); }).join('')+'</div></div>';
     return h;
   }
+  /* the same card as the Workout tab (start and end photos, sets x reps, kcal), drawn smaller */
+  function mxEx(id){ try{ return exItem(id,libItem(id),false); }catch(e){ return libRow(id); } }
   function mxPaintInfo(){
     var gr = MX.sel ? mxGrp(MX.sel) : null, hi = mxHi(), inf = $('mxinfo'), ls = $('mxlist'); if(!inf || !ls) return;
     if(typeof figG!=='undefined') figG = mxG();
@@ -115,13 +117,12 @@
   }
   function mxShell(){
     var o = $('mxov'), g = mxG(), hi = mxHi();
-    o.innerHTML = '<div class="mx-wrap">'
-      +'<header class="mx-top"><button type="button" class="mx-x" data-mxa="close" aria-label="Close">✕</button><div class="mx-tt"><small>Pro+</small><b>Muscle Explorer</b></div>'
+    o.innerHTML = '<header class="mx-top"><button type="button" class="mx-x" data-mxa="close" aria-label="Close">✕</button><div class="mx-tt"><small>Pro+</small><b>Muscle Explorer</b></div>'
       +'<div class="mx-seg" role="group" aria-label="Body"><button type="button" data-mxa="g" data-v="m">'+(hi?'पुरुष':'Male')+'</button><button type="button" data-mxa="g" data-v="f">'+(hi?'महिला':'Female')+'</button></div></header>'
-      +'<div class="mx-stage" id="mxstage"><div class="mx-turn" id="mxturn"><div class="mx-body" id="mxbody"></div></div>'
+      +'<div class="mx-sc" id="mxsc"><div class="mx-wrap"><div class="mx-stage" id="mxstage"><div class="mx-turn" id="mxturn"><div class="mx-body" id="mxbody"></div></div>'
       +'<p class="mx-hint" id="mxhint">'+(hi?'शरीर पर किसी मसल को टैप करें':'Tap any muscle on the body')+'</p><div class="mx-ctl" id="mxctl"></div></div>'
       +'<div class="mx-chips scrollx" id="mxchips">'+MXG.map(function(x){ return '<button type="button" class="cb" data-mxm="'+x.id+'" aria-pressed="false">'+esc(mxName(x))+'</button>'; }).join('')+'</div>'
-      +'<div class="mx-info" id="mxinfo"></div><div id="mxlist"></div></div>';
+      +'<div class="mx-info" id="mxinfo"></div><div id="mxlist"></div></div></div>';
     mxSeg(); mxPaintBody(); mxPaintCtl(); mxPaintInfo(); mxWire();
   }
   function mxSeg(){ Array.prototype.forEach.call(document.querySelectorAll('.mx-seg button'),function(b){ var on = b.getAttribute('data-v')===mxG(); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
@@ -176,6 +177,9 @@
     mxFigG0 = typeof figG!=='undefined' ? figG : null;
     var o = document.createElement('div'); o.className = 'pfov mxov'; o.id = 'mxov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Muscle Explorer');
     document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
+    /* no pinch-zoom or page bounce behind it: only the inside scrolls */
+    o.addEventListener('gesturestart',function(e){ e.preventDefault(); });
+    o.addEventListener('touchmove',function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
     mxShell(); requestAnimationFrame(function(){ o.classList.add('open'); });
   }
   function mxClose(){ var o = $('mxov'); if(!o) return; mxUnwire(); if(typeof figG!=='undefined') figG = mxFigG0; o.classList.remove('open'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },250); MX = null; }
@@ -192,7 +196,7 @@
     else if(a==='tour') mxTour();
     else if(a==='in') mxZoomIn();
     else if(a==='out'){ if(!MX.busy) mxZoomOut(); }
-    else if(a==='more'){ MX.more = 1; mxPaintInfo(); }
+    else if(a==='more'){ var sc = $('mxsc'), y = sc ? sc.scrollTop : 0; MX.more = 1; mxPaintInfo(); if(sc) sc.scrollTop = y; }
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && $('mxov') && !document.querySelector('.yov')) mxClose(); });
   /* the card on the Pro+ page, under the pain finder */

@@ -6425,7 +6425,7 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 /* ==== Muscle Explorer ==== */
 .mxov{background:radial-gradient(120% 60% at 50% 0%,#1e2b47 0,#0d1424 60%,#080c16 100%);color:#eef2fb;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .mx-wrap{max-width:760px;margin:0 auto;padding:0 0 40px}
-.mx-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(#0d1424 70%,rgba(13,20,36,0))}
+.mx-top{position:relative;flex:none;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(#0d1424 70%,rgba(13,20,36,0))}
 .mx-top>div:not(.mx-seg){flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
 .mx-top>div:not(.mx-seg) small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#E9CF9C;font-weight:800}
 .mx-top>div:not(.mx-seg) b{font-size:20px}
@@ -6509,6 +6509,44 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pf-prev{background:linear-gradient(135deg,#1B2742,#0f1729);color:#fff;border:1.5px solid rgba(233,207,156,.5)}
 .pf-prev small{color:#E9CF9C;opacity:1;font-weight:700}
 @media (prefers-reduced-motion:reduce){.mx-body,.mx-turn,.mx-fr,.mx-split{transition-duration:.01s!important}.mx-sp,.mx-anbox img{animation:none!important}}
+
+/* steady page like the pain finder: fixed header, only the inside scrolls */
+.mxov{display:flex;flex-direction:column;overflow:hidden!important;touch-action:none}
+.mx-top{max-width:760px;width:100%;margin:0 auto;box-sizing:border-box;background:#0d1424}
+.mx-sc{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.mx-stage,.mx-turn{touch-action:pan-y}
+.mx-chips{touch-action:pan-x}
+/* workout-tab exercise cards (same look as the Workout tab), two to a row so they are smaller */
+#mxlist .mxwl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mxlist .mxwl details.ex[open]{grid-column:1 / -1}
+#mxlist .mxwl details.ex{border:1px solid rgba(201,164,92,.3);border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(14,23,48,.08);overflow:hidden;padding:0}
+#mxlist .mxwl details.ex>summary{display:grid;grid-template-columns:minmax(0,1fr) auto!important;gap:10px 12px;align-items:center;padding:0 14px 14px}
+#mxlist .mxwl details.ex>summary .pics,#mxlist .mxwl details.ex>summary .pics:has(.eph){grid-column:1 / -1;position:relative;display:block;width:calc(100% + 28px);margin:0 -14px;aspect-ratio:16/10;height:auto;background:#1c1f26;border-radius:0}
+#mxlist .mxwl details.ex>summary .pics>*,#mxlist .mxwl details.ex>summary .pics img.eph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+#mxlist .mxwl details.ex>summary .meta{grid-column:1;width:auto}
+#mxlist .mxwl details.ex>summary .pics>img.eph:nth-child(2),#mxlist .mxwl details.ex>summary .pics>*:nth-child(2){display:block;top:auto;left:auto;right:10px;bottom:10px;inset:auto 10px 10px auto;width:34%;height:auto;aspect-ratio:3/2;border-radius:12px;border:2px solid #E9CF9C;box-shadow:0 8px 16px rgba(0,0,0,.45)}
+#mxlist .mxwl details.ex>summary .pics::after{content:"START  ›  END";position:absolute;left:12px;bottom:12px;font:600 10px/1 var(--font-mono);letter-spacing:.14em;color:#E9CF9C;background:rgba(14,23,48,.78);padding:6px 9px;border-radius:999px}
+#mxlist .mxwl details.ex>summary .meta b{font-size:1.12rem;color:#0E1730}
+#mxlist .mxwl details.ex>summary .meta>span{color:#6B7591}
+#mxlist .mxwl details.ex>summary .kc{background:linear-gradient(135deg,#F3DFAE,#E0BC74);color:#2A1E07;border:0}
+#mxlist .mxwl details.ex>summary .chev{width:34px;height:34px;border-radius:50%;background:linear-gradient(160deg,#22325C,#0E1730);box-shadow:inset 0 0 0 1px rgba(233,207,156,.45)}
+#mxlist .mxwl details.ex>summary .chev::before,#mxlist .mxwl details.ex>summary .chev::after{border-color:#E9CF9C}
+#mxlist .mxwl details.ex>summary .pics::before{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(14,23,48,.55));z-index:1;pointer-events:none}
+#mxlist .mxwl details.ex>summary .pics img.eph:nth-child(2),#mxlist .mxwl details.ex>summary .pics::after{z-index:2}
+#mxlist .mxwl details.ex{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#F3DFAE 0%,#C9A45C 35%,#F6E6C0 60%,#B08A3E 100%) border-box;box-shadow:0 14px 30px rgba(14,23,48,.10),0 2px 6px rgba(201,164,92,.12)}
+#mxlist .mxwl details.ex>summary{padding:0 10px 10px;gap:6px 8px}
+#mxlist .mxwl details.ex>summary .pics,#mxlist .mxwl details.ex>summary .pics:has(.eph){width:calc(100% + 20px);margin:0 -10px;aspect-ratio:4/3}
+#mxlist .mxwl details.ex>summary .pics::after{content:"START › END";font-size:8px;left:7px;bottom:7px;padding:4px 6px;letter-spacing:.08em}
+#mxlist .mxwl details.ex>summary .pics>img.eph:nth-child(2),#mxlist .mxwl details.ex>summary .pics>*:nth-child(2){width:38%;right:6px;bottom:6px;inset:auto 6px 6px auto;border-radius:8px}
+#mxlist .mxwl details.ex>summary .meta b{font-size:14px;line-height:1.2}
+#mxlist .mxwl details.ex>summary .meta>span{font-size:11.5px}
+#mxlist .mxwl details.ex>summary .kc{font-size:11px;padding:3px 8px}
+#mxlist .mxwl details.ex>summary .chev{width:26px;height:26px}
+#mxlist .mxwl details.ex[open]>summary .pics{aspect-ratio:16/10}
+.mx-yg .mx-yc{border:1.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#F3DFAE 0%,#C9A45C 35%,#F6E6C0 60%,#B08A3E 100%) border-box;box-shadow:0 10px 22px rgba(14,23,48,.1);padding:0 0 10px;overflow:hidden;border-radius:18px}
+.mx-yg .mx-yc img{border-radius:0;aspect-ratio:4/3}
+.mx-yg .mx-yc b{padding:0 10px;color:#0E1730}
+.mx-yg{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* Tablets and small laptops: use the screen width instead of a narrow phone column */
 @media (min-width:820px){
   body:not(.onland):not(.gymmode) .wrap,
@@ -24667,14 +24705,16 @@ document.addEventListener('click',function(e){
     var wk = ids.filter(function(id){ return str.indexOf(id)<0; });
     var yo = gr.y.filter(function(id){ return typeof yHas==='function' && (yHas(id,g) || yHas(id,g==='f'?'m':'f')); });
     var n = MX.more ? 40 : 8;
-    var h = '<div class="mx-sec"><h3>💪 '+(hi?'एक्सरसाइज़':'Exercises')+' <small>'+wk.length+'</small></h3>'+wk.slice(0,n).map(function(id){ return libRow(id); }).join('')
+    var h = '<div class="mx-sec"><h3>💪 '+(hi?'एक्सरसाइज़':'Exercises')+' <small>'+wk.length+'</small></h3><div class="mxwl">'+wk.slice(0,n).map(function(id){ return mxEx(id); }).join('')+'</div>'
       +(wk.length>n ? '<button type="button" class="mx-more" data-mxa="more">'+(hi?'और एक्सरसाइज़ दिखाएँ':'Show more exercises')+'</button>' : '')+'</div>';
     if(yo.length) h += '<div class="mx-sec"><h3>🧘 '+(hi?'योग':'Yoga')+' <small>'+yo.length+'</small></h3><div class="mx-yg">'+yo.map(function(id){
       var y = YOGA.filter(function(x){ return x[0]===id; })[0], gg = yHas(id,g) ? g : (g==='f'?'m':'f');
       return '<button type="button" class="mx-yc" data-yoga="'+id+'"><img src="'+ySrc(id,gg,'end')+'" alt="" loading="lazy"><b>'+esc(y?y[1]:id)+'</b></button>'; }).join('')+'</div></div>';
-    if(str.length) h += '<div class="mx-sec"><h3>🤸 '+(hi?'स्ट्रेच और मोबिलिटी':'Stretch and mobility')+' <small>'+str.length+'</small></h3>'+str.slice(0,6).map(function(id){ return libRow(id); }).join('')+'</div>';
+    if(str.length) h += '<div class="mx-sec"><h3>🤸 '+(hi?'स्ट्रेच और मोबिलिटी':'Stretch and mobility')+' <small>'+str.length+'</small></h3><div class="mxwl">'+str.slice(0,6).map(function(id){ return mxEx(id); }).join('')+'</div></div>';
     return h;
   }
+  /* the same card as the Workout tab (start and end photos, sets x reps, kcal), drawn smaller */
+  function mxEx(id){ try{ return exItem(id,libItem(id),false); }catch(e){ return libRow(id); } }
   function mxPaintInfo(){
     var gr = MX.sel ? mxGrp(MX.sel) : null, hi = mxHi(), inf = $('mxinfo'), ls = $('mxlist'); if(!inf || !ls) return;
     if(typeof figG!=='undefined') figG = mxG();
@@ -24685,13 +24725,12 @@ document.addEventListener('click',function(e){
   }
   function mxShell(){
     var o = $('mxov'), g = mxG(), hi = mxHi();
-    o.innerHTML = '<div class="mx-wrap">'
-      +'<header class="mx-top"><button type="button" class="mx-x" data-mxa="close" aria-label="Close">✕</button><div class="mx-tt"><small>Pro+</small><b>Muscle Explorer</b></div>'
+    o.innerHTML = '<header class="mx-top"><button type="button" class="mx-x" data-mxa="close" aria-label="Close">✕</button><div class="mx-tt"><small>Pro+</small><b>Muscle Explorer</b></div>'
       +'<div class="mx-seg" role="group" aria-label="Body"><button type="button" data-mxa="g" data-v="m">'+(hi?'पुरुष':'Male')+'</button><button type="button" data-mxa="g" data-v="f">'+(hi?'महिला':'Female')+'</button></div></header>'
-      +'<div class="mx-stage" id="mxstage"><div class="mx-turn" id="mxturn"><div class="mx-body" id="mxbody"></div></div>'
+      +'<div class="mx-sc" id="mxsc"><div class="mx-wrap"><div class="mx-stage" id="mxstage"><div class="mx-turn" id="mxturn"><div class="mx-body" id="mxbody"></div></div>'
       +'<p class="mx-hint" id="mxhint">'+(hi?'शरीर पर किसी मसल को टैप करें':'Tap any muscle on the body')+'</p><div class="mx-ctl" id="mxctl"></div></div>'
       +'<div class="mx-chips scrollx" id="mxchips">'+MXG.map(function(x){ return '<button type="button" class="cb" data-mxm="'+x.id+'" aria-pressed="false">'+esc(mxName(x))+'</button>'; }).join('')+'</div>'
-      +'<div class="mx-info" id="mxinfo"></div><div id="mxlist"></div></div>';
+      +'<div class="mx-info" id="mxinfo"></div><div id="mxlist"></div></div></div>';
     mxSeg(); mxPaintBody(); mxPaintCtl(); mxPaintInfo(); mxWire();
   }
   function mxSeg(){ Array.prototype.forEach.call(document.querySelectorAll('.mx-seg button'),function(b){ var on = b.getAttribute('data-v')===mxG(); b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); }); }
@@ -24746,6 +24785,9 @@ document.addEventListener('click',function(e){
     mxFigG0 = typeof figG!=='undefined' ? figG : null;
     var o = document.createElement('div'); o.className = 'pfov mxov'; o.id = 'mxov'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','Muscle Explorer');
     document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
+    /* no pinch-zoom or page bounce behind it: only the inside scrolls */
+    o.addEventListener('gesturestart',function(e){ e.preventDefault(); });
+    o.addEventListener('touchmove',function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
     mxShell(); requestAnimationFrame(function(){ o.classList.add('open'); });
   }
   function mxClose(){ var o = $('mxov'); if(!o) return; mxUnwire(); if(typeof figG!=='undefined') figG = mxFigG0; o.classList.remove('open'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },250); MX = null; }
@@ -24762,7 +24804,7 @@ document.addEventListener('click',function(e){
     else if(a==='tour') mxTour();
     else if(a==='in') mxZoomIn();
     else if(a==='out'){ if(!MX.busy) mxZoomOut(); }
-    else if(a==='more'){ MX.more = 1; mxPaintInfo(); }
+    else if(a==='more'){ var sc = $('mxsc'), y = sc ? sc.scrollTop : 0; MX.more = 1; mxPaintInfo(); if(sc) sc.scrollTop = y; }
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && $('mxov') && !document.querySelector('.yov')) mxClose(); });
   /* the card on the Pro+ page, under the pain finder */
