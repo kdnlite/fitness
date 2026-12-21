@@ -1,6 +1,6 @@
   /* ---------- Pro+ hub (bottom bar), meditation sessions, and yoga / martial arts choices in the plan questions ---------- */
   function proPicY(){ var g = yG(); var id = ['vrikshasana','pranamasana','tadasana'].filter(function(x){ return yHas(x,g) || yHas(x,g==='f'?'m':'f'); })[0]; if(!id) return ''; return ySrc(id, yHas(id,g) ? g : (g==='f'?'m':'f'), 'end'); }
-  function proPicF(){ var g = fG(), ss = ['muaythai','boxing','kickboxing','karate'].filter(function(s){ return FT[s]; }); for(var i=0;i<ss.length;i++){ var sp = ss[i], m = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); })[2]; if(m) return fSrc(sp,m[0],g,'end'); } return ''; }
+  function proPicF(){ var g = fG(); if(FT.muaythai && fHas('muaythai','stance',g)) return fSrc('muaythai','stance',g,'end'); var ss = ['muaythai','boxing','kickboxing','karate'].filter(function(s){ return FT[s]; }); for(var i=0;i<ss.length;i++){ var sp = ss[i], m = FT[sp].m.filter(function(x){ return fHas(sp,x[0],g); })[2]; if(m) return fSrc(sp,m[0],g,'end'); } return ''; }
   function proPlanLine(c){
     var p = fpGet(c); if(!p) return '';
     var i = fpCur(p), dn = Object.keys(p.done).length, nm = c==='y' ? (YGOAL[p.goal]||YGOAL.flex).n+' yoga' : (p.sp==='mix' ? 'Mix plan' : FT[p.sp].n);
@@ -26,7 +26,9 @@
   /* KDN Coach: today's workout taught out loud (32d-coach.js) */
   function proCoachHtml(){
     var items = (typeof gwItems==='function' && S) ? gwItems() : [], g = fg(), it = items[0], pic = '';
-    if(it){ var P = (typeof ephOf==='function') ? ephOf(it.id) : null; if(P && P.length) pic = P[0]; }
+    /* a standing photo, so the whole person fits in the small square */
+    ['hammercurl','dumbbellshoulderpress','standingdumbbellpress'].some(function(id){ var P = (typeof ephOf==='function') ? ephOf(id) : null; if(P && P.length){ pic = P[0]; return true; } });
+    if(!pic && it){ var P = (typeof ephOf==='function') ? ephOf(it.id) : null; if(P && P.length) pic = P[0]; }
     var hi = kcPref().lang==='hi';
     return '<button type="button" class="prcoach" data-coach="1">'
       +'<span class="pcimg">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'')+'<i class="pcplay" aria-hidden="true">▶</i></span>'
