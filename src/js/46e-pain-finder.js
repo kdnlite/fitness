@@ -561,9 +561,9 @@
     if(pc && PFR[pc.region]) prev = '<button type="button" class="prpain-prev" data-pfstart="diary"><span aria-hidden="true">📒</span><b>Previous pain: '+esc(PFR[pc.region].n||pc.region)+' · day '+pfDayN(pc)+'</b><i>Open ›</i></button>';
     if(0){ var lastS = pc.scores && pc.scores.length ? pc.scores[pc.scores.length-1].s : -1, due = !(pc.scores||[]).some(function(x){ return x.d===pfToday(); }), g0 = pfG();
       return '<button type="button" class="prpain" data-pfstart="diary"><span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g0)+'" alt="" loading="lazy"></span></span><span class="pptx"><small>Pain finder · My diary</small><b>'+esc(PFR[pc.region].n)+' · Day '+pfDayN(pc)+'</b><em>'+esc(pc.cause)+(lastS>=0?' · pain '+lastS+'/10':'')+'</em><span class="pcmeta">'+(due?'⏰ Today’s check-in is due':'✓ Checked in today')+'</span><i class="pcgo">'+(due?'Check in ›':'Open my diary ›')+'</i></span></button>'; }
-    var g = pfG(), d = [['lowb',''],['ham','l'],['infra','r']].map(function(x,i){ var p = pfPt('b',x[0],x[1]); return '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>'; }).join('');
+    var g = pfG(), d = [['fdelt','r'],['knee','l'],['abs','']].map(function(x,i){ var p = pfPt('f',x[0],x[1]); return p ? '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>' : ''; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
-      +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('b',g)+'" alt="" loading="lazy">'+d+'</span></span>'
+      +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('f',g)+'" alt="" loading="lazy">'+d+'</span></span>'
       +'<span class="pptx"><small>'+(tag||'Pro+ · New')+'</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
       +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>'+prev;
   }

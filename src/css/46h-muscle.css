@@ -12,11 +12,11 @@
 .mx-stage{position:relative;height:min(68vh,560px);margin:0 10px;border-radius:26px;overflow:hidden;perspective:1100px;background:#fff}
 .mx-turn{position:absolute;inset:4% 0 2%;display:flex;justify-content:center;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.4,.1,.3,1);touch-action:pan-y;cursor:grab}
 .mx-turn.drag{transition:none;cursor:grabbing}
-.mx-turn.half{transform:rotateY(90deg);transition:transform .38s cubic-bezier(.5,0,.9,.6)}
+.mx-turn{transition:transform .42s cubic-bezier(.4,0,.2,1)}
+.mx-turn.half{transform:rotateY(90deg);transition:transform .42s cubic-bezier(.55,0,.9,.55)}
 .mx-turn.from{transform:rotateY(-90deg);transition:none}
-.mx-body{position:relative;height:100%;aspect-ratio:2/3;transition:transform .65s cubic-bezier(.55,.05,.2,1),filter .65s}
-.mx-body.fly{transform:scale(4.2);filter:blur(1px) brightness(1.2)}
-.mx-body.nt{transition:none}
+.mx-body{position:relative;height:100%;aspect-ratio:2/3;transition:transform 1.25s cubic-bezier(.45,.05,.25,1)}
+.mx-body.fly{transform:scale(3.4)}
 .mx-body img{width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;pointer-events:none;mix-blend-mode:multiply}
 .mx-body svg{position:absolute;inset:0;width:100%;height:100%}
 .mx-sp{fill:rgba(233,207,156,.0);stroke:rgba(233,207,156,.0);stroke-width:.5;cursor:pointer;transition:fill .25s,stroke .25s}
@@ -26,16 +26,6 @@
 @keyframes mxbreath{50%{fill:rgba(225,29,46,.24)}}
 @keyframes mxpulse{50%{stroke-width:1.4;opacity:.85}}
 .mx-stage.touring .mx-ctl,.mx-stage.touring .mx-hint{opacity:.3;pointer-events:none}
-.mx-anat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 50% 45%,#2a1418,#0d1424 75%);opacity:0;transform:scale(1.35);transition:opacity .5s,transform .8s cubic-bezier(.2,.7,.2,1)}
-.mx-anat.in{opacity:1;transform:none}
-.mx-anbox{position:relative;height:78%;aspect-ratio:2/3;max-width:92%;border-radius:22px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.12),0 30px 60px -20px #000}
-.mx-anbox img{width:100%;height:100%;object-fit:cover}
-.mx-anat.in .mx-anbox img{animation:mxkb 9s ease-in-out infinite alternate}
-@keyframes mxkb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
-.mx-dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:rgba(255,236,170,.9);box-shadow:0 0 0 0 rgba(255,236,170,.8);animation:mxdot 1.6s infinite;border:2px solid #fff}
-@keyframes mxdot{70%{box-shadow:0 0 0 18px rgba(255,236,170,0)}100%{box-shadow:0 0 0 0 rgba(255,236,170,0)}}
-.mx-lab{font-weight:800;font-size:16px;background:rgba(0,0,0,.45);padding:6px 14px;border-radius:999px}
-.mx-cap{opacity:.65;font-size:12px}
 .mx-ctl{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:3}
 .mx-ctl button{border:0;font:inherit;font-size:13.5px;font-weight:700;color:#fff;background:rgba(15,26,46,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:9px 14px;border-radius:999px;cursor:pointer}
 .mx-ctl button.pri{background:linear-gradient(135deg,#F1DCAE,#C9A762);color:#1B2742}
@@ -59,4 +49,39 @@
 .prpain-prev b{flex:1}.prpain-prev i{font-style:normal;font-weight:800;color:#b07d1e}
 .pf-prev{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:16px;background:#FFF8E8;border:1.5px solid #F1DCAE;cursor:pointer;width:100%;font:inherit;text-align:left;color:#0F1A2E}
 .pf-prev b{flex:1;font-size:14px}.pf-prev small{opacity:.7}
-@media (prefers-reduced-motion:reduce){.mx-body,.mx-turn,.mx-anat{transition:none}.mx-sp,.mx-dot,.mx-anbox img{animation:none!important}}
+
+
+.mxov{transform:none!important;transition:opacity .25s ease;overscroll-behavior:contain}
+.mx-tt small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#E9CF9C;font-weight:800}
+.mx-stage{contain:layout paint}
+.mx-stage.flying .mx-sp:not(.on){opacity:0;transition:opacity .4s}
+.mx-stage.flying .mx-hint{opacity:0}
+.mx-split{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 12px 64px;background:radial-gradient(circle at 50% 40%,#22314f,#0d1424 80%);opacity:0;transition:opacity .55s ease}
+.mx-split.in{opacity:1}
+.mx-fr{margin:0;position:relative;flex:1 1 0;max-width:50%;height:100%;display:flex;flex-direction:column;gap:8px;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .6s,flex-basis .7s,max-width .7s}
+.mx-fr figcaption{text-align:center;font-weight:800;font-size:13.5px;color:#fff;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 10px;align-self:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-crop,.mx-anbox{flex:1;min-height:0;border-radius:20px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 24px 50px -20px #000}
+.mx-crop{background-color:#fff;background-repeat:no-repeat;transition:background-position .7s cubic-bezier(.2,.7,.2,1),background-size .7s cubic-bezier(.2,.7,.2,1)}
+.mx-anbox{position:relative}
+.mx-anbox img{width:100%;height:100%;object-fit:cover}
+.mx-split .mx-fr.out{max-width:100%;transform:scale(1.02)}
+.mx-split .mx-fr.ins{opacity:0;transform:translateX(40%) scale(.9);max-width:0;flex-basis:0}
+.mx-split.two .mx-fr.out{max-width:50%;transform:none}
+.mx-split.two .mx-fr.ins{opacity:1;transform:none;max-width:50%;flex-basis:0;flex-grow:1}
+.mx-split.two .mx-anbox img{animation:mxkb 10s ease-in-out .7s infinite alternate}
+@keyframes mxkb{from{transform:scale(1)}to{transform:scale(1.1)}}
+.mx-dot{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(255,236,170,.95);border:2px solid #fff;opacity:0;animation:mxdin .4s ease forwards,mxdot 1.6s 1.3s infinite}
+@keyframes mxdin{to{opacity:1}}
+@keyframes mxdot{0%{box-shadow:0 0 0 0 rgba(255,236,170,.8)}70%{box-shadow:0 0 0 16px rgba(255,236,170,0)}100%{box-shadow:0 0 0 0 rgba(255,236,170,0)}}
+.mx-ctl{z-index:4}
+.mx-hint{z-index:3;transition:opacity .3s}
+/* Pro+ cards: the figure sits in its own light panel so it never runs under the words */
+.prpain .ppimg{overflow:hidden;margin:10px 0 10px 10px;border-radius:18px;background:#fff}
+.prpain .ppbox{top:4%;bottom:auto;height:96%}
+.prpain .pptx{padding-left:14px}
+.prpain-prev{border:0;background:linear-gradient(135deg,#1B2742,#0f1729);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(233,207,156,.45),0 10px 22px -14px rgba(0,0,0,.6)}
+.prpain-prev b{color:#fff;font-weight:700}
+.prpain-prev i{color:#1B2742;background:linear-gradient(135deg,#F1DCAE,#C9A762);padding:5px 11px;border-radius:999px;font-size:13px}
+.pf-prev{background:linear-gradient(135deg,#1B2742,#0f1729);color:#fff;border:1.5px solid rgba(233,207,156,.5)}
+.pf-prev small{color:#E9CF9C;opacity:1;font-weight:700}
+@media (prefers-reduced-motion:reduce){.mx-body,.mx-turn,.mx-fr,.mx-split{transition-duration:.01s!important}.mx-sp,.mx-anbox img{animation:none!important}}
