@@ -254,6 +254,104 @@
     "Downward Elbow (Sok Tong)",
     "elbow chopping down from above head height, body leaning forward slightly, other glove guarding",
     "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "bodylockknee",
+    "i",
+    "Body Lock Knee",
+    "full textbook execution of the Body Lock Knee, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "catchkickandsweep",
+    "i",
+    "Catch Kick and Sweep",
+    "full textbook execution of the Catch Kick and Sweep, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "clinchneckcontrol",
+    "i",
+    "Clinch Neck Control (Plum)",
+    "full textbook execution of the Clinch Neck Control (Plum), eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "clinchsweep",
+    "i",
+    "Clinch Sweep",
+    "full textbook execution of the Clinch Sweep, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "elbowkneecombo",
+    "i",
+    "Elbow-Knee Combo",
+    "full textbook execution of the Elbow-Knee Combo, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "flyingknee",
+    "i",
+    "Flying Knee",
+    "full textbook execution of the Flying Knee, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpingknee",
+    "i",
+    "Jumping Knee",
+    "full textbook execution of the Jumping Knee, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "leadbodykick",
+    "i",
+    "Lead Body Kick",
+    "full textbook execution of the Lead Body Kick, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "lowkickcheckreturn",
+    "i",
+    "Low Kick Check-Return",
+    "full textbook execution of the Low Kick Check-Return, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "padcombojabcrosskick",
+    "i",
+    "Pad Combo Jab-Cross-Kick",
+    "full textbook execution of the Pad Combo Jab-Cross-Kick, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "questionmarkkick",
+    "i",
+    "Question Mark Kick",
+    "full textbook execution of the Question Mark Kick, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "sidesteplowkick",
+    "i",
+    "Sidestep Low Kick",
+    "full textbook execution of the Sidestep Low Kick, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "switchknee",
+    "i",
+    "Switch Knee",
+    "full textbook execution of the Switch Knee, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
+   ],
+   [
+    "teeppushinclinch",
+    "i",
+    "Teep Push in Clinch",
+    "full textbook execution of the Teep Push in Clinch, eyes on the target, guard kept up",
+    "Muay Thai ready stance, guard up, weight balanced"
    ]
   ]
  },
@@ -400,6 +498,216 @@
     "Superman Punch",
     "airborne moment: right leg kicked back, right arm punching forward at face height, body leaning forward in one line",
     "kickboxing stance, right knee slightly raised"
+   ],
+   [
+    "backlegteep",
+    "i",
+    "Back Leg Teep",
+    "full textbook execution of the Back Leg Teep, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "blockingkickwithshin",
+    "b",
+    "Blocking Kick with Shin",
+    "full textbook execution of the Blocking Kick with Shin, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "bodyhook",
+    "b",
+    "Body Hook",
+    "full textbook execution of the Body Hook, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "bodyjabkick",
+    "i",
+    "Body Jab-Kick",
+    "full textbook execution of the Body Jab-Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "butterflykick",
+    "a",
+    "Butterfly Kick",
+    "full textbook execution of the Butterfly Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "coveringguard",
+    "b",
+    "Covering Guard",
+    "full textbook execution of the Covering Guard, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "crescentkick",
+    "i",
+    "Crescent Kick",
+    "full textbook execution of the Crescent Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "doubleroundhouse",
+    "i",
+    "Double Roundhouse",
+    "full textbook execution of the Double Roundhouse, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "duckandhook",
+    "i",
+    "Duck and Hook",
+    "full textbook execution of the Duck and Hook, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "flyingknee",
+    "a",
+    "Flying Knee",
+    "full textbook execution of the Flying Knee, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "insidelegkick",
+    "i",
+    "Inside Leg Kick",
+    "full textbook execution of the Inside Leg Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "jabcrosscombo",
+    "b",
+    "Jab-Cross Combo",
+    "full textbook execution of the Jab-Cross Combo, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "jabcrosshooklowkick",
+    "i",
+    "Jab-Cross-Hook-Low Kick",
+    "full textbook execution of the Jab-Cross-Hook-Low Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpingroundhouse",
+    "a",
+    "Jumping Roundhouse",
+    "full textbook execution of the Jumping Roundhouse, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpspinningbackkick",
+    "a",
+    "Jump Spinning Back Kick",
+    "full textbook execution of the Jump Spinning Back Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "kickcatchandcounter",
+    "i",
+    "Kick Catch and Counter",
+    "full textbook execution of the Kick Catch and Counter, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "kneecombo",
+    "i",
+    "Knee Combo",
+    "full textbook execution of the Knee Combo, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "leadfrontkick",
+    "b",
+    "Lead Front Kick",
+    "full textbook execution of the Lead Front Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "leadlowkick",
+    "b",
+    "Lead Low Kick",
+    "full textbook execution of the Lead Low Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "leadsidekick",
+    "i",
+    "Lead Side Kick",
+    "full textbook execution of the Lead Side Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "leaduppercut",
+    "b",
+    "Lead Uppercut",
+    "full textbook execution of the Lead Uppercut, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "orthodoxfootworkforward",
+    "b",
+    "Orthodox Footwork Forward",
+    "full textbook execution of the Orthodox Footwork Forward, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "parryblock",
+    "b",
+    "Parry Block",
+    "full textbook execution of the Parry Block, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "rearfrontkick",
+    "b",
+    "Rear Front Kick",
+    "full textbook execution of the Rear Front Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "rearhookkick",
+    "i",
+    "Rear Hook Kick",
+    "full textbook execution of the Rear Hook Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "shadowkickboxing",
+    "b",
+    "Shadow Kickboxing",
+    "full textbook execution of the Shadow Kickboxing, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "slipandkick",
+    "i",
+    "Slip and Kick",
+    "full textbook execution of the Slip and Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "spinningheelkick",
+    "a",
+    "Spinning Heel Kick",
+    "full textbook execution of the Spinning Heel Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "stanceswitch",
+    "b",
+    "Stance Switch",
+    "full textbook execution of the Stance Switch, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "tornadokick",
+    "a",
+    "Tornado Kick",
+    "full textbook execution of the Tornado Kick, eyes on the target, guard kept up",
+    "Kickboxing ready stance, guard up, weight balanced"
    ]
   ]
  },
