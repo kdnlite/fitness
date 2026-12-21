@@ -291,6 +291,10 @@
     curR = r;
     var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian',mix:'mixed veg and non-veg'}[d.diet];
     var phPro = typeof licensed==='function' && licensed() && typeof licPlan==='function' && licPlan()==='pro';
+    if(typeof tbHtml==='function'){
+      $('hello').innerHTML = tbHtml(d,r,{pro:phPro,diet:dietWord.charAt(0).toUpperCase()+dietWord.slice(1)});
+      $('stats').innerHTML = ''; $('stats').hidden = true;
+    } else
     $('hello').innerHTML = '<div class="planhero lux'+(phPro?' luxpro':'')+'"><div class="hx-glow" aria-hidden="true"></div><div class="hx-shine" aria-hidden="true"></div><div class="ph-t"><small>Your plan'+(phPro?' · <span class="hx-pp">Pro+ member</span>':'')+'</small><h2>Here is your plan, '+esc(d.name)+'.</h2><p>'+esc(goalLine(d))+' on a '+dietWord+' diet.</p>'+(phPro?'<div class="hx-badge xpro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div>':'')+'</div>'+((phPro && typeof bjMiniHtml==='function' && bjMiniHtml()) || '<button type="button" class="ph-art phav" data-av="open" aria-label="Change your photo">'+(typeof avHtml==='function'?avHtml():frame(PL.ohpress[1],gOf()))+'</button>')+journeyHtml(d,r)+'</div>';
     var stats = [
       ['Daily target', fmt(r.target), 'kcal per day', true],
@@ -301,8 +305,7 @@
       ['BMI', r.bmi.toFixed(1), r.cat],
       ['Water', r.water.toFixed(1)+' L', 'per day']
     ];
-    if(typeof tbHtml==='function'){ $('stats').className = 'stats tb3'; $('stats').innerHTML = tbHtml(d,r); }
-    else $('stats').innerHTML = stats.map(function(x){
+    if(typeof tbHtml!=='function') $('stats').innerHTML = stats.map(function(x){
       return '<div class="stat'+(x[3]?' big':'')+'"><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>';
     }).join('');
     var how = '<p class="note ok">How this is worked out: resting energy '+fmt(Math.round(r.bmr))+' kcal × 1.2 for normal life + about '+Math.round(r.wkNet)+' kcal a day of net workout energy = '+fmt(Math.round(r.tdee))+' kcal you burn. '+(r.dir==='maintain' ? 'You eat about that much.' : 'You eat '+fmt(r.gap)+' kcal a day '+(r.dir==='lose'?'less':'more')+', which is about '+(Math.round(r.rate*100)/100)+' kg a week (7,700 kcal is about 1 kg). Protein is about '+r1(r.protein/r.refKg)+' g per kg of '+(r.refKg!==d.weight?'adjusted ':'')+'body weight'+(r.protein<Math.round(r.refKg*r.gk)?' (held at 40% of your calories)':'')+'.')+'</p>';

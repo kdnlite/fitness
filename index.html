@@ -8475,6 +8475,22 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
   .tb3-row,.tb3-go{max-width:520px;margin-left:auto;margin-right:auto}
 }
 @media (prefers-reduced-motion:reduce){.tb3-fig{transition:none}.tb3-face ellipse{animation:none}}
+.tb3-pp{color:#FFE7A8}
+.tb3-top h3{font-size:1.45rem}
+.tb3-sub{margin:3px 0 0;font-size:.8rem;color:#B9C1D4}
+.tb3-jr{position:relative;z-index:3;margin:4px 0 14px}
+.tb3-jr .journey{color:#F4EEDF}
+.tb3-jr .jrow small,.tb3-jr .miles small{color:#C9CFDD}
+.tb3-chips{position:relative;z-index:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tb3-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;min-width:0;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(240,214,160,.3);
+  box-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22)}
+.tb3-chip:last-child:nth-child(odd){grid-column:1/-1}
+.tb3-ce{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#3b2a0b;
+  background:radial-gradient(circle at 35% 30%,#FFF1CF,#C9A762 60%,#8a6a2c);box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 5px rgba(90,60,10,.4)}
+.tb3-chip small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#E3C489;font-weight:800}
+.tb3-chip b{display:block;font-size:.84rem;line-height:1.25;color:#F7F0DE}
+.tb3-jr .jnote{color:#D5DBE8;opacity:1;margin-bottom:0}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -11668,6 +11684,10 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
     curR = r;
     var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian',mix:'mixed veg and non-veg'}[d.diet];
     var phPro = typeof licensed==='function' && licensed() && typeof licPlan==='function' && licPlan()==='pro';
+    if(typeof tbHtml==='function'){
+      $('hello').innerHTML = tbHtml(d,r,{pro:phPro,diet:dietWord.charAt(0).toUpperCase()+dietWord.slice(1)});
+      $('stats').innerHTML = ''; $('stats').hidden = true;
+    } else
     $('hello').innerHTML = '<div class="planhero lux'+(phPro?' luxpro':'')+'"><div class="hx-glow" aria-hidden="true"></div><div class="hx-shine" aria-hidden="true"></div><div class="ph-t"><small>Your plan'+(phPro?' · <span class="hx-pp">Pro+ member</span>':'')+'</small><h2>Here is your plan, '+esc(d.name)+'.</h2><p>'+esc(goalLine(d))+' on a '+dietWord+' diet.</p>'+(phPro?'<div class="hx-badge xpro"><span aria-hidden="true">♛</span>Pro+ · Professional plan</div>':'')+'</div>'+((phPro && typeof bjMiniHtml==='function' && bjMiniHtml()) || '<button type="button" class="ph-art phav" data-av="open" aria-label="Change your photo">'+(typeof avHtml==='function'?avHtml():frame(PL.ohpress[1],gOf()))+'</button>')+journeyHtml(d,r)+'</div>';
     var stats = [
       ['Daily target', fmt(r.target), 'kcal per day', true],
@@ -11678,8 +11698,7 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
       ['BMI', r.bmi.toFixed(1), r.cat],
       ['Water', r.water.toFixed(1)+' L', 'per day']
     ];
-    if(typeof tbHtml==='function'){ $('stats').className = 'stats tb3'; $('stats').innerHTML = tbHtml(d,r); }
-    else $('stats').innerHTML = stats.map(function(x){
+    if(typeof tbHtml!=='function') $('stats').innerHTML = stats.map(function(x){
       return '<div class="stat'+(x[3]?' big':'')+'"><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>';
     }).join('');
     var how = '<p class="note ok">How this is worked out: resting energy '+fmt(Math.round(r.bmr))+' kcal × 1.2 for normal life + about '+Math.round(r.wkNet)+' kcal a day of net workout energy = '+fmt(Math.round(r.tdee))+' kcal you burn. '+(r.dir==='maintain' ? 'You eat about that much.' : 'You eat '+fmt(r.gap)+' kcal a day '+(r.dir==='lose'?'less':'more')+', which is about '+(Math.round(r.rate*100)/100)+' kg a week (7,700 kcal is about 1 kg). Protein is about '+r1(r.protein/r.refKg)+' g per kg of '+(r.refKg!==d.weight?'adjusted ':'')+'body weight'+(r.protein<Math.round(r.refKg*r.gk)?' (held at 40% of your calories)':'')+'.')+'</p>';
@@ -11900,7 +11919,8 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
   function tbPill(cls,lbl,val,sub){
     return '<div class="tb3-pill '+cls+'"><span>'+lbl+'</span><b>'+val+'</b>'+(sub?'<i>'+sub+'</i>':'')+'</div>';
   }
-  function tbHtml(d,r){
+  function tbHtml(d,r,o){
+    o = o || {};
     var dow = todayDow(), day = weekPlan(d).days[dow];
     var items = day.items.slice();
     try{ exAdds(dow).forEach(function(a){ items.push(a.it); }); }catch(e){}
@@ -11909,7 +11929,7 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
     items.forEach(function(it){ var m = (EXS[it.id]||{}).mu; if(m==='Full body') all = true; else if(m) on[m] = 1; });
     var tw = targetOf(d);
     var h = '<div class="tb3w">';
-    h += '<div class="tb3-top"><div><small>'+tbT('Today','आज')+' · '+esc(DAYN[dow])+'</small><h3>'+tbT('Your body today','आज आपका शरीर')+'</h3></div>'+
+    h += '<div class="tb3-top"><div><small>'+tbT('Your plan','आपका प्लान')+(o.pro?' · <span class="tb3-pp">Pro+ '+tbT('member','मेंबर')+'</span>':'')+'</small><h3>'+tbT('Here is your plan, ','आपका प्लान, ')+esc(d.name||'')+'.</h3><p class="tb3-sub">'+tbT('Your body today','आज आपका शरीर')+' · '+esc(DAYN[dow])+'</p></div>'+
       '<button type="button" class="tb3-flip" data-tb="flip" aria-pressed="'+tbBack+'">'+(tbBack ? tbT('⟲ Front','⟲ आगे') : tbT('⟳ Back','⟳ पीछे'))+'</button></div>';
     h += '<div class="tb3-stage"><div class="tb3-halo" aria-hidden="true"></div><div class="tb3-ring" aria-hidden="true"></div><div class="tb3-floor" aria-hidden="true"></div>'+
       '<div class="tb3-fig'+(tbBack?' back':'')+'" role="img" aria-label="'+tbT('3D body model','3D बॉडी मॉडल')+'">'+tbFace('front',on,all)+tbFace('back',on,all)+'</div>';
@@ -11921,6 +11941,15 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
     h += tbPill('r3',tbT('Weight','वज़न'),r1(d.weight),'→ '+r1(tw)+' kg');
     h += '</div>';
     h += '<div class="tb3-mini"><span>'+tbT('Fibre','फाइबर')+' <b>'+r.fibre+' g</b></span><span>'+tbT('Water','पानी')+' <b>'+r.water.toFixed(1)+' L</b></span><span>BMI <b>'+r.bmi.toFixed(1)+'</b> '+esc(r.cat)+'</span></div>';
+    if(typeof journeyHtml==='function') h += '<div class="tb3-jr">'+journeyHtml(d,r)+'</div>';
+    var wk = r.weeks>0 ? Math.round(r.weeks) : 0;
+    var chips = [];
+    if(o.diet) chips.push(['🥗',tbT('Diet','डाइट'),o.diet]);
+    if(typeof goalLine==='function') chips.push(['🎯',tbT('Goal','लक्ष्य'),goalLine(d)]);
+    if(wk) chips.push(['📅',tbT('Plan length','प्लान की अवधि'),wk+' '+tbT('weeks','हफ़्ते')]);
+    if(d.days) chips.push(['💪',tbT('Workouts','वर्कआउट'),d.days+' '+tbT('days a week','दिन हर हफ़्ते')]);
+    if(o.pro) chips.push(['♛',tbT('Membership','मेंबरशिप'),'Pro+ · '+tbT('Professional plan','प्रोफेशनल प्लान')]);
+    h += '<div class="tb3-chips">'+chips.map(function(c){ return '<div class="tb3-chip"><span class="tb3-ce" aria-hidden="true">'+c[0]+'</span><span><small>'+c[1]+'</small><b>'+esc(c[2])+'</b></span></div>'; }).join('')+'</div>';
     h += '<div class="tb3-row">'+
       '<button type="button" class="tb3-orb" data-tb="food"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg></span><b>'+tbT('Add food','खाना जोड़ें')+'</b><i>'+tbT('What you ate','जो खाया')+'</i></button>'+
       '<button type="button" class="tb3-orb" data-tb="prog"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><b>'+tbT('On track?','ट्रैक पर?')+'</b><i>'+tbT('Check today','आज चेक करें')+'</i></button>'+
