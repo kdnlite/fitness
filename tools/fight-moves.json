@@ -142,6 +142,118 @@
     "Superman Punch",
     "airborne moment: right leg kicked back, right arm punching forward at face height, body leaning forward in one line",
     "Muay Thai stance with both gloves up, right knee slightly raised"
+   ],
+   [
+    "rearteep",
+    "b",
+    "Rear Teep",
+    "rear leg extended straight forward at belly height, ball of the foot pushing forward, hips forward, gloves guarding the face",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "leadteeptoface",
+    "b",
+    "Lead Teep to Face",
+    "lead leg extended high to face height, ball of the foot pushing, lean back slightly, gloves guarding",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "stepinjab",
+    "b",
+    "Step-In Jab",
+    "lead foot stepped forward, lead arm fully extended at face height, rear glove at the chin",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "jabcrosslowkick",
+    "b",
+    "Jab-Cross-Low Kick",
+    "rear shin swinging into a low kick at thigh height, hips turned over, rear arm swinging down, lead glove guarding",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "leadelbowslash",
+    "b",
+    "Lead Elbow Slash",
+    "lead elbow slashing horizontally across at face height, forearm parallel to the floor, rear glove guarding",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "rearelbowslash",
+    "b",
+    "Rear Elbow Slash",
+    "rear elbow slashing across at face height, hips and rear foot turned, lead glove guarding",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "kneeblock",
+    "b",
+    "Knee Block (Check)",
+    "lead knee lifted and turned out, shin checking a kick, gloves high",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "leanbackdefence",
+    "b",
+    "Lean Back Defence",
+    "upper body leaning back over the rear leg, chin tucked, gloves high, weight on the back foot",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "parryjab",
+    "b",
+    "Parry the Jab",
+    "rear glove pushing the incoming jab slightly sideways, lead glove guarding",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "catchteep",
+    "b",
+    "Catch the Teep",
+    "both hands catching and holding an imaginary foot at belly height, body turned slightly",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "skipknee",
+    "b",
+    "Skip Knee",
+    "rear knee driven up and forward at chest height after a small skip, hips forward, gloves high",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "footworkstepout",
+    "b",
+    "Step Out Footwork",
+    "lead foot stepped out at an angle, body turned, gloves high, ready to counter",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "guardcover",
+    "b",
+    "Long Guard Cover",
+    "both forearms covering the head tightly, elbows together, chin down",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "shadowboxingthaistyle",
+    "b",
+    "Shadow Boxing (Thai Style)",
+    "rhythmic Thai stance, rear arm punching forward lightly, relaxed bounce",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "spinningelbow",
+    "i",
+    "Spinning Elbow",
+    "after spinning, rear elbow swinging back horizontally at head height, eyes on the target",
+    "Muay Thai stance with both gloves up high"
+   ],
+   [
+    "downwardelbow",
+    "i",
+    "Downward Elbow (Sok Tong)",
+    "elbow chopping down from above head height, body leaning forward slightly, other glove guarding",
+    "Muay Thai stance with both gloves up high"
    ]
   ]
  },
