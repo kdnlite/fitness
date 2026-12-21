@@ -39,20 +39,35 @@
     h += '<div class="tb3-mini"><span>'+tbT('Fibre','फाइबर')+' <b>'+r.fibre+' g</b></span><span>'+tbT('Water','पानी')+' <b>'+r.water.toFixed(1)+' L</b></span><span>BMI <b>'+r.bmi.toFixed(1)+'</b> '+esc(r.cat)+'</span></div>';
     if(typeof journeyHtml==='function') h += '<div class="tb3-jr">'+journeyHtml(d,r)+'</div>';
     var wk = r.weeks>0 ? Math.round(r.weeks) : 0;
-    var chips = [];
-    if(o.diet) chips.push(['🥗',tbT('Diet','डाइट'),o.diet]);
     var gl = d.goal==='lose' ? tbT('Lose ','घटाना ')+d.amt+' kg' : d.goal==='gain' ? tbT('Gain ','बढ़ाना ')+d.amt+' kg' : tbT('Stay at ','बनाए रखें ')+d.amt+' kg';
-    chips.push(['🎯',tbT('Goal','लक्ष्य'),gl,d.goal==='maintain'?'':r1(d.weight)+' → '+r1(targetOf(d))+' kg']);
-    if(wk) chips.push(['📅',tbT('Plan length','प्लान की अवधि'),wk+' '+tbT('weeks','हफ़्ते')]);
-    if(d.days) chips.push(['💪',tbT('Workouts','वर्कआउट'),d.days+' '+tbT('days a week','दिन / हफ़्ता')]);
-    if(o.pro) chips.push(['♛',tbT('Membership','मेंबरशिप'),'Pro+ · '+tbT('Professional plan','प्रोफेशनल प्लान')]);
-    h += '<div class="tb3-chips">'+chips.map(function(c){ return '<div class="tb3-chip"><span class="tb3-ce" aria-hidden="true">'+c[0]+'</span><span><small>'+c[1]+'</small><b>'+esc(c[2])+'</b>'+(c[3]?'<em>'+esc(c[3])+'</em>':'')+'</span></div>'; }).join('')+'</div>';
+    h += '</div>';
+    var cur = tbT('Currently','अभी');
+    var chips = [];
+    if(o.diet) chips.push(['diet',tbT('Diet','डाइट'),o.diet]);
+    chips.push(['goal',tbT('Goal','लक्ष्य'),gl,d.goal==='maintain'?'':r1(d.weight)+' → '+r1(targetOf(d))+' kg']);
+    if(wk) chips.push(['time',tbT('Plan length','प्लान की अवधि'),wk+' '+tbT('weeks','हफ़्ते'),'',d.tmode==='custom' ? tbT('Custom','कस्टम') : tbT('Recommended','सुझाया गया')]);
+    if(d.days) chips.push(['days',tbT('Workouts','वर्कआउट'),d.days+' '+tbT('days a week','दिन / हफ़्ता')]);
+    h += '<div class="tb3x"><div class="tb3-chips">'+chips.map(function(c){
+      return '<button type="button" class="tb3-chip" data-tb="ed" data-k="'+c[0]+'"><small>'+c[1]+'</small><i class="tb3-cur">'+cur+'</i><b>'+esc(c[2])+'</b>'+
+        (c[4]?'<span class="tb3-tag'+(d.tmode==='custom'?' cu':'')+'">'+esc(c[4])+'</span>':'')+(c[3]?'<em>'+esc(c[3])+'</em>':'')+'<span class="tb3-chg" aria-hidden="true">'+tbT('Change','बदलें')+' ›</span></button>';
+    }).join('')+'</div>';
     h += '<div class="tb3-row">'+
       '<button type="button" class="tb3-orb" data-tb="food"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg></span><b>'+tbT('Add food','खाना जोड़ें')+'</b><i>'+tbT('What you ate','जो खाया')+'</i></button>'+
       '<button type="button" class="tb3-orb" data-tb="prog"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><b>'+tbT('On track?','ट्रैक पर?')+'</b><i>'+tbT('Check today','आज चेक करें')+'</i></button>'+
       '<button type="button" class="tb3-orb" data-tb="weight"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9 10l3 3 3-5"/></svg></span><b>'+tbT('Weigh in','वज़न लिखें')+'</b><i>'+tbT('See your chart','चार्ट देखें')+'</i></button></div>';
-    h += '<button type="button" class="tb3-go" data-tb="go">▶ '+(rest ? tbT('See today’s light workout','आज की हल्की एक्सरसाइज़ देखें') : tbT('Start','शुरू करें')+' '+esc(day.t))+'</button>';
     return h+'</div>';
+  }
+  var TB_ED = {
+    diet:['Change your diet','You can change your diet from here. Your meals and nutrients are rebuilt when you save.','अपनी डाइट बदलें','यहाँ से आप अपनी डाइट बदल सकते हैं। सेव करने पर खाना और न्यूट्रिशन नए सिरे से बनेंगे।'],
+    goal:['Change your goal','You can change your goal and how many kg from here. Your plan is rebuilt when you save.','अपना लक्ष्य बदलें','यहाँ से आप अपना लक्ष्य और कितने kg, बदल सकते हैं। सेव करने पर प्लान नए सिरे से बनेगा।'],
+    time:['Change your plan length','Keep the recommended pace, or set your own number of weeks. A faster pace is harder and we will tell you if it is risky.','प्लान की अवधि बदलें','सुझाई गई रफ़्तार रखें, या अपने हफ़्ते चुनें। तेज़ रफ़्तार मुश्किल होती है, और जोखिम हो तो हम बताएँगे।'],
+    days:['Change your workout days','Pick how many days a week you can train. Your workout plan is rebuilt when you save.','वर्कआउट के दिन बदलें','हफ़्ते में कितने दिन ट्रेनिंग कर सकते हैं, चुनें। सेव करने पर वर्कआउट प्लान नए सिरे से बनेगा।']
+  };
+  function tbEdit(k){
+    if(typeof editSaved!=='function') return;
+    editSaved(); editing = k; rvErr = {}; renderReview();
+    var t = TB_ED[k]; if(t){ $('rvtitle').textContent = tbHi() ? t[2] : t[0]; $('rvlead').textContent = tbHi() ? t[3] : t[1]; }
+    setTimeout(function(){ var row = document.querySelector('#rvlist .rv[data-k="'+k+'"]'); if(row && row.scrollIntoView) row.scrollIntoView({block:'center',behavior:'smooth'}); },60);
   }
   function tbOpenToday(fn){
     if(typeof setTab==='function' && curTab!=='today') setTab('today');
@@ -68,8 +83,10 @@
       b.textContent = tbBack ? tbT('⟲ Front','⟲ आगे') : tbT('⟳ Back','⟳ पीछे');
       return;
     }
+    if(a==='ed'){ tbEdit(b.getAttribute('data-k')); return; }
     if(a==='food' || a==='prog'){
-      tbOpenToday(function(){ tkOpen = (a==='food') ? 'x' : 'p'; });
+      var want = (a==='food') ? 'x' : 'p';
+      tbOpenToday(function(){ tkOpen = (tkOpen===want) ? '' : want; });
       setTimeout(function(){ var pn = document.querySelector('#p-today .tkpanel'); if(pn && pn.scrollIntoView) pn.scrollIntoView({block:'start',behavior:'smooth'}); },40);
       return;
     }

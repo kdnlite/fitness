@@ -75,7 +75,7 @@
   function renderToday(d,r){
     var mn = typeof memNone==='function' && memNone(); $('s-result').classList.toggle('memnone', mn);
     if(mn){ $('p-today').innerHTML = memTrackHtml(); return; }
-    if(viewDow===null) viewDow = todayDow();
+    if(viewDow===null || typeof tbHtml==='function') viewDow = todayDow();
     var td = todayDow(), dow = viewDow, isToday = (dow===td);
     pruneLog(); ensureCustom();
     var wp = weekPlan(d), day = wp.days[dow], mp = mealPlan(d,r,dow);
@@ -84,6 +84,11 @@
     h += '<div class="dchips" role="group" aria-label="Choose a day">'+DAYN.map(function(n,i){
       return '<button type="button" class="dchip'+(i===dow?' on':'')+(i===td?' now':'')+'" data-act="day" data-dow="'+i+'" aria-pressed="'+(i===dow)+'"><b>'+n.slice(0,3)+'</b>'+(i===td?'<i>today</i>':'')+'</button>';
     }).join('')+'</div>';
+    if(typeof tbHtml==='function'){
+      var pz = tkOpen==='x' ? '<div class="tkpanel" id="td-extra">'+extraHtml(r)+'</div>' : tkOpen==='p' ? '<div class="tkpanel" id="td-prog">'+progHtml(r,mp,day)+'</div>' : '';
+      $('p-today').innerHTML = pz ? '<div class="tk">'+pz+'</div>' : '';
+      xPreview(); return;
+    }
     if(isToday) h += trackHtml(r,mp,day);
 
     /* 1. meals */

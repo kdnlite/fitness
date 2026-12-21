@@ -8481,27 +8481,63 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
 .tb3-jr{position:relative;z-index:3;margin:4px 0 14px}
 .tb3-jr .journey{color:#F4EEDF}
 .tb3-jr .jrow small,.tb3-jr .miles small{color:#C9CFDD}
-.tb3-chips{position:relative;z-index:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:2px 0 20px}
-.tb3-chip{position:relative;display:flex;align-items:center;gap:9px;padding:12px 10px 13px;border-radius:20px;min-width:0;overflow:hidden;
+.tb3-jr .jnote{color:#D5DBE8;opacity:1;margin-bottom:0}
+#hello .tb3w{margin-top:-16px}
+
+/* compact card: body + slider + pace fit on one phone screen */
+.tb3w{padding:14px 12px 12px}
+.tb3-top h3{font-size:1.25rem}
+.tb3-sub{display:none}
+.tb3-flip{padding:8px 12px;font-size:.78rem}
+.tb3-stage{height:290px;margin-top:2px}
+.tb3-halo{top:10px;width:240px;height:240px;margin-left:-120px}
+.tb3-fig{width:228px;height:304px;margin-left:-114px;bottom:6px}
+.tb3-floor{width:170px;height:34px;margin-left:-85px;bottom:2px}
+.tb3-ring{width:230px;height:52px;margin-left:-115px;bottom:-6px}
+.tb3-pill{min-width:84px;max-width:118px;padding:6px 10px;border-radius:14px}
+.tb3-pill span{font-size:8.5px}
+.tb3-pill b{font-size:1rem}
+.tb3-pill i{font-size:.66rem}
+.tb3-pill.wide b{font-size:.88rem}
+.tb3-pill.l1{top:6px}.tb3-pill.r1{top:24px}
+.tb3-pill.l2{top:112px}.tb3-pill.r2{top:118px}
+.tb3-pill.l3{top:222px}.tb3-pill.r3{top:228px}
+.tb3-mini{margin:6px 0 8px;font-size:.74rem}
+.tb3-jr{margin:0}
+.tb3-jr .journey{padding:10px 12px}
+.tb3-jr .jrow b{font-size:1.35rem}
+.tb3-jr .jtrack{margin:10px 2px 8px}
+.tb3-jr .pk{margin-top:4px}
+.tb3-jr .miles{margin-top:8px}
+.tb3-jr .jnote{font-size:.76rem;line-height:1.35;margin-top:8px}
+/* second panel: plan settings + quick actions */
+.tb3x{margin-top:14px;border-radius:26px;padding:16px 12px 14px;color:#F4EEDF;
+  background:radial-gradient(100% 80% at 50% 0%,#1f2a47 0%,#0d1424 60%,#070b14 100%);
+  border:1px solid rgba(233,207,156,.35);box-shadow:0 18px 40px rgba(5,8,15,.3),inset 0 1px 0 rgba(255,255,255,.08)}
+.tb3-chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:0 0 18px}
+.tb3-chip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:13px 14px 14px;border-radius:20px;min-width:0;overflow:hidden;text-align:left;
+  font:inherit;color:inherit;cursor:pointer;
   background:linear-gradient(180deg,#3a4a72 0%,#223055 48%,#172241 100%);border:1px solid rgba(240,214,160,.5);
   box-shadow:0 6px 0 #0a1020,0 7px 0 rgba(233,200,130,.35),0 18px 26px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.28);
   transition:transform .12s,box-shadow .12s}
-.tb3-chip::before{content:"";position:absolute;left:6px;right:6px;top:3px;height:44%;border-radius:16px 16px 40% 40%/16px 16px 12px 12px;
-  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));pointer-events:none}
-.tb3-chip::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(233,200,130,0),rgba(233,200,130,.7),rgba(233,200,130,0))}
+.tb3-chip::before{content:"";position:absolute;left:6px;right:6px;top:3px;height:40%;border-radius:16px 16px 40% 40%/16px 16px 12px 12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));pointer-events:none}
 .tb3-chip:active{transform:translateY(4px);box-shadow:0 2px 0 #0a1020,0 3px 0 rgba(233,200,130,.35),0 8px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -10px 16px rgba(0,0,0,.28)}
-.tb3-chip:last-child:nth-child(odd){grid-column:1/-1}
-.tb3-ce{position:relative;flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;
-  background:radial-gradient(circle at 35% 28%,#FFF6DA 0%,#E8C77E 38%,#B48A3E 70%,#7d5d22 100%);
-  box-shadow:0 0 0 3px rgba(20,28,50,.9),0 0 0 4.5px rgba(240,214,160,.75),0 5px 10px rgba(0,0,0,.55),inset 0 -4px 6px rgba(90,60,10,.45),inset 0 2px 2px rgba(255,255,255,.7)}
-.tb3-chip > span:last-child{position:relative;min-width:0}
-.tb3-chip small{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#E9CB8C;font-weight:800}
-.tb3-chip b{display:block;font-family:var(--font-display);font-size:.9rem;line-height:1.2;margin-top:1px;overflow-wrap:anywhere;
+.tb3-chip small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#E9CB8C;font-weight:800}
+.tb3-chip .tb3-cur{font-style:normal;font-size:.72rem;color:#B9C1D4;margin-top:4px}
+.tb3-chip b{display:block;font-family:var(--font-display);font-size:1.28rem;line-height:1.12;overflow-wrap:anywhere;
   background:linear-gradient(180deg,#FFFFFF,#FFF1CC 55%,#E8C987);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
-.tb3-chip em{display:block;font-style:normal;font-size:.72rem;color:#B9C1D4;margin-top:2px}
-.tb3-jr .jnote{color:#D5DBE8;opacity:1;margin-bottom:0}
-#hello .tb3w{margin-top:-16px}
-.tb3-ce{color:#3b2a0b;font-weight:800}
+.tb3-chip em{font-style:normal;font-size:.74rem;color:#B9C1D4;margin-top:3px}
+.tb3-tag{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.04em;color:#0f2a17;
+  background:linear-gradient(180deg,#b8f0c8,#58c27f);box-shadow:0 2px 0 #2b6b42}
+.tb3-tag.cu{color:#3b2a0b;background:linear-gradient(180deg,#FFF1CF,#D9B062);box-shadow:0 2px 0 #7a5a22}
+.tb3-chg{margin-top:8px;font-size:.7rem;font-weight:800;color:#E9CB8C;opacity:.9}
+/* Track tab shows only the plan cards, the opened panel and Edit full plan */
+#s-result:not(.notrack) #notes,#s-result:not(.notrack) > .foot{display:none!important}
+#s-result:not(.notrack) #b-edit{width:100%;border:0;border-radius:20px;padding:16px;font-weight:800;font-size:1rem;color:#14203A;
+  background:linear-gradient(180deg,#FFF1CF 0%,#E6C27A 45%,#B98F45 100%);box-shadow:0 6px 0 #765824,0 14px 22px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.8)}
+#s-result:not(.notrack) #b-edit:active{transform:translateY(4px);box-shadow:0 2px 0 #765824,0 6px 10px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.8)}
+.tb3-stage{margin-top:10px}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -9038,7 +9074,7 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
     <div class="panel" id="p-prog" role="tabpanel" aria-labelledby="tab-prog" hidden></div>
     <p class="foot">These numbers are estimates from standard formulas. They are a starting point, not a guarantee and not medical advice. If you have a health condition, are pregnant, or are under 18, check with a doctor or dietitian before changing your diet or starting a workout.</p>
     <div class="actions">
-      <button class="btn" type="button" id="b-edit">Edit plan</button>
+      <button class="btn" type="button" id="b-edit">Edit full plan</button>
     </div>
   </section>
 
@@ -11954,20 +11990,35 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
     h += '<div class="tb3-mini"><span>'+tbT('Fibre','फाइबर')+' <b>'+r.fibre+' g</b></span><span>'+tbT('Water','पानी')+' <b>'+r.water.toFixed(1)+' L</b></span><span>BMI <b>'+r.bmi.toFixed(1)+'</b> '+esc(r.cat)+'</span></div>';
     if(typeof journeyHtml==='function') h += '<div class="tb3-jr">'+journeyHtml(d,r)+'</div>';
     var wk = r.weeks>0 ? Math.round(r.weeks) : 0;
-    var chips = [];
-    if(o.diet) chips.push(['🥗',tbT('Diet','डाइट'),o.diet]);
     var gl = d.goal==='lose' ? tbT('Lose ','घटाना ')+d.amt+' kg' : d.goal==='gain' ? tbT('Gain ','बढ़ाना ')+d.amt+' kg' : tbT('Stay at ','बनाए रखें ')+d.amt+' kg';
-    chips.push(['🎯',tbT('Goal','लक्ष्य'),gl,d.goal==='maintain'?'':r1(d.weight)+' → '+r1(targetOf(d))+' kg']);
-    if(wk) chips.push(['📅',tbT('Plan length','प्लान की अवधि'),wk+' '+tbT('weeks','हफ़्ते')]);
-    if(d.days) chips.push(['💪',tbT('Workouts','वर्कआउट'),d.days+' '+tbT('days a week','दिन / हफ़्ता')]);
-    if(o.pro) chips.push(['♛',tbT('Membership','मेंबरशिप'),'Pro+ · '+tbT('Professional plan','प्रोफेशनल प्लान')]);
-    h += '<div class="tb3-chips">'+chips.map(function(c){ return '<div class="tb3-chip"><span class="tb3-ce" aria-hidden="true">'+c[0]+'</span><span><small>'+c[1]+'</small><b>'+esc(c[2])+'</b>'+(c[3]?'<em>'+esc(c[3])+'</em>':'')+'</span></div>'; }).join('')+'</div>';
+    h += '</div>';
+    var cur = tbT('Currently','अभी');
+    var chips = [];
+    if(o.diet) chips.push(['diet',tbT('Diet','डाइट'),o.diet]);
+    chips.push(['goal',tbT('Goal','लक्ष्य'),gl,d.goal==='maintain'?'':r1(d.weight)+' → '+r1(targetOf(d))+' kg']);
+    if(wk) chips.push(['time',tbT('Plan length','प्लान की अवधि'),wk+' '+tbT('weeks','हफ़्ते'),'',d.tmode==='custom' ? tbT('Custom','कस्टम') : tbT('Recommended','सुझाया गया')]);
+    if(d.days) chips.push(['days',tbT('Workouts','वर्कआउट'),d.days+' '+tbT('days a week','दिन / हफ़्ता')]);
+    h += '<div class="tb3x"><div class="tb3-chips">'+chips.map(function(c){
+      return '<button type="button" class="tb3-chip" data-tb="ed" data-k="'+c[0]+'"><small>'+c[1]+'</small><i class="tb3-cur">'+cur+'</i><b>'+esc(c[2])+'</b>'+
+        (c[4]?'<span class="tb3-tag'+(d.tmode==='custom'?' cu':'')+'">'+esc(c[4])+'</span>':'')+(c[3]?'<em>'+esc(c[3])+'</em>':'')+'<span class="tb3-chg" aria-hidden="true">'+tbT('Change','बदलें')+' ›</span></button>';
+    }).join('')+'</div>';
     h += '<div class="tb3-row">'+
       '<button type="button" class="tb3-orb" data-tb="food"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10"/></svg></span><b>'+tbT('Add food','खाना जोड़ें')+'</b><i>'+tbT('What you ate','जो खाया')+'</i></button>'+
       '<button type="button" class="tb3-orb" data-tb="prog"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><b>'+tbT('On track?','ट्रैक पर?')+'</b><i>'+tbT('Check today','आज चेक करें')+'</i></button>'+
       '<button type="button" class="tb3-orb" data-tb="weight"><span class="tb3-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M9 10l3 3 3-5"/></svg></span><b>'+tbT('Weigh in','वज़न लिखें')+'</b><i>'+tbT('See your chart','चार्ट देखें')+'</i></button></div>';
-    h += '<button type="button" class="tb3-go" data-tb="go">▶ '+(rest ? tbT('See today’s light workout','आज की हल्की एक्सरसाइज़ देखें') : tbT('Start','शुरू करें')+' '+esc(day.t))+'</button>';
     return h+'</div>';
+  }
+  var TB_ED = {
+    diet:['Change your diet','You can change your diet from here. Your meals and nutrients are rebuilt when you save.','अपनी डाइट बदलें','यहाँ से आप अपनी डाइट बदल सकते हैं। सेव करने पर खाना और न्यूट्रिशन नए सिरे से बनेंगे।'],
+    goal:['Change your goal','You can change your goal and how many kg from here. Your plan is rebuilt when you save.','अपना लक्ष्य बदलें','यहाँ से आप अपना लक्ष्य और कितने kg, बदल सकते हैं। सेव करने पर प्लान नए सिरे से बनेगा।'],
+    time:['Change your plan length','Keep the recommended pace, or set your own number of weeks. A faster pace is harder and we will tell you if it is risky.','प्लान की अवधि बदलें','सुझाई गई रफ़्तार रखें, या अपने हफ़्ते चुनें। तेज़ रफ़्तार मुश्किल होती है, और जोखिम हो तो हम बताएँगे।'],
+    days:['Change your workout days','Pick how many days a week you can train. Your workout plan is rebuilt when you save.','वर्कआउट के दिन बदलें','हफ़्ते में कितने दिन ट्रेनिंग कर सकते हैं, चुनें। सेव करने पर वर्कआउट प्लान नए सिरे से बनेगा।']
+  };
+  function tbEdit(k){
+    if(typeof editSaved!=='function') return;
+    editSaved(); editing = k; rvErr = {}; renderReview();
+    var t = TB_ED[k]; if(t){ $('rvtitle').textContent = tbHi() ? t[2] : t[0]; $('rvlead').textContent = tbHi() ? t[3] : t[1]; }
+    setTimeout(function(){ var row = document.querySelector('#rvlist .rv[data-k="'+k+'"]'); if(row && row.scrollIntoView) row.scrollIntoView({block:'center',behavior:'smooth'}); },60);
   }
   function tbOpenToday(fn){
     if(typeof setTab==='function' && curTab!=='today') setTab('today');
@@ -11983,8 +12034,10 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
       b.textContent = tbBack ? tbT('⟲ Front','⟲ आगे') : tbT('⟳ Back','⟳ पीछे');
       return;
     }
+    if(a==='ed'){ tbEdit(b.getAttribute('data-k')); return; }
     if(a==='food' || a==='prog'){
-      tbOpenToday(function(){ tkOpen = (a==='food') ? 'x' : 'p'; });
+      var want = (a==='food') ? 'x' : 'p';
+      tbOpenToday(function(){ tkOpen = (tkOpen===want) ? '' : want; });
       setTimeout(function(){ var pn = document.querySelector('#p-today .tkpanel'); if(pn && pn.scrollIntoView) pn.scrollIntoView({block:'start',behavior:'smooth'}); },40);
       return;
     }
@@ -13000,7 +13053,7 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
   function renderToday(d,r){
     var mn = typeof memNone==='function' && memNone(); $('s-result').classList.toggle('memnone', mn);
     if(mn){ $('p-today').innerHTML = memTrackHtml(); return; }
-    if(viewDow===null) viewDow = todayDow();
+    if(viewDow===null || typeof tbHtml==='function') viewDow = todayDow();
     var td = todayDow(), dow = viewDow, isToday = (dow===td);
     pruneLog(); ensureCustom();
     var wp = weekPlan(d), day = wp.days[dow], mp = mealPlan(d,r,dow);
@@ -13009,6 +13062,11 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
     h += '<div class="dchips" role="group" aria-label="Choose a day">'+DAYN.map(function(n,i){
       return '<button type="button" class="dchip'+(i===dow?' on':'')+(i===td?' now':'')+'" data-act="day" data-dow="'+i+'" aria-pressed="'+(i===dow)+'"><b>'+n.slice(0,3)+'</b>'+(i===td?'<i>today</i>':'')+'</button>';
     }).join('')+'</div>';
+    if(typeof tbHtml==='function'){
+      var pz = tkOpen==='x' ? '<div class="tkpanel" id="td-extra">'+extraHtml(r)+'</div>' : tkOpen==='p' ? '<div class="tkpanel" id="td-prog">'+progHtml(r,mp,day)+'</div>' : '';
+      $('p-today').innerHTML = pz ? '<div class="tk">'+pz+'</div>' : '';
+      xPreview(); return;
+    }
     if(isToday) h += trackHtml(r,mp,day);
 
     /* 1. meals */
@@ -22386,7 +22444,7 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
     'per day':'प्रति दिन','kcal per day':'kcal प्रति दिन','of goal':'लक्ष्य का','fits you':'आपके लिए सही','exercises':'एक्सरसाइज़','training':'ट्रेनिंग','Covered':'पूरा','Best value':'सबसे किफ़ायती','Premium':'प्रीमियम',
     'Individual':'इंडिविजुअल','Family':'फ़ैमिली','Gym':'जिम','Coming soon':'जल्द आ रहा है','Congratulations!':'बधाई हो!','Not active':'चालू नहीं','Sound: On':'आवाज़: चालू','Sound: Off':'आवाज़: बंद',
     /* home */
-    'Good morning':'सुप्रभात','Good afternoon':'नमस्ते','Good evening':'शुभ संध्या','My plan':'मेरा प्लान','My profile':'मेरी प्रोफ़ाइल','Edit plan':'प्लान बदलें','KDN Premium':'KDN प्रीमियम','KDN Free':'KDN फ़्री',
+    'Good morning':'सुप्रभात','Good afternoon':'नमस्ते','Good evening':'शुभ संध्या','My plan':'मेरा प्लान','My profile':'मेरी प्रोफ़ाइल','Edit plan':'प्लान बदलें','Edit full plan':'पूरा प्लान बदलें','KDN Premium':'KDN प्रीमियम','KDN Free':'KDN फ़्री',
     'Subscription time left':'सब्सक्रिप्शन में बचा समय','With KDN for':'KDN के साथ','Today’s diet, workout and tracker':'आज की डाइट, वर्कआउट और ट्रैकर','Ask anything · Hindi & English':'कुछ भी पूछें · हिंदी और अंग्रेज़ी',
     'Your body details and goal':'आपके शरीर की जानकारी और लक्ष्य','Change weight, goal, diet or days':'वज़न, लक्ष्य, डाइट या दिन बदलें','Food gallery':'खाने की गैलरी','Workout gallery':'वर्कआउट गैलरी','Gallery':'गैलरी',
     'Indian dishes with recipes':'भारतीय व्यंजन, रेसिपी के साथ','exercises by muscle':'मांसपेशियों के हिसाब से एक्सरसाइज़','Today’s score':'आज का स्कोर','Start your streak':'अपनी स्ट्रीक शुरू करें','Walk to fill your steps':'कदम पूरे करने के लिए चलें',

@@ -21,7 +21,7 @@
     'per day':'प्रति दिन','kcal per day':'kcal प्रति दिन','of goal':'लक्ष्य का','fits you':'आपके लिए सही','exercises':'एक्सरसाइज़','training':'ट्रेनिंग','Covered':'पूरा','Best value':'सबसे किफ़ायती','Premium':'प्रीमियम',
     'Individual':'इंडिविजुअल','Family':'फ़ैमिली','Gym':'जिम','Coming soon':'जल्द आ रहा है','Congratulations!':'बधाई हो!','Not active':'चालू नहीं','Sound: On':'आवाज़: चालू','Sound: Off':'आवाज़: बंद',
     /* home */
-    'Good morning':'सुप्रभात','Good afternoon':'नमस्ते','Good evening':'शुभ संध्या','My plan':'मेरा प्लान','My profile':'मेरी प्रोफ़ाइल','Edit plan':'प्लान बदलें','KDN Premium':'KDN प्रीमियम','KDN Free':'KDN फ़्री',
+    'Good morning':'सुप्रभात','Good afternoon':'नमस्ते','Good evening':'शुभ संध्या','My plan':'मेरा प्लान','My profile':'मेरी प्रोफ़ाइल','Edit plan':'प्लान बदलें','Edit full plan':'पूरा प्लान बदलें','KDN Premium':'KDN प्रीमियम','KDN Free':'KDN फ़्री',
     'Subscription time left':'सब्सक्रिप्शन में बचा समय','With KDN for':'KDN के साथ','Today’s diet, workout and tracker':'आज की डाइट, वर्कआउट और ट्रैकर','Ask anything · Hindi & English':'कुछ भी पूछें · हिंदी और अंग्रेज़ी',
     'Your body details and goal':'आपके शरीर की जानकारी और लक्ष्य','Change weight, goal, diet or days':'वज़न, लक्ष्य, डाइट या दिन बदलें','Food gallery':'खाने की गैलरी','Workout gallery':'वर्कआउट गैलरी','Gallery':'गैलरी',
     'Indian dishes with recipes':'भारतीय व्यंजन, रेसिपी के साथ','exercises by muscle':'मांसपेशियों के हिसाब से एक्सरसाइज़','Today’s score':'आज का स्कोर','Start your streak':'अपनी स्ट्रीक शुरू करें','Walk to fill your steps':'कदम पूरे करने के लिए चलें',
