@@ -20,3 +20,7 @@ body.kios #durpick button em{font-style:normal}
 /* iPhone app, gym plans: log in only */
 body.kios.kios-gym #pay-buy .plansel,body.kios.kios-gym #durpick,body.kios.kios-gym #pay-buy .pricecard,body.kios.kios-gym #iap-legal{display:none!important}
 body.kios.kios-gym .accard{margin-top:0}
+.accard .ac-or{display:flex;align-items:center;gap:10px;color:var(--muted,#5b6470);font-size:13px;margin:2px 0}
+.accard .ac-or::before,.accard .ac-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.accard .ac-g{display:flex;justify-content:center;min-height:44px}
+.accard .ac-g[hidden],.accard .ac-or[hidden]{display:none}

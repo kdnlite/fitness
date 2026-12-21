@@ -35,9 +35,35 @@
       '<label for="ac-em">Email</label><input id="ac-em" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com">'+
       '<label for="ac-id">KDN ID</label><input id="ac-id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KDN-AB12CD" maxlength="10">'+
       '<button class="btn wide" type="submit" id="ac-go">Log in</button>'+
+      (acGoogleOk() ? '<div class="ac-or" id="ac-or"><span>or</span></div><div class="ac-g" id="ac-g"></div>' : '')+
       '<p class="ac-msg" id="ac-msg" role="status" hidden></p>'+
       (KIOS ? '<button type="button" class="linkbtn" id="iap-restore">Restore purchases</button>' : '')+
     '</form>';
+  }
+  /* ---- Sign in with Google (website only: Google does not allow its button inside the app's web view) ---- */
+  var GCID = '313104349880-mp8sa7pg0j2ijb97m1ae4h0l7n2ok90c.apps.googleusercontent.com';
+  function acGoogleOk(){ return !KIOS && !window.Capacitor && /^https:$/.test(location.protocol) && /(^|\.)kdnfitness\.com$/.test(location.hostname); }
+  function acGoogleMount(){
+    var box = $('ac-g'); if(!box || box.dataset.on) return; box.dataset.on = '1';
+    var draw = function(){
+      if(!window.google || !google.accounts || !google.accounts.id) return;
+      google.accounts.id.initialize({client_id:GCID,callback:acGoogleDone,auto_select:false,cancel_on_tap_outside:true});
+      google.accounts.id.renderButton(box,{theme:'outline',size:'large',shape:'pill',text:'signin_with',width:Math.min(360,box.clientWidth||320)});
+    };
+    if(window.google && google.accounts && google.accounts.id) return draw();
+    var s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.defer = true;
+    s.onload = draw; s.onerror = function(){ var o = $('ac-or'); if(o) o.hidden = true; box.hidden = true; };
+    document.head.appendChild(s);
+  }
+  function acGoogleDone(res){
+    var m = $('ac-msg'); if(!m) return;
+    m.hidden = false; m.className = 'ac-msg'; m.textContent = 'Checking…';
+    acApi({action:'google',credential:res && res.credential}).then(function(r){
+      if(!r || !r.ok){ m.textContent = (r && r.reason) || 'Could not log in. Try again.'; m.classList.add('bad'); if(r && r.email && $('ac-em')) $('ac-em').value = r.email; return; }
+      if(!acApply(r)){ m.textContent = 'Your '+(PLANNAME[planKey(r.plan)]||'')+' plan ended. Pick a plan to continue.'; m.classList.add('bad'); return; }
+      m.hidden = true;
+      acDone('Logged in with Google · '+r.kdn);
+    }).catch(function(){ m.textContent = 'No internet. Connect and try again.'; m.classList.add('bad'); });
   }
   function acMount(){
     var pb = $('pay-buy'); if(!pb || $('ac-form')) return;
@@ -65,6 +91,7 @@
       }).catch(function(){ $('ac-go').disabled = false; m.textContent = 'No internet. Connect and try again.'; m.classList.add('bad'); });
     });
     var rs = $('iap-restore'); if(rs) rs.addEventListener('click',iapRestore);
+    if(acGoogleOk()) acGoogleMount();
   }
   function acDone(t){
     var l = lic();

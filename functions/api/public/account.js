@@ -3,12 +3,16 @@ import { json, ensureSchema, CORS, preflight, cleanEmail, now, PLANS, activate, 
 // Public account API used by the apps.
 //   POST {action:'login', email, kdn}           -> the plan bought on the website (or in the iPhone app)
 //   POST {action:'iap', txid, jws?, email?, name?, app?} -> an App Store purchase, checked with Apple, then activated
+//   POST {action:'google', credential}       -> Sign in with Google: the Gmail's plan (Google ID token checked with Google)
 //   POST {action:'delete', email, kdn}          -> deletes the account (payment records stay for tax law, without the email)
 //
 // App Store purchases are checked with the App Store Server API. Secrets (Cloudflare Pages -> Settings -> Variables):
 //   APPLE_IAP_ISSUER  (Issuer ID, App Store Connect -> Users and Access -> Integrations -> In-App Purchase)
 //   APPLE_IAP_KEY_ID  (Key ID of the In-App Purchase key)
 //   APPLE_IAP_P8      (the .p8 file's text, BEGIN/END lines included)
+
+// Google sign-in (Google Cloud project kdn-fitness, OAuth client "KDN Fitness Sign-in"). The client ID is public.
+const GOOGLE_CLIENT_ID = '313104349880-mp8sa7pg0j2ijb97m1ae4h0l7n2ok90c.apps.googleusercontent.com';
 
 const BUNDLES = { 'com.kdnfitness.app': 'fit', 'com.kdnfitness.gym': 'gym' };
 // Product ids: com.kdnfitness.app.ind.3m  (plan ind|fam|pro, months 1|3|6|12)
@@ -71,6 +75,23 @@ export async function onRequestPost({ request, env }) {
       await db.prepare('DELETE FROM users WHERE id=?').bind(u.id).run();
       return json({ ok: true, deleted: true }, 200, CORS);
     }
+    if (u.status !== 'active') return no('This account is not active. Reply to your KDN email for help.');
+    return json(userOut(u), 200, CORS);
+  }
+
+  if (act === 'google') {
+    const cred = String(b.credential || '');
+    if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(cred)) return no('Google sign-in did not finish. Try again.');
+    let t = null;
+    try {
+      const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred));
+      if (r.ok) t = await r.json();
+    } catch {}
+    if (!t || t.aud !== GOOGLE_CLIENT_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(t.iss || '') ||
+        String(t.email_verified) !== 'true' || !(Number(t.exp) * 1000 > Date.now())) return no('Google sign-in did not finish. Try again.');
+    const em = cleanEmail(t.email);
+    const u = em && await db.prepare('SELECT * FROM users WHERE email=?').bind(em).first();
+    if (!u) return no('No KDN plan was found for ' + (em || 'this Google account') + '. Pick a plan below, or log in with your KDN ID.', { email: em || '' });
     if (u.status !== 'active') return no('This account is not active. Reply to your KDN email for help.');
     return json(userOut(u), 200, CORS);
   }
