@@ -1,0 +1,7 @@
+/* No screen blink on taps, on every screen size (desktop, laptop, tablet, phone):
+   switching a page or tab never fades the whole screen out and back in. */
+@keyframes kslide{from{transform:translateY(8px)}to{transform:none}}
+.screen{animation:kslide .32s cubic-bezier(.2,.8,.2,1) both}
+body.gymmode .gdash{animation:none!important}
+body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
+@media (prefers-reduced-motion:reduce){.screen,body.gymmode .gdash>.gbody{animation:none!important}}

@@ -8538,6 +8538,13 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
   background:linear-gradient(180deg,#FFF1CF 0%,#E6C27A 45%,#B98F45 100%);box-shadow:0 6px 0 #765824,0 14px 22px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.8)}
 #s-result:not(.notrack) #b-edit:active{transform:translateY(4px);box-shadow:0 2px 0 #765824,0 6px 10px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.8)}
 .tb3-stage{margin-top:10px}
+/* No screen blink on taps, on every screen size (desktop, laptop, tablet, phone):
+   switching a page or tab never fades the whole screen out and back in. */
+@keyframes kslide{from{transform:translateY(8px)}to{transform:none}}
+.screen{animation:kslide .32s cubic-bezier(.2,.8,.2,1) both}
+body.gymmode .gdash{animation:none!important}
+body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
+@media (prefers-reduced-motion:reduce){.screen,body.gymmode .gdash>.gbody{animation:none!important}}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
