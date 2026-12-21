@@ -924,6 +924,146 @@
     "Sprawl to Guard",
     "back on the feet in orthodox stance with guard up after a sprawl",
     "sprawl: hips down to the floor, legs extended back, hands on the floor under the shoulders, head up"
+   ],
+   [
+    "bodyhookheadhook",
+    "i",
+    "Body Hook-Head Hook",
+    "full textbook execution of the Body Hook-Head Hook, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "catchandpitch",
+    "b",
+    "Catch and Pitch",
+    "full textbook execution of the Catch and Pitch, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "checkhook",
+    "i",
+    "Check Hook",
+    "full textbook execution of the Check Hook, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "dempseyroll",
+    "a",
+    "Dempsey Roll",
+    "full textbook execution of the Dempsey Roll, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "feintjab",
+    "i",
+    "Feint Jab",
+    "full textbook execution of the Feint Jab, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "handwrappingreadypose",
+    "b",
+    "Hand Wrapping Ready Pose",
+    "full textbook execution of the Hand Wrapping Ready Pose, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "heavybaghook",
+    "i",
+    "Heavy Bag Hook",
+    "full textbook execution of the Heavy Bag Hook, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "jabtobodyjabhead",
+    "i",
+    "Jab to Body-Jab Head",
+    "full textbook execution of the Jab to Body-Jab Head, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpropecrossover",
+    "b",
+    "Jump Rope Crossover",
+    "full textbook execution of the Jump Rope Crossover, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "leaduppercuthook",
+    "i",
+    "Lead Uppercut-Hook",
+    "full textbook execution of the Lead Uppercut-Hook, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "lsteppivot",
+    "i",
+    "L-Step Pivot",
+    "full textbook execution of the L-Step Pivot, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "orthodoxstepforwardjab",
+    "b",
+    "Orthodox Step Forward Jab",
+    "full textbook execution of the Orthodox Step Forward Jab, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "overhandright",
+    "i",
+    "Overhand Right",
+    "full textbook execution of the Overhand Right, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "peekaboobob",
+    "a",
+    "Peek-a-Boo Bob",
+    "full textbook execution of the Peek-a-Boo Bob, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "phillyshelldefence",
+    "i",
+    "Philly Shell Defence",
+    "full textbook execution of the Philly Shell Defence, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "pullcounter",
+    "i",
+    "Pull Counter",
+    "full textbook execution of the Pull Counter, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "rearhandblock",
+    "b",
+    "Rear Hand Block",
+    "full textbook execution of the Rear Hand Block, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "shoulderrollguard",
+    "b",
+    "Shoulder Roll Guard",
+    "full textbook execution of the Shoulder Roll Guard, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "shovelhook",
+    "i",
+    "Shovel Hook",
+    "full textbook execution of the Shovel Hook, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
+   ],
+   [
+    "southpawstance",
+    "b",
+    "Southpaw Stance",
+    "full textbook execution of the Southpaw Stance, eyes on the target, guard kept up",
+    "Boxing ready stance, guard up, weight balanced"
    ]
   ]
  },
@@ -1098,6 +1238,97 @@
     "Clinch Knee on Bag",
     "both hands gripping the top of a hanging heavy bag in a clinch, right knee driven into the bag",
     "both hands gripping the top of a hanging heavy bag, standing in a clinch"
+   ],
+   [
+    "armbarfromguard",
+    "i",
+    "Armbar from Guard",
+    "full textbook execution of the Armbar from Guard, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "bodylocktakedown",
+    "i",
+    "Body Lock Takedown",
+    "full textbook execution of the Body Lock Takedown, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "cagewallstandup",
+    "b",
+    "Cage Wall Stand-Up",
+    "full textbook execution of the Cage Wall Stand-Up, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "elbowescape",
+    "b",
+    "Elbow Escape",
+    "full textbook execution of the Elbow Escape, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "guardpull",
+    "b",
+    "Guard Pull",
+    "full textbook execution of the Guard Pull, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "guillotinechokeposition",
+    "i",
+    "Guillotine Choke Position",
+    "full textbook execution of the Guillotine Choke Position, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "hipthrow",
+    "i",
+    "Hip Throw",
+    "full textbook execution of the Hip Throw, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "kneetap",
+    "b",
+    "Knee Tap",
+    "full textbook execution of the Knee Tap, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "mountposition",
+    "b",
+    "Mount Position",
+    "full textbook execution of the Mount Position, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "rearnakedchokeposition",
+    "i",
+    "Rear Naked Choke Position",
+    "full textbook execution of the Rear Naked Choke Position, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "seatedguardframe",
+    "b",
+    "Seated Guard Frame",
+    "full textbook execution of the Seated Guard Frame, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "sidecontrol",
+    "b",
+    "Side Control",
+    "full textbook execution of the Side Control, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
+   ],
+   [
+    "singlelegtakedownentry",
+    "b",
+    "Single-Leg Takedown Entry",
+    "full textbook execution of the Single-Leg Takedown Entry, eyes on the target, guard kept up",
+    "MMA ready stance, guard up, weight balanced"
    ]
   ]
  },
