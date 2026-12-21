@@ -8,6 +8,7 @@
   function gvVoice(){ return (gvPref().lang==='hi'?'hi':'en')+'-'+(fg()==='f'?'f':'m'); }
   function gvUrl(id){
     var r = typeof KCVM!=='undefined' && KCVM[id]; if(!r) return '';
+    if(!r[0] && !r[1] && r[2]) return KCVB+'ex-x/'+gvVoice()+'/X'+('00'+r[2]).slice(-3)+'.mp3?v=2';
     var fm = fg()==='f', n = fm ? (r[1]||r[0]) : (r[0]||r[1]), set = fm ? (r[1]?'ex-f':'ex-m') : (r[0]?'ex-m':'ex-f');
     return KCVB+set+'/'+gvVoice()+'/'+(set==='ex-f'?'F':'M')+('000'+n).slice(-4)+'.mp3?v=2';
   }

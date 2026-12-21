@@ -87,6 +87,7 @@
   function kcVoiceKey(){ return (KC.lang==='hi'?'hi':'en')+'-'+(KC.g==='f'?'f':'m'); }
   function kcRec(id){
     var r = typeof KCVM!=='undefined' && KCVM[id]; if(!r) return '';
+    if(!r[0] && !r[1] && r[2]) return KCVB+'ex-x/'+kcVoiceKey()+'/X'+('00'+r[2]).slice(-3)+'.mp3?v=2';
     var fm = KC.g==='f', n = fm ? (r[1]||r[0]) : (r[0]||r[1]), set = (fm ? (r[1]?'ex-f':'ex-m') : (r[0]?'ex-m':'ex-f'));
     var pre = set==='ex-f' ? 'F' : 'M';
     return KCVB+set+'/'+kcVoiceKey()+'/'+pre+('000'+n).slice(-4)+'.mp3?v=2';
