@@ -1,0 +1,2 @@
+/* photos and videos: no long-press "Save image" sheet, no drag-out, no text-style selection */
+img,video,picture,svg image{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}

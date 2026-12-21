@@ -8351,6 +8351,8 @@ button.gqt-wa{border:0;font-family:inherit;cursor:pointer}
 .gc-plh,.gc-pl{grid-template-columns:minmax(0,1fr) 52px 96px 30px;gap:6px}
 .gc-pl .gin{padding:10px 8px}
 .gc-acts{margin:6px 16px 0}
+/* photos and videos: no long-press "Save image" sheet, no drag-out, no text-style selection */
+img,video,picture,svg image{-webkit-touch-callout:none;-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -25634,6 +25636,12 @@ document.addEventListener('click',function(e){
   function bjHomeWire(){ var b = document.getElementById('bjhav'); if(!b || b.__w) return; b.__w = 1; var d = bjData(); if(d) avSpin(b,d.g,function(){ return bjBmi(d,bjNow(d)); }); }
   document.addEventListener('click',function(e){ var o = e.target.closest && e.target.closest('[data-bjopen]'); if(!o) return; var bx = o.querySelector('.avbox'); if(bx && bx.__mv>6 && e.target.closest('.avbox')){ bx.__mv = 0; return; } bjOpen(); });
   new MutationObserver(function(){ if(document.getElementById('bjhav')) bjHomeWire(); if(document.getElementById('bjpav')) bjMiniWire(); }).observe(document.documentElement,{childList:true,subtree:true});
+  /* stop the long-press / right-click menu (Save image, Open image, Copy) on photos and videos, and dragging them out */
+  (function(){
+    var isMedia = function(t){ return t && t.closest && t.closest('img,video,picture,svg image,.pics,.yplay,.mx-anbox,.ppbox'); };
+    document.addEventListener('contextmenu',function(e){ if(isMedia(e.target)) e.preventDefault(); },true);
+    document.addEventListener('dragstart',function(e){ if(isMedia(e.target)) e.preventDefault(); },true);
+  })();
   /* ==== KDN NATIVE APP START ====
      Runs only inside the Android app (Capacitor). On the website NATIVE is false and nothing here runs. */
   var NP = NATIVE ? (window.Capacitor.Plugins || {}) : {};
