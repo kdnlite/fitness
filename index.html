@@ -8644,7 +8644,7 @@ html.dk #hello .tb3-chip small,html.dk #hello .tb3-chip b{color:#FFF6E0}
 
 /* gold body as video clips */
 .tbv{position:absolute;left:50%;bottom:4px;width:330px;height:440px;margin-left:-165px;z-index:1;pointer-events:none}
-.tbv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .25s;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 97%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 97%,transparent 100%);mask-composite:intersect}
+.tbv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .25s}
 .tbv-v.on{opacity:1}
 .tb3-stage.tbv-on .tb3-fig:not(.back){visibility:hidden}
 @media (max-width:700px){.tbv{width:216px;height:288px;margin-left:-108px;bottom:2px}}
@@ -8684,6 +8684,17 @@ html.dk .tbv-v{mix-blend-mode:normal;border-radius:18px}
 @keyframes tbfatp{50%{filter:blur(9px)}}
 .tb3-stage.tbw-on .tbv-v.on,.tb3-stage.tbw-on .tb3-face img{filter:drop-shadow(0 0 calc(var(--tblean,0)*14px) rgba(255,214,130,.9))}
 @media (min-width:701px){.tbfat{width:330px;height:440px;margin-left:-165px}}
+
+/* layout fix: video body fits inside the stage under the heading; protein higher; the training pill sits in the middle; weight below it */
+.tbv,.tbfat{width:196px!important;height:262px!important;margin-left:-98px!important;bottom:0!important}
+.tb3-top{margin-bottom:2px}
+.tb3-pill.r1{top:-6px}
+.tb3-pill.r2{top:86px}
+.tb3-pill.r3{top:206px}
+.tb3-pill.r2.wide{max-width:124px}
+
+.tbv{mix-blend-mode:multiply}
+.tbv-v{mix-blend-mode:normal}
 /* No screen blink on taps, on every screen size (desktop, laptop, tablet, phone):
    switching a page or tab never fades the whole screen out and back in. */
 @keyframes kslide{from{transform:translateY(8px)}to{transform:none}}
@@ -12283,11 +12294,11 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
      when the hands hold it, and when it is let go. side l/r, lvl hi (top/middle pills) or lo (bottom pill).
      If TBV is empty the photo body and the older catch animation (06c) are used. */
   var TBV = [
-    {k:'idle', f:'idle.mp4', v:2},
-    {k:'catch', f:'catch-left.mp4', v:2, side:'l', lvl:'hi', tip:0.9, grab:2.0, back:3.1},
-    {k:'catch', f:'catch-right.mp4', v:2, side:'r', lvl:'hi', tip:0.9, grab:2.0, back:3.1},
-    {k:'catch', f:'catch-low-left.mp4', v:2, side:'l', lvl:'lo', tip:0.9, grab:2.1, back:3.2},
-    {k:'catch', f:'catch-low-right.mp4', v:2, side:'r', lvl:'lo', tip:0.9, grab:2.1, back:3.2}
+    {k:'idle', f:'idle.mp4', v:3},
+    {k:'catch', f:'catch-left.mp4', v:3, side:'l', lvl:'hi', tip:0.9, grab:2.0, back:3.1},
+    {k:'catch', f:'catch-right.mp4', v:3, side:'r', lvl:'hi', tip:0.9, grab:2.0, back:3.1},
+    {k:'catch', f:'catch-low-left.mp4', v:3, side:'l', lvl:'lo', tip:0.9, grab:2.1, back:3.2},
+    {k:'catch', f:'catch-low-right.mp4', v:3, side:'r', lvl:'lo', tip:0.9, grab:2.1, back:3.2}
   ];
   (function(){
     if(!TBV.length) return;
