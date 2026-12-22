@@ -268,6 +268,14 @@ html{touch-action:manipulation}body,button,input,select,textarea,a{touch-action:
 .btn{border-radius:16px}
 .gate h1{background:linear-gradient(180deg,#14203A,#2B3A5C);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){.mark{animation:none}}
+
+/* agent photos */
+.agav{grid-row:1/span 2;width:40px;height:40px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#5a4210;background:linear-gradient(160deg,#FFF1CF,#D9B064);border:2px solid #D9B064;margin-right:4px;align-self:center}
+.row:has(.agav){grid-template-columns:auto 1fr auto}
+.row:has(.agav) .t3{grid-column:2/-1}
+.agtop{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.agtop b{display:block;font-size:1.1rem}.agtop span{color:#6B7488;font-size:.88rem}
+.agbig{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.6rem;color:#5a4210;background:linear-gradient(160deg,#FFF1CF,#D9B064);border:3px solid #D9B064;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -614,6 +622,7 @@ function openUser(id){
 
 /* ================= PAYMENTS ================= */
 /* ---------- agents ---------- */
+function agAv(a, cls){ var n = (a.name || a.email || '?').trim().split(/\s+/); return a.photo ? '<img class="'+cls+'" src="'+esc(a.photo)+'" alt="">' : '<span class="'+cls+'">'+esc(((n[0]||'')[0]||'')+((n[1]||'')[0]||'')).toUpperCase()+'</span>'; }
 var AGP = {ind:'Individual', fam:'Family', pro:'Professional', gym:'Gym Basic', gymp:'Gym Pro', gyme:'Gym Elite'};
 function agentsView(){
   $('view').innerHTML = '<div class="bar">' + searchBox('Search agent name, email or code') + '<button class="btn" id="addag">Add agent</button><button class="btn quiet" id="msgall">Message all agents</button></div><ul class="list" id="al"></ul>';
@@ -625,7 +634,7 @@ function loadAgents(){
     var items = j.items.filter(function(a){ return !q || (a.name+' '+a.email+' '+a.code+' '+(a.username||'')).toLowerCase().indexOf(q) >= 0; });
     ul.innerHTML = items.map(function(a){
       var st = a.status !== 'active' ? '<span class="pill bad">Paused</span>' : a.has_pw ? '<span class="pill ok">Active</span>' : '<span class="pill warn">Not activated</span>';
-      return '<li class="row" data-ag="'+esc(a.code)+'" tabindex="0"><span class="dot"></span><span class="t1">'+esc(a.name || a.email)+'</span><span class="when">'+st+'</span>' +
+      return '<li class="row" data-ag="'+esc(a.code)+'" tabindex="0">'+agAv(a,'agav')+'<span class="t1">'+esc(a.name || a.email)+'</span><span class="when">'+st+'</span>' +
         '<span class="t3">'+esc(a.code)+' · '+a.gyms+' gym'+(a.gyms==1?'':'s')+' · '+esc(a.email)+(a.last_login?' · last login '+dShort(a.last_login):'')+'</span></li>';
     }).join('');
     if(!items.length) ul.innerHTML = '<li class="empty"><h3>'+(q?'No agent matches':'No agents yet')+'</h3><p>'+(q?'Try another search.':'Add an agent. They get an agent code for gyms and an activation code to log in at kdnfitness.com/agent.')+'</p></li>';
@@ -671,7 +680,7 @@ function openAgent(code){
   api('agents/'+encodeURIComponent(code)).then(function(j){
     var a = j.agent, gy = j.gyms;
     sheet(a.name || a.email,
-      '<dl class="kv"><dt>Agent code</dt><dd><b>'+esc(a.code)+'</b></dd><dt>Email</dt><dd>'+esc(a.email)+'</dd>'+(a.username?'<dt>Username</dt><dd>'+esc(a.username)+'</dd>':'')+(a.phone?'<dt>Phone</dt><dd>'+esc(a.phone)+'</dd>':'')+
+      '<div class="agtop">'+agAv(a,'agbig')+'<div><b>'+esc(a.name || a.email)+'</b><span>'+esc(a.code)+(a.username?' · @'+esc(a.username):'')+'</span></div></div><dl class="kv"><dt>Agent code</dt><dd><b>'+esc(a.code)+'</b></dd><dt>Email</dt><dd>'+esc(a.email)+'</dd>'+(a.username?'<dt>Username</dt><dd>'+esc(a.username)+'</dd>':'')+(a.phone?'<dt>Phone</dt><dd>'+esc(a.phone)+'</dd>':'')+
       '<dt>Status</dt><dd>'+(a.status!=='active'?'Paused':a.has_pw?'Active':'Not activated yet')+'</dd><dt>Added</dt><dd>'+dDate(a.created_at)+'</dd><dt>Last login</dt><dd>'+(a.last_login?dLong(a.last_login):'—')+'</dd></dl>' +
       '<div class="acts"><button class="btn sm" id="agmsg">Send pop-up message</button><button class="btn sm quiet" id="agnew">New activation code</button><button class="btn sm '+(a.status==='active'?'danger':'')+'" id="agst">'+(a.status==='active'?'Pause agent':'Turn agent back on')+'</button></div>' +
       '<h3 style="margin:18px 0 6px">Gyms ('+gy.length+')</h3>' + (gy.length ? '<ul class="list">'+gy.map(agentGymHtml).join('')+'</ul>' : '<p class="note">No gym has used this agent code yet.</p>'));

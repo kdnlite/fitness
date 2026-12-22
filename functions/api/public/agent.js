@@ -1,6 +1,6 @@
 import { json, ensureSchema, now, CORS, preflight, cleanEmail, PLANS } from '../../_lib/kdn.js';
 import {
-  ensureAgents, signToken, readToken, hashPassword, samePassword, googleEmail, tooMany, agentGyms, sha256Hex, agentInbox,
+  ensureAgents, signToken, readToken, hashPassword, samePassword, googleEmail, tooMany, agentGyms, sha256Hex, agentInbox, agentAllMsgs, cleanPhoto,
 } from '../../_lib/agents.js';
 
 // Agent login and dashboard, plus the gym side of the agent code.
@@ -9,13 +9,15 @@ import {
 //   POST {a:'login', id, password}                           -> {ok, token, agent}    (email or username)
 //   POST {a:'activate', email, code, password}               -> {ok, token, agent}    (first time, with the activation code)
 //   POST {a:'google', credential}                            -> {ok, token, agent}
-//   POST {a:'me', token}                                     -> {ok, agent, gyms}
+//   POST {a:'me', token}                                     -> {ok, agent, gyms, msgs, inbox}
+//   POST {a:'profile', token, name, phone, username, photo}  -> {ok, agent}
+//   POST {a:'password', token, current, password}            -> {ok}
 const TOK = 'agent';
 const DAYS = 30;
 const no = (msg, status = 400) => json({ ok: false, error: msg }, status, CORS);
 const cleanCode = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
 const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
-const agentOut = (a) => ({ code: a.code, name: a.name || '', email: a.email, username: a.username || '', phone: a.phone || '' });
+const agentOut = (a) => ({ code: a.code, name: a.name || '', email: a.email, username: a.username || '', phone: a.phone || '', photo: a.photo || '', hasPassword: !!a.pass_hash, since: a.created_at, lastLogin: a.last_login || null });
 
 async function signedIn(env, a) {
   await env.DB.prepare('UPDATE agents SET last_login=? WHERE code=?').bind(now(), a.code).run();
@@ -98,7 +100,7 @@ export async function onRequestPost({ request, env }) {
     if (pw.length < 8) return no('Choose a password with at least 8 characters.');
     const h = await hashPassword(pw);
     await db.prepare('UPDATE agents SET pass_hash=?, pass_salt=?, act_hash=NULL, updated_at=? WHERE code=?').bind(h.hash, h.salt, now(), ag.code).run();
-    return signedIn(env, ag);
+    return signedIn(env, { ...ag, pass_hash: h.hash });
   }
 
   if (a === 'google') {
@@ -116,7 +118,35 @@ export async function onRequestPost({ request, env }) {
     if (!p) return no('Please log in again.', 401);
     const ag = await db.prepare('SELECT * FROM agents WHERE code=?').bind(p.c).first();
     if (!ag || ag.status !== 'active') return no('Please log in again.', 401);
-    return json({ ok: true, agent: agentOut(ag), gyms: await agentGyms(db, ag.code), plans: PLANS, msgs: await agentInbox(db, ag.code, ag.created_at) }, 200, CORS);
+    return json({ ok: true, agent: agentOut(ag), gyms: await agentGyms(db, ag.code), plans: PLANS, msgs: await agentInbox(db, ag.code, ag.created_at), inbox: await agentAllMsgs(db, ag.code, ag.created_at) }, 200, CORS);
+  }
+
+  if (a === 'profile' || a === 'password') {
+    const p = await readToken(env, TOK, b.token);
+    if (!p) return no('Please log in again.', 401);
+    const ag = await db.prepare('SELECT * FROM agents WHERE code=?').bind(p.c).first();
+    if (!ag || ag.status !== 'active') return no('Please log in again.', 401);
+    if (a === 'password') {
+      if (await tooMany(db, request, 'agpw', 20)) return no('Too many tries today. Try again tomorrow.', 429);
+      const pw = String(b.password || '');
+      if (ag.pass_hash && !(await samePassword(String(b.current || ''), ag.pass_hash, ag.pass_salt))) return no('Your current password is not right.', 401);
+      if (pw.length < 8) return no('Choose a new password with at least 8 characters.');
+      const h = await hashPassword(pw);
+      await db.prepare('UPDATE agents SET pass_hash=?, pass_salt=?, act_hash=NULL, updated_at=? WHERE code=?').bind(h.hash, h.salt, now(), ag.code).run();
+      return json({ ok: true }, 200, CORS);
+    }
+    const name = b.name === undefined ? (ag.name || '') : str(b.name, 60);
+    const phone = b.phone === undefined ? (ag.phone || '') : str(b.phone, 18).replace(/[^\d+]/g, '');
+    let username = b.username === undefined ? (ag.username || '') : str(b.username, 30).toLowerCase();
+    if (username && !/^[a-z0-9][a-z0-9._]{2,29}$/.test(username)) return no('Username: 3 to 30 letters, numbers, dot or underscore, starting with a letter or number.');
+    if (username && username !== (ag.username || '').toLowerCase() &&
+        await db.prepare('SELECT 1 FROM agents WHERE lower(username)=? AND code<>?').bind(username, ag.code).first()) return no('This username is taken. Try another.');
+    let photo = ag.photo || '';
+    if (b.photo !== undefined) { photo = cleanPhoto(b.photo); if (photo === null) return no('That photo could not be used. Try another photo.'); }
+    if (!name) return no('Enter your name.');
+    await db.prepare('UPDATE agents SET name=?, phone=?, username=?, photo=?, updated_at=? WHERE code=?').bind(name, phone, username || null, photo || null, now(), ag.code).run();
+    const fresh = await db.prepare('SELECT * FROM agents WHERE code=?').bind(ag.code).first();
+    return json({ ok: true, agent: agentOut(fresh) }, 200, CORS);
   }
 
   if (a === 'msgs' || a === 'ack') {
@@ -128,7 +158,7 @@ export async function onRequestPost({ request, env }) {
       const id = Number(b.id) || 0;
       if (id) await db.prepare('INSERT OR IGNORE INTO agent_msg_seen (msg_id, agent_code, seen_at) VALUES (?,?,?)').bind(id, ag.code, now()).run();
     }
-    return json({ ok: true, msgs: await agentInbox(db, ag.code, ag.created_at) }, 200, CORS);
+    return json({ ok: true, msgs: await agentInbox(db, ag.code, ag.created_at), inbox: await agentAllMsgs(db, ag.code, ag.created_at) }, 200, CORS);
   }
 
   return no('Unknown request.');

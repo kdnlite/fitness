@@ -5,154 +5,176 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>KDN Agent</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <link rel="icon" href="/assets/kdn-logo-240.webp">
 <style>
-  *{box-sizing:border-box}
-  :root{--navy:#0b1220;--card:#131d33;--line:rgba(233,207,156,.28);--gold:#E9CB8C;--gold2:#C9A762;--ink:#F4EEDF;--mute:#AEB7CB;--ok:#4fd18b;--warn:#f2b84b;--bad:#ff8a80}
-  html,body{margin:0;min-height:100%;background:radial-gradient(120% 70% at 50% 0%,#1d2a4a 0%,#0b1220 55%,#05080f 100%) fixed;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  button,input{font:inherit}
-  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
-  /* login */
-  .gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
-  .logo{display:block;width:150px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
-  .gate h1{margin:6px 0 2px;font-size:1.25rem;letter-spacing:.02em;text-align:center}
-  .gate .sub{margin:0 0 20px;color:var(--mute);font-size:.92rem;text-align:center}
-  .card{width:100%;max-width:400px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 30px 60px -30px #000,inset 0 1px 0 rgba(255,255,255,.08)}
-  .gbox{display:flex;justify-content:center;min-height:44px}
-  .or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.14em}
-  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-  .seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.3);border-radius:999px;padding:4px;margin-bottom:14px}
-  .seg button{border:0;border-radius:999px;padding:9px;font-weight:700;font-size:.88rem;color:var(--mute);background:transparent;cursor:pointer}
-  .seg button[aria-selected="true"]{color:#14203A;background:linear-gradient(180deg,#FBEBC6,#D8B46C)}
-  label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 4px}
-  input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0a1120;color:var(--ink);outline:none}
-  input:focus{border-color:var(--gold)}
-  .btn{display:block;width:100%;margin-top:16px;border:0;border-radius:16px;padding:14px;font-weight:800;color:#14203A;cursor:pointer;
-    background:linear-gradient(180deg,#FFF1CF 0%,#E6C27A 45%,#B98F45 100%);box-shadow:0 5px 0 #765824,0 12px 20px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.8)}
-  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #765824,0 5px 10px rgba(0,0,0,.4)}
-  .btn[disabled]{opacity:.6}
-  .err{color:var(--bad);font-size:.88rem;margin:10px 0 0}
-  .hint{color:var(--mute);font-size:.8rem;margin:10px 0 0}
-  /* dashboard */
-  .top{display:flex;align-items:center;gap:12px;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
-  .top img{width:84px;height:auto}
-  .top .who{flex:1;min-width:0}
-  .top .who b{display:block;font-size:1.05rem}
-  .top .who span{color:var(--mute);font-size:.85rem}
-  .ghost{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;font-size:.85rem;cursor:pointer}
-  .codecard{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border-radius:20px;margin-bottom:16px;
-    background:linear-gradient(135deg,#2a3a63,#162241);border:1px solid rgba(233,207,156,.45);box-shadow:0 6px 0 #070c18,0 16px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)}
-  .codecard small{display:block;color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem}
-  .codecard b{font-size:1.7rem;letter-spacing:.12em}
-  .codecard p{margin:4px 0 0;color:var(--mute);font-size:.82rem;max-width:520px}
-  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
-  .tile{padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}
-  .tile b{display:block;font-size:1.6rem;line-height:1.1}
-  .tile span{font-size:.75rem;color:var(--mute)}
-  .tools{display:flex;gap:10px;margin-bottom:14px}
-  .tools input{flex:1}
-  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-  .gym{padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.3)}
-  .gym h3{margin:0 0 2px;font-size:1.08rem;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-  .pill{flex:none;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
-  .pill.ok{background:rgba(79,209,139,.15);color:var(--ok);border:1px solid rgba(79,209,139,.4)}
-  .pill.warn{background:rgba(242,184,75,.15);color:var(--warn);border:1px solid rgba(242,184,75,.4)}
-  .pill.bad{background:rgba(255,138,128,.12);color:var(--bad);border:1px solid rgba(255,138,128,.4)}
-  .pill.mute{background:rgba(255,255,255,.06);color:var(--mute);border:1px solid var(--line)}
-  .plan{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.25)}
-  .plan b{color:var(--gold)}
-  .plan div{font-size:.86rem;color:var(--mute)}
-  .kv{list-style:none;margin:0;padding:0;font-size:.88rem}
-  .kv li{display:flex;gap:8px;padding:4px 0;border-top:1px solid rgba(255,255,255,.05)}
-  .kv li span{flex:none;width:72px;color:var(--mute)}
-  .kv a{color:var(--ink)}
-  details{margin-top:8px;font-size:.84rem}
-  summary{cursor:pointer;color:var(--gold);font-weight:700}
-  details ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
-  .empty{padding:30px 18px;border-radius:20px;border:1px dashed var(--line);text-align:center;color:var(--mute)}
-  @media (max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.top img{width:66px}}
-
-  /* colourful 3D */
-  .tile{border:0;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.28),0 14px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
-  .tile:nth-child(1){background:linear-gradient(160deg,#4F86E8,#2C5BA8)}
-  .tile:nth-child(2){background:linear-gradient(160deg,#4FCB86,#238A55)}
-  .tile:nth-child(3){background:linear-gradient(160deg,#F7B955,#D4861F)}
-  .tile:nth-child(4){background:linear-gradient(160deg,#FF8A80,#C9384F)}
-  .tile b{color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.2)}.tile span{color:rgba(255,255,255,.9)}
-  .gym{border:1.5px solid rgba(233,207,156,.45);border-top:6px solid #D9B064;background:linear-gradient(170deg,#1c2846,#121a30);box-shadow:0 6px 0 #070c18,0 16px 28px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
-  .gym.ok{border-top-color:#4FCB86}.gym.warn{border-top-color:#F7B955}.gym.bad{border-top-color:#FF8A80}.gym.mute{border-top-color:#7D8AA8}
-  .plan{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(233,207,156,.25)}
-  .ghost{border:0;color:#14203A;background:linear-gradient(180deg,#FFF1CF,#E6C27A 50%,#C29A4E);box-shadow:0 4px 0 #765824,0 8px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .1s,box-shadow .1s}
-  .ghost:active{transform:translateY(3px);box-shadow:0 1px 0 #765824}
-  .codecard{background:linear-gradient(135deg,#7445C4,#2C5BA8 60%,#1C8C9C);border:0;box-shadow:0 7px 0 rgba(0,0,0,.35),0 18px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.3)}
-  .codecard small{color:#FFE7A8}.codecard p{color:rgba(255,255,255,.85)}
-  .codecard b{text-shadow:0 3px 0 rgba(0,0,0,.25)}
-  .card{box-shadow:0 8px 0 rgba(0,0,0,.35),0 30px 60px -30px #000,inset 0 1px 0 rgba(255,255,255,.1)}
-  .seg button[aria-selected="true"]{box-shadow:0 3px 0 #765824}
-  input{box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
-  .tools input{border-radius:16px}
-
-  /* premium layer */
-  html,body{font-family:"DM Sans",system-ui,sans-serif;background:
-    radial-gradient(800px 420px at 90% -10%,rgba(217,176,100,.20),transparent 60%),
-    radial-gradient(700px 400px at -10% 20%,rgba(90,47,166,.25),transparent 60%),
-    radial-gradient(120% 70% at 50% 0%,#18244a 0%,#0b1220 55%,#05080f 100%) fixed}
-  h1,h3,.top .who b,.tile b,.codecard b{font-family:"Bricolage Grotesque",system-ui,sans-serif}
-  .gate h1{font-size:1.6rem;font-weight:800;background:linear-gradient(180deg,#FFF6E0,#E9CB8C);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .logo{width:170px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(233,203,140,.25))}
-  .card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(233,203,140,.45);
-    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 0 rgba(0,0,0,.35),0 40px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.18)}
-  .card::before,.gym::before,.codecard::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#F1D08A,transparent);pointer-events:none}
-  .btn{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.01em;background:linear-gradient(180deg,#FFF4D6 0%,#EBCB86 45%,#C49A4C 100%);border:1px solid rgba(138,106,44,.4)}
-  .top{background:linear-gradient(120deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(233,203,140,.3);border-radius:22px;padding:12px 14px;margin-bottom:18px;
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
-  .codecard{position:relative;overflow:hidden;background:linear-gradient(125deg,#5A2FA6 0%,#2C5BA8 55%,#1C8C9C 100%)}
-  .codecard::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,231,168,.35),transparent 65%);pointer-events:none}
-  .codecard b{font-size:2rem;letter-spacing:.16em;background:linear-gradient(180deg,#FFFFFF,#FFE7A8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
-  .tile{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.22)}
-  .tile::before{content:"";position:absolute;left:-20%;right:-20%;top:-60%;height:100%;background:radial-gradient(closest-side,rgba(255,255,255,.32),transparent);pointer-events:none}
-  .tile:nth-child(1){background:linear-gradient(155deg,#3D6FD1,#1F3F86)}
-  .tile:nth-child(2){background:linear-gradient(155deg,#2FB574,#14643C)}
-  .tile:nth-child(3){background:linear-gradient(155deg,#F0A93A,#B0670E)}
-  .tile:nth-child(4){background:linear-gradient(155deg,#F0607A,#9E2A40)}
-  .tile b{font-size:1.9rem}
-  .gym{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  .gym h3{font-weight:800;letter-spacing:-.01em}
-  .plan b{background:linear-gradient(180deg,#FFF1CF,#E0B860);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .pill{box-shadow:0 2px 0 rgba(0,0,0,.25)}
-
+*{box-sizing:border-box}
+:root{--bg:#FBF7EE;--card:#fff;--line:#E8D6AE;--line2:#F1E6CC;--gold:#C9A04E;--gold2:#9C7428;--ink:#14203A;--mute:#6B7488;--ok:#1F9D5B;--warn:#C07A12;--bad:#C8374B;--navy:#0F1A33}
+html,body{margin:0;min-height:100%;background:radial-gradient(900px 420px at 100% -10%,#F6E7C4 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3,.big{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+a{color:inherit}
+[hidden]{display:none!important}
 html{touch-action:manipulation}body,button,input,select,textarea,a{touch-action:manipulation}@media (max-width:900px){input,select,textarea{font-size:16px!important}}
 
-  /* admin pop-up message */
-  .pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,14,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:popf .25s ease}
-  .pop-c{position:relative;width:100%;max-width:420px;border-radius:26px;padding:26px 22px 20px;color:#14203A;background:linear-gradient(180deg,#FFFFFF,#FFF8EA);border:1px solid #E2C98F;
-    box-shadow:0 10px 0 #B9954E,0 40px 80px rgba(0,0,0,.55);animation:popc .35s cubic-bezier(.2,.9,.3,1.2)}
-  .pop-c::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#D9B064,transparent)}
-  .pop-ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;
-    background:radial-gradient(circle at 35% 28%,#FFF6DA,#E8C77E 40%,#B48A3E 75%,#7d5d22);box-shadow:0 6px 12px rgba(0,0,0,.25),inset 0 -4px 6px rgba(90,60,10,.45)}
-  .pop-c small{display:block;text-align:center;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#9A7A36;font-weight:800}
-  .pop-c h2{margin:4px 0 10px;text-align:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.35rem}
-  .pop-c p{margin:0;white-space:pre-wrap;font-size:1rem;line-height:1.55;color:#2B3548;max-height:50vh;overflow:auto}
-  .pop-c .btn{margin-top:20px}
-  .pop-n{margin-top:10px;text-align:center;font-size:.78rem;color:#6B7488}
-  @keyframes popf{from{opacity:0}to{opacity:1}}
-  @keyframes popc{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+/* header like the KDN Fitness app */
+.hd{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid rgba(11,18,32,.08);padding-top:env(safe-area-inset-top)}
+.hd-in{max-width:1020px;margin:0 auto;height:64px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;cursor:pointer}
+.brand img{height:40px;width:auto;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.brand span{font:600 .66rem/1.25 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#5d6577;text-align:left}
+.hd-sp{flex:1}
+.icb{position:relative;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--gold2);box-shadow:0 3px 0 var(--line2)}
+.icb:active{transform:translateY(2px);box-shadow:none}
+.badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.avb{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid var(--gold);background:#fff;cursor:pointer;overflow:hidden;box-shadow:0 3px 0 var(--line2)}
+.av{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;object-fit:cover;background:linear-gradient(160deg,#FFF1CF,#D9B064);color:#5a4210;font-weight:800;font-family:"Bricolage Grotesque",sans-serif}
+.menu{position:absolute;right:12px;top:68px;width:250px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px rgba(20,32,58,.18);padding:8px;z-index:50}
+.menu .mh{display:flex;gap:10px;align-items:center;padding:8px 8px 12px;border-bottom:1px solid var(--line2);margin-bottom:6px}
+.menu .mh .avw{width:42px;height:42px;flex:none}
+.menu .mh b{display:block;font-size:.95rem}.menu .mh small{color:var(--mute);font-size:.78rem;word-break:break-all}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:11px 10px;border-radius:12px;font-weight:600;cursor:pointer;text-align:left}
+.menu button:hover{background:#FBF4E4}
+.menu .out{color:var(--bad)}
 
-  /* premium+ */
-  @keyframes kshine{0%{background-position:-200% 0}100%{background-position:200% 0}}
-  .codecard b{background:linear-gradient(100deg,#FFE7A8 0%,#FFFFFF 30%,#FFE7A8 55%,#FFFFFF 80%,#FFE7A8 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:kshine 7s linear infinite}
-  .gym{transition:transform .18s ease}
-  .gym:hover{transform:translateY(-3px)}
-  .tile b{font-variant-numeric:tabular-nums}
-  .gate .sub{color:#C9D0E0}
-  @media (prefers-reduced-motion:reduce){.codecard b{animation:none}}
+.wrap{max-width:1020px;margin:0 auto;padding:16px 16px 70px}
+/* tabs like Mon-Sun day buttons */
+.tabs{display:flex;gap:8px;margin:4px 0 16px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1;min-width:max-content;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px 14px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--line2);color:var(--ink)}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#FFF4D6,#E8C67F 55%,#C9A04E);border-color:#B88E3E;box-shadow:0 4px 0 #8a6a2c,inset 0 1px 0 rgba(255,255,255,.8)}
+.tab .badge{position:static;border:0;margin-left:2px}
+
+.card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 0 var(--line2),0 16px 30px -18px rgba(20,32,58,.25);margin-bottom:16px;position:relative}
+.card h2{margin:0 0 4px;font-size:1.15rem}
+.card .lead{margin:0 0 12px;color:var(--mute);font-size:.9rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(138,106,44,.45);border-radius:15px;padding:12px 18px;font-weight:800;color:#14203A;cursor:pointer;
+  background:linear-gradient(180deg,#FFF4D6 0%,#EBCB86 45%,#C49A4C 100%);box-shadow:0 4px 0 #8a6a2c,0 10px 18px rgba(20,32,58,.15),inset 0 2px 0 rgba(255,255,255,.8);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a2c}
+.btn[disabled]{opacity:.6}
+.btn.full{width:100%}
+.btn.lite{background:#fff;border:1.5px solid var(--line);box-shadow:0 4px 0 var(--line2)}
+.btn.red{background:#fff;color:var(--bad);border:1.5px solid #F0C3CA;box-shadow:0 4px 0 #F6DDE1}
+.btn.navy{background:linear-gradient(180deg,#24345e,#0F1A33);color:#FFE7A8;border-color:#0b1220;box-shadow:0 4px 0 #050a16,inset 0 1px 0 rgba(255,255,255,.15)}
+label{display:block;font-size:.82rem;color:var(--mute);margin:12px 0 5px;font-weight:600}
+input,textarea{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:#FFFDF8;outline:none}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,160,78,.18)}
+input[readonly]{background:#F6F2E8;color:var(--mute)}
+.pre{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:#FFFDF8;overflow:hidden}
+.pre span{padding:0 4px 0 14px;color:var(--mute);font-weight:700}
+.pre input{border:0;box-shadow:none!important;padding-left:2px;background:transparent}
+.err{color:var(--bad);font-size:.88rem;margin:10px 0 0}
+.okm{color:var(--ok);font-size:.88rem;margin:10px 0 0;font-weight:600}
+.hint{color:var(--mute);font-size:.8rem;margin:8px 0 0}
+
+/* greeting + agent code */
+.hello{display:flex;align-items:center;gap:14px;margin:2px 0 14px}
+.hello .avw{width:56px;height:56px;flex:none;border:2px solid var(--gold);border-radius:50%;box-shadow:0 4px 0 var(--line2)}
+.hello h1{margin:0;font-size:1.45rem;line-height:1.15}
+.hello p{margin:2px 0 0;color:var(--mute);font-size:.88rem}
+.code{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px 18px;margin-bottom:16px;color:#fff;
+  background:radial-gradient(500px 220px at 100% 0%,rgba(233,203,140,.35),transparent 60%),linear-gradient(140deg,#1d2b52,#0F1A33 65%);
+  border:1.5px solid #C9A04E;box-shadow:0 7px 0 #8a6a2c,0 20px 34px -14px rgba(15,26,51,.6)}
+.code small{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FFE7A8}
+.code h2{margin:4px 0 12px;font-size:1.2rem;color:#fff}
+.key{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:2px dashed #E9CB8C;border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.06);cursor:pointer;color:#fff}
+.key b{font:800 2.1rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:.18em;background:linear-gradient(100deg,#FFE7A8 0%,#FFFFFF 30%,#FFE7A8 55%,#FFFFFF 80%,#FFE7A8 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kshine 7s linear infinite}
+.key em{font-style:normal;font-size:.78rem;font-weight:700;color:#FFE7A8;white-space:nowrap}
+.code .row2{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.code .row2 .btn{flex:1;min-width:140px}
+.how{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.how li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;color:rgba(255,255,255,.88)}
+.how li i{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:.8rem;color:#14203A;background:linear-gradient(180deg,#FFF1CF,#D9B064)}
+.how b{color:#fff}
+@keyframes kshine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tile{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:14px 10px 12px;text-align:center;cursor:pointer;box-shadow:0 5px 0 var(--line2);transition:transform .15s}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line2)}
+.tile b{display:block;font:800 1.9rem/1.05 "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+.tile span{font-size:.76rem;color:var(--mute);font-weight:600}
+.tile i{display:block;width:30px;height:4px;border-radius:2px;margin:0 auto 8px}
+.tile[aria-pressed="true"]{border-color:#B88E3E;background:linear-gradient(180deg,#FFFBF0,#FFF1D2);box-shadow:0 5px 0 #C9A04E}
+.t-all i{background:#3D6FD1}.t-all b{color:#2C5BA8}
+.t-ok i{background:#2FB574}.t-ok b{color:var(--ok)}
+.t-warn i{background:#F0A93A}.t-warn b{color:var(--warn)}
+.t-bad i{background:#F0607A}.t-bad b{color:var(--bad)}
+.tools{display:flex;gap:10px;margin-bottom:14px}
+.tools input{flex:1}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.gym{background:#fff;border:1.5px solid var(--line);border-top:6px solid var(--gold);border-radius:20px;padding:16px;box-shadow:0 5px 0 var(--line2)}
+.gym.ok{border-top-color:#2FB574}.gym.warn{border-top-color:#F0A93A}.gym.bad{border-top-color:#F0607A}.gym.mute{border-top-color:#AAB2C3}
+.gym h3{margin:0 0 2px;font-size:1.06rem;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.pill{flex:none;font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+.pill.ok{background:#E3F6EC;color:var(--ok)}.pill.warn{background:#FDF0DA;color:var(--warn)}.pill.bad{background:#FCE4E7;color:var(--bad)}.pill.mute{background:#EEF0F4;color:var(--mute)}
+.plan{margin:10px 0;padding:10px 12px;border-radius:14px;background:#FBF6EA;border:1px solid var(--line2)}
+.plan b{color:var(--gold2)}
+.plan div{font-size:.85rem;color:var(--mute)}
+.kv{list-style:none;margin:0;padding:0;font-size:.88rem}
+.kv li{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--line2)}
+.kv li span{flex:none;width:72px;color:var(--mute)}
+details{margin-top:8px;font-size:.84rem}
+summary{cursor:pointer;color:var(--gold2);font-weight:700}
+details ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+.empty{padding:28px 18px;border-radius:20px;border:1.5px dashed var(--line);text-align:center;color:var(--mute);background:#fff}
+
+/* messages */
+.msg{display:flex;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:18px;background:#fff;margin-bottom:10px;box-shadow:0 4px 0 var(--line2)}
+.msg .mi{flex:none;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:radial-gradient(circle at 35% 28%,#FFF6DA,#E8C77E 45%,#B48A3E)}
+.msg h3{margin:0;font-size:1rem;display:flex;gap:8px;align-items:center}
+.msg p{margin:4px 0 0;white-space:pre-wrap;color:#2B3548;font-size:.93rem}
+.msg time{display:block;margin-top:6px;font-size:.76rem;color:var(--mute)}
+.msg.new{border-color:#C9A04E;background:#FFFBF0}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--bad);display:inline-block}
+.notif{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+
+/* profile */
+.pf{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:22px}
+.pf .avw{width:112px;height:112px;border-radius:50%;border:3px solid var(--gold);box-shadow:0 6px 0 var(--line2),0 14px 26px rgba(20,32,58,.18);font-size:2.4rem}
+.pf h2{margin:12px 0 0;font-size:1.3rem}
+.pf p{margin:2px 0 12px;color:var(--mute);font-size:.88rem}
+.pf .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 14px;border-radius:999px;background:#0F1A33;color:#FFE7A8;font-weight:800;letter-spacing:.12em;font-size:.9rem;border:1.5px solid #C9A04E}
+.chip small{letter-spacing:.08em;font-size:.66rem;color:#cfd6e6;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.facts div{padding:10px 12px;border-radius:14px;background:#FBF6EA;border:1px solid var(--line2)}
+.facts small{display:block;color:var(--mute);font-size:.74rem;font-weight:600}
+.facts b{font-size:.92rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0F1A33;color:#FFE7A8;padding:11px 18px;border-radius:14px;font-weight:700;z-index:120;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+
+/* login */
+.gate{min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
+.gate h1{margin:6px 0 2px;font-size:1.7rem;text-align:center}
+.gate .sub{margin:0 0 18px;color:var(--mute);font-size:.92rem;text-align:center}
+.gate .card{width:100%;max-width:410px}
+.gbox{display:flex;justify-content:center;min-height:44px}
+.or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--mute);font-size:.78rem;text-transform:uppercase;letter-spacing:.14em}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.seg .tab{padding:10px}
+
+/* admin pop-up message */
+.pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,26,51,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:popf .25s ease}
+.pop-c{position:relative;width:100%;max-width:420px;border-radius:26px;padding:26px 22px 20px;color:#14203A;background:linear-gradient(180deg,#FFFFFF,#FFF8EA);border:1px solid #E2C98F;box-shadow:0 10px 0 #B9954E,0 40px 80px rgba(0,0,0,.45);animation:popc .35s cubic-bezier(.2,.9,.3,1.2)}
+.pop-ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;background:radial-gradient(circle at 35% 28%,#FFF6DA,#E8C77E 40%,#B48A3E 75%,#7d5d22);box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.pop-c small{display:block;text-align:center;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#9A7A36;font-weight:800}
+.pop-c h2{margin:4px 0 10px;text-align:center;font-size:1.35rem}
+.pop-c p{margin:0;white-space:pre-wrap;font-size:1rem;line-height:1.55;color:#2B3548;max-height:50vh;overflow:auto}
+.pop-c .btn{margin-top:20px;width:100%}
+.pop-n{margin-top:10px;text-align:center;font-size:.78rem;color:#6B7488}
+@keyframes popf{from{opacity:0}to{opacity:1}}
+@keyframes popc{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+@media (max-width:640px){.tabs{gap:6px}.tab{min-width:0;padding:10px 6px;font-size:.88rem;gap:5px}.tab svg{width:16px;height:16px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.facts{grid-template-columns:1fr}.key b{font-size:1.7rem}.brand img{height:36px}}
+@media (prefers-reduced-motion:reduce){.key b{animation:none}}
 </style>
 </head>
 <body>
-<div id="app"><div class="gate"><img class="logo" src="/assets/kdn-logo-240.webp" alt="KDN" width="240" height="88"><p class="sub">Loading…</p></div></div>
+<header class="hd"><div class="hd-in"><button class="brand" type="button" id="home" aria-label="KDN Agent, go to home"><img src="/assets/img/ff436bebdcd8.jpg" alt="KDN" width="91" height="40"><span>Agent<br>Portal</span></button><div class="hd-sp"></div><div id="hdr"></div></div></header>
+<div id="app"><div class="gate"><p class="sub">Loading…</p></div></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function(){
@@ -161,23 +183,35 @@ html{touch-action:manipulation}body,button,input,select,textarea,a{touch-action:
   var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   var tok = function(){ try{ return localStorage.getItem(TK)||''; }catch(e){ return ''; } };
   var setTok = function(t){ try{ if(t) localStorage.setItem(TK,t); else localStorage.removeItem(TK); }catch(e){} };
-  var LOGO = '<img class="logo" src="/assets/kdn-logo-240.webp" alt="KDN" width="240" height="88">';
   function api(body){
     return fetch('/api/public/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){ return r.json().catch(function(){ return {ok:false,error:'The server had a problem. Try again in a minute.'}; }); });
+      .then(function(r){ return r.json().then(function(j){ j.status = r.status; return j; }).catch(function(){ return {ok:false,error:'The server had a problem. Try again in a minute.'}; }); });
   }
   function dDate(ms){ return ms ? new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '—'; }
+  function dTime(ms){ return ms ? new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) : ''; }
+  function toast(m){ var t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2200); }
+  function initials(a){ var n = (a.name || a.email || '?').trim().split(/\s+/); return esc(((n[0]||'')[0]||'') + ((n[1]||'')[0]||'')).toUpperCase(); }
+  function avatar(a){ return a.photo ? '<img class="av" src="'+esc(a.photo)+'" alt="">' : '<span class="av">'+initials(a)+'</span>'; }
+  var I = {
+    bell:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+    home:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+    user:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+    out:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>',
+    key:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2M17 6l3 3M15 8l2 2"/></svg>'
+  };
+  var bellSm = I.bell.replace(/22/g,'18');
 
   /* ---------- login ---------- */
   var mode = 'login';
   function gate(msg){
-    $('app').innerHTML = '<div class="gate">'+LOGO+'<h1>Agent login</h1><p class="sub">See the gyms you signed up and their plans.</p><div class="card">'+
+    $('hdr').innerHTML = '';
+    $('app').innerHTML = '<div class="gate"><h1>Agent login</h1><p class="sub">See the gyms you signed up and their plans.</p><div class="card">'+
       '<div class="gbox" id="gbox"></div><div class="or">or</div>'+
-      '<div class="seg" role="tablist"><button type="button" role="tab" data-m="login" aria-selected="'+(mode==='login')+'">Log in</button><button type="button" role="tab" data-m="act" aria-selected="'+(mode==='act')+'">First time</button></div>'+
+      '<div class="seg" role="tablist"><button class="tab" type="button" role="tab" data-m="login" aria-selected="'+(mode==='login')+'">Log in</button><button class="tab" type="button" role="tab" data-m="act" aria-selected="'+(mode==='act')+'">First time</button></div>'+
       (mode==='login'
         ? '<form id="f" novalidate><label for="id">Email or username</label><input id="id" autocomplete="username" autocapitalize="off" spellcheck="false" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>'
         : '<form id="f" novalidate><label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" required><label for="ac">Activation code</label><input id="ac" autocapitalize="characters" autocomplete="one-time-code" placeholder="ABCD-1234" required><label for="np">Choose a password</label><input id="np" type="password" autocomplete="new-password" minlength="8" required><label for="np2">Password again</label><input id="np2" type="password" autocomplete="new-password" required>')+
-      '<p class="err" id="err" role="alert"'+(msg?'':' hidden')+'>'+esc(msg||'')+'</p><button class="btn" type="submit">'+(mode==='login'?'Log in':'Activate and log in')+'</button>'+
+      '<p class="err" id="err" role="alert"'+(msg?'':' hidden')+'>'+esc(msg||'')+'</p><button class="btn full" style="margin-top:16px" type="submit">'+(mode==='login'?'Log in':'Activate and log in')+'</button>'+
       (mode==='act'?'<p class="hint">KDN sent your activation code by email when you were added as an agent.</p>':'')+'</form></div></div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-m]'),function(b){ b.onclick = function(){ mode = b.getAttribute('data-m'); gate(); }; });
     $('f').onsubmit = function(e){
@@ -204,62 +238,190 @@ html{touch-action:manipulation}body,button,input,select,textarea,a{touch-action:
     google.accounts.id.initialize({client_id:GCID, callback:function(res){
       api({a:'google', credential:res.credential}).then(function(r){ if(r.ok){ setTok(r.token); dash(); } else gate(r.error || 'Google sign-in did not finish.'); });
     }});
-    google.accounts.id.renderButton(box,{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',width:300});
+    google.accounts.id.renderButton(box,{theme:'outline',size:'large',shape:'pill',text:'signin_with',width:300});
   }
+  function logout(){ setTok(''); try{ google.accounts.id.disableAutoSelect(); }catch(e){} D = null; MQ = []; mode = 'login'; closeMenu(); gate(); }
 
-  /* ---------- dashboard ---------- */
-  var D = null, Q = '';
+  /* ---------- signed in ---------- */
+  var D = null, Q = '', F = 'all', V = 'home';
   function dash(){
     if(!tok()){ gate(); return; }
     api({a:'me', token:tok()}).then(function(r){
-      if(!r.ok){ setTok(''); gate(r.status===401 ? '' : r.error); return; }
+      if(!r.ok){ if(r.status===401){ setTok(''); gate(); } else gate(r.error); return; }
       D = r; draw(); queueMsgs(r.msgs);
-    }).catch(function(){ $('app').innerHTML = '<div class="gate">'+LOGO+'<p class="sub">No internet. <button class="ghost" onclick="location.reload()">Try again</button></p></div>'; });
+    }).catch(function(){ $('app').innerHTML = '<div class="gate"><p class="sub">No internet.</p><button class="btn" onclick="location.reload()">Try again</button></div>'; });
   }
+  function unread(){ return (D && D.inbox || []).filter(function(m){ return !m.seen_at; }).length; }
+  function header(){
+    var a = D.agent, n = unread();
+    $('hdr').innerHTML = '<div style="display:flex;gap:10px;align-items:center"><button class="icb" id="hbell" type="button" aria-label="Messages from KDN'+(n?', '+n+' new':'')+'">'+I.bell+(n?'<span class="badge">'+n+'</span>':'')+'</button>'+
+      '<button class="avb" id="hav" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your profile and log out">'+avatar(a)+'</button></div>';
+    $('hbell').onclick = function(){ go('msgs'); };
+    $('hav').onclick = function(e){ e.stopPropagation(); $('menu') ? closeMenu() : openMenu(); };
+  }
+  function openMenu(){
+    var a = D.agent, m = document.createElement('div'); m.className = 'menu'; m.id = 'menu'; m.setAttribute('role','menu');
+    m.innerHTML = '<div class="mh"><span class="avw">'+avatar(a)+'</span><div><b>'+esc(a.name || 'Agent')+'</b><small>'+esc(a.email)+'</small></div></div>'+
+      '<button type="button" role="menuitem" data-go="home">'+I.home+'Dashboard</button><button type="button" role="menuitem" data-go="profile">'+I.user+'My profile</button>'+
+      '<button type="button" role="menuitem" data-go="msgs">'+bellSm+'Messages'+(unread()?' <span class="dot"></span>':'')+'</button><button type="button" role="menuitem" class="out" id="mout">'+I.out+'Log out</button>';
+    document.body.appendChild(m); $('hav').setAttribute('aria-expanded','true');
+    Array.prototype.forEach.call(m.querySelectorAll('[data-go]'),function(b){ b.onclick = function(){ closeMenu(); go(b.dataset.go); }; });
+    $('mout').onclick = logout;
+  }
+  function closeMenu(){ var m = $('menu'); if(m) m.remove(); var b = $('hav'); if(b) b.setAttribute('aria-expanded','false'); }
+  document.addEventListener('click',function(e){ var m = $('menu'); if(m && !m.contains(e.target)) closeMenu(); });
+  $('home').onclick = function(){ if(D) go('home'); };
+  function go(v){ V = v; draw(); window.scrollTo(0,0); }
+  function tabs(){
+    var n = unread();
+    return '<div class="tabs" role="tablist">'+[['home',I.home+'Dashboard'],['msgs',bellSm+'Messages'+(n?'<span class="badge">'+n+'</span>':'')],['profile',I.user+'Profile']].map(function(t){
+      return '<button class="tab" type="button" role="tab" data-v="'+t[0]+'" aria-selected="'+(V===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>';
+  }
+  function draw(){
+    closeMenu(); header();
+    var h = '<div class="wrap">'+tabs()+(V==='msgs' ? msgsHtml() : V==='profile' ? profileHtml() : homeHtml())+'</div>';
+    $('app').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-v]'),function(b){ b.onclick = function(){ go(b.dataset.v); }; });
+    if(V==='msgs') bindMsgs(); else if(V==='profile') bindProfile(); else bindHome();
+  }
+
+  /* dashboard */
   function stat(g){
     var t = Date.now(), soon = g.until && g.until > t && g.until - t < 30*86400000;
-    if(g.status==='active') return soon ? ['warn','Renews soon'] : ['ok','Active'];
+    if(g.status==='active') return soon ? ['warn','Renew soon'] : ['ok','Active'];
     if(g.status==='expired') return ['bad','Expired'];
     if(g.status==='paused') return ['bad','Paused'];
     return ['mute', g.status || 'No plan yet'];
   }
-  function draw(){
+  function homeHtml(){
     var a = D.agent, gyms = D.gyms, t = Date.now(), P = D.plans || {};
-    var act = gyms.filter(function(g){ return g.status==='active'; }).length;
-    var soon = gyms.filter(function(g){ return g.status==='active' && g.until && g.until - t < 30*86400000; }).length;
-    var exp = gyms.filter(function(g){ return g.status==='expired'; }).length;
-    var q = Q.toLowerCase(), list = gyms.filter(function(g){ return !q || (g.name+' '+g.address+' '+g.phone+' '+g.email).toLowerCase().indexOf(q) >= 0; });
-    var h = '<div class="wrap"><div class="top"><img src="/assets/kdn-logo-240.webp" alt="KDN" width="240" height="88"><div class="who"><b>'+esc(a.name || a.email)+'</b><span>'+esc(a.email)+(a.username?' · @'+esc(a.username):'')+'</span></div><button class="ghost" id="out" type="button">Log out</button></div>';
-    h += '<div class="codecard"><div><small>Your agent code</small><b>'+esc(a.code)+'</b><p>Give this code to every gym you sign up. They type it in Gym Manager → Gym profile → Agent code, and the gym shows up here.</p></div><button class="ghost" id="cp" type="button">Copy code</button></div>';
-    h += '<div class="tiles"><div class="tile"><b>'+gyms.length+'</b><span>Gyms</span></div><div class="tile"><b style="color:var(--ok)">'+act+'</b><span>Active plans</span></div><div class="tile"><b style="color:var(--warn)">'+soon+'</b><span>Renew in 30 days</span></div><div class="tile"><b style="color:var(--bad)">'+exp+'</b><span>Expired</span></div></div>';
-    h += '<div class="tools"><input id="q" type="search" placeholder="Search gym name, phone or area" value="'+esc(Q)+'" aria-label="Search gyms"><button class="ghost" id="rf" type="button">Refresh</button></div>';
-    if(!gyms.length) h += '<div class="empty"><b>No gyms yet.</b><br>When a gym enters your agent code <b>'+esc(a.code)+'</b> in Gym Manager, it appears here with its plan.</div>';
-    else if(!list.length) h += '<div class="empty">No gym matches that search.</div>';
+    var isSoon = function(g){ return g.status==='active' && g.until && g.until - t < 30*86400000; };
+    var act = gyms.filter(function(g){ return g.status==='active'; }).length, soon = gyms.filter(isSoon).length, exp = gyms.filter(function(g){ return g.status==='expired'; }).length;
+    var q = Q.toLowerCase(), list = gyms.filter(function(g){
+      if(F==='ok' && g.status!=='active') return false; if(F==='warn' && !isSoon(g)) return false; if(F==='bad' && g.status!=='expired') return false;
+      return !q || (g.name+' '+g.address+' '+g.phone+' '+g.email).toLowerCase().indexOf(q) >= 0; });
+    var first = (a.name || '').split(' ')[0];
+    var h = '<div class="hello"><span class="avw">'+avatar(a)+'</span><div><h1>Namaste'+(first?', '+esc(first):'')+'</h1><p>Here are the gyms you signed up and their plans.</p></div></div>';
+    h += '<div class="code"><small>'+I.key+' This is your agent code</small><h2>Give this code to every gym you sign up</h2>'+
+      '<button class="key" id="cp" type="button" aria-label="Copy your agent code '+esc(a.code)+'"><b>'+esc(a.code)+'</b><em id="cpt">Tap to copy</em></button>'+
+      '<div class="row2"><button class="btn" id="wa" type="button">Share on WhatsApp</button></div>'+
+      '<ol class="how"><li><i>1</i><div>The gym owner opens <b>KDN Gym Manager</b> on their phone.</div></li><li><i>2</i><div>They go to <b>Gym profile → Agent code</b>, type <b>'+esc(a.code)+'</b> and tap Save.</div></li><li><i>3</i><div>The gym shows up below, with its plan, renewal date and phone number. Changes the gym makes show up here too.</div></li></ol></div>';
+    h += '<div class="tiles">'+[['all','t-all',gyms.length,'All gyms'],['ok','t-ok',act,'Active plans'],['warn','t-warn',soon,'Renew in 30 days'],['bad','t-bad',exp,'Expired']].map(function(x){
+      return '<button class="tile '+x[1]+'" type="button" data-f="'+x[0]+'" aria-pressed="'+(F===x[0])+'"><i></i><b>'+x[2]+'</b><span>'+x[3]+'</span></button>'; }).join('')+'</div>';
+    h += '<div class="tools"><input id="q" type="search" placeholder="Search gym name, phone or area" value="'+esc(Q)+'" aria-label="Search gyms"><button class="btn lite" id="rf" type="button">Refresh</button></div>';
+    if(!gyms.length) h += '<div class="empty"><b>No gyms yet.</b><br>When a gym enters your agent code <b>'+esc(a.code)+'</b> in Gym Manager, it shows up here with its plan.</div>';
+    else if(!list.length) h += '<div class="empty">No gym in this list.</div>';
     else h += '<div class="list">'+list.map(function(g){
       var s = stat(g), days = g.until ? Math.ceil((g.until - t)/86400000) : null;
       var planLine = g.plan ? '<b>'+esc(P[g.plan] || g.plan)+'</b>'+(g.planSource==='app'?' <span style="color:var(--mute);font-size:.75rem">(from the gym’s app)</span>':'') : '<b>No plan bought yet</b>';
       var dateLine = g.until ? (g.until > t ? 'Renews on '+dDate(g.until)+' · '+days+' day'+(days===1?'':'s')+' left' : 'Ended on '+dDate(g.until)) : '';
       return '<div class="gym '+s[0]+'"><h3><span>'+esc(g.name || 'Gym')+'</span><span class="pill '+s[0]+'">'+esc(s[1])+'</span></h3>'+
         '<div class="plan">'+planLine+(dateLine?'<div>'+esc(dateLine)+'</div>':'')+(g.kdn?'<div>KDN ID: '+esc(g.kdn)+'</div>':'')+'</div>'+
-        '<ul class="kv">'+(g.phone?'<li><span>Phone</span><a href="tel:'+esc(g.phone)+'">'+esc(g.phone)+'</a>'+(g.phone2?', <a href="tel:'+esc(g.phone2)+'">'+esc(g.phone2)+'</a>':'')+'</li>':'')+
+        '<ul class="kv">'+(g.phone?'<li><span>Phone</span><div><a href="tel:'+esc(g.phone)+'">'+esc(g.phone)+'</a>'+(g.phone2?', <a href="tel:'+esc(g.phone2)+'">'+esc(g.phone2)+'</a>':'')+'</div></li>':'')+
         (g.email?'<li><span>Email</span><a href="mailto:'+esc(g.email)+'">'+esc(g.email)+'</a></li>':'')+
         (g.address?'<li><span>Address</span><div>'+esc(g.address)+'</div></li>':'')+
         '<li><span>Joined</span><div>'+dDate(g.joined)+'</div></li></ul>'+
         (g.history && g.history.length ? '<details><summary>Changes ('+g.history.length+')</summary><ul>'+g.history.map(function(x){ return '<li>'+dDate(x.t)+': '+esc(x.what)+'</li>'; }).join('')+'</ul></details>' : '')+
         '</div>';
     }).join('')+'</div>';
-    h += '</div>';
-    $('app').innerHTML = h;
-    $('out').onclick = function(){ setTok(''); try{ google.accounts.id.disableAutoSelect(); }catch(e){} mode = 'login'; gate(); };
+    return h;
+  }
+  function bindHome(){
+    var a = D.agent;
     $('rf').onclick = dash;
-    $('cp').onclick = function(){ try{ navigator.clipboard.writeText(a.code); this.textContent = 'Copied'; }catch(e){} };
+    $('cp').onclick = function(){ try{ navigator.clipboard.writeText(a.code); $('cpt').textContent = 'Copied ✓'; toast('Agent code copied'); }catch(e){} };
+    $('wa').onclick = function(){ window.open('https://wa.me/?text='+encodeURIComponent('KDN Gym Manager: open Gym profile → Agent code and enter my agent code: '+a.code), '_blank', 'noopener'); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-f]'),function(b){ b.onclick = function(){ F = b.dataset.f; draw(); }; });
     var qi = $('q'); qi.oninput = function(){ Q = qi.value; var pos = qi.selectionStart; draw(); var n = $('q'); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} };
   }
+
+  /* messages */
+  function msgsHtml(){
+    var list = D.inbox || [], perm = window.Notification ? Notification.permission : 'none';
+    var h = '<div class="card notif"><div><h2>Messages from KDN</h2><p class="lead" style="margin:0">Important messages open as a pop-up until you tap OK. All of them stay here.</p></div>'+
+      (perm==='default' ? '<button class="btn" id="nperm" type="button">'+bellSm+'Turn on alerts</button>' : perm==='granted' ? '<span class="pill ok">Alerts on</span>' : '')+'</div>';
+    if(!list.length) return h + '<div class="empty"><b>No messages yet.</b><br>When KDN sends you a message, it shows up here.</div>';
+    return h + list.map(function(m){
+      return '<div class="msg'+(m.seen_at?'':' new')+'"><span class="mi" aria-hidden="true">📣</span><div style="min-width:0"><h3>'+(m.seen_at?'':'<span class="dot" aria-label="New"></span>')+esc(m.title || 'Message from KDN')+'</h3><p>'+esc(m.body)+'</p><time>'+dTime(m.created_at)+(m.seen_at?' · Read':'')+'</time></div></div>';
+    }).join('');
+  }
+  function bindMsgs(){
+    var b = $('nperm'); if(b) b.onclick = function(){ try{ Notification.requestPermission().then(function(){ draw(); }); }catch(e){} };
+  }
+
+  /* profile */
+  var NEWPHOTO;
+  function profileHtml(){
+    var a = D.agent, gyms = D.gyms;
+    NEWPHOTO = undefined;
+    return '<div class="card pf"><span class="avw" id="pav">'+avatar(a)+'</span><h2>'+esc(a.name || 'Agent')+'</h2><p>'+esc(a.email)+(a.username?' · @'+esc(a.username):'')+'</p>'+
+      '<div class="row2"><label class="btn lite" style="margin:0;cursor:pointer;color:var(--ink);font-size:1rem">Change photo<input id="ph" type="file" accept="image/*" hidden></label>'+(a.photo?'<button class="btn red" id="phrm" type="button">Remove photo</button>':'')+'</div>'+
+      '<p class="hint">Your photo shows here and to the KDN team.</p>'+
+      '<span class="chip"><small>AGENT CODE</small>'+esc(a.code)+'</span></div>'+
+      '<div class="card"><h2>Your details</h2><p class="lead">Your name and phone number are seen by the KDN team.</p><form id="pf" novalidate><div class="grid2">'+
+      '<div><label for="pn">Full name</label><input id="pn" value="'+esc(a.name)+'" autocomplete="name" maxlength="60" required></div>'+
+      '<div><label for="pp">Phone</label><input id="pp" type="tel" inputmode="tel" value="'+esc(a.phone)+'" autocomplete="tel" maxlength="18"></div>'+
+      '<div><label for="pu">Username</label><div class="pre"><span>@</span><input id="pu" value="'+esc(a.username)+'" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="for example rahul.k"></div></div>'+
+      '<div><label for="pe">Email</label><input id="pe" value="'+esc(a.email)+'" readonly></div></div>'+
+      '<p class="hint">You can log in with your username or email. Username: 3 to 30 letters, numbers, dot or underscore. To change your email, ask KDN.</p>'+
+      '<p class="err" id="perr" role="alert" hidden></p><button class="btn" style="margin-top:14px" type="submit">Save changes</button></form></div>'+
+      '<div class="card"><h2>'+(a.hasPassword?'Change password':'Set a password')+'</h2><p class="lead">'+(a.hasPassword?'Use at least 8 characters.':'You log in with Google now. Set a password to also log in with your username or email.')+'</p><form id="pwf" novalidate>'+
+      (a.hasPassword?'<label for="cur">Current password</label><input id="cur" type="password" autocomplete="current-password">':'')+
+      '<div class="grid2"><div><label for="n1">New password</label><input id="n1" type="password" autocomplete="new-password" minlength="8"></div><div><label for="n2">New password again</label><input id="n2" type="password" autocomplete="new-password"></div></div>'+
+      '<p class="err" id="pwerr" role="alert" hidden></p><button class="btn" style="margin-top:14px" type="submit">'+(a.hasPassword?'Change password':'Set password')+'</button></form></div>'+
+      '<div class="card"><h2>Account</h2><div class="facts"><div><small>Agent since</small><b>'+dDate(a.since)+'</b></div><div><small>Last login</small><b>'+(a.lastLogin?dTime(a.lastLogin):'—')+'</b></div>'+
+      '<div><small>Gyms signed up</small><b>'+gyms.length+'</b></div><div><small>Agent code</small><b>'+esc(a.code)+'</b></div></div>'+
+      '<button class="btn red full" id="pout" type="button" style="margin-top:16px">'+I.out+'Log out</button></div>';
+  }
+  function shrink(file){
+    return new Promise(function(res, rej){
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var S = 320, w = img.naturalWidth, h = img.naturalHeight, s = Math.min(w, h), c = document.createElement('canvas');
+        c.width = S; c.height = S; var x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+        x.drawImage(img, (w-s)/2, (h-s)/2, s, s, 0, 0, S, S); URL.revokeObjectURL(url);
+        var q = .85, d = c.toDataURL('image/jpeg', q); while(d.length > 110000 && q > .4){ q -= .1; d = c.toDataURL('image/jpeg', q); }
+        res(d);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); rej(); };
+      img.src = url;
+    });
+  }
+  function saveProfile(extra, btn){
+    var body = Object.assign({a:'profile', token:tok()}, extra);
+    if(btn) btn.disabled = true;
+    return api(body).then(function(r){ if(btn) btn.disabled = false; if(r.ok){ D.agent = r.agent; return r; } throw new Error(r.error || 'Could not save.'); });
+  }
+  function bindProfile(){
+    $('pout').onclick = logout;
+    $('ph').onchange = function(){
+      var f = this.files && this.files[0]; if(!f) return;
+      shrink(f).then(function(d){ return saveProfile({photo:d}); }).then(function(){ toast('Photo saved'); draw(); }).catch(function(e){ toast(e && e.message || 'That photo could not be used.'); });
+    };
+    var rm = $('phrm'); if(rm) rm.onclick = function(){ saveProfile({photo:''}, rm).then(function(){ toast('Photo removed'); draw(); }).catch(function(e){ toast(e.message); }); };
+    $('pf').onsubmit = function(e){
+      e.preventDefault(); var err = $('perr'), btn = this.querySelector('.btn'); err.hidden = true;
+      saveProfile({name:$('pn').value, phone:$('pp').value, username:$('pu').value.replace(/^@/,'')}, btn).then(function(){ toast('Saved'); draw(); })
+        .catch(function(x){ err.hidden = false; err.textContent = x.message; });
+    };
+    $('pwf').onsubmit = function(e){
+      e.preventDefault(); var err = $('pwerr'), btn = this.querySelector('.btn'), show = function(m){ err.hidden = false; err.textContent = m; btn.disabled = false; };
+      err.hidden = true;
+      if($('n1').value.length < 8) return show('Choose a new password with at least 8 characters.');
+      if($('n1').value !== $('n2').value) return show('The two new passwords do not match.');
+      btn.disabled = true;
+      api({a:'password', token:tok(), current:$('cur') ? $('cur').value : '', password:$('n1').value}).then(function(r){
+        if(!r.ok) return show(r.error || 'Could not change the password.');
+        D.agent.hasPassword = true; toast('Password saved'); draw();
+      }).catch(function(){ show('No internet. Try again.'); });
+    };
+  }
+
   /* ---------- pop-up messages from KDN admin: stay until OK ---------- */
   var MQ = [], showing = false, poll = null;
   function queueMsgs(list){
     (list||[]).forEach(function(m){ if(!MQ.some(function(x){ return x.id===m.id; })) MQ.push(m); });
-    if(!poll) poll = setInterval(function(){ if(!tok()) return; api({a:'msgs', token:tok()}).then(function(r){ if(r.ok) queueMsgs(r.msgs); }).catch(function(){}); }, 45000);
+    if(!poll) poll = setInterval(function(){ if(!tok() || !D) return; api({a:'msgs', token:tok()}).then(function(r){ if(r.ok){ var before = unread(); D.inbox = r.inbox; if(unread()!==before && !$('menu')) header(); queueMsgs(r.msgs); } }).catch(function(){}); }, 45000);
     nextMsg();
   }
   function nextMsg(){
@@ -275,9 +437,8 @@ html{touch-action:manipulation}body,button,input,select,textarea,a{touch-action:
     o.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.preventDefault(); } if(e.key==='Tab'){ e.preventDefault(); ok.focus(); } });
     ok.onclick = function(){
       ok.disabled = true;
-      api({a:'ack', id:m.id, token:tok()}).finally(function(){
+      api({a:'ack', id:m.id, token:tok()}).then(function(r){ if(r && r.ok && D){ D.inbox = r.inbox; draw(); } }).finally(function(){
         MQ.shift(); o.remove(); showing = false;
-        try{ if(window.Notification && Notification.permission==='default') Notification.requestPermission(); }catch(e){}
         nextMsg();
       });
     };

@@ -292,7 +292,7 @@ export async function onRequest(ctx) {
       await ensureAgents(db);
       const actMail = (a, act) => 'Hello ' + (a.name || '') + ',\n\nYou are now a KDN Fitness agent.\n\nYour agent code: ' + a.code + '\nGive this code to every gym you sign up. They type it in Gym Manager (Gym profile, Agent code), and the gym shows up on your dashboard.\n\nOpen https://kdnfitness.com/agent and choose "First time? Use activation code".\nEmail: ' + a.email + '\nActivation code: ' + act + '\n\nYou will choose your own password there. After that you can log in with your email or username and password, or with Sign in with Google using this same email.\n\nKDN Fitness';
       if (!id && m === 'GET') {
-        const rows = (await db.prepare('SELECT a.code,a.email,a.username,a.name,a.phone,a.status,a.last_login,a.created_at,(a.pass_hash IS NOT NULL) AS has_pw,(SELECT COUNT(*) FROM agent_gyms g WHERE g.agent_code=a.code) AS gyms FROM agents a ORDER BY a.created_at DESC').all()).results || [];
+        const rows = (await db.prepare('SELECT a.code,a.email,a.username,a.name,a.phone,a.photo,a.status,a.last_login,a.created_at,(a.pass_hash IS NOT NULL) AS has_pw,(SELECT COUNT(*) FROM agent_gyms g WHERE g.agent_code=a.code) AS gyms FROM agents a ORDER BY a.created_at DESC').all()).results || [];
         return json({ items: rows });
       }
       if (!id && m === 'POST') {
@@ -331,7 +331,7 @@ export async function onRequest(ctx) {
         const a = await db.prepare('SELECT * FROM agents WHERE code=?').bind(String(id).toUpperCase()).first();
         if (!a) return bad('Agent not found.', 404);
         if (m === 'GET') {
-          return json({ agent: { code: a.code, email: a.email, username: a.username, name: a.name, phone: a.phone, status: a.status, last_login: a.last_login, created_at: a.created_at, has_pw: !!a.pass_hash, waiting: !!a.act_hash }, gyms: await agentGyms(db, a.code) });
+          return json({ agent: { code: a.code, email: a.email, username: a.username, name: a.name, phone: a.phone, photo: a.photo || '', status: a.status, last_login: a.last_login, created_at: a.created_at, has_pw: !!a.pass_hash, waiting: !!a.act_hash }, gyms: await agentGyms(db, a.code) });
         }
         if (m === 'PATCH') {
           const b = await body(request);

@@ -16,6 +16,7 @@ export async function ensureAgents(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS agent_msgs ( id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL, title TEXT, body TEXT NOT NULL, created_at INTEGER NOT NULL )'),
     db.prepare('CREATE TABLE IF NOT EXISTS agent_msg_seen ( msg_id INTEGER NOT NULL, agent_code TEXT NOT NULL, seen_at INTEGER NOT NULL, PRIMARY KEY (msg_id, agent_code) )'),
   ]);
+  try { await db.prepare('ALTER TABLE agents ADD COLUMN photo TEXT').run(); } catch {}
   ready = true;
 }
 
@@ -128,4 +129,19 @@ export async function agentInbox(db, code, since) {
   return ((await db.prepare(
     'SELECT m.id, m.title, m.body, m.created_at FROM agent_msgs m WHERE (m.target=? OR (m.target=\'all\' AND m.created_at>=?)) AND NOT EXISTS (SELECT 1 FROM agent_msg_seen s WHERE s.msg_id=m.id AND s.agent_code=?) ORDER BY m.id LIMIT 20'
   ).bind(code, since || 0, code).all()).results) || [];
+}
+
+// Every admin message for this agent (newest first), with whether the agent has tapped OK.
+export async function agentAllMsgs(db, code, since) {
+  return ((await db.prepare(
+    'SELECT m.id, m.title, m.body, m.created_at, (SELECT s.seen_at FROM agent_msg_seen s WHERE s.msg_id=m.id AND s.agent_code=?) AS seen_at FROM agent_msgs m WHERE (m.target=? OR (m.target=\'all\' AND m.created_at>=?)) ORDER BY m.id DESC LIMIT 60'
+  ).bind(code, code, since || 0).all()).results) || [];
+}
+
+// Profile photo: a small JPEG/WebP data URL made in the browser (max about 90 KB).
+export function cleanPhoto(v) {
+  const s = String(v || '');
+  if (!s) return '';
+  if (s.length > 120000 || !/^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(s)) return null;
+  return s;
 }
