@@ -178,3 +178,23 @@ html.dk .tb3-pill b,html.dk .tb3-chip b,html.dk .tb3-mini b{color:#FFF6E0}
 #hello .tb3-chg{color:#8A6A2C;opacity:1;font-weight:800}
 html.dk #hello .tb3-chip{background:#182339;border-color:rgba(233,207,156,.25)}
 html.dk #hello .tb3-chip small,html.dk #hello .tb3-chip b{color:#FFF6E0}
+
+/* pill tips over slowly, the body leans and a glowing hand steadies it */
+.tb3-pill{transition:transform 1.8s cubic-bezier(.5,0,.75,.4)}
+.tb3-pill.tbc-tip.tbc-l{transform:rotate(-11deg) translateY(3px)}
+.tb3-pill.tbc-tip.tbc-r{transform:rotate(11deg) translateY(3px)}
+.tb3-pill.tbc-held{transition:transform 1s cubic-bezier(.25,1.35,.45,1),box-shadow .6s;transform:none!important;box-shadow:0 0 0 2px rgba(233,199,122,.75),0 0 22px rgba(233,199,122,.55),0 10px 24px rgba(0,0,0,.25)}
+.tb3-fig.tbc-lean{transition:transform 1.3s cubic-bezier(.45,.05,.25,1)}
+.tb3-fig.tbc-lean-l{transform:rotateY(-16deg) rotateZ(-2.6deg) translateX(-8px) translateY(2px)}
+.tb3-fig.tbc-lean-r{transform:rotateY(16deg) rotateZ(2.6deg) translateX(8px) translateY(2px)}
+.tb3-fig.tbc-settle{transition:transform 1.3s cubic-bezier(.3,1.25,.5,1)}
+/* gentle breathing while standing */
+.tb3-fig .tb3-face img{animation:tb3breath 4.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes tb3breath{50%{transform:scale(1.008,1.012)}}
+.tbc-ov{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .3s}
+.tbc-arc{position:absolute;inset:0;overflow:visible}
+.tbc-arc path{fill:none;stroke:#E9C77A;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,214,130,.9))}
+.tbc-hand{position:absolute;left:0;top:0;width:30px;height:30px;opacity:0;filter:drop-shadow(0 0 8px rgba(255,214,130,.95)) drop-shadow(0 2px 3px rgba(0,0,0,.35));transition:opacity .2s}
+.tbc-hand.tbc-grip{animation:tbcgrip .5s ease-out}
+@keyframes tbcgrip{40%{filter:drop-shadow(0 0 16px rgba(255,230,160,1))}}
+@media (prefers-reduced-motion:reduce){.tb3-pill{transition:none}.tb3-fig .tb3-face img{animation:none}}
