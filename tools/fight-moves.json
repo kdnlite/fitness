@@ -3130,6 +3130,76 @@
     "Wrist Release",
     "full textbook execution of the Wrist Release, eyes on the target, guard kept up",
     "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "burstcombo",
+    "a",
+    "Burst Combo",
+    "full textbook execution of the Burst Combo, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "eyestrikedrill",
+    "i",
+    "Eye Strike Drill (Pad)",
+    "full textbook execution of the Eye Strike Drill (Pad), eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "gunthreatfrontdefence",
+    "a",
+    "Gun Threat Front Defence (Training Gun)",
+    "full textbook execution of the Gun Threat Front Defence (Training Gun), eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "kickdefenceblock",
+    "i",
+    "Kick Defence Block",
+    "full textbook execution of the Kick Defence Block, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "knifethreatdefence",
+    "a",
+    "Knife Threat Defence (Training Knife)",
+    "full textbook execution of the Knife Threat Defence (Training Knife), eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "mountescape",
+    "a",
+    "Mount Escape",
+    "full textbook execution of the Mount Escape, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "multipleattackerscan",
+    "a",
+    "Multiple Attacker Scan",
+    "full textbook execution of the Multiple Attacker Scan, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "shouldergrabrelease",
+    "i",
+    "Shoulder Grab Release",
+    "full textbook execution of the Shoulder Grab Release, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "stickattackdefence",
+    "a",
+    "Stick Attack Defence (Foam Stick)",
+    "full textbook execution of the Stick Attack Defence (Foam Stick), eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "wallchokeescape",
+    "a",
+    "Wall Choke Escape",
+    "full textbook execution of the Wall Choke Escape, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
    ]
   ]
  },
@@ -3276,6 +3346,174 @@
     "Body Lock Entry",
     "chest forward, both arms locked as if around a waist at chest height, knees bent",
     "wrestling stance with hands forward"
+   ],
+   [
+    "anklepick",
+    "i",
+    "Ankle Pick",
+    "full textbook execution of the Ankle Pick, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "armdrag",
+    "i",
+    "Arm Drag",
+    "full textbook execution of the Arm Drag, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "bridge",
+    "b",
+    "Bridge",
+    "full textbook execution of the Bridge, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "chickenwing",
+    "i",
+    "Chicken Wing",
+    "full textbook execution of the Chicken Wing, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "collartie",
+    "b",
+    "Collar Tie",
+    "full textbook execution of the Collar Tie, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "crossface",
+    "i",
+    "Cross Face",
+    "full textbook execution of the Cross Face, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "doublelegtakedown",
+    "i",
+    "Double-Leg Takedown",
+    "full textbook execution of the Double-Leg Takedown, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "duckwalk",
+    "b",
+    "Duck Walk",
+    "full textbook execution of the Duck Walk, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "firemanscarry",
+    "a",
+    "Fireman's Carry",
+    "full textbook execution of the Fireman's Carry, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "frontheadlock",
+    "i",
+    "Front Headlock",
+    "full textbook execution of the Front Headlock, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "gutwrench",
+    "i",
+    "Gut Wrench",
+    "full textbook execution of the Gut Wrench, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "halfnelson",
+    "i",
+    "Half Nelson",
+    "full textbook execution of the Half Nelson, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "handfighting",
+    "b",
+    "Hand Fighting",
+    "full textbook execution of the Hand Fighting, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "headlockthrow",
+    "a",
+    "Headlock Throw",
+    "full textbook execution of the Headlock Throw, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "insidetrip",
+    "i",
+    "Inside Trip",
+    "full textbook execution of the Inside Trip, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "legride",
+    "i",
+    "Leg Ride",
+    "full textbook execution of the Leg Ride, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "outsidesingle",
+    "i",
+    "Outside Single",
+    "full textbook execution of the Outside Single, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "petersonroll",
+    "i",
+    "Peterson Roll",
+    "full textbook execution of the Peterson Roll, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "singlelegtakedown",
+    "i",
+    "Single-Leg Takedown",
+    "full textbook execution of the Single-Leg Takedown, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "snapdown",
+    "i",
+    "Snap Down",
+    "full textbook execution of the Snap Down, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "standupfrombottom",
+    "b",
+    "Stand-Up from Bottom",
+    "full textbook execution of the Stand-Up from Bottom, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "suplex",
+    "a",
+    "Suplex",
+    "full textbook execution of the Suplex, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "tightwaist",
+    "i",
+    "Tight Waist",
+    "full textbook execution of the Tight Waist, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "whizzer",
+    "i",
+    "Whizzer",
+    "full textbook execution of the Whizzer, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
    ]
   ]
  },
