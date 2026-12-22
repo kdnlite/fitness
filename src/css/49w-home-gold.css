@@ -26,3 +26,5 @@
 #home .hx-protile:active span,#home .hx-protile:active small,#home .hx-protile:active em,#home .hx-health:active span,#home .hx-health:active small,#home .hx-health:active em,
 #home .hx-protile.tap span,#home .hx-protile.tap small,#home .hx-protile.tap em,#home .hx-health.tap span,#home .hx-health.tap small,#home .hx-health.tap em{color:#C9D3EA!important}
 #bjv .bjrow,.bjrow{grid-template-columns:1fr}
+#bjav{top:17%!important}
+.avim{transition:opacity .08s linear!important}
