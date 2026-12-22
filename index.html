@@ -26406,10 +26406,10 @@ document.addEventListener('click',function(e){
      The body shown is always the one your plan expects for today: it changes by itself as the weeks pass. */
   /* Stages by BMI (renders made at 178 cm for men, 165 cm for women): 0=BMI 20, 1=23, 2=26, 3=29, 4=32, 5=36 */
   /* functions, not vars: the home card is drawn at start-up before this part of the file has run */
-  function avB(){ return [20,23,26,29,32,36,17,21.5,24.5,27.5,30.5,34,40]; }   /* 6-12: in-between sizes and very thin / very heavy, used once their renders are in */
-  function avStages(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages made so far */
+  function avB(){ return [20,23,26,29,32,36,17,21.5,24.5,27.5,30.5,34,40,38]; }   /* 13: BMI 38, the first of the new 36-angle renders */   /* 6-12: in-between sizes and very thin / very heavy, used once their renders are in */
+  function avStages(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5,13]}; }   /* stages made so far */
   function avDiag(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages that also have the 4 three-quarter views */
-  function avViews(g,st){ return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
+  function avViews(g,st){ if(st>=13){ var A=[]; for(var a=0;a<360;a+=10) A.push('a'+('00'+a).slice(-3)); return A; } return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
   function avList(g){ return avStages()[g]; }
   /* 40 frames round the body (every 9 degrees): the 8 real renders plus 4 in-between frames made from them, for a smooth turn.
      When you let go it settles on the nearest real render, so the still picture is always a sharp one. */
@@ -26444,7 +26444,7 @@ document.addEventListener('click',function(e){
     box.addEventListener('pointermove',function(e){ if(x0==null) return; var dx = e.clientX-lastX; lastX = e.clientX; box.__mv = (box.__mv||0)+Math.abs(dx); ang -= dx*0.45; tilt = Math.max(-10,Math.min(10,-dx*1.2)); paint(); });
     var settle = 0;
     var up = function(){ x0 = null; tilt = 0; cancelAnimationFrame(settle);
-      var target = Math.round(ang/45)*45;   /* the nearest real render */
+      var sn = box.querySelector('.avim.avin') ? 45 : 10, target = Math.round(ang/sn)*sn;   /* the nearest real render */
       (function go(){ ang += (target-ang)*0.25; if(Math.abs(target-ang) < 0.6){ ang = target; paint(); return; } paint(); settle = requestAnimationFrame(go); })(); };
     box.addEventListener('pointerup',up); box.addEventListener('pointercancel',up);
     paint();
