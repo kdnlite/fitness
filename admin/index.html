@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0B1220">
 <title>KDN Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -276,19 +275,132 @@ html{touch-action:manipulation}body,button,input,select,textarea,a{touch-action:
 .agtop{display:flex;align-items:center;gap:14px;margin:0 0 14px}
 .agtop b{display:block;font-size:1.1rem}.agtop span{color:#6B7488;font-size:.88rem}
 .agbig{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.6rem;color:#5a4210;background:linear-gradient(160deg,#FFF1CF,#D9B064);border:3px solid #D9B064;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+
+#logout,#who{display:none!important}
+/* ===== dark luxe (same design as the agent page, darker; navy and gold only) ===== */
+:root{--bg:#0B1220;--surface:#16213B;--line:rgba(226,190,114,.24);--fg:#EEF1F7;--muted:#9AA5BE;--accent:#E2BE72;--accent-soft:#1E2A47;--gold:#E2BE72;--gold-soft:#2A2516;
+  --ok:#E9CB8C;--ok-soft:rgba(233,203,140,.14);--bad:#FF8A95;--bad-soft:rgba(255,138,149,.13);--warn:#F5E3B8;--warn-soft:rgba(245,227,184,.12);--tabh:0px;color-scheme:dark}
+html,body{background:radial-gradient(900px 460px at 100% -10%,rgba(226,190,114,.16),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(60,90,170,.16),transparent 60%),linear-gradient(180deg,#0E1730,#0B1220 50%,#070C17) fixed;color:var(--fg)}
+.top{position:sticky;top:0;z-index:40;background:#0F1A33;border-bottom:1px solid rgba(226,190,114,.35);box-shadow:0 10px 30px rgba(0,0,0,.35);padding:env(safe-area-inset-top) 0 0}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#F1D08A 20%,#C9A44C 50%,#F1D08A 80%,transparent)}
+.top-in{max-width:1020px;height:64px;padding:0 14px;gap:10px}
+.hb{width:44px;height:44px;border-radius:14px;border:1px solid rgba(226,190,114,.45);background:linear-gradient(180deg,#1d2b52,#13203f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 3px 0 #050a16}
+.hb i{display:block;width:18px;height:2px;border-radius:2px;background:#E9CB8C}
+.hb:active{transform:translateY(2px);box-shadow:none}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:38px;width:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(226,190,114,.35),0 4px 12px rgba(0,0,0,.5)}
+.brand>span{font:600 .66rem/1.25 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#C9D0E0}
+.hd-sp{flex:1}
+.icb{position:relative;width:44px;height:44px;border-radius:14px;border:1px solid rgba(226,190,114,.45);background:linear-gradient(180deg,#1d2b52,#13203f);color:#E9CB8C;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 0 #050a16}
+.icb:active{transform:translateY(2px);box-shadow:none}
+.hbadge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#E5484D;color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #0F1A33}
+.avb{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid #D9B064;background:none;cursor:pointer;overflow:hidden;box-shadow:0 3px 0 #050a16}
+.av{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#FFF1CF,#D9B064);color:#3d2c08;font:800 1.05rem "Bricolage Grotesque",sans-serif}
+.acct{position:fixed;right:12px;top:calc(env(safe-area-inset-top) + 70px);width:260px;background:#121B30;border:1px solid rgba(226,190,114,.4);border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.55);padding:8px;z-index:60}
+.acct .ah{display:flex;gap:10px;align-items:center;padding:8px 8px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.acct .ah .av{width:42px;height:42px;flex:none}
+.acct .ah b{display:block}.acct .ah small{color:var(--muted);font-size:.78rem;word-break:break-all}
+.acct button{display:block;width:100%;border:0;background:none;padding:11px 10px;border-radius:12px;font-weight:600;cursor:pointer;text-align:left;color:var(--fg)}
+.acct button:hover{background:rgba(226,190,114,.1)}.acct .out{color:#FF8A95}
+main{max-width:1020px;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+.ptitle{font-size:1.5rem;font-weight:800;margin:4px 0 14px;background:linear-gradient(180deg,#FFF6E0,#E2BE72);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* left menu with 3D buttons */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(3,6,14,.6);opacity:0;transition:opacity .2s}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:80;width:min(300px,86vw);background:linear-gradient(180deg,#121D38,#0B1220);border-right:1px solid rgba(226,190,114,.4);box-shadow:20px 0 50px rgba(0,0,0,.5);
+  transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.dw-open .drawer{transform:none}body.dw-open .scrim{opacity:1}
+.dw-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 16px;border-bottom:1px solid var(--line)}
+.dw-hd img{height:36px;width:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(226,190,114,.35)}
+.dw-hd span{flex:1;font:600 .66rem/1.25 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#C9D0E0}
+.dw-hd .x{background:rgba(255,255,255,.08);color:#fff}
+.dw-in{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.dw-in button{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;border-radius:16px;cursor:pointer;font:700 1rem var(--display);color:#EEF1F7;text-align:left;
+  background:linear-gradient(180deg,#22325c,#16223f);border:1px solid rgba(226,190,114,.35);box-shadow:0 5px 0 #050a16,0 10px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .1s,box-shadow .1s}
+.dw-in button:active{transform:translateY(4px);box-shadow:0 1px 0 #050a16}
+.dw-in svg{flex:none;width:34px;height:34px;padding:7px;border-radius:11px;fill:none;stroke:#3d2c08;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:linear-gradient(180deg,#FFF1CF,#D9B064);box-shadow:inset 0 -2px 0 rgba(90,60,10,.35)}
+.dw-in button[aria-current="page"]{color:#14203A;background:linear-gradient(180deg,#FFF4D6 0%,#EBCB86 45%,#C49A4C 100%);border-color:#8a6a2c;box-shadow:0 5px 0 #765824,0 10px 18px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.8)}
+.dw-in button[aria-current="page"] svg{background:#14203A;stroke:#E9CB8C}
+.dw-in .badge{position:static;margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:#E5484D;color:#fff;font:800 .74rem var(--body);display:grid;place-items:center;padding:0 6px}
+
+/* dashboard hero: 3D model only */
+.hero{position:relative;height:300px;margin:-6px -16px 10px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.hero::before{content:"";position:absolute;left:50%;top:44%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(233,203,140,.32),rgba(233,203,140,.06) 55%,transparent 70%)}
+.hero-ring{position:absolute;left:50%;bottom:22px;width:230px;height:54px;transform:translateX(-50%);border-radius:50%;border:2px solid rgba(233,203,140,.55);box-shadow:0 0 26px rgba(233,203,140,.35),inset 0 0 20px rgba(233,203,140,.25)}
+.hero-base{position:absolute;left:50%;bottom:30px;width:150px;height:26px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.hero-fig{position:relative;z-index:1;width:200px;height:270px;margin-bottom:34px;perspective:900px;animation:hfloat 4s ease-in-out infinite}
+.hf{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;backface-visibility:hidden;filter:brightness(1.35) contrast(1.05) drop-shadow(0 18px 24px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(233,203,140,.25));animation:hspin 12s linear infinite}
+.hf-b{animation-delay:-6s}
+@keyframes hspin{0%{transform:rotateY(-90deg)}50%{transform:rotateY(90deg)}50.01%,100%{transform:rotateY(270deg)}}
+@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.hf,.hero-fig{animation:none}.hf-b{display:none}}
+
+/* surfaces */
+.stats{gap:12px}
+.stats div,.stats div:nth-child(n){background:linear-gradient(160deg,#1E2C52,#121B33)!important;border:1px solid rgba(226,190,114,.4);color:#fff;box-shadow:0 6px 0 #050a16,0 16px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+.stats div:nth-child(1){border-top:3px solid #E9CB8C}.stats div:nth-child(2){border-top:3px solid #7FA8FF}.stats div:nth-child(3){border-top:3px solid #C9B7FF}.stats div:nth-child(4){border-top:3px solid #E9CB8C}
+.stats b{background:linear-gradient(180deg,#FFFFFF,#F1D08A);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.stats span{color:#B9C2D6}
+.dcard,.row,.empty,.plan,.msg{background:linear-gradient(165deg,#17223F,#111A30)!important;border:1px solid rgba(226,190,114,.3)!important;color:var(--fg);box-shadow:0 5px 0 #050a16,0 14px 26px rgba(0,0,0,.3)!important}
+.row{border-left:5px solid #D9B064!important}
+.list li.row:nth-child(n){border-left-color:#D9B064!important}
+.row.unread{border-left-color:#7FA8FF!important}
+.row:hover{background:linear-gradient(165deg,#1b2849,#131d36)!important}
+.dcard h2,.empty h3,.sec h3,.plan h3{color:#FFF6E0}
+.t3,.when,.note,.muted,.kv dt,.legend{color:var(--muted)!important}
+.msg-hd b{color:#fff}.msg.out{background:linear-gradient(165deg,#1b2a52,#14203f)!important}
+.cust{background:rgba(226,190,114,.12);color:var(--fg)}
+.warnbox{background:rgba(226,190,114,.12);color:#F5E3B8;border:1px solid rgba(226,190,114,.3)}
+.pill{box-shadow:none}
+.pill.ok{background:rgba(233,203,140,.16);color:#F1D08A}.pill.gold{background:rgba(233,203,140,.16);color:#F1D08A}
+.pill.warn{background:rgba(201,183,255,.15);color:#D8CCFF}.pill.bad{background:rgba(255,138,149,.14);color:#FF9AA4}.pill.mute{background:rgba(255,255,255,.07);color:#B9C2D6}
+.search,.f input,.f select,.f textarea,.reply textarea{background:#0E1730!important;border:1px solid rgba(226,190,114,.35)!important;color:var(--fg)!important}
+.search::placeholder,.f input::placeholder,.f textarea::placeholder,.reply textarea::placeholder{color:#7D88A3}
+.seg{background:#111A30;border:1px solid rgba(226,190,114,.35);box-shadow:0 3px 0 #050a16}
+.seg button{color:#B9C2D6}
+.seg button[aria-pressed="true"]{background:linear-gradient(180deg,#FFF4D6,#E6C27A 55%,#C49A4C);color:#14203A;box-shadow:0 3px 0 #765824}
+.btn.quiet{background:linear-gradient(180deg,#22325c,#16223f);color:#F1D08A;border:1px solid rgba(226,190,114,.4);box-shadow:0 4px 0 #050a16}
+.btn.danger{background:linear-gradient(180deg,#3a1d26,#2a141b);color:#FF9AA4;border:1px solid rgba(255,138,149,.4);box-shadow:0 4px 0 #050a16}
+.sheet{background:rgba(3,6,14,.7)}
+.sheet-in{background:#0F1830;border:1px solid rgba(226,190,114,.4);color:var(--fg)}
+.sh-hd{background:#0F1A33;border-bottom:1px solid rgba(226,190,114,.4)}
+.sh-ft{border-top-color:var(--line)}
+.dchart .dg{stroke:rgba(255,255,255,.08)}.dchart .dt{fill:#8D98B3}
+.fr i{background:linear-gradient(90deg,#C9A04E,#F1D08A)}
+.dkv li{border-bottom-color:var(--line)}
+.toast{background:#E9CB8C;color:#14203A;bottom:calc(20px + env(safe-area-inset-bottom))}
+.toast.bad{background:#C8374B;color:#fff}
+.gate{background:linear-gradient(180deg,#16213D,#0F1830);border:1px solid rgba(226,190,114,.45);box-shadow:0 10px 0 #050a16,0 30px 60px rgba(0,0,0,.5);color:var(--fg)}
+.gate h1{background:linear-gradient(180deg,#FFF6E0,#E2BE72);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gate .note{color:#B9C2D6}
+.agtop span{color:var(--muted)}
+.kv dd{color:var(--fg)}
+a{color:#F1D08A}
+@media (min-width:1100px){.hero{height:340px}}
+@media (max-width:520px){.brand>span{display:none}}
+
 </style>
 </head>
 <body>
-<header class="top" hidden><div class="top-in"><span class="mark" aria-label="KDN">KDN</span><h1 id="title">Inbox</h1><span class="who" id="who"></span><button class="btn quiet sm" id="logout" hidden>Log out</button></div></header>
+<header class="top" hidden><div class="top-in">
+<button class="hb" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+<span class="brand"><img src="/assets/img/ff436bebdcd8.jpg" alt="KDN" width="91" height="40"><span>Admin<br>Panel</span></span>
+<span class="hd-sp"></span>
+<button class="icb" id="hbell" type="button" aria-label="Inbox"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="hbadge" id="hunread" hidden></span></button>
+<button class="avb" id="hav" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Your account and log out"><span class="av" id="avl">K</span></button>
+<span class="who" id="who" hidden></span><button id="logout" hidden></button>
+</div></header>
 
 <main id="main" aria-live="polite" hidden>
+  <div class="hero" id="hero" hidden aria-hidden="true"><div class="hero-ring"></div><div class="hero-fig"><img class="hf hf-f" src="/assets/kdn-body-gold-front.webp" alt=""><img class="hf hf-b" src="/assets/kdn-body-gold-back.webp" alt=""></div><div class="hero-base"></div></div>
+  <h1 class="ptitle" id="title">Inbox</h1>
   <div class="stats" id="stats" hidden></div>
   <div id="view"></div>
 </main>
 
 <div class="gate" id="gate"><span class="mark">KDN</span><p class="note">Checking login…</p></div>
 
-<nav class="tabs" aria-label="Sections" hidden><div class="tabs-in" id="tabs">
+<div class="scrim" id="scrim" hidden></div><nav class="drawer" id="drawer" aria-label="Sections" hidden><div class="dw-hd"><img src="/assets/img/ff436bebdcd8.jpg" alt="KDN" width="91" height="40"><span>Admin<br>Panel</span><button class="x" id="dwx" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="dw-in" id="tabs">
   <button data-tab="dash"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</button>
   <button data-tab="mail" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Inbox<span class="badge" id="unread" hidden></span></button>
   <button data-tab="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.6 3.5 6"/></svg>Users</button>
@@ -345,7 +457,7 @@ function gate(j){
   j = j || {};
   closeSheet();
   if(gate.done) return; gate.done = true;
-  $('main').hidden = true; document.querySelector('.tabs').hidden = true; document.querySelector('.top').hidden = true;
+  $('main').hidden = true; document.querySelector('.top').hidden = true;
   var g = $('gate'); g.hidden = false;
   if(!j.login){
     g.innerHTML = '<span class="mark">KDN</span><h1>Admin is not ready</h1><p>' + esc(j.error || 'Try again in a moment.') + '</p><div><button class="btn" onclick="location.reload()">Reload</button></div>';
@@ -397,7 +509,7 @@ function loadStats(){
     var st = $('stats'); st.hidden = false;
     st.innerHTML = '<div><b>'+s.unread+'</b><span>Unread mails</span></div><div><b>'+s.active+'</b><span>Active members</span></div>' +
       '<div><b>'+s.expiringSoon+'</b><span>Ending in 7 days</span></div><div><b>'+rupees(s.monthRevenue)+'</b><span>This month, '+s.monthPayments+' paid</span></div>';
-    var b = $('unread'); b.hidden = !s.unread; b.textContent = s.unread > 99 ? '99+' : s.unread;
+    var b = $('unread'); b.hidden = !s.unread; b.textContent = s.unread > 99 ? '99+' : s.unread; var hb = $('hunread'); hb.hidden = !s.unread; hb.textContent = b.textContent;
   }).catch(function(){});
 }
 
@@ -409,10 +521,28 @@ $('tabs').addEventListener('click', function(e){
 function go(tab){
   state.tab = tab; state.q = ''; state.page = 0;
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ if(b.dataset.tab === tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-  $('title').textContent = TITLES[tab];
+  $('title').textContent = TITLES[tab]; $('title').hidden = tab === 'dash'; $('hero').hidden = tab !== 'dash'; closeDrawer();
   try{ history.replaceState(null,'','#'+tab); }catch(e){}
   ({dash:dashView, mail:mailView, users:usersView, agents:agentsView, pay:payView, coupons:couponsView, site:siteView})[tab]();
 }
+
+function openDrawer(){ $('drawer').hidden = false; $('scrim').hidden = false; requestAnimationFrame(function(){ document.body.classList.add('dw-open'); }); $('burger').setAttribute('aria-expanded','true'); var c = $('drawer').querySelector('[aria-current]') || $('drawer').querySelector('button[data-tab]'); if(c) c.focus(); }
+function closeDrawer(){ if($('drawer').hidden) return; document.body.classList.remove('dw-open'); $('burger').setAttribute('aria-expanded','false'); setTimeout(function(){ if(!document.body.classList.contains('dw-open')){ $('drawer').hidden = true; $('scrim').hidden = true; } }, 220); }
+$('burger').onclick = openDrawer; $('dwx').onclick = closeDrawer; $('scrim').onclick = closeDrawer;
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDrawer(); });
+$('hbell').onclick = function(){ go('mail'); };
+function closeAcct(){ var m = $('acct'); if(m) m.remove(); $('hav').setAttribute('aria-expanded','false'); }
+$('hav').onclick = function(e){
+  e.stopPropagation(); if($('acct')){ closeAcct(); return; }
+  var m = document.createElement('div'); m.className = 'acct'; m.id = 'acct'; m.setAttribute('role','menu');
+  var em = (state.me && state.me.email) || '';
+  m.innerHTML = '<div class="ah"><span class="av">'+esc((em[0]||'K').toUpperCase())+'</span><div><b>KDN Admin</b><small>'+esc(em)+'</small></div></div>'+
+    '<button type="button" role="menuitem" data-g="dash">Dashboard</button><button type="button" role="menuitem" data-g="site">Website settings</button><button type="button" role="menuitem" class="out" id="aout">Log out</button>';
+  document.body.appendChild(m); $('hav').setAttribute('aria-expanded','true');
+  Array.prototype.forEach.call(m.querySelectorAll('[data-g]'), function(b){ b.onclick = function(){ closeAcct(); go(b.dataset.g); }; });
+  $('aout').onclick = function(){ api('logout',{method:'POST'}).then(function(){ location.reload(); }).catch(function(){ location.reload(); }); };
+};
+document.addEventListener('click', function(e){ var m = $('acct'); if(m && !m.contains(e.target)) closeAcct(); });
 
 function searchBox(ph){ return '<input class="search" type="search" id="q" placeholder="'+esc(ph)+'" value="'+esc(state.q)+'" aria-label="'+esc(ph)+'">'; }
 function bindSearch(fn){
@@ -446,8 +576,8 @@ function drawDash(r){
   var h = '<div class="stats"><div><b>'+v+'</b><span>Website visits</span></div><div><b>'+pl+'</b><span>Plans made</span></div><div><b>'+pd+'</b><span>Payments</span></div><div><b>'+rupees(rev)+'</b><span>Revenue</span></div></div>';
   var F = [['Visited the website',v],['Started the questions',st],['Made a plan',pl],['Opened the plans page',pg],['Paid',pd]];
   h += '<section class="dcard"><h2>From visit to payment</h2><div class="funnel">' + F.map(function(f, i){ var w = v ? Math.max(4, f[1] / v * 100) : 4; return '<div class="fr"><span>'+f[0]+'</span><i style="width:'+w.toFixed(1)+'%"></i><b>'+f[1]+'</b><em>'+(i ? pct(f[1], F[i-1][1]) + ' of previous' : '')+'</em></div>'; }).join('') + '</div><p class="muted small">Counted on the website, once per visit. No names, emails or IPs are stored for this.</p></section>';
-  h += '<section class="dcard"><h2>Visits and plans per day</h2>' + bars(D, ['visit','plan'], ['#A87A1E','#1D4ED8']) + '<p class="legend"><span><i style="background:#A87A1E"></i>Visits</span><span><i style="background:#1D4ED8"></i>Plans made</span></p></section>';
-  h += '<section class="dcard"><h2>Revenue per day</h2>' + bars(D, ['revenue'], ['#1F7A55'], function(p){ return '₹' + Math.round(p / 100).toLocaleString('en-IN'); }) + '<p class="muted small">'+pd+' payments · '+nu+' new members in this period · all time '+rupees(r.allTime.revenue)+' from '+r.allTime.payments+' payments</p></section>';
+  h += '<section class="dcard"><h2>Visits and plans per day</h2>' + bars(D, ['visit','plan'], ['#E2BE72','#7FA8FF']) + '<p class="legend"><span><i style="background:#E2BE72"></i>Visits</span><span><i style="background:#7FA8FF"></i>Plans made</span></p></section>';
+  h += '<section class="dcard"><h2>Revenue per day</h2>' + bars(D, ['revenue'], ['#E2BE72'], function(p){ return '₹' + Math.round(p / 100).toLocaleString('en-IN'); }) + '<p class="muted small">'+pd+' payments · '+nu+' new members in this period · all time '+rupees(r.allTime.revenue)+' from '+r.allTime.payments+' payments</p></section>';
   var act = r.active || {}, plans = ['ind','fam','gym'];
   h += '<section class="dcard dtwo"><div><h2>Active members by plan</h2><ul class="dkv">' + plans.map(function(p){ return '<li><span>'+PLANS[p]+'</span><b>'+(act[p] || 0)+'</b></li>'; }).join('') + '</ul></div><div><h2>Revenue by plan</h2><ul class="dkv">' + plans.map(function(p){ return '<li><span>'+PLANS[p]+'</span><b>'+rupees((r.byPlan || {})[p] || 0)+'</b></li>'; }).join('') + '</ul></div></section>';
   var C = r.coupons || [];
@@ -811,8 +941,8 @@ function siteView(){
 
 /* ---------- start ---------- */
 api('me').then(function(me){
-  $('gate').hidden = true; $('main').hidden = false; document.querySelector('.tabs').hidden = false; document.querySelector('.top').hidden = false;
-  state.me = me; $('who').textContent = me.email; var lo = $('logout'); lo.hidden = false;
+  $('gate').hidden = true; $('main').hidden = false; document.querySelector('.top').hidden = false;
+  state.me = me; $('who').textContent = me.email; $('avl').textContent = (me.email||'K')[0].toUpperCase(); var lo = $('logout'); lo.hidden = false;
   lo.onclick = function(){ api('logout',{method:'POST'}).then(function(){ location.reload(); }).catch(function(){ location.reload(); }); };
   loadStats();
   var h = (location.hash || '').slice(1);
