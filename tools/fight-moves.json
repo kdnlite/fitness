@@ -2362,6 +2362,132 @@
     "Toreando Pass",
     "full textbook execution of the Toreando Pass, eyes on the target, guard kept up",
     "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "americana",
+    "i",
+    "Americana",
+    "full textbook execution of the Americana, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "armbarfrommount",
+    "i",
+    "Armbar from Mount",
+    "full textbook execution of the Armbar from Mount, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "backcontrolwithhooks",
+    "a",
+    "Back Control with Hooks",
+    "full textbook execution of the Back Control with Hooks, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "baseballbatchoke",
+    "a",
+    "Baseball Bat Choke",
+    "full textbook execution of the Baseball Bat Choke, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "berimbolo",
+    "a",
+    "Berimbolo",
+    "full textbook execution of the Berimbolo, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "bowandarrowchoke",
+    "a",
+    "Bow and Arrow Choke",
+    "full textbook execution of the Bow and Arrow Choke, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "crosscollarchoke",
+    "i",
+    "Cross Collar Choke",
+    "full textbook execution of the Cross Collar Choke, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "ezekielchoke",
+    "a",
+    "Ezekiel Choke",
+    "full textbook execution of the Ezekiel Choke, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "kimura",
+    "i",
+    "Kimura",
+    "full textbook execution of the Kimura, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "kneebar",
+    "a",
+    "Kneebar",
+    "full textbook execution of the Kneebar, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "kneeslicepass",
+    "i",
+    "Knee Slice Pass",
+    "full textbook execution of the Knee Slice Pass, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "legdragpass",
+    "a",
+    "Leg Drag Pass",
+    "full textbook execution of the Leg Drag Pass, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "omoplata",
+    "a",
+    "Omoplata",
+    "full textbook execution of the Omoplata, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "rearnakedchoke",
+    "a",
+    "Rear Naked Choke",
+    "full textbook execution of the Rear Naked Choke, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "straightanklelock",
+    "a",
+    "Straight Ankle Lock",
+    "full textbook execution of the Straight Ankle Lock, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "trianglechoke",
+    "i",
+    "Triangle Choke",
+    "full textbook execution of the Triangle Choke, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "wormguard",
+    "a",
+    "Worm Guard",
+    "full textbook execution of the Worm Guard, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
+   ],
+   [
+    "xguard",
+    "a",
+    "X-Guard",
+    "full textbook execution of the X-Guard, eyes on the target, guard kept up",
+    "Jiu-Jitsu ready stance, guard up, weight balanced"
    ]
   ]
  },
@@ -2508,6 +2634,118 @@
     "Form Finish (Salute)",
     "standing tall, feet together, right fist pressed into the open left palm in front of the chest in the kung fu salute",
     "horse stance with fists at the waist"
+   ],
+   [
+    "bongsaublock",
+    "i",
+    "Bong Sau Block",
+    "full textbook execution of the Bong Sau Block, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "bow",
+    "b",
+    "Bow (Fist Salute)",
+    "full textbook execution of the Bow (Fist Salute), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "crouchstance",
+    "b",
+    "Crouch Stance (Pu Bu)",
+    "full textbook execution of the Crouch Stance (Pu Bu), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "doublepalmpush",
+    "i",
+    "Double Palm Push",
+    "full textbook execution of the Double Palm Push, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "hammerfistdown",
+    "i",
+    "Hammer Fist Down",
+    "full textbook execution of the Hammer Fist Down, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "ironbridgeblock",
+    "i",
+    "Iron Bridge Block",
+    "full textbook execution of the Iron Bridge Block, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "leopardfist",
+    "i",
+    "Leopard Fist",
+    "full textbook execution of the Leopard Fist, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "lowspinsweep",
+    "i",
+    "Low Spin Sweep (Qian Sao Tui)",
+    "full textbook execution of the Low Spin Sweep (Qian Sao Tui), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "paksauslapblock",
+    "i",
+    "Pak Sau Slap Block",
+    "full textbook execution of the Pak Sau Slap Block, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "phoenixeyefist",
+    "i",
+    "Phoenix Eye Fist",
+    "full textbook execution of the Phoenix Eye Fist, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "reststance",
+    "b",
+    "Rest Stance (Xie Bu)",
+    "full textbook execution of the Rest Stance (Xie Bu), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "snakehandstrike",
+    "i",
+    "Snake Hand Strike",
+    "full textbook execution of the Snake Hand Strike, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "sweepingkick",
+    "i",
+    "Sweeping Kick (Sao Tui)",
+    "full textbook execution of the Sweeping Kick (Sao Tui), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "tansaublock",
+    "i",
+    "Tan Sau Block",
+    "full textbook execution of the Tan Sau Block, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "wingchuncentrepunch",
+    "b",
+    "Wing Chun Centre Punch",
+    "full textbook execution of the Wing Chun Centre Punch, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "wingchunfrontkick",
+    "i",
+    "Wing Chun Front Kick",
+    "full textbook execution of the Wing Chun Front Kick, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
    ]
   ]
  },
