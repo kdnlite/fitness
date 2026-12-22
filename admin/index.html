@@ -491,7 +491,7 @@ function openMail(id){
                        : '<div class="cust"><span>Not a member yet.</span><button class="btn sm quiet" id="mkuser">Add as member</button></div>';
     var thread = j.thread.map(function(t){
       var atts = []; try{ atts = JSON.parse(t.attachments || '[]'); }catch(_){}
-      var body = t.html_body ? '<iframe sandbox="allow-same-origin allow-popups" referrerpolicy="no-referrer" data-html="'+t.id+'" title="Email content"></iframe>' : '<div class="msg-bd">'+esc(t.text_body || '')+'</div>';
+      var body = t.html_body ? '<iframe sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" data-html="'+t.id+'" title="Email content"></iframe>' : '<div class="msg-bd">'+esc(t.text_body || '')+'</div>';
       return '<article class="msg '+t.direction+'"><div class="msg-hd"><span><b>'+(t.direction==='out'?'You':esc(t.peer_name || m.peer_email))+'</b>'+(t.direction==='out' && t.status==='failed'?' <span class="pill bad">Not sent</span>':'')+'</span><span>'+dLong(t.created_at)+'</span></div>' +
         (t.subject && t.subject !== m.subject ? '<div class="msg-bd" style="padding-bottom:0;font-weight:700">'+esc(t.subject)+'</div>' : '') + body +
         (atts.length ? '<div class="att">Attachments (open them in the Hostinger mailbox): '+atts.map(function(a){return esc(a.name);}).join(', ')+'</div>' : '') +
