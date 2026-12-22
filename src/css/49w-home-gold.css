@@ -1,0 +1,16 @@
+/* Home: light-gold touches, like the Diet, Workout and Track pages */
+#home .ek-links button{background:linear-gradient(180deg,#FBF1D9 0%,#F1DDAE 55%,#E5C885 100%)!important;color:#14203A!important;border:1px solid #F7E7BF!important;
+  box-shadow:0 4px 0 #B58F45,0 7px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.85)!important;font-weight:800}
+#home .ek-links button svg,#home .ek-links button i{color:#7A5A1E!important;stroke:#7A5A1E}
+#home .ek-links button:active{transform:translateY(3px);box-shadow:0 1px 0 #B58F45,0 3px 6px rgba(0,0,0,.3)!important}
+#home .ek-links button b,#home .ek-links button em,#home .ek-links button span{color:inherit}
+#home .ek-q.add{background:linear-gradient(180deg,#F7E4B5,#E0BE74)!important;color:#14203A!important;box-shadow:0 3px 0 #B58F45,0 6px 10px rgba(0,0,0,.35)!important;border:0!important}
+#home .kmbig-lib{background:linear-gradient(180deg,#FBF1D9,#E5C885)!important;color:#14203A!important;border:1px solid #F7E7BF!important;box-shadow:0 3px 0 #B58F45,0 6px 10px rgba(0,0,0,.35)!important}
+#home .kmnext{border-color:rgba(233,200,130,.6)!important;color:#E9CB8C!important}
+#home .ek-top{border:1px solid rgba(233,200,130,.35)}
+#home .hx-protile,#home .hx-health{background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF1 50%,#F6E9C9 100%)!important;border:1.5px solid #E2C98F!important;
+  box-shadow:0 7px 0 #CFAE6A,0 14px 20px rgba(20,32,58,.18),inset 0 2px 0 #fff!important;color:#14203A!important}
+#home .hx-protile b,#home .hx-health b{color:#14203A!important;background:none!important;-webkit-text-fill-color:#14203A!important}
+#home .hx-protile span,#home .hx-protile small,#home .hx-health span,#home .hx-health small,#home .hx-protile em,#home .hx-health em{color:#5B6478!important;-webkit-text-fill-color:currentColor}
+#home .hx-protile:active,#home .hx-health:active{transform:translateY(5px);box-shadow:0 2px 0 #CFAE6A,0 5px 8px rgba(20,32,58,.15)!important}
+.burger{background:linear-gradient(180deg,#FBF1D9,#EBD39B)!important;border-color:#E2C98F!important}

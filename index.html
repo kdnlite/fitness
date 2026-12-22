@@ -8728,6 +8728,25 @@ html.dk .tbv-v{mix-blend-mode:normal;border-radius:18px}
 .tb3-stage.tbv-on .tbv{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 100%);mask-composite:intersect}
 .tb3-stage.tbv-on .tb3-halo,.tb3-stage.tbv-on .tb3-floor{z-index:2;mix-blend-mode:multiply;pointer-events:none}
 html.dk .tb3-stage.tbv-on .tb3-halo,html.dk .tb3-stage.tbv-on .tb3-floor{mix-blend-mode:screen}
+
+/* the weight line is fixed now: white ball at today's weight, gold ball at the target */
+.tbj-ball{position:absolute;left:-12px;top:4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F1E7D2);border:2px solid #C9A04E;box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 6px rgba(233,207,156,.25);pointer-events:none}
+.tbj{cursor:default}
+
+/* week tiles in the journey card: light gold, the rest of the card stays navy */
+#hello .tb3-jr .journey .miles>div{background:linear-gradient(180deg,#FBF1D9 0%,#F1DDAE 55%,#E5C885 100%)!important;border:1px solid #F7E7BF!important;
+  box-shadow:0 4px 0 #B58F45,0 7px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.85)!important;color:#14203A!important}
+#hello .tb3-jr .journey .miles small{color:#7A5A1E!important;opacity:1}
+#hello .tb3-jr .journey .miles b{color:#14203A!important}
+#hello .tb3-jr .journey .miles>div:last-child b{color:#14203A!important}
+
+/* plan buttons (Diet, Goal, Plan length, Workouts): proper 3D */
+#hello .tb3-chip{background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF1 45%,#F6E9C9 100%)!important;border:1.5px solid #E2C98F!important;
+  box-shadow:0 7px 0 #CFAE6A,0 8px 0 #B8924A,0 16px 20px rgba(20,32,58,.18),inset 0 2px 0 #fff,inset 0 -8px 14px rgba(201,164,92,.18)!important;
+  transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease;margin-bottom:6px}
+#hello .tb3-chip::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0))!important;opacity:.9}
+#hello .tb3-chip:active{transform:translateY(6px)!important;box-shadow:0 1px 0 #CFAE6A,0 2px 0 #B8924A,0 5px 8px rgba(20,32,58,.15),inset 0 2px 0 #fff!important}
+#hello .tb3-chip small{color:#9A7A36!important}
 /* No screen blink on taps, on every screen size (desktop, laptop, tablet, phone):
    switching a page or tab never fades the whole screen out and back in. */
 @keyframes kslide{from{transform:translateY(8px)}to{transform:none}}
@@ -8753,6 +8772,22 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
 .gdw-grow{--bt:#3b8a5e;--bm:#24663f;--bb:#16472b;--bs:#0a2817}
 .gdw-train{--bt:#a0683a;--bm:#7a4a22;--bb:#563114;--bs:#2e1a09}
 .gdw-setup{--bt:#5b5470;--bm:#403a54;--bb:#2a253a;--bs:#15121e}
+/* Home: light-gold touches, like the Diet, Workout and Track pages */
+#home .ek-links button{background:linear-gradient(180deg,#FBF1D9 0%,#F1DDAE 55%,#E5C885 100%)!important;color:#14203A!important;border:1px solid #F7E7BF!important;
+  box-shadow:0 4px 0 #B58F45,0 7px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.85)!important;font-weight:800}
+#home .ek-links button svg,#home .ek-links button i{color:#7A5A1E!important;stroke:#7A5A1E}
+#home .ek-links button:active{transform:translateY(3px);box-shadow:0 1px 0 #B58F45,0 3px 6px rgba(0,0,0,.3)!important}
+#home .ek-links button b,#home .ek-links button em,#home .ek-links button span{color:inherit}
+#home .ek-q.add{background:linear-gradient(180deg,#F7E4B5,#E0BE74)!important;color:#14203A!important;box-shadow:0 3px 0 #B58F45,0 6px 10px rgba(0,0,0,.35)!important;border:0!important}
+#home .kmbig-lib{background:linear-gradient(180deg,#FBF1D9,#E5C885)!important;color:#14203A!important;border:1px solid #F7E7BF!important;box-shadow:0 3px 0 #B58F45,0 6px 10px rgba(0,0,0,.35)!important}
+#home .kmnext{border-color:rgba(233,200,130,.6)!important;color:#E9CB8C!important}
+#home .ek-top{border:1px solid rgba(233,200,130,.35)}
+#home .hx-protile,#home .hx-health{background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF1 50%,#F6E9C9 100%)!important;border:1.5px solid #E2C98F!important;
+  box-shadow:0 7px 0 #CFAE6A,0 14px 20px rgba(20,32,58,.18),inset 0 2px 0 #fff!important;color:#14203A!important}
+#home .hx-protile b,#home .hx-health b{color:#14203A!important;background:none!important;-webkit-text-fill-color:#14203A!important}
+#home .hx-protile span,#home .hx-protile small,#home .hx-health span,#home .hx-health small,#home .hx-protile em,#home .hx-health em{color:#5B6478!important;-webkit-text-fill-color:currentColor}
+#home .hx-protile:active,#home .hx-health:active{transform:translateY(5px);box-shadow:0 2px 0 #CFAE6A,0 5px 8px rgba(20,32,58,.15)!important}
+.burger{background:linear-gradient(180deg,#FBF1D9,#EBD39B)!important;border-color:#E2C98F!important}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -12206,9 +12241,8 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     if(typeof journeyHtml==='function'){
       var cw = +d.weight, tg = +r.tw;
       var jh = journeyHtml(d,r).replace('<div class="jtrack" aria-hidden="true"><i class="s"></i><i class="e"></i></div>',
-        '<div class="jtrack tbj" data-w="'+cw+'" data-t="'+tg+'"><i class="e"></i><span class="tbj-val" aria-hidden="true">'+r1(cw)+' kg</span>'+
-        '<input type="range" class="tbj-in" min="0" max="1000" value="0" step="1" aria-label="'+tbT('Slide to see your body at each weight','हर वज़न पर अपना शरीर देखने के लिए खिसकाएँ')+'" aria-valuetext="'+r1(cw)+' kg"></div>'+
-        (tg!==cw ? '<p class="tbj-hint">'+tbT('Slide the white ball to see your body change','सफ़ेद गोले को खिसकाकर अपना बदलता शरीर देखें')+'</p>' : ''));
+        '<div class="jtrack tbj" data-w="'+cw+'" data-t="'+tg+'"><i class="e"></i>'+
+        '<i class="tbj-ball" aria-hidden="true"></i></div>');
       h += '<div class="tb3-jr">'+jh+'</div>';
     }
     var wk = r.weeks>0 ? Math.round(r.weeks) : 0;

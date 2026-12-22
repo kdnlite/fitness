@@ -40,9 +40,8 @@
     if(typeof journeyHtml==='function'){
       var cw = +d.weight, tg = +r.tw;
       var jh = journeyHtml(d,r).replace('<div class="jtrack" aria-hidden="true"><i class="s"></i><i class="e"></i></div>',
-        '<div class="jtrack tbj" data-w="'+cw+'" data-t="'+tg+'"><i class="e"></i><span class="tbj-val" aria-hidden="true">'+r1(cw)+' kg</span>'+
-        '<input type="range" class="tbj-in" min="0" max="1000" value="0" step="1" aria-label="'+tbT('Slide to see your body at each weight','हर वज़न पर अपना शरीर देखने के लिए खिसकाएँ')+'" aria-valuetext="'+r1(cw)+' kg"></div>'+
-        (tg!==cw ? '<p class="tbj-hint">'+tbT('Slide the white ball to see your body change','सफ़ेद गोले को खिसकाकर अपना बदलता शरीर देखें')+'</p>' : ''));
+        '<div class="jtrack tbj" data-w="'+cw+'" data-t="'+tg+'"><i class="e"></i>'+
+        '<i class="tbj-ball" aria-hidden="true"></i></div>');
       h += '<div class="tb3-jr">'+jh+'</div>';
     }
     var wk = r.weeks>0 ? Math.round(r.weeks) : 0;

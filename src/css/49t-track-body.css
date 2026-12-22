@@ -285,3 +285,22 @@ html.dk .tbv-v{mix-blend-mode:normal;border-radius:18px}
 .tb3-stage.tbv-on .tbv{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 100%);mask-composite:intersect}
 .tb3-stage.tbv-on .tb3-halo,.tb3-stage.tbv-on .tb3-floor{z-index:2;mix-blend-mode:multiply;pointer-events:none}
 html.dk .tb3-stage.tbv-on .tb3-halo,html.dk .tb3-stage.tbv-on .tb3-floor{mix-blend-mode:screen}
+
+/* the weight line is fixed now: white ball at today's weight, gold ball at the target */
+.tbj-ball{position:absolute;left:-12px;top:4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F1E7D2);border:2px solid #C9A04E;box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 6px rgba(233,207,156,.25);pointer-events:none}
+.tbj{cursor:default}
+
+/* week tiles in the journey card: light gold, the rest of the card stays navy */
+#hello .tb3-jr .journey .miles>div{background:linear-gradient(180deg,#FBF1D9 0%,#F1DDAE 55%,#E5C885 100%)!important;border:1px solid #F7E7BF!important;
+  box-shadow:0 4px 0 #B58F45,0 7px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.85)!important;color:#14203A!important}
+#hello .tb3-jr .journey .miles small{color:#7A5A1E!important;opacity:1}
+#hello .tb3-jr .journey .miles b{color:#14203A!important}
+#hello .tb3-jr .journey .miles>div:last-child b{color:#14203A!important}
+
+/* plan buttons (Diet, Goal, Plan length, Workouts): proper 3D */
+#hello .tb3-chip{background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF1 45%,#F6E9C9 100%)!important;border:1.5px solid #E2C98F!important;
+  box-shadow:0 7px 0 #CFAE6A,0 8px 0 #B8924A,0 16px 20px rgba(20,32,58,.18),inset 0 2px 0 #fff,inset 0 -8px 14px rgba(201,164,92,.18)!important;
+  transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease;margin-bottom:6px}
+#hello .tb3-chip::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0))!important;opacity:.9}
+#hello .tb3-chip:active{transform:translateY(6px)!important;box-shadow:0 1px 0 #CFAE6A,0 2px 0 #B8924A,0 5px 8px rgba(20,32,58,.15),inset 0 2px 0 #fff!important}
+#hello .tb3-chip small{color:#9A7A36!important}
