@@ -1,3 +1,5 @@
+import { getContent } from './kdn.js';
+
 // KDN agents: people who visit gyms and sell KDN Gym Manager plans.
 // The admin creates an agent; the agent gets an agent code (given to gyms) and a one-time
 // activation code (used once to set a password). Gyms type the agent code in Gym Manager setup,
@@ -17,6 +19,9 @@ export async function ensureAgents(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS agent_msg_seen ( msg_id INTEGER NOT NULL, agent_code TEXT NOT NULL, seen_at INTEGER NOT NULL, PRIMARY KEY (msg_id, agent_code) )'),
   ]);
   try { await db.prepare('ALTER TABLE agents ADD COLUMN photo TEXT').run(); } catch {}
+  // Which agent sold a payment (Razorpay checkout note "agent", or typed by the admin).
+  try { await db.prepare('ALTER TABLE payments ADD COLUMN agent_code TEXT').run(); } catch {}
+  try { await db.prepare('CREATE INDEX IF NOT EXISTS idx_payments_agent ON payments(agent_code, created_at)').run(); } catch {}
   ready = true;
 }
 
@@ -105,13 +110,41 @@ export async function tooMany(db, request, tag, max) {
 }
 
 // Every gym linked to an agent, with its KDN plan (from the users table when the gym's KDN ID is known).
+export const GYM_PLANS = ['gym', 'gymp', 'gyme'];
+export const FIT_PLANS = ['ind', 'fam', 'pro'];
+const SOLD = "status IN ('captured','manual')";
+
+// KDN Fitness plans (Individual, Family, Professional) sold with this agent's code.
+export async function agentFitSales(db, code) {
+  const rows = (await db.prepare(
+    `SELECT p.id, p.ref, p.email, p.plan, p.amount, p.method, p.source, p.created_at, u.name AS u_name, u.kdn_id, u.valid_until, u.status AS u_status, u.plan AS u_plan
+     FROM payments p LEFT JOIN users u ON u.email = p.email
+     WHERE p.agent_code=? AND p.plan IN ('ind','fam','pro') AND p.${SOLD} ORDER BY p.created_at DESC LIMIT 300`
+  ).bind(code).all()).results || [];
+  const t = Date.now();
+  return rows.map((r) => ({
+    id: r.id, email: r.email || '', name: r.u_name || '', kdn: r.kdn_id || '', plan: r.plan, amount: Math.round((r.amount || 0) / 100),
+    sold: r.created_at, until: r.valid_until || null, how: r.source === 'razorpay' ? 'Online' : (r.method || 'Recorded'),
+    status: r.u_status && r.u_status !== 'active' ? r.u_status : (r.valid_until ? (r.valid_until < t ? 'expired' : 'active') : 'active'),
+  }));
+}
+
 export async function agentGyms(db, code) {
   const rows = (await db.prepare(
     'SELECT g.*, u.plan AS u_plan, u.status AS u_status, u.valid_until AS u_until, u.email AS u_email, u.created_at AS u_created FROM agent_gyms g LEFT JOIN users u ON u.kdn_id = g.kdn WHERE g.agent_code=? ORDER BY g.updated_at DESC'
   ).bind(code).all()).results || [];
   const t = Date.now();
+  const c = await getContent(db);
+  const paid = {};
+  for (const r of rows) {
+    const em = (r.u_email || r.email || '').toLowerCase();
+    if (!em || paid[em] !== undefined) continue;
+    paid[em] = await db.prepare(`SELECT plan, amount, created_at FROM payments WHERE lower(email)=? AND plan IN ('gym','gymp','gyme') AND ${SOLD} ORDER BY created_at DESC LIMIT 1`).bind(em).first() || null;
+  }
   return rows.map((r) => {
     const plan = r.u_plan || r.app_plan || '';
+    const pay = paid[(r.u_email || r.email || '').toLowerCase()] || null;
+    const price = { listPrice: plan && c.plans[plan] ? Number(c.plans[plan].price) || null : null, paid: pay ? Math.round((pay.amount || 0) / 100) : null, paidAt: pay ? pay.created_at : null };
     const until = r.u_until || r.app_until || null;
     const status = r.u_status && r.u_status !== 'active' ? r.u_status : (until && until < t ? 'expired' : (plan ? 'active' : 'no plan yet'));
     let history = [];
@@ -119,7 +152,7 @@ export async function agentGyms(db, code) {
     return {
       id: r.dev, name: r.name || '', address: r.address || '', phone: r.phone || '', phone2: r.phone2 || '',
       email: r.email || r.u_email || '', kdn: r.kdn || '', plan, until, status,
-      planSource: r.u_plan ? 'kdn' : (r.app_plan ? 'app' : ''), joined: r.created_at, updated: r.updated_at, history: history.slice(-12).reverse(),
+      planSource: r.u_plan ? 'kdn' : (r.app_plan ? 'app' : ''), ...price, joined: r.created_at, updated: r.updated_at, history: history.slice(-12).reverse(),
     };
   });
 }

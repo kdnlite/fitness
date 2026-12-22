@@ -2,7 +2,7 @@ import {
   json, bad, now, cleanEmail, PLANS, getContent, sendMail, activate, welcomeText, addMonths, mailReady, resendKey, setResendKey,
 } from '../../_lib/kdn.js';
 import { gadsCfg, setGadsCfg } from '../../_lib/gads.js';
-import { ensureAgents, agentGyms, newAgentCode, newActivationCode, sha256Hex } from '../../_lib/agents.js';
+import { ensureAgents, agentFitSales, agentGyms, newAgentCode, newActivationCode, sha256Hex } from '../../_lib/agents.js';
 
 const DAY = 86400000;
 
@@ -192,17 +192,21 @@ export async function onRequest(ctx) {
         if (!email) return bad('Enter a valid email address.');
         if (!amount || amount < 0) return bad('Enter the amount in rupees.');
         if (b.plan && !PLANS[b.plan]) return bad('Unknown plan.');
+        const months = [1, 3, 6, 12].includes(Number(b.months)) ? Number(b.months) : 3;
         const ref = String(b.ref || '').trim() || `manual-${now()}`;
+        await ensureAgents(db);
+        let agent = String(b.agent || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (agent && !(await db.prepare('SELECT 1 FROM agents WHERE code=?').bind(agent).first())) return bad('No agent has the code ' + agent + '.');
         try {
-          await db.prepare("INSERT INTO payments (ref,source,email,plan,amount,status,method,note,created_at) VALUES (?, 'manual', ?, ?, ?, 'manual', ?, ?, ?)")
-            .bind(ref, email, b.plan || null, amount * 100, String(b.method || 'UPI'), String(b.note || '') || null, now()).run();
+          await db.prepare("INSERT INTO payments (ref,source,email,plan,amount,status,method,note,agent_code,created_at) VALUES (?, 'manual', ?, ?, ?, 'manual', ?, ?, ?, ?)")
+            .bind(ref, email, b.plan || null, amount * 100, String(b.method || 'UPI'), String(b.note || '') || null, agent || null, now()).run();
         } catch (e) {
           if (String(e).includes('UNIQUE')) return bad('A payment with this reference already exists.');
           throw e;
         }
         let user = null, mailed = null;
         if (b.activate) {
-          user = await activate(env, { email, plan: b.plan || 'ind', months: 3 });
+          user = await activate(env, { email, name: String(b.name || '').trim().slice(0, 60) || null, plan: b.plan || 'ind', months });
           if (b.sendWelcome) {
             const c = await getContent(db);
             mailed = await sendMail(env, { to: email, subject: 'Your KDN Fitness plan is active', text: welcomeText(user, c.signature) });
@@ -274,7 +278,7 @@ export async function onRequest(ctx) {
           if (!p) continue;
           const price = int(p.price), mrp = int(p.mrp);
           if (!price || price < 1) return bad(`${PLANS[k]}: enter a price.`);
-          c.plans[k] = { price, mrp: mrp && mrp > price ? mrp : null, per: String(p.per || '').slice(0, 80) };
+          c.plans[k] = { ...c.plans[k], price, mrp: mrp && mrp > price ? mrp : null, per: String(p.per || '').slice(0, 80), dur: { ...(c.plans[k].dur || {}), 3: price } };
         }
         if (b.banner) {
           const link = String(b.banner.link || '').trim();
@@ -292,7 +296,7 @@ export async function onRequest(ctx) {
       await ensureAgents(db);
       const actMail = (a, act) => 'Hello ' + (a.name || '') + ',\n\nYou are now a KDN Fitness agent.\n\nYour agent code: ' + a.code + '\nGive this code to every gym you sign up. They type it in Gym Manager (Gym profile, Agent code), and the gym shows up on your dashboard.\n\nOpen https://kdnfitness.com/agent and choose "First time? Use activation code".\nEmail: ' + a.email + '\nActivation code: ' + act + '\n\nYou will choose your own password there. After that you can log in with your email or username and password, or with Sign in with Google using this same email.\n\nKDN Fitness';
       if (!id && m === 'GET') {
-        const rows = (await db.prepare('SELECT a.code,a.email,a.username,a.name,a.phone,a.photo,a.status,a.last_login,a.created_at,(a.pass_hash IS NOT NULL) AS has_pw,(SELECT COUNT(*) FROM agent_gyms g WHERE g.agent_code=a.code) AS gyms FROM agents a ORDER BY a.created_at DESC').all()).results || [];
+        const rows = (await db.prepare('SELECT a.code,a.email,a.username,a.name,a.phone,a.photo,a.status,a.last_login,a.created_at,(a.pass_hash IS NOT NULL) AS has_pw,(SELECT COUNT(*) FROM agent_gyms g WHERE g.agent_code=a.code) AS gyms,(SELECT COUNT(*) FROM payments p WHERE p.agent_code=a.code AND p.plan IN (\'ind\',\'fam\',\'pro\') AND p.status IN (\'captured\',\'manual\')) AS fits FROM agents a ORDER BY a.created_at DESC').all()).results || [];
         return json({ items: rows });
       }
       if (!id && m === 'POST') {
@@ -331,7 +335,7 @@ export async function onRequest(ctx) {
         const a = await db.prepare('SELECT * FROM agents WHERE code=?').bind(String(id).toUpperCase()).first();
         if (!a) return bad('Agent not found.', 404);
         if (m === 'GET') {
-          return json({ agent: { code: a.code, email: a.email, username: a.username, name: a.name, phone: a.phone, photo: a.photo || '', status: a.status, last_login: a.last_login, created_at: a.created_at, has_pw: !!a.pass_hash, waiting: !!a.act_hash }, gyms: await agentGyms(db, a.code) });
+          return json({ agent: { code: a.code, email: a.email, username: a.username, name: a.name, phone: a.phone, photo: a.photo || '', status: a.status, last_login: a.last_login, created_at: a.created_at, has_pw: !!a.pass_hash, waiting: !!a.act_hash }, gyms: await agentGyms(db, a.code), fit: await agentFitSales(db, a.code) });
         }
         if (m === 'PATCH') {
           const b = await body(request);

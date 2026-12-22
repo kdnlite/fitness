@@ -277,6 +277,14 @@ html{touch-action:manipulation}body,button,input,select,textarea,a{touch-action:
 .agbig{width:76px;height:76px;flex:none;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.6rem;color:#5a4210;background:linear-gradient(160deg,#FFF1CF,#D9B064);border:3px solid #D9B064;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 
 #logout,#who{display:none!important}
+/* agent plan sections */
+.agsec{margin-top:18px;padding:14px;border-radius:18px;border:1px solid rgba(226,190,114,.3);background:rgba(255,255,255,.03)}
+.agsec .t3{white-space:normal;overflow:visible}
+.agsh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.agsh h3{font-size:1.08rem;color:#FFF6E0}.agsh span{color:#B9C2D6;font-size:.86rem}
+.agcats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.agcats div{padding:10px;border-radius:14px;text-align:center;background:linear-gradient(160deg,#1E2C52,#121B33);border:1px solid rgba(226,190,114,.3)}
+.agcats b{display:block;font:800 1.35rem/1.1 var(--display);color:#F1D08A}.agcats span{font-size:.76rem;color:#B9C2D6}
 /* ===== dark luxe (same design as the agent page, darker; navy and gold only) ===== */
 :root{--bg:#0B1220;--surface:#16213B;--line:rgba(226,190,114,.24);--fg:#EEF1F7;--muted:#9AA5BE;--accent:#E2BE72;--accent-soft:#1E2A47;--gold:#E2BE72;--gold-soft:#2A2516;
   --ok:#E9CB8C;--ok-soft:rgba(233,203,140,.14);--bad:#FF8A95;--bad-soft:rgba(255,138,149,.13);--warn:#F5E3B8;--warn-soft:rgba(245,227,184,.12);--tabh:0px;color-scheme:dark}
@@ -409,7 +417,7 @@ a{color:#F1D08A}
 (function(){
 'use strict';
 var $ = function(id){ return document.getElementById(id); };
-var PLANS = {ind:'Individual', fam:'Family', gym:'Gym'};
+var PLANS = {ind:'Individual', fam:'Family', pro:'Professional', gym:'Gym Basic', gymp:'Gym Pro', gyme:'Gym Elite'};
 var state = {tab:'mail', box:'in', q:'', page:0, ufilter:'all', me:null};
 var TITLES = {home:'Home', dash:'Dashboard', mail:'Inbox', users:'Users', agents:'Agents', pay:'Payments', coupons:'Coupons', site:'Website'};
 
@@ -517,7 +525,6 @@ function go(tab){
   state.tab = tab; state.q = ''; state.page = 0;
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function(b){ if(b.dataset.tab === tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   $('title').textContent = TITLES[tab]; $('title').hidden = tab === 'home'; $('hero').hidden = tab !== 'home'; document.body.classList.toggle('on-home', tab === 'home'); closeDrawer(); if(tab === 'home') cosmosStart(); else cosmosStop();
-  try{ history.replaceState(null,'','#'+tab); }catch(e){}
   ({home:function(){ $('view').innerHTML = ''; }, dash:dashView, mail:mailView, users:usersView, agents:agentsView, pay:payView, coupons:couponsView, site:siteView})[tab]();
 }
 
@@ -574,7 +581,7 @@ function drawDash(r){
   h += '<section class="dcard"><h2>From visit to payment</h2><div class="funnel">' + F.map(function(f, i){ var w = v ? Math.max(4, f[1] / v * 100) : 4; return '<div class="fr"><span>'+f[0]+'</span><i style="width:'+w.toFixed(1)+'%"></i><b>'+f[1]+'</b><em>'+(i ? pct(f[1], F[i-1][1]) + ' of previous' : '')+'</em></div>'; }).join('') + '</div><p class="muted small">Counted on the website, once per visit. No names, emails or IPs are stored for this.</p></section>';
   h += '<section class="dcard"><h2>Visits and plans per day</h2>' + bars(D, ['visit','plan'], ['#E2BE72','#7FA8FF']) + '<p class="legend"><span><i style="background:#E2BE72"></i>Visits</span><span><i style="background:#7FA8FF"></i>Plans made</span></p></section>';
   h += '<section class="dcard"><h2>Revenue per day</h2>' + bars(D, ['revenue'], ['#E2BE72'], function(p){ return '₹' + Math.round(p / 100).toLocaleString('en-IN'); }) + '<p class="muted small">'+pd+' payments · '+nu+' new members in this period · all time '+rupees(r.allTime.revenue)+' from '+r.allTime.payments+' payments</p></section>';
-  var act = r.active || {}, plans = ['ind','fam','gym'];
+  var act = r.active || {}, plans = ['ind','fam','pro','gym','gymp','gyme'];
   h += '<section class="dcard dtwo"><div><h2>Active members by plan</h2><ul class="dkv">' + plans.map(function(p){ return '<li><span>'+PLANS[p]+'</span><b>'+(act[p] || 0)+'</b></li>'; }).join('') + '</ul></div><div><h2>Revenue by plan</h2><ul class="dkv">' + plans.map(function(p){ return '<li><span>'+PLANS[p]+'</span><b>'+rupees((r.byPlan || {})[p] || 0)+'</b></li>'; }).join('') + '</ul></div></section>';
   var C = r.coupons || [];
   h += '<section class="dcard"><h2>Coupons</h2>' + (C.length ? '<ul class="dkv">' + C.map(function(c){ var inP = (r.byCoupon || {})[c.code] || 0; return '<li><span><code>'+esc(c.code)+'</code> '+(c.kind === 'percent' ? c.value + '% off' : c.kind === 'days' ? c.value + ' days' : rupees(c.value) + ' off')+(c.active ? '' : ' · off')+'</span><b>'+c.used+(c.max_uses != null ? ' / ' + c.max_uses : '')+' used'+(inP ? ' · '+inP+' here' : '')+'</b></li>'; }).join('') + '</ul>' : '<p class="muted">No coupons yet.</p>') + '</section>';
@@ -761,7 +768,7 @@ function loadAgents(){
     ul.innerHTML = items.map(function(a){
       var st = a.status !== 'active' ? '<span class="pill bad">Paused</span>' : a.has_pw ? '<span class="pill ok">Active</span>' : '<span class="pill warn">Not activated</span>';
       return '<li class="row" data-ag="'+esc(a.code)+'" tabindex="0">'+agAv(a,'agav')+'<span class="t1">'+esc(a.name || a.email)+'</span><span class="when">'+st+'</span>' +
-        '<span class="t3">'+esc(a.code)+' · '+a.gyms+' gym'+(a.gyms==1?'':'s')+' · '+esc(a.email)+(a.last_login?' · last login '+dShort(a.last_login):'')+'</span></li>';
+        '<span class="t3">'+esc(a.code)+' · '+a.gyms+' gym'+(a.gyms==1?'':'s')+' · '+(a.fits||0)+' fitness plan'+(a.fits==1?'':'s')+' · '+esc(a.email)+(a.last_login?' · last login '+dShort(a.last_login):'')+'</span></li>';
     }).join('');
     if(!items.length) ul.innerHTML = '<li class="empty"><h3>'+(q?'No agent matches':'No agents yet')+'</h3><p>'+(q?'Try another search.':'Add an agent. They get an agent code for gyms and an activation code to log in at kdnfitness.com/agent.')+'</p></li>';
     Array.prototype.forEach.call(ul.querySelectorAll('[data-ag]'), function(r){ r.onclick = function(){ openAgent(r.dataset.ag); }; });
@@ -799,8 +806,25 @@ function showActivation(name, email, code, act, mailed){
 function agentGymHtml(g){
   var t = Date.now(), st = g.status==='active' ? (g.until && g.until - t < 30*864e5 ? '<span class="pill warn">Renews soon</span>' : '<span class="pill ok">Active</span>') : g.status==='expired' ? '<span class="pill bad">Expired</span>' : '<span class="pill gold">'+esc(g.status)+'</span>';
   return '<li class="row" style="cursor:default"><span class="dot"></span><span class="t1">'+esc(g.name||'Gym')+'</span><span class="when">'+st+'</span>' +
-    '<span class="t3">'+esc(g.plan ? (AGP[g.plan]||g.plan) : 'No plan yet')+(g.until?' · till '+dDate(g.until):'')+(g.kdn?' · '+esc(g.kdn):'')+'<br>'+esc([g.phone, g.phone2, g.email].filter(Boolean).join(' · '))+(g.address?'<br>'+esc(g.address):'')+'<br>Joined '+dDate(g.joined)+
+    '<span class="t3">'+esc(g.plan ? (AGP[g.plan]||g.plan) : 'No plan yet')+(g.paid?' · ₹'+g.paid.toLocaleString('en-IN')+' paid '+dDate(g.paidAt):g.listPrice?' · ₹'+Number(g.listPrice).toLocaleString('en-IN')+' / 3 months (price list)':'')+(g.until?' · till '+dDate(g.until):'')+(g.kdn?' · '+esc(g.kdn):'')+'<br>'+esc([g.phone, g.phone2, g.email].filter(Boolean).join(' · '))+(g.address?'<br>'+esc(g.address):'')+'<br>Joined '+dDate(g.joined)+
     (g.history && g.history.length ? '<br><details><summary>Changes ('+g.history.length+')</summary>'+g.history.map(function(x){ return dDate(x.t)+': '+esc(x.what); }).join('<br>')+'</details>' : '')+'</span></li>';
+}
+function agentPlansHtml(gy, fit){
+  var rs = function(n){ return '₹'+Math.round(n||0).toLocaleString('en-IN'); }, t = Date.now();
+  var cnt = function(list, k){ return list.filter(function(x){ return x.plan===k; }).length; };
+  var gymSum = gy.reduce(function(s,g){ return s + (g.paid||0); }, 0), fitSum = fit.reduce(function(s,f){ return s + (f.amount||0); }, 0);
+  var h = '<section class="agsec"><div class="agsh"><h3>Gym Manager Plans</h3><span>'+gy.length+' gym'+(gy.length==1?'':'s')+(gymSum?' · '+rs(gymSum):'')+'</span></div>'+
+    '<div class="agcats">'+[['gym','Gym Basic'],['gymp','Gym Pro'],['gyme','Gym Elite']].map(function(c){ return '<div><b>'+cnt(gy,c[0])+'</b><span>'+c[1]+'</span></div>'; }).join('')+'</div>'+
+    (gy.length ? '<ul class="list">'+gy.map(agentGymHtml).join('')+'</ul>' : '<p class="note">No gym has used this agent code yet.</p>')+'</section>';
+  h += '<section class="agsec"><div class="agsh"><h3>KDN Fitness Plans</h3><span>'+fit.length+' sale'+(fit.length==1?'':'s')+(fitSum?' · '+rs(fitSum):'')+'</span></div>'+
+    '<div class="agcats">'+[['ind','Individual'],['fam','Family'],['pro','Professional']].map(function(c){ return '<div><b>'+cnt(fit,c[0])+'</b><span>'+c[1]+'</span></div>'; }).join('')+'</div>'+
+    '<div class="acts" style="margin:0 0 10px"><button class="btn sm quiet" id="agsale" type="button">Record a KDN Fitness sale</button></div>'+
+    (fit.length ? '<ul class="list">'+fit.map(function(f){
+      var st = f.status==='active' ? (f.until && f.until - t < 30*864e5 ? '<span class="pill warn">Renew soon</span>' : '<span class="pill ok">Active</span>') : f.status==='expired' ? '<span class="pill bad">Expired</span>' : '<span class="pill gold">'+esc(f.status)+'</span>';
+      return '<li class="row" style="cursor:default"><span class="dot"></span><span class="t1">'+esc(f.name || f.email)+'</span><span class="when">'+st+'</span>'+
+        '<span class="t3">'+esc(AGP[f.plan]||f.plan)+' · '+rs(f.amount)+' · sold '+dDate(f.sold)+' · '+esc(f.how)+(f.until?' · till '+dDate(f.until):'')+'<br>'+esc(f.email)+(f.kdn?' · '+esc(f.kdn):'')+'</span></li>'; }).join('')+'</ul>'
+      : '<p class="note">No KDN Fitness plan sold with this agent code yet. Online sales show here once checkout passes the agent code; you can also record a sale yourself.</p>')+'</section>';
+  return h;
 }
 function openAgent(code){
   api('agents/'+encodeURIComponent(code)).then(function(j){
@@ -809,7 +833,8 @@ function openAgent(code){
       '<div class="agtop">'+agAv(a,'agbig')+'<div><b>'+esc(a.name || a.email)+'</b><span>'+esc(a.code)+(a.username?' · @'+esc(a.username):'')+'</span></div></div><dl class="kv"><dt>Agent code</dt><dd><b>'+esc(a.code)+'</b></dd><dt>Email</dt><dd>'+esc(a.email)+'</dd>'+(a.username?'<dt>Username</dt><dd>'+esc(a.username)+'</dd>':'')+(a.phone?'<dt>Phone</dt><dd>'+esc(a.phone)+'</dd>':'')+
       '<dt>Status</dt><dd>'+(a.status!=='active'?'Paused':a.has_pw?'Active':'Not activated yet')+'</dd><dt>Added</dt><dd>'+dDate(a.created_at)+'</dd><dt>Last login</dt><dd>'+(a.last_login?dLong(a.last_login):'—')+'</dd></dl>' +
       '<div class="acts"><button class="btn sm" id="agmsg">Send pop-up message</button><button class="btn sm quiet" id="agnew">New activation code</button><button class="btn sm '+(a.status==='active'?'danger':'')+'" id="agst">'+(a.status==='active'?'Pause agent':'Turn agent back on')+'</button></div>' +
-      '<h3 style="margin:18px 0 6px">Gyms ('+gy.length+')</h3>' + (gy.length ? '<ul class="list">'+gy.map(agentGymHtml).join('')+'</ul>' : '<p class="note">No gym has used this agent code yet.</p>'));
+      agentPlansHtml(gy, j.fit || []));
+    $('agsale').onclick = function(){ addPay({agent:a.code, plan:'ind'}); };
     $('agmsg').onclick = function(){ agentMsg(a.code, a.name || a.email); };
     $('agst').onclick = function(){ api('agents/'+encodeURIComponent(a.code), {method:'PATCH', body:{status: a.status==='active' ? 'paused' : 'active'}}).then(function(){ toast('Saved'); openAgent(a.code); loadAgents(); }).catch(fail); };
     $('agnew').onclick = function(){ if(!confirm('Make a new activation code? The agent\'s current password stops working until they activate again.')) return;
@@ -820,7 +845,7 @@ function openAgent(code){
 function payView(){
   $('view').innerHTML = (state.me && !state.me.razorpayReady ? '<div class="warnbox">Razorpay payments will show here automatically once the webhook secret is added. Until then you can record UPI payments yourself.</div>' : '') +
     '<div class="bar">' + searchBox('Search email or payment ID') + '<button class="btn" id="addpay">Record payment</button></div><ul class="list" id="pl"></ul>';
-  $('addpay').onclick = addPay; bindSearch(loadPays); loadPays();
+  $('addpay').onclick = function(){ addPay(); }; bindSearch(loadPays); loadPays();
 }
 function payPill(s){ return {captured:'<span class="pill ok">Paid</span>', manual:'<span class="pill gold">Recorded</span>', failed:'<span class="pill bad">Failed</span>', refunded:'<span class="pill mute">Refunded</span>', review:'<span class="pill bad">Check</span>'}[s] || esc(s); }
 function loadPays(){
@@ -828,23 +853,25 @@ function loadPays(){
     var ul = $('pl'); if(!ul) return;
     ul.innerHTML = j.items.map(function(p){
       return '<li class="row" style="cursor:default"><span class="dot"></span><span class="t1"><b>'+rupees(p.amount)+'</b> · '+esc(p.email||'unknown')+'</span><span class="when">'+payPill(p.status)+'</span>' +
-        '<span class="t3">'+dLong(p.created_at)+' · '+esc(PLANS[p.plan]||'no plan')+' · '+esc(p.method||p.source)+(p.coupon?' · coupon '+esc(p.coupon):'')+' · '+esc(p.ref||'')+'</span>'+(p.note?'<span class="t3" style="grid-column:1/-1'+(p.status==='review'?';color:var(--bad,#b3261e)':'')+'">'+esc(p.note)+'</span>':'')+'</li>';
+        '<span class="t3">'+dLong(p.created_at)+' · '+esc(PLANS[p.plan]||'no plan')+' · '+esc(p.method||p.source)+(p.coupon?' · coupon '+esc(p.coupon):'')+(p.agent_code?' · agent '+esc(p.agent_code):'')+' · '+esc(p.ref||'')+'</span>'+(p.note?'<span class="t3" style="grid-column:1/-1'+(p.status==='review'?';color:var(--bad,#b3261e)':'')+'">'+esc(p.note)+'</span>':'')+'</li>';
     }).join('') || '<li class="empty"><h3>'+(state.q?'No payments match':'No payments yet')+'</h3></li>';
   }).catch(fail);
 }
-function addPay(){
-  sheet('Record payment', '<form class="f" id="pf"><label>Customer email<input name="email" type="email" inputmode="email" required></label>' +
-    '<div class="two"><label>Amount (₹)<input name="amount" type="number" min="1" inputmode="numeric" required></label><label>Plan'+planSelect('plan','ind')+'</label></div>' +
+function addPay(pre){
+  pre = pre && pre.agent ? pre : {};
+  sheet(pre.agent ? 'Record a KDN Fitness sale' : 'Record payment', '<form class="f" id="pf"><div class="two"><label>Customer email<input name="email" type="email" inputmode="email" required></label><label>Customer name <small>optional</small><input name="name"></label></div>' +
+    '<div class="two"><label>Amount (₹)<input name="amount" type="number" min="1" inputmode="numeric" required></label><label>Plan'+planSelect('plan', pre.plan || 'ind')+'</label></div>' +
+    '<div class="two"><label>Months<select name="months"><option value="1">1 month</option><option value="3" selected>3 months</option><option value="6">6 months</option><option value="12">12 months</option></select></label><label>Agent code <small>optional, if an agent sold it</small><input name="agent" autocapitalize="characters" value="'+esc(pre.agent||'')+'" placeholder="AGXXXXX"></label></div>' +
     '<div class="two"><label>Method<select name="method"><option>UPI</option><option>Bank transfer</option><option>Cash</option></select></label><label>UTR / reference <small>optional</small><input name="ref"></label></div>' +
     '<label>Note <small>optional</small><input name="note"></label>' +
-    '<label class="check"><input type="checkbox" name="activate" checked> Start or extend their plan by 3 months</label>' +
+    '<label class="check"><input type="checkbox" name="activate" checked> Start or extend their plan for the months chosen</label>' +
     '<label class="check"><input type="checkbox" name="sendWelcome" checked> Email them their KDN ID and validity</label>' +
     '<p class="err" id="perr" hidden></p><div class="acts"><button class="btn" type="submit">Record payment</button></div></form>');
   $('pf').addEventListener('submit', function(e){
     e.preventDefault(); var d = formData(this), btn = this.querySelector('[type=submit]'); busy(btn,true);
     api('payments',{method:'POST', body:d}).then(function(j){
       closeSheet(); toast(j.mailed === false ? 'Payment recorded, but the email was not sent: ' + j.mailError : 'Payment recorded', j.mailed === false);
-      loadPays(); loadStats();
+      if(state.tab==='pay') loadPays(); loadStats(); if(pre.agent) openAgent(pre.agent);
     }).catch(function(err){ busy(btn,false); var x=$('perr'); x.hidden=false; x.textContent=err.message; });
   });
 }
@@ -1089,8 +1116,16 @@ api('me').then(function(me){
   state.me = me; $('who').textContent = me.email; $('avl').textContent = (me.email||'K')[0].toUpperCase(); var lo = $('logout'); lo.hidden = false;
   lo.onclick = function(){ api('logout',{method:'POST'}).then(function(){ location.reload(); }).catch(function(){ location.reload(); }); };
   loadStats();
-  var h = (location.hash || '').slice(1);
-  go(TITLES[h] ? h : 'home');
+  try{ if(location.hash) history.replaceState(null,'',location.pathname); }catch(e){}
+  go('home');
+  /* every time the admin is opened again (app reopened, or brought back after minimising) it starts on Home */
+  var hiddenAt = 0;
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden'){ hiddenAt = Date.now(); cosmosStop(); return; }
+    if(hiddenAt && !document.querySelector('.sheet')){ closeAcct(); go('home'); } else if(state.tab === 'home') cosmosStart();
+    hiddenAt = 0;
+  });
+  window.addEventListener('pageshow', function(e){ if(e.persisted && !document.querySelector('.sheet')) go('home'); });
   if(!me.mailReady) toast('Sending is off. Open Website and paste your Resend key.', true);
   setInterval(function(){ if(document.visibilityState === 'visible'){ loadStats(); if(state.tab==='mail' && !document.querySelector('.sheet')) loadMail(); } }, 60000);
 }).catch(function(e){ gate({error:e.message}); });

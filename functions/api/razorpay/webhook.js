@@ -1,8 +1,9 @@
+import { ensureAgents } from '../../_lib/agents.js';
 import { json, bad, now, cleanEmail, PLANS, getContent, sendMail, activate, welcomeText, ensureSchema, referrer, REFER_DAYS } from '../../_lib/kdn.js';
 
 // Razorpay -> Settings -> Webhooks: URL https://kdnfitness.com/api/razorpay/webhook,
 // events payment.captured, payment.failed, refund.processed; same secret as RAZORPAY_WEBHOOK_SECRET.
-// At checkout, pass notes: { email, plan: 'ind'|'fam'|'pro'|'gym'|'gymp'|'gyme', months: 1|3|6|12, name?, coupon? }.
+// At checkout, pass notes: { email, plan: 'ind'|'fam'|'pro'|'gym'|'gymp'|'gyme', months: 1|3|6|12, name?, coupon?, agent? }.
 
 async function hmacHex(secret, data) {
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -94,6 +95,9 @@ export async function onRequestPost({ request, env }) {
   const months = [1, 3, 6, 12].includes(Number(notes.months)) ? Number(notes.months) : 3;
   const coupon = notes.coupon ? String(notes.coupon).toLowerCase() : null;
   const status = ev.event === 'payment.captured' ? 'captured' : 'failed';
+  await ensureAgents(db);
+  let agent = String(notes.agent || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  if (agent && !(await db.prepare('SELECT 1 FROM agents WHERE code=?').bind(agent).first())) agent = '';
 
   // The plan, coupon and email come from checkout notes, which a buyer could change.
   // So the amount actually paid is checked against the plan price before anything is activated.
@@ -104,10 +108,10 @@ export async function onRequestPost({ request, env }) {
 
   const before = await db.prepare('SELECT status FROM payments WHERE ref=?').bind(p.id).first();
   await db.prepare(
-    `INSERT INTO payments (ref,source,email,plan,amount,currency,status,method,coupon,note,created_at)
-     VALUES (?, 'razorpay', ?, ?, ?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(ref) DO UPDATE SET status=CASE WHEN payments.status IN ('captured','refunded','review') AND excluded.status='failed' THEN payments.status ELSE excluded.status END, note=COALESCE(excluded.note, payments.note)`
-  ).bind(p.id, email || null, plan, p.amount || 0, p.currency || 'INR', finalStatus, p.method || null, coupon, check.note, (p.created_at ? p.created_at * 1000 : now())).run();
+    `INSERT INTO payments (ref,source,email,plan,amount,currency,status,method,coupon,note,agent_code,created_at)
+     VALUES (?, 'razorpay', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(ref) DO UPDATE SET status=CASE WHEN payments.status IN ('captured','refunded','review') AND excluded.status='failed' THEN payments.status ELSE excluded.status END, note=COALESCE(excluded.note, payments.note), agent_code=COALESCE(payments.agent_code, excluded.agent_code)`
+  ).bind(p.id, email || null, plan, p.amount || 0, p.currency || 'INR', finalStatus, p.method || null, coupon, check.note, agent || null, (p.created_at ? p.created_at * 1000 : now())).run();
 
   // Only activate once per payment (Razorpay may retry webhooks).
   const firstTime = !before || !['captured', 'review'].includes(before.status);
