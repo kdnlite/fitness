@@ -304,3 +304,26 @@ html.dk .tb3-stage.tbv-on .tb3-halo,html.dk .tb3-stage.tbv-on .tb3-floor{mix-ble
 #hello .tb3-chip::before{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0))!important;opacity:.9}
 #hello .tb3-chip:active{transform:translateY(6px)!important;box-shadow:0 1px 0 #CFAE6A,0 2px 0 #B8924A,0 5px 8px rgba(20,32,58,.15),inset 0 2px 0 #fff!important}
 #hello .tb3-chip small{color:#9A7A36!important}
+
+/* body bigger and closer under the heading; "Today trains" pill the same size as the others, at the side */
+@media (max-width:700px){
+  .tb3-stage{height:322px}
+  .tbv,.tbfat{width:272px!important;height:362px!important;margin-left:-136px!important}
+  .tb3-pill.l1{top:4px}.tb3-pill.r1{top:-4px}
+  .tb3-pill.l2{top:112px}.tb3-pill.r2{top:104px}
+  .tb3-pill.l3{top:232px}.tb3-pill.r3{top:240px}
+}
+@media (min-width:701px){
+  .tb3-stage{height:440px}
+  .tbv,.tbfat{width:342px!important;height:456px!important;margin-left:-171px!important}
+  .tb3-pill.l3{top:318px}.tb3-pill.r3{top:330px}
+}
+.tb3-pill.r2.wide{min-width:0!important;max-width:112px!important;padding:6px 10px}
+.tb3-pill.r2.wide b{font-size:.9rem;line-height:1.15}
+.tb3-pill.r2.wide i{font-size:.68rem;line-height:1.2}
+@media (min-width:701px){.tb3-pill.r2.wide{max-width:132px!important}}
+
+/* plan buttons: proper white inside, gold outline, 3D edge; text colours unchanged */
+#hello .tb3-chip{background:#fff!important;border:1.5px solid #D9B86E!important}
+#hello .tb3-chip::before{display:none!important}
+#hello .tb3-chip{box-shadow:0 7px 0 #CFAE6A,0 8px 0 #B8924A,0 16px 20px rgba(20,32,58,.16),inset 0 2px 0 #fff!important}
