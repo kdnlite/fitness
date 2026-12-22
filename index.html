@@ -14629,8 +14629,21 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     }
     if(raw) aiAsk(raw); else aiConfused();
   }
+  /* every time KDN AI is opened (or the app comes back after being minimised) it starts a new chat; nothing old is kept */
+  function aiReset(){
+    try{ if(AI.rec && AI.on) AI.rec.stop(); }catch(e){}
+    AI.on = false; AI.heard = ''; AI.hist = []; AI.busy = 0;
+    var lg = $('ai-log'); if(lg) lg.innerHTML = '';
+    var inp = $('ai-in'); if(inp) inp.value = '';
+  }
+  var aiHidAt = 0;
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'hidden'){ aiHidAt = Date.now(); return; }
+    if(aiHidAt && curScreen === 's-ai'){ aiHidAt = 0; openAI(); } else aiHidAt = 0;
+  });
   function openAI(){
     if(typeof isMem==='function' && isMem()){ kMemLock('s-ai'); return; }
+    aiReset();
     show('s-ai');
     if(!$('ai-log').children.length){ AI.hi = AI.lang==='hi-IN';
       aiSay('Hi'+first(true)+', I’m KDN AI. Tap the mic and just talk to me, like “my weight is 56 kg” or “make me a diet”.','नमस्ते'+(first()?' '+first():'')+', मैं KDN AI हूँ। माइक दबाइए और आराम से बोलिए, जैसे “मेरा वजन 56 किलो है” या “मेरे लिए डाइट बना दो”।',{fast:true,quiet:true}); }
