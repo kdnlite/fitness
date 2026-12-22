@@ -25,7 +25,8 @@
     items.forEach(function(it){ var m = (EXS[it.id]||{}).mu; if(m==='Full body') all = true; else if(m) on[m] = 1; });
     var tw = targetOf(d);
     var h = '<div class="tb3w">';
-    h += '<div class="tb3-top"><div><small>'+tbT('Your plan','आपका प्लान')+(o.pro?' · <span class="tb3-pp">Pro+ '+tbT('member','मेंबर')+'</span>':'')+'</small><h3>'+tbT('Here is your plan, ','आपका प्लान, ')+esc(d.name||'')+'.</h3><p class="tb3-sub">'+tbT('Your body today','आज आपका शरीर')+' · '+esc(DAYN[dow])+'</p></div>'+
+    h = '<div class="tfy tb3-tfy"><small>'+tbT('Your plan','आपका प्लान')+(o.pro?' · Pro+ '+tbT('member','मेंबर'):'')+'</small><h2>'+tbT('Here is your plan, ','आपका प्लान, ')+esc(d.name||'')+'</h2></div>' + h;
+    h += '<div class="tb3-top"><small class="tb3-today">'+tbT('Your body today','आज आपका शरीर')+' · '+esc(DAYN[dow])+'</small>'+
       '<button type="button" class="tb3-flip" data-tb="flip" aria-pressed="'+tbBack+'">'+(tbBack ? tbT('⟲ Front','⟲ आगे') : tbT('⟳ Back','⟳ पीछे'))+'</button></div>';
     h += '<div class="tb3-stage"><div class="tb3-halo" aria-hidden="true"></div><div class="tb3-ring" aria-hidden="true"></div><div class="tb3-floor" aria-hidden="true"></div>'+
       '<div class="tb3-fig'+(tbBack?' back':'')+'" role="img" aria-label="'+tbT('3D body model','3D बॉडी मॉडल')+'">'+tbFace('front',on,all)+tbFace('back',on,all)+'</div>';

@@ -120,3 +120,49 @@ html.dk .tb3-go,html.dk .tb3-go *,html.dk .tb3-flip{color:#14203A}
   background:linear-gradient(180deg,#FFF1CF 0%,#E6C27A 45%,#B98F45 100%);box-shadow:0 6px 0 #765824,0 14px 22px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.8)}
 #s-result:not(.notrack) #b-edit:active{transform:translateY(4px);box-shadow:0 2px 0 #765824,0 6px 10px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.8)}
 .tb3-stage{margin-top:10px}
+
+/* ---- White + gold version (matches the Diet and Workout pages) ---- */
+.tb3-tfy{margin:0 0 12px}
+#hello .tb3w{margin-top:0}
+.tb3w{color:#14203A;background:radial-gradient(120% 70% at 50% 30%,#FFFDF8 0%,#FBF5E8 60%,#F4EAD3 100%);
+  border:1.5px solid #E2C98F;box-shadow:0 14px 34px rgba(20,32,58,.12),inset 0 1px 0 #fff}
+.tb3-top{align-items:center}
+.tb3-today{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9A7A36;font-weight:800}
+.tb3-halo{background:radial-gradient(circle,rgba(226,190,120,.35),rgba(226,190,120,0) 65%)}
+.tb3-floor{background:radial-gradient(ellipse,rgba(201,167,98,.55) 0%,rgba(201,167,98,.15) 45%,rgba(0,0,0,0) 70%)}
+.tb3-ring{border-color:rgba(201,167,98,.55)}
+.tb3-face img{filter:drop-shadow(0 16px 18px rgba(20,32,58,.35)) drop-shadow(0 0 10px rgba(201,167,98,.25))}
+.tb3-face svg{mix-blend-mode:normal}
+.tb3-face ellipse{fill:rgba(255,190,70,.5)}
+.tb3-pill{background:linear-gradient(180deg,#FFFFFF,#FBF5E8);border:1.5px solid #E2C98F;
+  box-shadow:0 4px 0 #D9BE84,0 10px 18px rgba(20,32,58,.12),inset 0 1px 0 #fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.tb3-pill span{color:#9A7A36}
+.tb3-pill b{color:#14203A}
+.tb3-pill i{color:#6B7488}
+.tb3-mini{color:#5B6478}
+.tb3-mini b{color:#14203A}
+/* slider + pace sits in a navy card like the Diet/Workout hero cards */
+.tb3-jr .journey{background:linear-gradient(160deg,#22305A,#14203A);border:1px solid rgba(226,201,143,.55);border-radius:20px;box-shadow:0 10px 22px rgba(20,32,58,.25)}
+/* plan buttons: white cards with gold outline and a gold 3D edge */
+.tb3x{background:none;border:0;box-shadow:none;padding:4px 0 0;color:#14203A}
+.tb3-chip{color:#14203A;background:linear-gradient(180deg,#FFFFFF 0%,#FDF9F0 60%,#F7EEDA 100%);border:1.5px solid #E2C98F;
+  box-shadow:0 6px 0 #D2B172,0 7px 0 rgba(154,122,54,.35),0 16px 24px rgba(20,32,58,.12),inset 0 1px 0 #fff}
+.tb3-chip:active{box-shadow:0 2px 0 #D2B172,0 3px 0 rgba(154,122,54,.35),0 8px 12px rgba(20,32,58,.12),inset 0 1px 0 #fff}
+.tb3-chip::before{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0))}
+.tb3-chip small{color:#9A7A36}
+.tb3-chip .tb3-cur{color:#6B7488}
+.tb3-chip b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#14203A;filter:none}
+.tb3-chip em{color:#6B7488}
+.tb3-chg{color:#9A7A36}
+html.dk .tb3w{background:radial-gradient(120% 70% at 50% 30%,#1b2440 0%,#121a30 60%,#0b1222 100%);color:#F4EEDF}
+html.dk .tb3-pill,html.dk .tb3-chip{background:linear-gradient(180deg,#1f2a47,#172038);color:#F4EEDF}
+html.dk .tb3-pill b,html.dk .tb3-chip b,html.dk .tb3-mini b{color:#FFF6E0}
+#hello .tb3-jr .journey{background:linear-gradient(160deg,#22305A,#14203A)!important;border:1px solid rgba(226,201,143,.55)!important;border-radius:20px;box-shadow:0 10px 22px rgba(20,32,58,.25)!important;color:#F4EEDF}
+.tb3-stage{height:262px}
+.tb3-fig{width:208px;height:278px;margin-left:-104px}
+.tb3-pill.l1{top:2px}.tb3-pill.r1{top:18px}
+.tb3-pill.l2{top:98px}.tb3-pill.r2{top:104px}
+.tb3-pill.l3{top:194px}.tb3-pill.r3{top:200px}
+.tb3-today{color:#8A6A2C}
+.tb3w{padding-top:12px}
+.tb3-top .tb3-today{color:#8A6A2C;letter-spacing:.14em}
