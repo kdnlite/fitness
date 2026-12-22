@@ -7,10 +7,10 @@
       inp.setAttribute('aria-valuetext', val.textContent);
       tr.style.setProperty('--f', f);
       // width follows weight (roughly with the square root of the change), a little more round the middle
-      var k = w/w0, sx = Math.max(.82, Math.min(1.3, Math.pow(k, 1.15)));
+      var k = w/w0, sx = Math.max(.76, Math.min(1.42, 1 + (k-1)*2.8));
       s.style.setProperty('--tbw', sx.toFixed(3));
-      s.style.setProperty('--tbwm', Math.max(.8, Math.min(1.45, Math.pow(k, 1.9))).toFixed(3));
-      var fat = Math.max(0, Math.min(1, (k-1)/0.12)), lean = Math.max(0, Math.min(1, (1-k)/0.10));
+      s.style.setProperty('--tbwm', Math.max(.72, Math.min(1.6, 1 + (k-1)*4)).toFixed(3));
+      var fat = Math.max(0, Math.min(1, (k-1)/0.06)), lean = Math.max(0, Math.min(1, (1-k)/0.05));
       s.style.setProperty('--tbfat', fat.toFixed(3)); s.style.setProperty('--tblean', lean.toFixed(3));
       s.classList.toggle('tbw-on', f > 0.001);
     }

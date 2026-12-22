@@ -252,3 +252,36 @@ html.dk .tbv-v{mix-blend-mode:normal;border-radius:18px}
 
 .tbv{mix-blend-mode:multiply}
 .tbv-v{mix-blend-mode:normal}
+
+/* bigger body again; desktop back to full size; pills re-spaced around it */
+.tb3-stage{touch-action:pan-y;cursor:grab}
+.tb3-stage.tbs-on{cursor:grabbing}
+.tbv,.tbfat{width:312px!important;height:416px!important;margin-left:-156px!important}
+@media (max-width:700px){
+  .tb3-stage{height:300px}
+  .tbv,.tbfat{width:232px!important;height:310px!important;margin-left:-116px!important}
+  .tb3-pill.l1{top:0}.tb3-pill.r1{top:-6px}
+  .tb3-pill.l2{top:104px}.tb3-pill.r2{top:96px}
+  .tb3-pill.l3{top:214px}.tb3-pill.r3{top:222px}
+}
+.tb3-stage .tbv{transform:perspective(900px) rotateY(var(--rot,0deg)) scaleX(var(--tbw,1));transition:transform .3s ease-out}
+.tb3-stage.tbs-on .tbv{transition:none}
+.tb3-stage .tbfat{transform:perspective(900px) rotateY(var(--rot,0deg)) scaleX(var(--tbwm,1))}
+.tbv-t{opacity:0}
+.tb3-stage.tbs-vid .tbv-v{opacity:0}.tb3-stage.tbs-vid .tbv-t{opacity:1}
+/* leaner: the gold halo behind the body grows and brightens */
+.tb3-stage.tbw-on .tb3-halo{filter:brightness(calc(1 + var(--tblean,0)*.5)) saturate(calc(1 + var(--tblean,0)*.8));transform:scale(calc(1 + var(--tblean,0)*.18));transition:transform .3s,filter .3s}
+.tb3-stage.tbw-on .tbv-v.on,.tb3-stage.tbw-on .tb3-face img{filter:none}
+/* the stage must not be its own layer, or the video's white background shows as a box */
+.tb3-stage.tbv-on{perspective:none}
+@media (min-width:701px){
+  .tb3-stage{height:410px}
+  .tbv,.tbfat{width:300px!important;height:400px!important;margin-left:-150px!important}
+  .tb3-pill.l1{top:14px}.tb3-pill.r1{top:4px}
+  .tb3-pill.l2{top:150px}.tb3-pill.r2{top:140px}
+  .tb3-pill.l3{top:288px}.tb3-pill.r3{top:300px}
+}
+/* some browsers paint videos without blending: soften the box edges and lay the halo and floor shadow over the body instead */
+.tb3-stage.tbv-on .tbv{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 8%,#000 100%);mask-composite:intersect}
+.tb3-stage.tbv-on .tb3-halo,.tb3-stage.tbv-on .tb3-floor{z-index:2;mix-blend-mode:multiply;pointer-events:none}
+html.dk .tb3-stage.tbv-on .tb3-halo,html.dk .tb3-stage.tbv-on .tb3-floor{mix-blend-mode:screen}
