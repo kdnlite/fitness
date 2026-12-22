@@ -3514,6 +3514,48 @@
     "Whizzer",
     "full textbook execution of the Whizzer, eyes on the target, guard kept up",
     "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "anklelace",
+    "a",
+    "Ankle Lace",
+    "full textbook execution of the Ankle Lace, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "armthrow",
+    "a",
+    "Arm Throw (Bear Hug Lift)",
+    "full textbook execution of the Arm Throw (Bear Hug Lift), eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "bodylockthrow",
+    "a",
+    "Body Lock Throw",
+    "full textbook execution of the Body Lock Throw, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "cradle",
+    "a",
+    "Cradle",
+    "full textbook execution of the Cradle, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "liftandreturn",
+    "a",
+    "Lift and Return",
+    "full textbook execution of the Lift and Return, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
+   ],
+   [
+    "underhookthrow",
+    "a",
+    "Underhook Throw",
+    "full textbook execution of the Underhook Throw, eyes on the target, guard kept up",
+    "Wrestling ready stance, guard up, weight balanced"
    ]
   ]
  },
@@ -3660,6 +3702,202 @@
     "Au Batido",
     "inverted on the left hand, right leg kicking up and over, left leg bent",
     "ginga base, standing"
+   ],
+   [
+    "armadadupla",
+    "i",
+    "Armada Dupla",
+    "full textbook execution of the Armada Dupla, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "arpaodecabeca",
+    "i",
+    "Arpao de Cabeca",
+    "full textbook execution of the Arpao de Cabeca, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "aufechado",
+    "i",
+    "Au Fechado",
+    "full textbook execution of the Au Fechado, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "ausemmao",
+    "a",
+    "Au Sem Mao",
+    "full textbook execution of the Au Sem Mao, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "austart",
+    "b",
+    "Au (Cartwheel) Start",
+    "full textbook execution of the Au (Cartwheel) Start, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "beno",
+    "b",
+    "Benção",
+    "full textbook execution of the Benção, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "cabecada",
+    "i",
+    "Cabecada",
+    "full textbook execution of the Cabecada, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "chapeudecouro",
+    "i",
+    "Chapeu de Couro",
+    "full textbook execution of the Chapeu de Couro, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "chibata",
+    "i",
+    "Chibata",
+    "full textbook execution of the Chibata, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "cortacapim",
+    "i",
+    "Corta Capim",
+    "full textbook execution of the Corta Capim, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "cotovelada",
+    "i",
+    "Cotovelada",
+    "full textbook execution of the Cotovelada, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "esquivabaixa",
+    "b",
+    "Esquiva Baixa",
+    "full textbook execution of the Esquiva Baixa, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "esquivadefrente",
+    "i",
+    "Esquiva de Frente",
+    "full textbook execution of the Esquiva de Frente, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "galopante",
+    "i",
+    "Galopante",
+    "full textbook execution of the Galopante, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "gancho",
+    "i",
+    "Gancho",
+    "full textbook execution of the Gancho, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "joelhada",
+    "i",
+    "Joelhada",
+    "full textbook execution of the Joelhada, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "macacostart",
+    "i",
+    "Macaco Start",
+    "full textbook execution of the Macaco Start, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "martelorodado",
+    "a",
+    "Martelo Rodado",
+    "full textbook execution of the Martelo Rodado, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "meialuasolta",
+    "i",
+    "Meia Lua Solta",
+    "full textbook execution of the Meia Lua Solta, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "pedecabeca",
+    "i",
+    "Pe de Cabeca",
+    "full textbook execution of the Pe de Cabeca, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "pisao",
+    "i",
+    "Pisao",
+    "full textbook execution of the Pisao, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "ponte",
+    "i",
+    "Ponte (Bridge)",
+    "full textbook execution of the Ponte (Bridge), eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "quebranunca",
+    "i",
+    "Quebra Nunca",
+    "full textbook execution of the Quebra Nunca, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "rasteira",
+    "i",
+    "Rasteira",
+    "full textbook execution of the Rasteira, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "sdobrado",
+    "a",
+    "S-Dobrado",
+    "full textbook execution of the S-Dobrado, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "tesouradecostas",
+    "i",
+    "Tesoura de Costas",
+    "full textbook execution of the Tesoura de Costas, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "tesouradefrente",
+    "i",
+    "Tesoura de Frente",
+    "full textbook execution of the Tesoura de Frente, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
+   ],
+   [
+    "vingativa",
+    "i",
+    "Vingativa",
+    "full textbook execution of the Vingativa, eyes on the target, guard kept up",
+    "Capoeira ready stance, guard up, weight balanced"
    ]
   ]
  }
