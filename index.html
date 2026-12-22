@@ -8807,14 +8807,6 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
 #home .kmbig-lib{background:linear-gradient(180deg,#FBF1D9,#E5C885)!important;color:#14203A!important;border:1px solid #F7E7BF!important;box-shadow:0 3px 0 #B58F45,0 6px 10px rgba(0,0,0,.35)!important}
 #home .kmnext{border-color:rgba(233,200,130,.6)!important;color:#E9CB8C!important}
 #home .ek-top{border:1px solid rgba(233,200,130,.35)}
-/* KDN AI, Edit your plan, My health: white with a soft blue tint, gold outline, 3D edge */
-#home .hx-protile,#home .hx-health{background:linear-gradient(180deg,#FFFFFF 0%,#F7F9FD 55%,#EAF0FA 100%)!important;border:1.5px solid #D9B86E!important;
-  box-shadow:0 6px 0 #C9A55C,0 7px 0 #B08A42,0 14px 22px rgba(20,32,58,.18),inset 0 2px 0 #fff,inset 0 -10px 18px rgba(120,150,200,.12)!important;color:#14203A!important}
-#home .hx-protile b,#home .hx-health b{color:#14203A!important;background:none!important;-webkit-text-fill-color:#14203A!important}
-#home .hx-protile span,#home .hx-protile small,#home .hx-health span,#home .hx-health small,#home .hx-protile em,#home .hx-health em{color:#5B6478!important;-webkit-text-fill-color:currentColor}
-#home .hx-protile:active,#home .hx-health:active{transform:translateY(5px);box-shadow:0 1px 0 #C9A55C,0 2px 0 #B08A42,0 5px 8px rgba(20,32,58,.15)!important}
-/* Good-morning body card: white and light-gold sheen, thick gold 3D edge */
-#home .bjhome{box-shadow:0 7px 0 #A9843E,0 8px 0 #8A6A2C,0 18px 30px rgba(11,18,32,.3),0 0 0 1px rgba(255,240,205,.5)!important;margin-bottom:18px}
 /* no sheen over the body card: keep it bold and clear */
 #home .bjhome .bjshine{display:none!important}
 #home .bjhome::before{background:radial-gradient(120% 90% at 20% 10%,#1a2a4c 0%,#0b1324 55%,#060a14 100%)!important}
@@ -8822,15 +8814,17 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
 #home .bjhome *{text-shadow:none}
 .burger{background:linear-gradient(180deg,#FBF1D9,#EBD39B)!important;border-color:#E2C98F!important}
 
-/* blue pattern just inside the gold outline of KDN AI, Edit your plan, My health */
-#home .hx-protile,#home .hx-health{position:relative;isolation:isolate;overflow:hidden}
-#home .hx-protile::after,#home .hx-health::after{content:"";position:absolute;inset:3px;border-radius:21px;pointer-events:none;z-index:0;
-  border:7px solid transparent;
-  background:
-    linear-gradient(180deg,#FFFFFF 0%,#F7F9FD 55%,#EAF0FA 100%) padding-box,
-    repeating-linear-gradient(135deg,rgba(58,96,170,.28) 0 1.5px,transparent 1.5px 7px) border-box;
-  box-shadow:inset 0 0 0 1px rgba(58,96,170,.30),0 0 0 1px rgba(58,96,170,.18)}
-#home .hx-protile>*,#home .hx-health>*{position:relative;z-index:1}
+/* KDN AI, Edit your plan, My health: exactly like the Mon-Sun day buttons on Diet/Workout - white, thin gold line, 3D; navy when pressed */
+#home .hx-protile,#home .hx-health{background:#fff!important;border:1px solid rgba(201,164,92,.45)!important;color:#14203A!important;
+  box-shadow:0 4px 0 rgba(138,106,44,.28),0 8px 14px rgba(14,23,48,.12)!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+#home .hx-protile b,#home .hx-health b{color:#14203A!important;background:none!important;-webkit-text-fill-color:#14203A!important}
+#home .hx-protile span,#home .hx-protile small,#home .hx-health span,#home .hx-health small,#home .hx-protile em,#home .hx-health em{color:#6B7488!important;-webkit-text-fill-color:currentColor}
+#home .hx-protile:active,#home .hx-health:active,#home .hx-protile.tap,#home .hx-health.tap{background:linear-gradient(160deg,#22325C,#0E1730)!important;border-color:#C9A45C!important;
+  transform:translateY(2px);box-shadow:0 1px 0 #8A6A2C,0 6px 14px rgba(14,23,48,.28),inset 0 0 0 1px rgba(233,207,156,.35)!important}
+#home .hx-protile:active b,#home .hx-health:active b,#home .hx-protile.tap b,#home .hx-health.tap b{color:#E9CF9C!important;-webkit-text-fill-color:#E9CF9C!important}
+#home .hx-protile:active span,#home .hx-protile:active small,#home .hx-protile:active em,#home .hx-health:active span,#home .hx-health:active small,#home .hx-health:active em,
+#home .hx-protile.tap span,#home .hx-protile.tap small,#home .hx-protile.tap em,#home .hx-health.tap span,#home .hx-health.tap small,#home .hx-health.tap em{color:#C9D3EA!important}
+#bjv .bjrow,.bjrow{grid-template-columns:1fr}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -26454,7 +26448,7 @@ document.addEventListener('click',function(e){
     h += '<div class="bjrow"><div class="bjcheck"><b>Weekly check-in</b>'
       +(d.last ? '<span class="bjmsg '+(Math.abs(diff)<0.6||ahead?'ok':'warn')+'">Last: '+d.last.kg+' kg · '+(Math.abs(diff)<0.6 ? 'right on track' : ahead ? bjR1(Math.abs(diff))+' kg ahead' : bjR1(Math.abs(diff))+' kg behind plan')+'</span>' : '<span class="bjmsg">Weigh in once a week, in the morning.</span>')
       +'<div class="bjin"><input type="number" id="bjkg" inputmode="decimal" step="0.1" min="20" max="300" placeholder="Today’s weight (kg)"><button type="button" class="bjsave" data-bjsave>Save</button></div><p class="bjerr" id="bjerr"></p></div>'
-      +'<button type="button" class="bjme" data-bjme><span aria-hidden="true">📷</span><b>'+(myOn()?'Retake my photos':'Make it look like me')+'</b><small>'+(myOn()?'Your character is made from your photos'+'</small><em class="bjkdn" data-bjkdn role="button" tabindex="0">Use the KDN model instead</em>':'4 photos → your own 3D character</small>')+'</button></div>';
+      +'</div>';
     h += '<p class="bjfoot">The body follows your plan and changes by itself each week. It is an estimate for your height, weight and age: where the change shows first is different for everyone.</p>';
     return h;
   }
@@ -26526,7 +26520,7 @@ document.addEventListener('click',function(e){
      most at the belly, waist and hips, less at the chest and thighs, least at the head, arms' ends and feet. */
   var MY = {on:false, im:{}, meta:null, cache:{}};
   var MYV = ['front','right','back','left'];
-  function myOn(){ return typeof MY!=="undefined" && !!MY && MY.on; }
+  function myOn(){ return false; }   /* own-photo characters are switched off: everyone sees the KDN model */
   function myDb(){ return new Promise(function(ok,no){ try{ var q = indexedDB.open('kdn-me',1); q.onupgradeneeded = function(){ q.result.createObjectStore('av'); }; q.onsuccess = function(){ ok(q.result); }; q.onerror = function(){ no(q.error); }; }catch(e){ no(e); } }); }
   function myPut(v){ return myDb().then(function(db){ return new Promise(function(ok,no){ var t = db.transaction('av','readwrite'); if(v) t.objectStore('av').put(v,'set'); else t.objectStore('av').delete('set'); t.oncomplete = function(){ ok(); }; t.onerror = function(){ no(t.error); }; }); }); }
   function myGet(){ return myDb().then(function(db){ return new Promise(function(ok){ var q = db.transaction('av').objectStore('av').get('set'); q.onsuccess = function(){ ok(q.result||null); }; q.onerror = function(){ ok(null); }; }); }).catch(function(){ return null; }); }
@@ -26655,6 +26649,11 @@ document.addEventListener('click',function(e){
     document.addEventListener('contextmenu',function(e){ if(isMedia(e.target)) e.preventDefault(); },true);
     document.addEventListener('dragstart',function(e){ if(isMedia(e.target)) e.preventDefault(); },true);
   })();
+  /* Home tiles (KDN AI, Edit your plan, My health) stay navy for a moment after a tap, like the day buttons */
+  document.addEventListener('pointerdown', function(e){
+    var b = e.target.closest && e.target.closest('#home .hx-protile, #home .hx-health'); if(!b) return;
+    b.classList.add('tap'); setTimeout(function(){ b.classList.remove('tap'); }, 450);
+  }, {passive:true});
   /* ==== KDN NATIVE APP START ====
      Runs only inside the Android app (Capacitor). On the website NATIVE is false and nothing here runs. */
   var NP = NATIVE ? (window.Capacitor.Plugins || {}) : {};

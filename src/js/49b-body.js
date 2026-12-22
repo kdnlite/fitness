@@ -56,7 +56,7 @@
     h += '<div class="bjrow"><div class="bjcheck"><b>Weekly check-in</b>'
       +(d.last ? '<span class="bjmsg '+(Math.abs(diff)<0.6||ahead?'ok':'warn')+'">Last: '+d.last.kg+' kg · '+(Math.abs(diff)<0.6 ? 'right on track' : ahead ? bjR1(Math.abs(diff))+' kg ahead' : bjR1(Math.abs(diff))+' kg behind plan')+'</span>' : '<span class="bjmsg">Weigh in once a week, in the morning.</span>')
       +'<div class="bjin"><input type="number" id="bjkg" inputmode="decimal" step="0.1" min="20" max="300" placeholder="Today’s weight (kg)"><button type="button" class="bjsave" data-bjsave>Save</button></div><p class="bjerr" id="bjerr"></p></div>'
-      +'<button type="button" class="bjme" data-bjme><span aria-hidden="true">📷</span><b>'+(myOn()?'Retake my photos':'Make it look like me')+'</b><small>'+(myOn()?'Your character is made from your photos'+'</small><em class="bjkdn" data-bjkdn role="button" tabindex="0">Use the KDN model instead</em>':'4 photos → your own 3D character</small>')+'</button></div>';
+      +'</div>';
     h += '<p class="bjfoot">The body follows your plan and changes by itself each week. It is an estimate for your height, weight and age: where the change shows first is different for everyone.</p>';
     return h;
   }
@@ -128,7 +128,7 @@
      most at the belly, waist and hips, less at the chest and thighs, least at the head, arms' ends and feet. */
   var MY = {on:false, im:{}, meta:null, cache:{}};
   var MYV = ['front','right','back','left'];
-  function myOn(){ return typeof MY!=="undefined" && !!MY && MY.on; }
+  function myOn(){ return false; }   /* own-photo characters are switched off: everyone sees the KDN model */
   function myDb(){ return new Promise(function(ok,no){ try{ var q = indexedDB.open('kdn-me',1); q.onupgradeneeded = function(){ q.result.createObjectStore('av'); }; q.onsuccess = function(){ ok(q.result); }; q.onerror = function(){ no(q.error); }; }catch(e){ no(e); } }); }
   function myPut(v){ return myDb().then(function(db){ return new Promise(function(ok,no){ var t = db.transaction('av','readwrite'); if(v) t.objectStore('av').put(v,'set'); else t.objectStore('av').delete('set'); t.oncomplete = function(){ ok(); }; t.onerror = function(){ no(t.error); }; }); }); }
   function myGet(){ return myDb().then(function(db){ return new Promise(function(ok){ var q = db.transaction('av').objectStore('av').get('set'); q.onsuccess = function(){ ok(q.result||null); }; q.onerror = function(){ ok(null); }; }); }).catch(function(){ return null; }); }
