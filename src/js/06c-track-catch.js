@@ -8,6 +8,7 @@
         '<path fill="url(#tbcG)" d="M14 38c-4-2-8-8-9-13-.5-2 1.5-3 3-2l4 4V8a2.4 2.4 0 0 1 4.8 0v11h1V5a2.4 2.4 0 0 1 4.8 0v14h1V7a2.4 2.4 0 0 1 4.8 0v13h1v-8a2.4 2.4 0 0 1 4.8 0v13c0 7-4 13-11 13z"/></svg>';
     }
     function once(){
+      if(window.TBV_ON) return;
       var s = stage(); if(!s || busy || document.hidden) return;
       var pills = s.querySelectorAll('.tb3-pill'); if(!pills.length) return;
       var p = pills[Math.floor(Math.random()*pills.length)], fig = s.querySelector('.tb3-fig');
