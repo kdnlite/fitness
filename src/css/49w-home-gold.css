@@ -28,3 +28,4 @@
 #bjv .bjrow,.bjrow{grid-template-columns:1fr}
 #bjav{top:17%!important}
 .avim{transition:opacity .08s linear!important}
+.avim{transition:none!important;will-change:opacity}

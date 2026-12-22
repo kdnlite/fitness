@@ -8828,6 +8828,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
 #bjv .bjrow,.bjrow{grid-template-columns:1fr}
 #bjav{top:17%!important}
 .avim{transition:opacity .08s linear!important}
+.avim{transition:none!important;will-change:opacity}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -26413,7 +26414,8 @@ document.addEventListener('click',function(e){
   /* 40 frames round the body (every 9 degrees): the 8 real renders plus 4 in-between frames made from them, for a smooth turn.
      When you let go it settles on the nearest real render, so the still picture is always a sharp one. */
   function avFrames(g,st){ var vs = avViews(g,st); if(vs.length!==8) return vs.map(function(v){ return {src:avSrc(g,st,v), real:1}; });
-    var L = []; for(var k=0;k<40;k++) L.push(k%5===0 ? {src:avSrc(g,st,vs[k/5]), real:1} : {src:'assets/avatar/i-'+g+'-'+st+'-'+(k<10?'0':'')+k+'.webp?v=1', real:0}); return L; }
+    /* only the in-between frames next to a real render are used (the middle ones were blurry) */
+    var L = []; for(var k=0;k<40;k++){ var j = k%5===2 ? k-1 : k%5===3 ? k+1 : k; L.push(k%5===0 ? {src:avSrc(g,st,vs[k/5]), real:1} : {src:'assets/avatar/i-'+g+'-'+st+'-'+(j<10?'0':'')+j+'.webp?v=2', real:0}); } return L; }
   function avSrc(g,st,v){ return 'assets/avatar/b-'+g+'-'+st+'-'+v+'.webp?v=cut2'; }  /* ?v: new version of the renders with the background cut out (old copies stay in phone caches) */
   function avNear(g,bmi){ var L = avList(g), best = L[0]; L.forEach(function(st){ if(Math.abs(avB()[st]-bmi) < Math.abs(avB()[best]-bmi)) best = st; }); return best; }
   /* only the body for this BMI is loaded; small differences inside a stage and your height are shown by gently resizing it */
@@ -26426,11 +26428,14 @@ document.addEventListener('click',function(e){
     return '<div class="avbox" id="'+id+'" style="--sx:'+sx.toFixed(3)+';--sy:'+sy.toFixed(3)+'">'+h+'</div>'; }
   /* one clean view at a time (no blending, which left ghost outlines) */
   function avPaint(box,g,bmi,ang){ if(!box) return; if(box.classList.contains('mine')){ myPaint(box,bmi,ang); return; } var st = avNear(g,bmi), n = avFrames(g,st).length, step = 360/n;
+    if(!box.__dec){ box.__dec = 1; var ims = box.querySelectorAll('.avim.avin'), left = ims.length;   /* in-between frames are used only when all are decoded: no blank (blinking) frames */
+      Array.prototype.forEach.call(ims,function(im){ im.loading = 'eager'; (im.decode ? im.decode() : Promise.resolve()).catch(function(){}).then(function(){ if(--left<=0) box.__ready = 1; }); }); }
+    if(!box.__ready && n===40){ n = 8; step = 45; }
     ang = ((ang%360)+360)%360; var a0 = (Math.round(ang/step)%n)*step;
     var fr = Math.max(-1,Math.min(1,(((ang-a0+540)%360)-180)/(step/2)));   /* how far between this view and the next: squeeze a little, as a real body narrows while it turns */
     /* blend into the next view only in the middle of the step, so turning is smooth without ghost outlines */
     var a1 = (((a0 + (fr>=0?1:-1)*step) % 360) + 360) % 360, w1 = 0;   /* hard switch (no ghosts); smooth once the 36-angle renders are in */
-    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ if(+im.getAttribute('data-st')!==st){ im.style.opacity = 0; return; } var a = +im.getAttribute('data-a'), o = a===a0 ? 1-w1 : a===a1 ? w1 : 0; im.style.opacity = o.toFixed(3); if(o>0) im.style.transform = 'scaleX('+(1-0.07*Math.abs(fr)).toFixed(3)+')'; }); }
+    Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ if(+im.getAttribute('data-st')!==st){ im.style.opacity = 0; return; } var a = +im.getAttribute('data-a'), o = a===a0 ? 1-w1 : a===a1 ? w1 : 0; im.style.opacity = o.toFixed(3); im.style.transform = ''; }); }
   /* turns only while you drag it, slowly, the way your finger moves; stays still otherwise */
   function avSpin(box,g,getBmi){
     if(!box) return; var x0 = null, ang = 0, lastX = 0, tilt = 0;
