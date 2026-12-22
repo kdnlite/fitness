@@ -1,7 +1,7 @@
   /* ==== Gym admin (inside the app) ====
      One place, locked with an admin password the owner chooses, for the gym code, the gym website and
      editing the web page. No browser needed: the web page editor opens inside the app. ==== */
-  var ADM_TABS = ['admin','join','site'];
+  var ADM_TABS = ['admin','site'];   /* Gym code and join requests opens straight away, no password */
   var ADM_MIN = 15*60000;
   function admOk(){ return !!(gS.admAt && Date.now()-gS.admAt < ADM_MIN); }
   function admHas(){ return !!(G.gym && G.gym.admH && G.gym.admS); }
