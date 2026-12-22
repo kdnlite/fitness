@@ -223,3 +223,4 @@ html.dk .fpopt:not(.mix){background:linear-gradient(160deg,#1A2440,#121A2C);bord
 html.dk .fpopt:not(.mix) b{color:#F1DCAE}
 html.dk .ypg{background:#131C30;border-color:rgba(233,207,156,.16)}
 html.dk .ypg.on{background:#1E2A44;border-color:#C9A762}
+.yplay.yvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}

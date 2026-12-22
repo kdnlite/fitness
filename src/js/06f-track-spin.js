@@ -6,12 +6,14 @@
     function probe(){
       if(turnOK !== null) return;
       turnOK = false;
-      fetch(TURN, {method:'HEAD'}).then(function(r){ turnOK = r.ok && /video/.test(r.headers.get('content-type')||''); }).catch(function(){});
+      fetch(TURN, {method:'HEAD'}).then(function(r){ turnOK = r.ok && /video/.test(r.headers.get('content-type')||''); if(turnOK) warm(); }).catch(function(){});
     }
     var s = null, ang = 0, base = 0, x0 = 0, drag = false, moved = false, back = 0, tv = null;
+    function warm(){ var st = document.querySelector('#hello .tb3-stage'); if(!st || !st.querySelector('.tbv')){ setTimeout(warm, 1500); return; } var keep = s; s = st; turnVid(); s = keep || st; }
     function apply(){
       if(!s) return;
-      if(turnOK && tv && tv.duration){
+      if(turnOK && tv){
+        if(!(tv.readyState >= 1 && tv.duration)) { s.style.setProperty('--rot','0deg'); return; }
         var a = ((ang % 360) + 360) % 360; s.style.setProperty('--rot', '0deg');
         try{ tv.currentTime = a/360 * (tv.duration - 0.05); }catch(e){}
       } else s.style.setProperty('--rot', ang.toFixed(1)+'deg');
@@ -19,7 +21,9 @@
     function turnVid(){
       var box = s && s.querySelector('.tbv'); if(!box || !turnOK) return null;
       var v = box.querySelector('video.tbv-t');
-      if(!v){ v = document.createElement('video'); v.className = 'tbv-v tbv-t'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'auto'; v.src = TURN; box.appendChild(v); }
+      if(!v){ v = document.createElement('video'); v.className = 'tbv-v tbv-t'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload = 'auto'; box.appendChild(v);
+        /* loaded whole (as a blob) so any frame can be shown at once while dragging */
+        fetch(TURN).then(function(r){ return r.blob(); }).then(function(b){ v.src = URL.createObjectURL(b); }).catch(function(){ v.src = TURN; }); }
       return v;
     }
     function ease(){
@@ -27,7 +31,7 @@
       var target = Math.round(ang/360)*360;
       (function step(){
         ang += (target - ang) * 0.12;
-        if(Math.abs(target-ang) < 0.5){ ang = 0; apply(); if(s){ s.classList.remove('tbs-on'); } return; }
+        if(Math.abs(target-ang) < 0.5){ ang = 0; apply(); if(s){ s.classList.remove('tbs-on','tbs-vid'); } return; }
         apply(); back = requestAnimationFrame(step);
       })();
     }

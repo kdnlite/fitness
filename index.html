@@ -5497,6 +5497,7 @@ html.dk .fpopt:not(.mix){background:linear-gradient(160deg,#1A2440,#121A2C);bord
 html.dk .fpopt:not(.mix) b{color:#F1DCAE}
 html.dk .ypg{background:#131C30;border-color:rgba(233,207,156,.16)}
 html.dk .ypg.on{background:#1E2A44;border-color:#C9A762}
+.yplay.yvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 /* bottom bar: bolder icons, soft gold highlight, pop animation on tap */
 .bnav{border-top:1px solid rgba(201,167,98,.35);box-shadow:0 -6px 22px rgba(11,18,32,.07)}
 .bnav button{color:#3A4458;font-weight:600;font-size:11.5px;position:relative}
@@ -12485,12 +12486,14 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     function probe(){
       if(turnOK !== null) return;
       turnOK = false;
-      fetch(TURN, {method:'HEAD'}).then(function(r){ turnOK = r.ok && /video/.test(r.headers.get('content-type')||''); }).catch(function(){});
+      fetch(TURN, {method:'HEAD'}).then(function(r){ turnOK = r.ok && /video/.test(r.headers.get('content-type')||''); if(turnOK) warm(); }).catch(function(){});
     }
     var s = null, ang = 0, base = 0, x0 = 0, drag = false, moved = false, back = 0, tv = null;
+    function warm(){ var st = document.querySelector('#hello .tb3-stage'); if(!st || !st.querySelector('.tbv')){ setTimeout(warm, 1500); return; } var keep = s; s = st; turnVid(); s = keep || st; }
     function apply(){
       if(!s) return;
-      if(turnOK && tv && tv.duration){
+      if(turnOK && tv){
+        if(!(tv.readyState >= 1 && tv.duration)) { s.style.setProperty('--rot','0deg'); return; }
         var a = ((ang % 360) + 360) % 360; s.style.setProperty('--rot', '0deg');
         try{ tv.currentTime = a/360 * (tv.duration - 0.05); }catch(e){}
       } else s.style.setProperty('--rot', ang.toFixed(1)+'deg');
@@ -12498,7 +12501,9 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     function turnVid(){
       var box = s && s.querySelector('.tbv'); if(!box || !turnOK) return null;
       var v = box.querySelector('video.tbv-t');
-      if(!v){ v = document.createElement('video'); v.className = 'tbv-v tbv-t'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline',''); v.preload = 'auto'; v.src = TURN; box.appendChild(v); }
+      if(!v){ v = document.createElement('video'); v.className = 'tbv-v tbv-t'; v.muted = true; v.playsInline = true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload = 'auto'; box.appendChild(v);
+        /* loaded whole (as a blob) so any frame can be shown at once while dragging */
+        fetch(TURN).then(function(r){ return r.blob(); }).then(function(b){ v.src = URL.createObjectURL(b); }).catch(function(){ v.src = TURN; }); }
       return v;
     }
     function ease(){
@@ -12506,7 +12511,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
       var target = Math.round(ang/360)*360;
       (function step(){
         ang += (target - ang) * 0.12;
-        if(Math.abs(target-ang) < 0.5){ ang = 0; apply(); if(s){ s.classList.remove('tbs-on'); } return; }
+        if(Math.abs(target-ang) < 0.5){ ang = 0; apply(); if(s){ s.classList.remove('tbs-on','tbs-vid'); } return; }
         apply(); back = requestAnimationFrame(step);
       })();
     }
@@ -24080,6 +24085,9 @@ document.addEventListener('click',function(e){
   var YPH = {"ardhachandrasana": {"f": 1, "m": 1}, "ashtanganamaskara": {"m": 1, "f": 1}, "ashwasanchalanasana": {"f": 1, "m": 1}, "baddhakonasana": {"m": 1, "f": 1}, "bhujangasana": {"m": 1, "f": 1}, "dandasana": {"m": 1, "f": 1}, "dhanurasana": {"f": 1, "m": 1}, "garudasana": {"f": 1, "m": 1}, "gomukhasana": {"m": 1, "f": 1}, "hastauttanasana": {"f": 1, "m": 1}, "janusirsasana": {"m": 1, "f": 1}, "malasana": {"f": 1, "m": 1}, "padahastasana": {"m": 1, "f": 1}, "padmasana": {"f": 1, "m": 1}, "parsvakonasana": {"m": 1, "f": 1}, "paschimottanasana": {"m": 1, "f": 1}, "pranamasana": {"m": 1, "f": 1}, "prasarita": {"f": 1, "m": 1}, "sukhasana": {"m": 1, "f": 1}, "tadasana": {"m": 1, "f": 1}, "trikonasana": {"f": 1, "m": 1}, "upavisthakonasana": {"m": 1, "f": 1}, "urdhvamukha": {"m": 1, "f": 1}, "utkatasana": {"m": 1, "f": 1}, "vajrasana": {"f": 1, "m": 1}, "virabhadrasana1": {"m": 1, "f": 1}, "virabhadrasana2": {"f": 1, "m": 1}, "virabhadrasana3": {"m": 1, "f": 1}, "vrikshasana": {"m": 1, "f": 1}, "adhomukha": {"m": 1, "f": 1}, "bakasana": {"m": 1, "f": 1}, "balasana": {"m": 1, "f": 1}, "chaturanga": {"m": 1, "f": 1}, "halasana": {"m": 1, "f": 1}, "marjaryasana": {"m": 1, "f": 1}, "bitilasana": {"m": 1, "f": 1}, "matsyasana": {"m": 1, "f": 1}, "phalakasana": {"m": 1, "f": 1}, "shalabhasana": {"m": 1, "f": 1}, "sarvangasana": {"m": 1, "f": 1}, "setubandhasana": {"m": 1, "f": 1}, "sirsasana": {"m": 1, "f": 1}, "chakrasana": {"m": 1, "f": 1}, "ustrasana": {"m": 1, "f": 1}, "anjaneyasana": {"m": 1, "f": 1}, "ardhamatsyendrasana": {"m": 1, "f": 1}, "ardhanavasana": {"m": 1, "f": 1}, "ekapadarajakapotasana": {"m": 1, "f": 1}, "hanumanasana": {"m": 1, "f": 1}, "kapotasana": {"m": 1, "f": 1}, "marichyasanac": {"m": 1, "f": 1}, "natarajasana": {"m": 1, "f": 1}, "navasana": {"m": 1, "f": 1}, "suptabaddhakonasana": {"m": 1, "f": 1}, "suptavirasana": {"m": 1, "f": 1}, "utthanpristhasana": {"m": 1, "f": 1}, "virasana": {"m": 1, "f": 1}, "parsvabakasana": {"m": 1, "f": 1}, "ardhachandrachapasana": {"m": 1, "f": 1}, "ardhashalabhasana": {"m": 1, "f": 1}, "ardhauttanasana": {"m": 1, "f": 1}, "bhekasana": {"m": 1, "f": 1}, "garudasanaarmsseated": {"m": 1, "f": 1}, "gomukhasanaarmsstanding": {"m": 1, "f": 1}, "kurmasana": {"m": 1, "f": 1}, "makarasana": {"m": 1, "f": 1}, "mandukasana": {"m": 1, "f": 1}, "parsvottanasana": {"m": 1, "f": 1}, "purvottanasana": {"m": 1, "f": 1}, "shashankasana": {"m": 1, "f": 1}, "simhasana": {"m": 1, "f": 1}, "suptamatsyendrasana": {"m": 1, "f": 1}, "uttanasana": {"m": 1, "f": 1}, "vasisthasana": {"m": 1, "f": 1}, "parivrttaparsvakonasana": {"m": 1, "f": 1}, "parivrttatrikonasana": {"m": 1, "f": 1}, "utthitahastapadangusthasana": {"m": 1, "f": 1}, "adhomukhavrksasana": {"m": 1, "f": 1}, "anandabalasana": {"m": 1, "f": 1}, "apanasana": {"m": 1, "f": 1}, "ardhapadmasana": {"m": 1, "f": 1}, "astavakrasana": {"m": 1, "f": 1}, "baddhapadmasana": {"m": 1, "f": 1}, "bhujapidasana": {"m": 1, "f": 1}, "ekapadakoundinyasana": {"m": 1, "f": 1}, "jatharaparivartanasana": {"m": 1, "f": 1}, "kukkutasana": {"m": 1, "f": 1}, "lolasana": {"m": 1, "f": 1}, "mayurasana": {"f": 1, "m": 1}, "parvatasana": {"m": 1, "f": 1}, "pawanmuktasana": {"m": 1, "f": 1}, "pinchamayurasana": {"m": 1, "f": 1}, "shavasana": {"m": 1, "f": 1}, "siddhasana": {"f": 1, "m": 1}, "suptapadangusthasana": {"m": 1, "f": 1}, "swastikasana": {"m": 1, "f": 1}, "tittibhasana": {"m": 1, "f": 1}, "tolasana": {"m": 1, "f": 1}, "viparitakarani": {"m": 1, "f": 1}, "yogamudrasana": {"m": 1, "f": 1}, "ardhabhujangasana": {"m": 1, "f": 1}, "ardhachakrasana": {"m": 1, "f": 1}, "ardhahanumanasana": {"m": 1, "f": 1}, "bharadvajasana": {"m": 1, "f": 1}, "durvasasana": {"m": 1, "f": 1}, "ekapadasana": {"m": 1, "f": 1}, "garbhapindasana": {"m": 1, "f": 1}, "hastapadasana": {"m": 1, "f": 1}, "humblewarrior": {"m": 1, "f": 1}, "katichakrasana": {"m": 1, "f": 1}, "parighasana": {"m": 1, "f": 1}, "parivrttautkatasana": {"m": 1, "f": 1}, "prasaritatwist": {"m": 1, "f": 1}, "skandasana": {"m": 1, "f": 1}, "sphinxpose": {"m": 1, "f": 1}, "tiryakatadasana": {"m": 1, "f": 1}, "triyakbhujangasana": {"m": 1, "f": 1}, "utkatakonasana": {"m": 1, "f": 1}, "uttanashishosana": {"m": 1, "f": 1}, "vatayanasana": {"m": 1, "f": 1}, "virabhadrasanareverse": {"m": 1, "f": 1}, "akarnadhanurasana": {"m": 1, "f": 1}, "janusirsasanatwist": {"m": 1, "f": 1}, "krounchasana": {"m": 1, "f": 1}, "padangusthasana": {"m": 1, "f": 1}, "paripurnanavasana": {"m": 1, "f": 1}, "upavisthakonasanatwist": {"m": 1, "f": 1}, "ardhahalasana": {"m": 1, "f": 1}, "bhastrikaseated": {"m": 1, "f": 1}, "brahmaripranayamapose": {"m": 1, "f": 1}, "chakrasanasupineprep": {"m": 1, "f": 1}, "chinmudrameditation": {"m": 1, "f": 1}, "dhyanamudrameditation": {"m": 1, "f": 1}, "dwipadaviparitadandasana": {"m": 1, "f": 1}, "ekapadasirsasana": {"m": 1, "f": 1}, "gherandasana": {"m": 1, "f": 1}, "kapalbhatiseated": {"m": 1, "f": 1}, "nadishodhana": {"m": 1, "f": 1}, "pranamudraseated": {"m": 1, "f": 1}, "seatedneckstretchyoga": {"m": 1, "f": 1}, "shambhavimudra": {"f": 1, "m": 1}, "sukhasanaforwardfold": {"m": 1, "f": 1}, "sukhasanasidebend": {"m": 1, "f": 1}, "suryamudraseated": {"m": 1, "f": 1}, "ujjayiseated": {"m": 1, "f": 1}, "uttanpadasana": {"m": 1, "f": 1}, "vrschikasana": {"m": 1, "f": 1}, "yoganidrasana": {"m": 1, "f": 1}, "naukasana": {"m": 1, "f": 1}};
   var YG = {g:''};
   function yG(){ if(YG.g) return YG.g; var g = (typeof fg==='function') ? fg() : 'm'; return g==='f' ? 'f' : 'm'; }
+  /* yoga videos (start photo → pose → hold), made from the same photos; more are added as they arrive */
+  var YVID = {"adhomukha":{"m":1,"f":1},"adhomukhavrksasana":{"m":1,"f":1}};
+  function yVid(id,g){ return YVID[id] && YVID[id][g] ? 'assets/yoga-vid/'+id+'-'+g+'.mp4?v=1' : ''; }
   function yHas(id,g){ return !!(YPH[id] && YPH[id][g]); }
   function ySrc(id,g,ph){ return 'assets/yoga/'+id+'-'+g+'-'+ph+'.webp'; }
   function yCap(s){ s = String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); }
@@ -24130,7 +24138,7 @@ document.addEventListener('click',function(e){
     if(typeof fPro==='function' && !fPro() && yFree().indexOf(id)<0 && !(typeof gpHas==='function' && gpHas('yo',id))){ fUp(); return; }
     var o = document.createElement('div'); o.className = 'yov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label',y[1]);
     o.innerHTML = '<div class="ysh"><button type="button" class="yx" data-yx aria-label="Close">×</button>'
-      +'<div class="yplay"><img src="'+ySrc(id,g,'start')+'" alt="Start position"><img class="yend" src="'+ySrc(id,g,'end')+'" alt="Final position"><i class="ytag">Start → Pose</i></div>'
+      +(yVid(id,g) ? '<div class="yplay yvid"><video src="'+yVid(id,g)+'" poster="'+ySrc(id,g,'start')+'" autoplay muted loop playsinline preload="auto" aria-label="How to do it"></video></div>' : '<div class="yplay"><img src="'+ySrc(id,g,'start')+'" alt="Start position"><img class="yend" src="'+ySrc(id,g,'end')+'" alt="Final position"><i class="ytag">Start → Pose</i></div>')
       +'<h3>'+esc(y[1])+'</h3><p class="ysk">'+esc(y[2])+'</p>'
       +'<div class="ypair"><figure><img src="'+ySrc(id,g,'start')+'" alt="" loading="lazy"><figcaption>Start</figcaption></figure><figure><img src="'+ySrc(id,g,'end')+'" alt="" loading="lazy"><figcaption>Final pose</figcaption></figure></div>'
       +'<ol class="ysteps"><li><b>Start:</b> '+esc(yCap(y[3]))+'.</li><li><b>Move into the pose:</b> '+esc(yCap(y[4]))+'.</li><li><b>Hold</b> for 5 slow breaths (20–30 seconds), then come back to the start the same way.</li>'+(/right|left/.test(y[4])?'<li><b>Repeat</b> on the other side.</li>':'')+'</ol>'
