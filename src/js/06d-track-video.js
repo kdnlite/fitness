@@ -2,7 +2,13 @@
      Clips live in assets/track-anim/. TBV lists them; tip/grab/back are seconds into the clip when the pill starts to tip,
      when the hands hold it, and when it is let go. side l/r, lvl hi (top/middle pills) or lo (bottom pill).
      If TBV is empty the photo body and the older catch animation (06c) are used. */
-  var TBV = [{k:'catch',f:'catch-left.mp4',side:'l',lvl:'hi',tip:1.0,grab:2.2,back:3.2}];
+  var TBV = [
+    {k:'idle', f:'idle.mp4', v:2},
+    {k:'catch', f:'catch-left.mp4', v:2, side:'l', lvl:'hi', tip:0.9, grab:2.0, back:3.1},
+    {k:'catch', f:'catch-right.mp4', v:2, side:'r', lvl:'hi', tip:0.9, grab:2.0, back:3.1},
+    {k:'catch', f:'catch-low-left.mp4', v:2, side:'l', lvl:'lo', tip:0.9, grab:2.1, back:3.2},
+    {k:'catch', f:'catch-low-right.mp4', v:2, side:'r', lvl:'lo', tip:0.9, grab:2.1, back:3.2}
+  ];
   (function(){
     if(!TBV.length) return;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

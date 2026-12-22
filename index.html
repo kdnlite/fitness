@@ -8644,11 +8644,46 @@ html.dk #hello .tb3-chip small,html.dk #hello .tb3-chip b{color:#FFF6E0}
 
 /* gold body as video clips */
 .tbv{position:absolute;left:50%;bottom:4px;width:330px;height:440px;margin-left:-165px;z-index:1;pointer-events:none}
-.tbv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .25s}
+.tbv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .25s;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 97%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 97%,transparent 100%);mask-composite:intersect}
 .tbv-v.on{opacity:1}
 .tb3-stage.tbv-on .tb3-fig:not(.back){visibility:hidden}
 @media (max-width:700px){.tbv{width:216px;height:288px;margin-left:-108px;bottom:2px}}
 html.dk .tbv-v{mix-blend-mode:normal;border-radius:18px}
+
+/* weight slider: the body gets fuller or leaner */
+.tbj{height:34px;margin:14px 6px 6px}
+.tbj::before{inset:12px 0 12px}
+.tbj::after{content:"";position:absolute;left:0;top:12px;height:10px;width:calc(var(--f,0)*100%);border-radius:4px;background:linear-gradient(90deg,#fff,#E9CF9C)}
+.tbj i.e{top:12px}
+.tbj-in{-webkit-appearance:none;appearance:none;position:absolute;left:-12px;right:-12px;top:0;width:calc(100% + 24px);height:34px;margin:0;background:transparent;cursor:grab;z-index:2;touch-action:pan-y}
+.tbj-in:active{cursor:grabbing}
+.tbj-in::-webkit-slider-runnable-track{height:34px;background:transparent}
+.tbj-in::-moz-range-track{height:34px;background:transparent}
+.tbj-in::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F1E7D2);border:2px solid #C9A04E;box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 6px rgba(233,207,156,.25)}
+.tbj-in::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #C9A04E;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.tbj-in:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(233,207,156,.7)}
+.tbj:not([style*='--f']) .tbj-val{opacity:0}
+.tbj-val{transition:opacity .2s;position:absolute;top:-18px;left:0;transform:translateX(-50%);font-size:.72rem;font-weight:800;color:#FFF6E0;background:#0F1A33;border:1px solid #C9A04E;padding:1px 7px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.tbj-hint{margin:2px 0 0;font-size:.72rem;color:rgba(255,255,255,.7);text-align:center}
+.tb3-stage .tbv,.tb3-stage .tb3-fig .tb3-face{transform-origin:50% 100%;transition:transform .35s ease-out}
+.tb3-stage.tbw-on .tbv{transform:scaleX(var(--tbw,1))}
+.tb3-stage.tbw-on .tb3-fig .tb3-face{transform:scaleX(var(--tbw,1))}
+.tb3-stage.tbw-on .tb3-fig .tb3-back{transform:rotateY(180deg) scaleX(var(--tbw,1))}
+/* fat and lean glow over the body */
+.tbfat{position:absolute;left:50%;bottom:4px;width:216px;height:288px;margin-left:-108px;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
+  transform:scaleX(var(--tbwm,1));transform-origin:50% 100%;
+  background:
+    radial-gradient(ellipse 22% 13% at 50% 47%, rgba(255,150,60,.85), rgba(255,150,60,0) 100%),
+    radial-gradient(ellipse 15% 10% at 41% 58%, rgba(255,140,50,.6), rgba(255,140,50,0) 100%),
+    radial-gradient(ellipse 15% 10% at 59% 58%, rgba(255,140,50,.6), rgba(255,140,50,0) 100%),
+    radial-gradient(ellipse 9% 12% at 42% 70%, rgba(255,140,50,.45), rgba(255,140,50,0) 100%),
+    radial-gradient(ellipse 9% 12% at 58% 70%, rgba(255,140,50,.45), rgba(255,140,50,0) 100%),
+    radial-gradient(ellipse 11% 7% at 50% 30%, rgba(255,160,70,.4), rgba(255,160,70,0) 100%);
+  mix-blend-mode:screen;filter:blur(6px)}
+.tb3-stage.tbw-on .tbfat{opacity:var(--tbfat,0);animation:tbfatp 2.2s ease-in-out infinite}
+@keyframes tbfatp{50%{filter:blur(9px)}}
+.tb3-stage.tbw-on .tbv-v.on,.tb3-stage.tbw-on .tb3-face img{filter:drop-shadow(0 0 calc(var(--tblean,0)*14px) rgba(255,214,130,.9))}
+@media (min-width:701px){.tbfat{width:330px;height:440px;margin-left:-165px}}
 /* No screen blink on taps, on every screen size (desktop, laptop, tablet, phone):
    switching a page or tab never fades the whole screen out and back in. */
 @keyframes kslide{from{transform:translateY(8px)}to{transform:none}}
@@ -12113,8 +12148,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     var tw = targetOf(d);
     var h = '<div class="tb3w">';
     h = '<div class="tfy tb3-tfy"><small>'+tbT('Your plan','आपका प्लान')+(o.pro?' · Pro+ '+tbT('member','मेंबर'):'')+'</small><h2>'+tbT('Here is your plan, ','आपका प्लान, ')+esc(d.name||'')+'</h2></div>' + h;
-    h += '<div class="tb3-top"><small class="tb3-today">'+tbT('Your body today','आज आपका शरीर')+' · '+esc(DAYN[dow])+'</small>'+
-      '<button type="button" class="tb3-flip" data-tb="flip" aria-pressed="'+tbBack+'">'+(tbBack ? tbT('⟲ Front','⟲ आगे') : tbT('⟳ Back','⟳ पीछे'))+'</button></div>';
+    h += '<div class="tb3-top"><small class="tb3-today">'+tbT('Your body today','आज आपका शरीर')+' · '+esc(DAYN[dow])+'</small></div>';
     h += '<div class="tb3-stage"><div class="tb3-halo" aria-hidden="true"></div><div class="tb3-ring" aria-hidden="true"></div><div class="tb3-floor" aria-hidden="true"></div>'+
       '<div class="tb3-fig'+(tbBack?' back':'')+'" role="img" aria-label="'+tbT('3D body model','3D बॉडी मॉडल')+'">'+tbFace('front',on,all)+tbFace('back',on,all)+'</div>';
     h += tbPill('l1',tbT('Daily target','रोज़ का लक्ष्य'),fmt(r.target),'kcal');
@@ -12125,7 +12159,14 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     h += tbPill('r3',tbT('Weight','वज़न'),r1(d.weight),'→ '+r1(tw)+' kg');
     h += '</div>';
     h += '<div class="tb3-mini"><span>'+tbT('Fibre','फाइबर')+' <b>'+r.fibre+' g</b></span><span>'+tbT('Water','पानी')+' <b>'+r.water.toFixed(1)+' L</b></span><span>BMI <b>'+r.bmi.toFixed(1)+'</b> '+esc(r.cat)+'</span></div>';
-    if(typeof journeyHtml==='function') h += '<div class="tb3-jr">'+journeyHtml(d,r)+'</div>';
+    if(typeof journeyHtml==='function'){
+      var cw = +d.weight, tg = +r.tw;
+      var jh = journeyHtml(d,r).replace('<div class="jtrack" aria-hidden="true"><i class="s"></i><i class="e"></i></div>',
+        '<div class="jtrack tbj" data-w="'+cw+'" data-t="'+tg+'"><i class="e"></i><span class="tbj-val" aria-hidden="true">'+r1(cw)+' kg</span>'+
+        '<input type="range" class="tbj-in" min="0" max="1000" value="0" step="1" aria-label="'+tbT('Slide to see your body at each weight','हर वज़न पर अपना शरीर देखने के लिए खिसकाएँ')+'" aria-valuetext="'+r1(cw)+' kg"></div>'+
+        (tg!==cw ? '<p class="tbj-hint">'+tbT('Slide the white ball to see your body change','सफ़ेद गोले को खिसकाकर अपना बदलता शरीर देखें')+'</p>' : ''));
+      h += '<div class="tb3-jr">'+jh+'</div>';
+    }
     var wk = r.weeks>0 ? Math.round(r.weeks) : 0;
     var gl = d.goal==='lose' ? tbT('Lose ','घटाना ')+d.amt+' kg' : d.goal==='gain' ? tbT('Gain ','बढ़ाना ')+d.amt+' kg' : tbT('Stay at ','बनाए रखें ')+d.amt+' kg';
     h += '</div>';
@@ -12241,7 +12282,13 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
      Clips live in assets/track-anim/. TBV lists them; tip/grab/back are seconds into the clip when the pill starts to tip,
      when the hands hold it, and when it is let go. side l/r, lvl hi (top/middle pills) or lo (bottom pill).
      If TBV is empty the photo body and the older catch animation (06c) are used. */
-  var TBV = [{k:'catch',f:'catch-left.mp4',side:'l',lvl:'hi',tip:1.0,grab:2.2,back:3.2}];
+  var TBV = [
+    {k:'idle', f:'idle.mp4', v:2},
+    {k:'catch', f:'catch-left.mp4', v:2, side:'l', lvl:'hi', tip:0.9, grab:2.0, back:3.1},
+    {k:'catch', f:'catch-right.mp4', v:2, side:'r', lvl:'hi', tip:0.9, grab:2.0, back:3.1},
+    {k:'catch', f:'catch-low-left.mp4', v:2, side:'l', lvl:'lo', tip:0.9, grab:2.1, back:3.2},
+    {k:'catch', f:'catch-low-right.mp4', v:2, side:'r', lvl:'lo', tip:0.9, grab:2.1, back:3.2}
+  ];
   (function(){
     if(!TBV.length) return;
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12286,6 +12333,30 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
       if(next.readyState >= 2) go(); else next.oncanplay = function(){ next.oncanplay = null; go(); };
     }
     setTimeout(play, 600);
+  })();
+  /* ---------- Track page: slide the white ball from today's weight to the target; the gold body gets fuller or leaner ---------- */
+  (function(){
+    function set(inp){
+      var tr = inp.closest('.tbj'), s = document.querySelector('#hello .tb3-stage'); if(!tr || !s) return;
+      var w0 = +tr.dataset.w, wt = +tr.dataset.t, f = (+inp.value)/1000, w = w0 + (wt-w0)*f;
+      var val = tr.querySelector('.tbj-val'); val.textContent = (Math.round(w*10)/10)+' kg'; val.style.left = (f*100)+'%';
+      inp.setAttribute('aria-valuetext', val.textContent);
+      tr.style.setProperty('--f', f);
+      // width follows weight (roughly with the square root of the change), a little more round the middle
+      var k = w/w0, sx = Math.max(.82, Math.min(1.3, Math.pow(k, 1.15)));
+      s.style.setProperty('--tbw', sx.toFixed(3));
+      s.style.setProperty('--tbwm', Math.max(.8, Math.min(1.45, Math.pow(k, 1.9))).toFixed(3));
+      var fat = Math.max(0, Math.min(1, (k-1)/0.12)), lean = Math.max(0, Math.min(1, (1-k)/0.10));
+      s.style.setProperty('--tbfat', fat.toFixed(3)); s.style.setProperty('--tblean', lean.toFixed(3));
+      s.classList.toggle('tbw-on', f > 0.001);
+    }
+    document.addEventListener('input', function(e){ var t = e.target; if(t && t.classList && t.classList.contains('tbj-in')) set(t); });
+    // add the glow layers once the stage is drawn
+    var mo = new MutationObserver(function(){
+      var s = document.querySelector('#hello .tb3-stage'); if(!s || s.querySelector('.tbfat')) return;
+      var g = document.createElement('div'); g.className = 'tbfat'; g.setAttribute('aria-hidden','true'); s.appendChild(g);
+    });
+    mo.observe(document.documentElement, {childList:true, subtree:true});
   })();
   /* ---------- Wizard ---------- */
   var f = $('f');

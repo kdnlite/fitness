@@ -26,8 +26,7 @@
     var tw = targetOf(d);
     var h = '<div class="tb3w">';
     h = '<div class="tfy tb3-tfy"><small>'+tbT('Your plan','आपका प्लान')+(o.pro?' · Pro+ '+tbT('member','मेंबर'):'')+'</small><h2>'+tbT('Here is your plan, ','आपका प्लान, ')+esc(d.name||'')+'</h2></div>' + h;
-    h += '<div class="tb3-top"><small class="tb3-today">'+tbT('Your body today','आज आपका शरीर')+' · '+esc(DAYN[dow])+'</small>'+
-      '<button type="button" class="tb3-flip" data-tb="flip" aria-pressed="'+tbBack+'">'+(tbBack ? tbT('⟲ Front','⟲ आगे') : tbT('⟳ Back','⟳ पीछे'))+'</button></div>';
+    h += '<div class="tb3-top"><small class="tb3-today">'+tbT('Your body today','आज आपका शरीर')+' · '+esc(DAYN[dow])+'</small></div>';
     h += '<div class="tb3-stage"><div class="tb3-halo" aria-hidden="true"></div><div class="tb3-ring" aria-hidden="true"></div><div class="tb3-floor" aria-hidden="true"></div>'+
       '<div class="tb3-fig'+(tbBack?' back':'')+'" role="img" aria-label="'+tbT('3D body model','3D बॉडी मॉडल')+'">'+tbFace('front',on,all)+tbFace('back',on,all)+'</div>';
     h += tbPill('l1',tbT('Daily target','रोज़ का लक्ष्य'),fmt(r.target),'kcal');
@@ -38,7 +37,14 @@
     h += tbPill('r3',tbT('Weight','वज़न'),r1(d.weight),'→ '+r1(tw)+' kg');
     h += '</div>';
     h += '<div class="tb3-mini"><span>'+tbT('Fibre','फाइबर')+' <b>'+r.fibre+' g</b></span><span>'+tbT('Water','पानी')+' <b>'+r.water.toFixed(1)+' L</b></span><span>BMI <b>'+r.bmi.toFixed(1)+'</b> '+esc(r.cat)+'</span></div>';
-    if(typeof journeyHtml==='function') h += '<div class="tb3-jr">'+journeyHtml(d,r)+'</div>';
+    if(typeof journeyHtml==='function'){
+      var cw = +d.weight, tg = +r.tw;
+      var jh = journeyHtml(d,r).replace('<div class="jtrack" aria-hidden="true"><i class="s"></i><i class="e"></i></div>',
+        '<div class="jtrack tbj" data-w="'+cw+'" data-t="'+tg+'"><i class="e"></i><span class="tbj-val" aria-hidden="true">'+r1(cw)+' kg</span>'+
+        '<input type="range" class="tbj-in" min="0" max="1000" value="0" step="1" aria-label="'+tbT('Slide to see your body at each weight','हर वज़न पर अपना शरीर देखने के लिए खिसकाएँ')+'" aria-valuetext="'+r1(cw)+' kg"></div>'+
+        (tg!==cw ? '<p class="tbj-hint">'+tbT('Slide the white ball to see your body change','सफ़ेद गोले को खिसकाकर अपना बदलता शरीर देखें')+'</p>' : ''));
+      h += '<div class="tb3-jr">'+jh+'</div>';
+    }
     var wk = r.weeks>0 ? Math.round(r.weeks) : 0;
     var gl = d.goal==='lose' ? tbT('Lose ','घटाना ')+d.amt+' kg' : d.goal==='gain' ? tbT('Gain ','बढ़ाना ')+d.amt+' kg' : tbT('Stay at ','बनाए रखें ')+d.amt+' kg';
     h += '</div>';

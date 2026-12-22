@@ -201,8 +201,43 @@ html.dk #hello .tb3-chip small,html.dk #hello .tb3-chip b{color:#FFF6E0}
 
 /* gold body as video clips */
 .tbv{position:absolute;left:50%;bottom:4px;width:330px;height:440px;margin-left:-165px;z-index:1;pointer-events:none}
-.tbv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .25s}
+.tbv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;opacity:0;transition:opacity .25s;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 97%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 6%,#000 97%,transparent 100%);mask-composite:intersect}
 .tbv-v.on{opacity:1}
 .tb3-stage.tbv-on .tb3-fig:not(.back){visibility:hidden}
 @media (max-width:700px){.tbv{width:216px;height:288px;margin-left:-108px;bottom:2px}}
 html.dk .tbv-v{mix-blend-mode:normal;border-radius:18px}
+
+/* weight slider: the body gets fuller or leaner */
+.tbj{height:34px;margin:14px 6px 6px}
+.tbj::before{inset:12px 0 12px}
+.tbj::after{content:"";position:absolute;left:0;top:12px;height:10px;width:calc(var(--f,0)*100%);border-radius:4px;background:linear-gradient(90deg,#fff,#E9CF9C)}
+.tbj i.e{top:12px}
+.tbj-in{-webkit-appearance:none;appearance:none;position:absolute;left:-12px;right:-12px;top:0;width:calc(100% + 24px);height:34px;margin:0;background:transparent;cursor:grab;z-index:2;touch-action:pan-y}
+.tbj-in:active{cursor:grabbing}
+.tbj-in::-webkit-slider-runnable-track{height:34px;background:transparent}
+.tbj-in::-moz-range-track{height:34px;background:transparent}
+.tbj-in::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#F1E7D2);border:2px solid #C9A04E;box-shadow:0 3px 8px rgba(0,0,0,.35),0 0 0 6px rgba(233,207,156,.25)}
+.tbj-in::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #C9A04E;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.tbj-in:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(233,207,156,.7)}
+.tbj:not([style*='--f']) .tbj-val{opacity:0}
+.tbj-val{transition:opacity .2s;position:absolute;top:-18px;left:0;transform:translateX(-50%);font-size:.72rem;font-weight:800;color:#FFF6E0;background:#0F1A33;border:1px solid #C9A04E;padding:1px 7px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.tbj-hint{margin:2px 0 0;font-size:.72rem;color:rgba(255,255,255,.7);text-align:center}
+.tb3-stage .tbv,.tb3-stage .tb3-fig .tb3-face{transform-origin:50% 100%;transition:transform .35s ease-out}
+.tb3-stage.tbw-on .tbv{transform:scaleX(var(--tbw,1))}
+.tb3-stage.tbw-on .tb3-fig .tb3-face{transform:scaleX(var(--tbw,1))}
+.tb3-stage.tbw-on .tb3-fig .tb3-back{transform:rotateY(180deg) scaleX(var(--tbw,1))}
+/* fat and lean glow over the body */
+.tbfat{position:absolute;left:50%;bottom:4px;width:216px;height:288px;margin-left:-108px;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;
+  transform:scaleX(var(--tbwm,1));transform-origin:50% 100%;
+  background:
+    radial-gradient(ellipse 22% 13% at 50% 47%, rgba(255,150,60,.85), rgba(255,150,60,0) 100%),
+    radial-gradient(ellipse 15% 10% at 41% 58%, rgba(255,140,50,.6), rgba(255,140,50,0) 100%),
+    radial-gradient(ellipse 15% 10% at 59% 58%, rgba(255,140,50,.6), rgba(255,140,50,0) 100%),
+    radial-gradient(ellipse 9% 12% at 42% 70%, rgba(255,140,50,.45), rgba(255,140,50,0) 100%),
+    radial-gradient(ellipse 9% 12% at 58% 70%, rgba(255,140,50,.45), rgba(255,140,50,0) 100%),
+    radial-gradient(ellipse 11% 7% at 50% 30%, rgba(255,160,70,.4), rgba(255,160,70,0) 100%);
+  mix-blend-mode:screen;filter:blur(6px)}
+.tb3-stage.tbw-on .tbfat{opacity:var(--tbfat,0);animation:tbfatp 2.2s ease-in-out infinite}
+@keyframes tbfatp{50%{filter:blur(9px)}}
+.tb3-stage.tbw-on .tbv-v.on,.tb3-stage.tbw-on .tb3-face img{filter:drop-shadow(0 0 calc(var(--tblean,0)*14px) rgba(255,214,130,.9))}
+@media (min-width:701px){.tbfat{width:330px;height:440px;margin-left:-165px}}
