@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KDN Agent</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="/assets/kdn-logo-240.webp">
+<style>
+  *{box-sizing:border-box}
+  :root{--navy:#0b1220;--card:#131d33;--line:rgba(233,207,156,.28);--gold:#E9CB8C;--gold2:#C9A762;--ink:#F4EEDF;--mute:#AEB7CB;--ok:#4fd18b;--warn:#f2b84b;--bad:#ff8a80}
+  html,body{margin:0;min-height:100%;background:radial-gradient(120% 70% at 50% 0%,#1d2a4a 0%,#0b1220 55%,#05080f 100%) fixed;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  button,input{font:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+  /* login */
+  .gate{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
+  .logo{display:block;width:150px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
+  .gate h1{margin:6px 0 2px;font-size:1.25rem;letter-spacing:.02em;text-align:center}
+  .gate .sub{margin:0 0 20px;color:var(--mute);font-size:.92rem;text-align:center}
+  .card{width:100%;max-width:400px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 30px 60px -30px #000,inset 0 1px 0 rgba(255,255,255,.08)}
+  .gbox{display:flex;justify-content:center;min-height:44px}
+  .or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.14em}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(0,0,0,.3);border-radius:999px;padding:4px;margin-bottom:14px}
+  .seg button{border:0;border-radius:999px;padding:9px;font-weight:700;font-size:.88rem;color:var(--mute);background:transparent;cursor:pointer}
+  .seg button[aria-selected="true"]{color:#14203A;background:linear-gradient(180deg,#FBEBC6,#D8B46C)}
+  label{display:block;font-size:.82rem;color:var(--mute);margin:10px 0 4px}
+  input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#0a1120;color:var(--ink);outline:none}
+  input:focus{border-color:var(--gold)}
+  .btn{display:block;width:100%;margin-top:16px;border:0;border-radius:16px;padding:14px;font-weight:800;color:#14203A;cursor:pointer;
+    background:linear-gradient(180deg,#FFF1CF 0%,#E6C27A 45%,#B98F45 100%);box-shadow:0 5px 0 #765824,0 12px 20px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.8)}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #765824,0 5px 10px rgba(0,0,0,.4)}
+  .btn[disabled]{opacity:.6}
+  .err{color:var(--bad);font-size:.88rem;margin:10px 0 0}
+  .hint{color:var(--mute);font-size:.8rem;margin:10px 0 0}
+  /* dashboard */
+  .top{display:flex;align-items:center;gap:12px;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .top img{width:84px;height:auto}
+  .top .who{flex:1;min-width:0}
+  .top .who b{display:block;font-size:1.05rem}
+  .top .who span{color:var(--mute);font-size:.85rem}
+  .ghost{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;font-size:.85rem;cursor:pointer}
+  .codecard{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 18px;border-radius:20px;margin-bottom:16px;
+    background:linear-gradient(135deg,#2a3a63,#162241);border:1px solid rgba(233,207,156,.45);box-shadow:0 6px 0 #070c18,0 16px 26px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2)}
+  .codecard small{display:block;color:var(--gold);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem}
+  .codecard b{font-size:1.7rem;letter-spacing:.12em}
+  .codecard p{margin:4px 0 0;color:var(--mute);font-size:.82rem;max-width:520px}
+  .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .tile{padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}
+  .tile b{display:block;font-size:1.6rem;line-height:1.1}
+  .tile span{font-size:.75rem;color:var(--mute)}
+  .tools{display:flex;gap:10px;margin-bottom:14px}
+  .tools input{flex:1}
+  .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .gym{padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.3)}
+  .gym h3{margin:0 0 2px;font-size:1.08rem;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .pill{flex:none;font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+  .pill.ok{background:rgba(79,209,139,.15);color:var(--ok);border:1px solid rgba(79,209,139,.4)}
+  .pill.warn{background:rgba(242,184,75,.15);color:var(--warn);border:1px solid rgba(242,184,75,.4)}
+  .pill.bad{background:rgba(255,138,128,.12);color:var(--bad);border:1px solid rgba(255,138,128,.4)}
+  .pill.mute{background:rgba(255,255,255,.06);color:var(--mute);border:1px solid var(--line)}
+  .plan{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.25)}
+  .plan b{color:var(--gold)}
+  .plan div{font-size:.86rem;color:var(--mute)}
+  .kv{list-style:none;margin:0;padding:0;font-size:.88rem}
+  .kv li{display:flex;gap:8px;padding:4px 0;border-top:1px solid rgba(255,255,255,.05)}
+  .kv li span{flex:none;width:72px;color:var(--mute)}
+  .kv a{color:var(--ink)}
+  details{margin-top:8px;font-size:.84rem}
+  summary{cursor:pointer;color:var(--gold);font-weight:700}
+  details ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
+  .empty{padding:30px 18px;border-radius:20px;border:1px dashed var(--line);text-align:center;color:var(--mute)}
+  @media (max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.top img{width:66px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="gate"><img class="logo" src="/assets/kdn-logo-240.webp" alt="KDN" width="240" height="88"><p class="sub">Loading…</p></div></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){
+  var GCID = '313104349880-mp8sa7pg0j2ijb97m1ae4h0l7n2ok90c.apps.googleusercontent.com', TK = 'kdn.agent.tok';
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var tok = function(){ try{ return localStorage.getItem(TK)||''; }catch(e){ return ''; } };
+  var setTok = function(t){ try{ if(t) localStorage.setItem(TK,t); else localStorage.removeItem(TK); }catch(e){} };
+  var LOGO = '<img class="logo" src="/assets/kdn-logo-240.webp" alt="KDN" width="240" height="88">';
+  function api(body){
+    return fetch('/api/public/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){ return r.json().catch(function(){ return {ok:false,error:'The server had a problem. Try again in a minute.'}; }); });
+  }
+  function dDate(ms){ return ms ? new Date(ms).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '—'; }
+
+  /* ---------- login ---------- */
+  var mode = 'login';
+  function gate(msg){
+    $('app').innerHTML = '<div class="gate">'+LOGO+'<h1>Agent login</h1><p class="sub">See the gyms you signed up and their plans.</p><div class="card">'+
+      '<div class="gbox" id="gbox"></div><div class="or">or</div>'+
+      '<div class="seg" role="tablist"><button type="button" role="tab" data-m="login" aria-selected="'+(mode==='login')+'">Log in</button><button type="button" role="tab" data-m="act" aria-selected="'+(mode==='act')+'">First time</button></div>'+
+      (mode==='login'
+        ? '<form id="f" novalidate><label for="id">Email or username</label><input id="id" autocomplete="username" autocapitalize="off" spellcheck="false" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>'
+        : '<form id="f" novalidate><label for="em">Email</label><input id="em" type="email" inputmode="email" autocomplete="email" required><label for="ac">Activation code</label><input id="ac" autocapitalize="characters" autocomplete="one-time-code" placeholder="ABCD-1234" required><label for="np">Choose a password</label><input id="np" type="password" autocomplete="new-password" minlength="8" required><label for="np2">Password again</label><input id="np2" type="password" autocomplete="new-password" required>')+
+      '<p class="err" id="err" role="alert"'+(msg?'':' hidden')+'>'+esc(msg||'')+'</p><button class="btn" type="submit">'+(mode==='login'?'Log in':'Activate and log in')+'</button>'+
+      (mode==='act'?'<p class="hint">KDN sent your activation code by email when you were added as an agent.</p>':'')+'</form></div></div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-m]'),function(b){ b.onclick = function(){ mode = b.getAttribute('data-m'); gate(); }; });
+    $('f').onsubmit = function(e){
+      e.preventDefault();
+      var err = $('err'), btn = this.querySelector('.btn'), body;
+      var show = function(m){ err.hidden = false; err.textContent = m; btn.disabled = false; };
+      if(mode==='login'){
+        if(!$('id').value.trim() || !$('pw').value) return show('Enter your email or username and password.');
+        body = {a:'login', id:$('id').value.trim(), password:$('pw').value};
+      } else {
+        if(!$('em').value.trim() || !$('ac').value.trim()) return show('Enter your email and activation code.');
+        if($('np').value.length < 8) return show('Choose a password with at least 8 characters.');
+        if($('np').value !== $('np2').value) return show('The two passwords do not match.');
+        body = {a:'activate', email:$('em').value.trim(), code:$('ac').value.trim(), password:$('np').value};
+      }
+      btn.disabled = true; err.hidden = true;
+      api(body).then(function(r){ if(r.ok){ setTok(r.token); dash(); } else show(r.error || 'Could not log in.'); }).catch(function(){ show('No internet. Try again.'); });
+    };
+    mountGoogle();
+  }
+  function mountGoogle(){
+    var box = $('gbox'); if(!box) return;
+    if(!(window.google && google.accounts && google.accounts.id)){ setTimeout(mountGoogle, 300); return; }
+    google.accounts.id.initialize({client_id:GCID, callback:function(res){
+      api({a:'google', credential:res.credential}).then(function(r){ if(r.ok){ setTok(r.token); dash(); } else gate(r.error || 'Google sign-in did not finish.'); });
+    }});
+    google.accounts.id.renderButton(box,{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',width:300});
+  }
+
+  /* ---------- dashboard ---------- */
+  var D = null, Q = '';
+  function dash(){
+    if(!tok()){ gate(); return; }
+    api({a:'me', token:tok()}).then(function(r){
+      if(!r.ok){ setTok(''); gate(r.status===401 ? '' : r.error); return; }
+      D = r; draw();
+    }).catch(function(){ $('app').innerHTML = '<div class="gate">'+LOGO+'<p class="sub">No internet. <button class="ghost" onclick="location.reload()">Try again</button></p></div>'; });
+  }
+  function stat(g){
+    var t = Date.now(), soon = g.until && g.until > t && g.until - t < 30*86400000;
+    if(g.status==='active') return soon ? ['warn','Renews soon'] : ['ok','Active'];
+    if(g.status==='expired') return ['bad','Expired'];
+    if(g.status==='paused') return ['bad','Paused'];
+    return ['mute', g.status || 'No plan yet'];
+  }
+  function draw(){
+    var a = D.agent, gyms = D.gyms, t = Date.now(), P = D.plans || {};
+    var act = gyms.filter(function(g){ return g.status==='active'; }).length;
+    var soon = gyms.filter(function(g){ return g.status==='active' && g.until && g.until - t < 30*86400000; }).length;
+    var exp = gyms.filter(function(g){ return g.status==='expired'; }).length;
+    var q = Q.toLowerCase(), list = gyms.filter(function(g){ return !q || (g.name+' '+g.address+' '+g.phone+' '+g.email).toLowerCase().indexOf(q) >= 0; });
+    var h = '<div class="wrap"><div class="top"><img src="/assets/kdn-logo-240.webp" alt="KDN" width="240" height="88"><div class="who"><b>'+esc(a.name || a.email)+'</b><span>'+esc(a.email)+(a.username?' · @'+esc(a.username):'')+'</span></div><button class="ghost" id="out" type="button">Log out</button></div>';
+    h += '<div class="codecard"><div><small>Your agent code</small><b>'+esc(a.code)+'</b><p>Give this code to every gym you sign up. They type it in Gym Manager → Gym profile → Agent code, and the gym shows up here.</p></div><button class="ghost" id="cp" type="button">Copy code</button></div>';
+    h += '<div class="tiles"><div class="tile"><b>'+gyms.length+'</b><span>Gyms</span></div><div class="tile"><b style="color:var(--ok)">'+act+'</b><span>Active plans</span></div><div class="tile"><b style="color:var(--warn)">'+soon+'</b><span>Renew in 30 days</span></div><div class="tile"><b style="color:var(--bad)">'+exp+'</b><span>Expired</span></div></div>';
+    h += '<div class="tools"><input id="q" type="search" placeholder="Search gym name, phone or area" value="'+esc(Q)+'" aria-label="Search gyms"><button class="ghost" id="rf" type="button">Refresh</button></div>';
+    if(!gyms.length) h += '<div class="empty"><b>No gyms yet.</b><br>When a gym enters your agent code <b>'+esc(a.code)+'</b> in Gym Manager, it appears here with its plan.</div>';
+    else if(!list.length) h += '<div class="empty">No gym matches that search.</div>';
+    else h += '<div class="list">'+list.map(function(g){
+      var s = stat(g), days = g.until ? Math.ceil((g.until - t)/86400000) : null;
+      var planLine = g.plan ? '<b>'+esc(P[g.plan] || g.plan)+'</b>'+(g.planSource==='app'?' <span style="color:var(--mute);font-size:.75rem">(from the gym’s app)</span>':'') : '<b>No plan bought yet</b>';
+      var dateLine = g.until ? (g.until > t ? 'Renews on '+dDate(g.until)+' · '+days+' day'+(days===1?'':'s')+' left' : 'Ended on '+dDate(g.until)) : '';
+      return '<div class="gym"><h3><span>'+esc(g.name || 'Gym')+'</span><span class="pill '+s[0]+'">'+esc(s[1])+'</span></h3>'+
+        '<div class="plan">'+planLine+(dateLine?'<div>'+esc(dateLine)+'</div>':'')+(g.kdn?'<div>KDN ID: '+esc(g.kdn)+'</div>':'')+'</div>'+
+        '<ul class="kv">'+(g.phone?'<li><span>Phone</span><a href="tel:'+esc(g.phone)+'">'+esc(g.phone)+'</a>'+(g.phone2?', <a href="tel:'+esc(g.phone2)+'">'+esc(g.phone2)+'</a>':'')+'</li>':'')+
+        (g.email?'<li><span>Email</span><a href="mailto:'+esc(g.email)+'">'+esc(g.email)+'</a></li>':'')+
+        (g.address?'<li><span>Address</span><div>'+esc(g.address)+'</div></li>':'')+
+        '<li><span>Joined</span><div>'+dDate(g.joined)+'</div></li></ul>'+
+        (g.history && g.history.length ? '<details><summary>Changes ('+g.history.length+')</summary><ul>'+g.history.map(function(x){ return '<li>'+dDate(x.t)+': '+esc(x.what)+'</li>'; }).join('')+'</ul></details>' : '')+
+        '</div>';
+    }).join('')+'</div>';
+    h += '</div>';
+    $('app').innerHTML = h;
+    $('out').onclick = function(){ setTok(''); try{ google.accounts.id.disableAutoSelect(); }catch(e){} mode = 'login'; gate(); };
+    $('rf').onclick = dash;
+    $('cp').onclick = function(){ try{ navigator.clipboard.writeText(a.code); this.textContent = 'Copied'; }catch(e){} };
+    var qi = $('q'); qi.oninput = function(){ Q = qi.value; var pos = qi.selectionStart; draw(); var n = $('q'); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} };
+  }
+  dash();
+})();
+</script>
+</body>
+</html>

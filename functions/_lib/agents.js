@@ -1,0 +1,122 @@
+// KDN agents: people who visit gyms and sell KDN Gym Manager plans.
+// The admin creates an agent; the agent gets an agent code (given to gyms) and a one-time
+// activation code (used once to set a password). Gyms type the agent code in Gym Manager setup,
+// which links the gym to that agent's dashboard at kdnfitness.com/agent.
+
+export const GOOGLE_CLIENT_ID = '313104349880-mp8sa7pg0j2ijb97m1ae4h0l7n2ok90c.apps.googleusercontent.com';
+const enc = new TextEncoder();
+
+let ready = false;
+export async function ensureAgents(db) {
+  if (ready) return;
+  await db.batch([
+    db.prepare('CREATE TABLE IF NOT EXISTS agents ( code TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, username TEXT UNIQUE, name TEXT, phone TEXT, pass_hash TEXT, pass_salt TEXT, act_hash TEXT, status TEXT NOT NULL DEFAULT \'active\', last_login INTEGER, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL )'),
+    db.prepare('CREATE TABLE IF NOT EXISTS agent_gyms ( dev TEXT PRIMARY KEY, agent_code TEXT NOT NULL, kdn TEXT, name TEXT, address TEXT, phone TEXT, phone2 TEXT, email TEXT, app_plan TEXT, app_until INTEGER, history TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL )'),
+    db.prepare('CREATE INDEX IF NOT EXISTS idx_agent_gyms_agent ON agent_gyms(agent_code, updated_at)'),
+  ]);
+  ready = true;
+}
+
+const b64u = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function fromB64u(s) {
+  s = s.replace(/-/g, '+').replace(/_/g, '/');
+  return Uint8Array.from(atob(s + '='.repeat((4 - (s.length % 4)) % 4)), (c) => c.charCodeAt(0));
+}
+export async function sha256Hex(s) {
+  const b = await crypto.subtle.digest('SHA-256', enc.encode(String(s)));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+function randomCode(n, alphabet) {
+  const a = alphabet || 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const r = crypto.getRandomValues(new Uint8Array(n));
+  return [...r].map((x) => a[x % a.length]).join('');
+}
+export const newAgentCode = () => 'AG' + randomCode(5);
+export const newActivationCode = () => randomCode(4) + '-' + randomCode(4);
+
+// A random signing secret kept in the database (never in this public repo).
+export async function siteSecret(env) {
+  if (env.SESSION_SECRET) return env.SESSION_SECRET;
+  const db = env.DB;
+  const row = await db.prepare("SELECT value FROM settings WHERE key='site_secret'").first();
+  if (row && row.value) return row.value;
+  const v = b64u(crypto.getRandomValues(new Uint8Array(32)));
+  await db.prepare("INSERT INTO settings (key,value) VALUES ('site_secret',?) ON CONFLICT(key) DO NOTHING").bind(v).run();
+  const again = await db.prepare("SELECT value FROM settings WHERE key='site_secret'").first();
+  return again.value;
+}
+async function hmac(env, tag) {
+  return crypto.subtle.importKey('raw', enc.encode((await siteSecret(env)) + '|' + tag), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+export async function signToken(env, tag, data, days) {
+  const payload = b64u(enc.encode(JSON.stringify({ ...data, exp: Date.now() + days * 86400000 })));
+  const sig = b64u(await crypto.subtle.sign('HMAC', await hmac(env, tag), enc.encode(payload)));
+  return payload + '.' + sig;
+}
+export async function readToken(env, tag, tok) {
+  const [payload, sig] = String(tok || '').split('.');
+  if (!payload || !sig) return null;
+  try {
+    if (!(await crypto.subtle.verify('HMAC', await hmac(env, tag), fromB64u(sig), enc.encode(payload)))) return null;
+    const p = JSON.parse(new TextDecoder().decode(fromB64u(payload)));
+    return p.exp > Date.now() ? p : null;
+  } catch { return null; }
+}
+
+export async function hashPassword(pw, saltB64) {
+  const salt = saltB64 ? fromB64u(saltB64) : crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey('raw', enc.encode(String(pw)), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 100000 }, key, 256);
+  return { hash: b64u(bits), salt: b64u(salt) };
+}
+export async function samePassword(pw, hash, salt) {
+  if (!hash || !salt) return false;
+  const h = (await hashPassword(pw, salt)).hash;
+  if (h.length !== hash.length) return false;
+  let r = 0;
+  for (let i = 0; i < h.length; i++) r |= h.charCodeAt(i) ^ hash.charCodeAt(i);
+  return r === 0;
+}
+
+// Verified Google account email, or '' if the sign-in is not valid.
+export async function googleEmail(credential) {
+  const cred = String(credential || '');
+  if (cred.length < 100 || cred.length > 4096) return '';
+  let t = null;
+  try {
+    const r = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(cred));
+    if (r.ok) t = await r.json();
+  } catch {}
+  if (!t || t.aud !== GOOGLE_CLIENT_ID || !/^(https:\/\/)?accounts\.google\.com$/.test(t.iss || '') ||
+      String(t.email_verified) !== 'true' || !(Number(t.exp) * 1000 > Date.now())) return '';
+  return String(t.email || '').trim().toLowerCase();
+}
+
+// Brute-force guard shared by the agent login (per IP, per day).
+export async function tooMany(db, request, tag, max) {
+  const ip = request.headers.get('cf-connecting-ip') || 'x', day = new Date().toISOString().slice(0, 10), who = tag + ':' + ip;
+  const r = await db.prepare('SELECT n FROM ai_use WHERE day=? AND who=?').bind(day, who).first();
+  if (r && r.n >= max) return true;
+  await db.prepare('INSERT INTO ai_use (day,who,n) VALUES (?,?,1) ON CONFLICT(day,who) DO UPDATE SET n=n+1').bind(day, who).run();
+  return false;
+}
+
+// Every gym linked to an agent, with its KDN plan (from the users table when the gym's KDN ID is known).
+export async function agentGyms(db, code) {
+  const rows = (await db.prepare(
+    'SELECT g.*, u.plan AS u_plan, u.status AS u_status, u.valid_until AS u_until, u.email AS u_email, u.created_at AS u_created FROM agent_gyms g LEFT JOIN users u ON u.kdn_id = g.kdn WHERE g.agent_code=? ORDER BY g.updated_at DESC'
+  ).bind(code).all()).results || [];
+  const t = Date.now();
+  return rows.map((r) => {
+    const plan = r.u_plan || r.app_plan || '';
+    const until = r.u_until || r.app_until || null;
+    const status = r.u_status && r.u_status !== 'active' ? r.u_status : (until && until < t ? 'expired' : (plan ? 'active' : 'no plan yet'));
+    let history = [];
+    try { history = JSON.parse(r.history || '[]'); } catch {}
+    return {
+      id: r.dev, name: r.name || '', address: r.address || '', phone: r.phone || '', phone2: r.phone2 || '',
+      email: r.email || r.u_email || '', kdn: r.kdn || '', plan, until, status,
+      planSource: r.u_plan ? 'kdn' : (r.app_plan ? 'app' : ''), joined: r.created_at, updated: r.updated_at, history: history.slice(-12).reverse(),
+    };
+  });
+}

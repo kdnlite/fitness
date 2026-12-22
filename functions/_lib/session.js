@@ -1,3 +1,4 @@
+import { siteSecret } from './agents.js';
 // Username/password login for /admin with a signed, HttpOnly session cookie.
 // Credentials live in Cloudflare secrets (ADMIN_USERNAME, ADMIN_PASSWORD), never in this public repo.
 
@@ -20,7 +21,8 @@ function fromB64url(s) {
 
 async function hmacKey(env) {
   // SESSION_SECRET is optional; changing ADMIN_PASSWORD also signs everyone out.
-  const secret = (env.SESSION_SECRET || '') + '|' + env.ADMIN_PASSWORD + '|kdn-admin-session';
+  // With no admin password (Google-only login), a random secret kept in the database signs the cookie.
+  const secret = env.ADMIN_PASSWORD ? (env.SESSION_SECRET || '') + '|' + env.ADMIN_PASSWORD + '|kdn-admin-session' : (await siteSecret(env)) + '|kdn-admin-session';
   return crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
 }
 
@@ -40,6 +42,22 @@ export function loginConfigured(env) {
   return !!env.ADMIN_PASSWORD;
 }
 
+// Admin signs in with Google only. The admin's Google email is stored as a hash so it is not
+// written in this public repo; ADMIN_GOOGLE_EMAIL in Cloudflare can change it.
+export const GOOGLE_ADMIN = 'google-admin';
+const ADMIN_EMAIL_SHA = '22cbde119e0c5c7133d8cff1047538b24f5ed4e1897a3f345fddd97f8a9d914d';
+export async function isAdminEmail(env, email) {
+  const e = String(email || '').trim().toLowerCase();
+  if (!e) return false;
+  if (env.ADMIN_GOOGLE_EMAIL) return e === String(env.ADMIN_GOOGLE_EMAIL).trim().toLowerCase();
+  const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode('kdn-admin:' + e)))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return h === ADMIN_EMAIL_SHA;
+}
+// Username/password login stays off unless ADMIN_PASSWORD_LOGIN=on is set in Cloudflare.
+export function passwordLoginOn(env) {
+  return !!env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD_LOGIN || '').toLowerCase() === 'on';
+}
+
 export function adminUsername(env) {
   return env.ADMIN_USERNAME || 'kdn';
 }
@@ -55,7 +73,6 @@ export function clearSessionCookie() {
 }
 
 export async function sessionUser(request, env) {
-  if (!loginConfigured(env)) return null;
   const m = (request.headers.get('cookie') || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([^;]+)`));
   if (!m) return null;
   const [payload, sig] = m[1].split('.');
@@ -67,7 +84,9 @@ export async function sessionUser(request, env) {
   if (!ok) return null;
   try {
     const p = JSON.parse(new TextDecoder().decode(fromB64url(payload)));
-    if (!p.exp || p.exp < Date.now() || p.u !== adminUsername(env)) return null;
+    if (!p.exp || p.exp < Date.now()) return null;
+    if (p.u === GOOGLE_ADMIN) return p.u;
+    if (!passwordLoginOn(env) || p.u !== adminUsername(env)) return null;
     return p.u;
   } catch { return null; }
 }

@@ -2,6 +2,7 @@ import {
   json, bad, now, cleanEmail, PLANS, getContent, sendMail, activate, welcomeText, addMonths, mailReady, resendKey, setResendKey,
 } from '../../_lib/kdn.js';
 import { gadsCfg, setGadsCfg } from '../../_lib/gads.js';
+import { ensureAgents, agentGyms, newAgentCode, newActivationCode, sha256Hex } from '../../_lib/agents.js';
 
 const DAY = 86400000;
 
@@ -283,6 +284,54 @@ export async function onRequest(ctx) {
         if (typeof b.signature === 'string') c.signature = b.signature.slice(0, 500);
         await db.prepare("INSERT INTO settings (key,value) VALUES ('content',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(JSON.stringify(c)).run();
         return json(c);
+      }
+    }
+
+    // ---------- agents ----------
+    if (res === 'agents') {
+      await ensureAgents(db);
+      const actMail = (a, act) => 'Hello ' + (a.name || '') + ',\n\nYou are now a KDN Fitness agent.\n\nYour agent code: ' + a.code + '\nGive this code to every gym you sign up. They type it in Gym Manager (Gym profile, Agent code), and the gym shows up on your dashboard.\n\nOpen https://kdnfitness.com/agent and choose "First time? Use activation code".\nEmail: ' + a.email + '\nActivation code: ' + act + '\n\nYou will choose your own password there. After that you can log in with your email or username and password, or with Sign in with Google using this same email.\n\nKDN Fitness';
+      if (!id && m === 'GET') {
+        const rows = (await db.prepare('SELECT a.code,a.email,a.username,a.name,a.phone,a.status,a.last_login,a.created_at,(a.pass_hash IS NOT NULL) AS has_pw,(SELECT COUNT(*) FROM agent_gyms g WHERE g.agent_code=a.code) AS gyms FROM agents a ORDER BY a.created_at DESC').all()).results || [];
+        return json({ items: rows });
+      }
+      if (!id && m === 'POST') {
+        const b = await body(request);
+        const email = cleanEmail(b.email);
+        if (!email) return bad('Enter the agent\'s email.');
+        const name = String(b.name || '').trim().slice(0, 60);
+        if (!name) return bad('Enter the agent\'s name.');
+        const username = String(b.username || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30) || null;
+        if (await db.prepare('SELECT 1 FROM agents WHERE email=?').bind(email).first()) return bad('An agent with this email already exists.');
+        if (username && await db.prepare('SELECT 1 FROM agents WHERE lower(username)=?').bind(username).first()) return bad('This username is taken.');
+        let code = newAgentCode();
+        while (await db.prepare('SELECT 1 FROM agents WHERE code=?').bind(code).first()) code = newAgentCode();
+        const act = newActivationCode(), t = now();
+        await db.prepare('INSERT INTO agents (code,email,username,name,phone,act_hash,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)')
+          .bind(code, email, username, name, String(b.phone || '').replace(/[^\d+]/g, '').slice(0, 18), await sha256Hex('kdn-agent-act:' + act.replace(/-/g, '')), 'active', t, t).run();
+        let mailed = false;
+        if (await mailReady(env)) { try { mailed = (await sendMail(env, { to: email, subject: 'Your KDN agent code and activation code', text: actMail({ name, code, email }, act) })).ok !== false; } catch {} }
+        return json({ ok: true, code, activation: act, mailed });
+      }
+      if (id) {
+        const a = await db.prepare('SELECT * FROM agents WHERE code=?').bind(String(id).toUpperCase()).first();
+        if (!a) return bad('Agent not found.', 404);
+        if (m === 'GET') {
+          return json({ agent: { code: a.code, email: a.email, username: a.username, name: a.name, phone: a.phone, status: a.status, last_login: a.last_login, created_at: a.created_at, has_pw: !!a.pass_hash, waiting: !!a.act_hash }, gyms: await agentGyms(db, a.code) });
+        }
+        if (m === 'PATCH') {
+          const b = await body(request);
+          if (b.status === 'active' || b.status === 'paused') await db.prepare('UPDATE agents SET status=?, updated_at=? WHERE code=?').bind(b.status, now(), a.code).run();
+          if (typeof b.name === 'string' || typeof b.phone === 'string') await db.prepare('UPDATE agents SET name=COALESCE(?,name), phone=COALESCE(?,phone), updated_at=? WHERE code=?').bind(typeof b.name === 'string' ? b.name.trim().slice(0, 60) : null, typeof b.phone === 'string' ? b.phone.replace(/[^\d+]/g, '').slice(0, 18) : null, now(), a.code).run();
+          if (b.newActivation) {
+            const act = newActivationCode();
+            await db.prepare('UPDATE agents SET act_hash=?, pass_hash=NULL, pass_salt=NULL, updated_at=? WHERE code=?').bind(await sha256Hex('kdn-agent-act:' + act.replace(/-/g, '')), now(), a.code).run();
+            let mailed = false;
+            if (await mailReady(env)) { try { mailed = (await sendMail(env, { to: a.email, subject: 'Your new KDN activation code', text: actMail(a, act) })).ok !== false; } catch {} }
+            return json({ ok: true, activation: act, mailed });
+          }
+          return json({ ok: true });
+        }
       }
     }
 

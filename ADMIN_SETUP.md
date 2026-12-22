@@ -12,7 +12,16 @@ Do the steps in order. Everything is in the Cloudflare dashboard unless it says 
 4. **Workers & Pages → your kdnfitness Pages project → Settings → Bindings → Add → D1 database**
    Variable name `DB`, database `kdn-admin`. Add it for **Production**.
 
-## 2. Admin login (username + password)
+## 2. Admin login (Google only)
+/admin now opens only with **Sign in with Google** using the KDN admin Google account. The password login is off.
+(To turn the old username/password login back on for an emergency, add `ADMIN_PASSWORD_LOGIN` = `on` in Cloudflare and redeploy.)
+
+## Agents
+Admin → **Agents** → Add agent. The agent gets an agent code (they give it to gyms) and a one-time activation code.
+Agents log in at **https://kdnfitness.com/agent** (email or username + password, activation code the first time, or Google with the same email).
+Gyms type the agent code in Gym Manager → Gym profile → Agent code; the gym then shows on that agent's dashboard and in Admin → Agents.
+
+## 2b. Old admin login (username + password, now off by default)
 The login page at /admin checks the username and password you save in Cloudflare.
 They are **not** written in this repo (the repo is public).
 

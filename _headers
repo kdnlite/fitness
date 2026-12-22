@@ -15,3 +15,10 @@
 
 /kdn-live.js
   Cache-Control: public, max-age=300
+
+# Agent and admin pages: always fresh, never inside a frame.
+/agent/*
+  Cache-Control: no-cache
+  X-Frame-Options: DENY
+/admin/*
+  X-Frame-Options: DENY

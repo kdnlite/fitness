@@ -330,6 +330,7 @@
     h += '<label class="gl" for="gs-phone">Gym phone number</label><input class="gin" id="gs-phone" type="tel" inputmode="numeric" maxlength="18" placeholder="10-digit number" value="'+esc(g.phone||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-phone2">Other phone number <small>(optional)</small></label><input class="gin" id="gs-phone2" type="tel" inputmode="numeric" maxlength="18" placeholder="Second number, if any" value="'+esc(g.phone2||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-email">Email <small>(optional)</small></label><input class="gin" id="gs-email" type="email" inputmode="email" maxlength="60" placeholder="gym@example.com" value="'+esc(g.email||'')+'" autocomplete="off">';
+    h += '<label class="gl" for="gs-agent">Agent code <small>(optional, from the KDN agent who helped you sign up)</small></label><input class="gin" id="gs-agent" maxlength="12" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="For example AG7K2QM" value="'+esc(g.agent||'')+'">';
     h += '<label class="gl" for="gs-tag">Tagline <small>(optional, shown under the name)</small></label><input class="gin" id="gs-tag" maxlength="32" placeholder="Unisex gym and fitness" value="'+esc(g.tag||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-hours">Opening hours <small>(optional)</small></label><input class="gin" id="gs-hours" maxlength="80" placeholder="Mon to Sat 5 AM to 10 PM, Sun 6 AM to 12 PM" value="'+esc(g.hours||'')+'" autocomplete="off">';
     h += '<label class="gl" for="gs-about">About the gym <small>(optional, for visitors)</small></label><textarea class="gin" id="gs-about" rows="3" maxlength="300" placeholder="Facilities, trainers, parking, AC, steam room…">'+esc(g.about||'')+'</textarea>';
@@ -658,7 +659,50 @@
     if(gS.pin.length===4) gTryPin(); else { gS.err = 'Enter all 4 digits.'; gS.noFocus = false; gRender(); }
   });
 
+  /* Agent code: links this gym to the KDN agent who signed it up (shows on kdnfitness.com/agent) */
   function gSetupSave(){
+    var el = $('gs-agent'), code = el ? el.value.toUpperCase().replace(/[^A-Z0-9]/g,'') : '';
+    var edit = gS.tmp.mode==='edit', prev = edit && G.gym ? (G.gym.agent||'') : '';
+    var done = function(){
+      var er = $('gs-err'); if(er && !er.hidden) return;
+      var tries = 0;
+      (function fin(){
+        if(!(G && G.gym && G.gym.name)){ if(++tries < 40) setTimeout(fin,150); return; }
+        G.gym.agent = code; if(!G.gym.aid) G.gym.aid = gAid(); gSave();
+        if(code) gAgentSync(true);
+      })();
+    };
+    if(!code || code===prev){ gSetupSave0(); done(); return; }
+    var er = $('gs-err'), btn = document.querySelector('[data-g="setup-save"]');
+    if(btn) btn.disabled = true;
+    fetch('/api/public/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'check',code:code})})
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if(btn) btn.disabled = false;
+        if(!r.ok){ er.textContent = r.error || 'This agent code was not found.'; er.hidden = false; return; }
+        gSetupSave0(); done();
+      })
+      .catch(function(){ if(btn) btn.disabled = false; er.textContent = 'Could not check the agent code. Check your internet and try again, or leave it empty.'; er.hidden = false; });
+  }
+  function gAid(){ var a = 'abcdefghijklmnopqrstuvwxyz0123456789', s = ''; for(var i=0;i<24;i++) s += a[Math.floor(Math.random()*a.length)]; return s; }
+  function gAgentSync(force){
+    if(!(G && G.gym && G.gym.agent)) return;
+    var day = new Date().toISOString().slice(0,10);
+    try{ if(!force && localStorage.getItem('kdn.gym.agsync')===day) return; }catch(e){}
+    if(!G.gym.aid){ G.gym.aid = gAid(); gSave(); }
+    var lic = null, ac = null;
+    try{ lic = JSON.parse(localStorage.getItem('kdn.lic.v1')||'null'); }catch(e){}
+    try{ ac = JSON.parse(localStorage.getItem('kdn.acct.v1')||'null'); }catch(e){}
+    var g = G.gym;
+    fetch('/api/public/agent',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:'link',code:g.agent,dev:g.aid,kdn:(ac&&ac.kdn)||(lic&&lic.acct)||'',
+      gym:{name:g.name,address:g.address,phone:g.phone,phone2:g.phone2||'',email:g.email||''},plan:lic&&lic.plan||'',until:lic&&lic.end||0})})
+      .then(function(r){ return r.json(); })
+      .then(function(r){ if(r.ok){ try{ localStorage.setItem('kdn.gym.agsync',day); }catch(e){} if(force && typeof toast==='function') toast('Linked to your agent'+(r.name?' '+r.name:'')+'.'); } })
+      .catch(function(){});
+  }
+  setTimeout(function(){ try{ gAgentSync(false); }catch(e){} }, 4000);
+
+  function gSetupSave0(){
     var edit = gS.tmp.mode==='edit', name = $('gs-name').value.trim(), addr = $('gs-addr').value.trim(), phone = $('gs-phone').value.replace(/[\s-]/g,'').replace(/^\+?91(?=\d{10}$)/,''), p1 = $('gs-pin').value, p2 = $('gs-pin2').value, err = '';
     if(!name) err = 'Enter your gym’s name.';
     else if(!addr) err = 'Enter your gym’s address.';

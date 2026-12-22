@@ -64,7 +64,7 @@ self.addEventListener('fetch', function (e) {
   if (url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com') { e.respondWith(cacheFirst(req, 'kdn-fonts')); return; }
   if (url.origin !== self.location.origin) return;
   var p = url.pathname;
-  if (p.indexOf('/api/') === 0 || p.indexOf('/admin') === 0 || p === '/sw.js') return;
+  if (p.indexOf('/api/') === 0 || p.indexOf('/admin') === 0 || p.indexOf('/agent') === 0 || p === '/sw.js') return;
   if (p.indexOf('/assets/img/') === 0) { e.respondWith(cacheFirst(req, 'kdn-img')); return; }
   if (/\.(mp4|mp3)$/.test(p)) return;
   if (p.indexOf('/assets/') === 0) { e.respondWith(staleWhileRevalidate(e, req)); return; }
