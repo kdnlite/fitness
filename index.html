@@ -15934,7 +15934,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
   function gFormHtml(k,id){
     var K = GKIND[k], e = id ? gFind(k,id) : null, isM = k==='members', tmp = gS.tmp;
     var d = e || {name:'',mobile:'',address:'',join:gK(gToday()),plan:'m1',fee:'',next:'',role:'',pay:'sal',salary:'',photo:''};
-    if(!id){ d.next = gAddM(d.join,1); if(gS.prefill){ d.name = gS.prefill.name||''; d.mobile = gS.prefill.mobile||''; } if(isM){ var pl0 = gPlanById(d.plan); if(pl0 && pl0.price) d.fee = pl0.price; } }
+    if(!id){ d.next = gAddM(d.join,1); if(gS.prefill){ d.name = gS.prefill.name||''; d.mobile = gS.prefill.mobile||''; if(gS.prefill.addr) d.address = gS.prefill.addr; } if(isM){ var pl0 = gPlanById(d.plan); if(pl0 && pl0.price) d.fee = pl0.price; } }
     var h = '<div class="govh"><button type="button" class="giconb" data-g="close" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span>'+(id?'Edit ':'Add ')+K.one+'</span><span></span></div><div class="govb"><div class="gcard dark">';
     h += '<div class="gphrow">'+gPhotoPick('p','Photo',tmp.photo,true)+'</div>';
     h += '<label class="gl" for="gf-name">Full name</label><input class="gin" id="gf-name" maxlength="40" value="'+esc(d.name)+'" autocomplete="off">';
@@ -15989,7 +15989,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
       if(isM){ var no = gNextNo(); if(!no){ var el2 = $('gf-err'); el2.textContent = gLimitTxt(); el2.hidden = false; return; } o.no = no; }
       o.id = gId(); o.paid = []; gList(k).push(o);
       if(isM && gS.leadId){ var ld = (G.leads||[]).filter(function(x){return x.id===gS.leadId})[0]; if(ld){ ld.status = 'joined'; ld.mid = o.id; } }
-      var jrid = 0; if(isM && gS.prefill && gS.prefill.ptok){ o.ptok = gS.prefill.ptok; jrid = gS.prefill.rid||0; } if(isM && gS.prefill){ if(gS.prefill.wa) o.wa = gS.prefill.wa; if(gS.prefill.addr && !o.addr) o.addr = gS.prefill.addr; if(gS.prefill.intake) o.intake = String(gS.prefill.intake).slice(0,1200); if(gS.prefill.prof) o.iprof = gS.prefill.prof; }
+      var jrid = 0; if(isM && gS.prefill && gS.prefill.ptok){ o.ptok = gS.prefill.ptok; jrid = gS.prefill.rid||0; } if(isM && gS.prefill){ if(gS.prefill.wa) o.wa = gS.prefill.wa; if(gS.prefill.addr && !o.address) o.address = gS.prefill.addr; if(gS.prefill.intake) o.intake = String(gS.prefill.intake).slice(0,1200); if(gS.prefill.prof) o.iprof = gS.prefill.prof; }
       gS.leadId = ''; gS.prefill = null;
     }
     gSave(); gS.tmp = {}; gS.ov = {type:'detail',k:k,id:e?e.id:o.id}; gS.del = false; gRender();
