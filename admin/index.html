@@ -217,6 +217,43 @@ html,body{background:radial-gradient(120% 60% at 50% 0%,#FFFDF7 0%,#FBF5E8 55%,#
   :root{--bg:#FBF7EE;--surface:#F3ECDD;--line:#EADFC8;--fg:#14203A;--muted:#6B7488;--accent:#2C5BA8}
   .btn{color:#14203A}
 }
+
+/* ===== premium layer ===== */
+html,body{background:
+  radial-gradient(900px 420px at 85% -10%,rgba(217,176,100,.22),transparent 60%),
+  radial-gradient(700px 380px at -10% 10%,rgba(44,91,168,.10),transparent 60%),
+  linear-gradient(180deg,#FFFDF8 0%,#FAF4E6 60%,#F2E7CF 100%) fixed}
+.top{background:linear-gradient(120deg,#0E1730 0%,#1E2C52 55%,#2A3B66 100%);border-bottom:0;box-shadow:0 10px 30px rgba(14,23,48,.35)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#F1D08A 20%,#C9A44C 50%,#F1D08A 80%,transparent)}
+.mark{font-size:1.25rem;background:linear-gradient(180deg,#FFF1CF,#D9B064 60%,#A9833F);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.top h1{font-weight:800;letter-spacing:-.01em}
+.stats div{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+.stats div::before{content:"";position:absolute;left:-20%;right:-20%;top:-60%;height:100%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);transform:rotate(-8deg);pointer-events:none}
+.stats div::after{content:"";position:absolute;inset:auto 12px 8px 12px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,231,168,.9),transparent)}
+.stats div:nth-child(4n+1){background:linear-gradient(155deg,#3D6FD1 0%,#1F3F86 100%)}
+.stats div:nth-child(4n+2){background:linear-gradient(155deg,#2FB574 0%,#14643C 100%)}
+.stats div:nth-child(4n+3){background:linear-gradient(155deg,#F0A93A 0%,#B0670E 100%)}
+.stats div:nth-child(4n+4){background:linear-gradient(155deg,#9A63E6 0%,#5A2FA6 100%)}
+.stats b{font-size:1.6rem;letter-spacing:-.02em}
+.dcard,.row,.gate,.empty{position:relative}
+.dcard{border:1px solid #E2C98F;box-shadow:0 1px 0 #fff inset,0 5px 0 #E8D6AB,0 18px 34px rgba(14,23,48,.09)}
+.dcard::before,.gate::before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#D9B064,transparent)}
+.dcard h2{font-weight:800}
+.row{border:1px solid #EADFC8;border-left-width:5px;box-shadow:0 1px 0 #fff inset,0 4px 0 #EADFC8,0 10px 20px rgba(14,23,48,.06)}
+.row .t1{font-family:var(--display);font-weight:700}
+.btn{font-family:var(--display);letter-spacing:.01em;background:linear-gradient(180deg,#FFF4D6 0%,#EBCB86 45%,#C49A4C 100%);border:1px solid rgba(138,106,44,.35)}
+.tabs{background:rgba(14,23,48,.96);border-top:1px solid rgba(217,176,100,.45);box-shadow:0 -10px 30px rgba(14,23,48,.25)}
+.tabs button{color:#AEB7CB}
+.tabs button:nth-child(1) svg{color:#7FA8FF}.tabs button:nth-child(2) svg{color:#FFA15C}.tabs button:nth-child(3) svg{color:#5FE0A0}
+.tabs button:nth-child(4) svg{color:#C59BFF}.tabs button:nth-child(5) svg{color:#FF7D92}.tabs button:nth-child(6) svg{color:#F1D08A}.tabs button:nth-child(7) svg{color:#5ED6E6}
+.tabs button[aria-current="page"]{color:#14203A;background:linear-gradient(180deg,#FFF4D6,#E6C27A 55%,#C49A4C);box-shadow:0 4px 0 #765824,0 10px 18px rgba(0,0,0,.35)}
+.tabs button[aria-current="page"] svg{color:#14203A}
+.gate{margin-top:12vh;padding:38px 24px 30px;background:linear-gradient(180deg,#FFFFFF,#FFFBF2);border:1px solid #E2C98F;box-shadow:0 10px 0 #E8D6AB,0 30px 60px rgba(14,23,48,.16)}
+.gate h1{font-size:1.6rem;font-weight:800}
+.gate .note{color:#6B7488}
+.gate img{filter:drop-shadow(0 8px 14px rgba(14,23,48,.25))}
+.sheet-in{box-shadow:0 30px 80px rgba(14,23,48,.35)}
+.sh-hd{background:linear-gradient(120deg,#0E1730,#1E2C52 60%,#2A3B66)}
 </style>
 </head>
 <body>
@@ -292,7 +329,7 @@ function gate(j){
     g.innerHTML = '<span class="mark">KDN</span><h1>Admin is not ready</h1><p>' + esc(j.error || 'Try again in a moment.') + '</p><div><button class="btn" onclick="location.reload()">Reload</button></div>';
     return;
   }
-  g.innerHTML = '<img src="/assets/kdn-logo-240.webp" alt="KDN" width="150" style="display:block;margin:0 auto 8px;height:auto"><h1>Admin login</h1><p class="note">Only the KDN admin Google account can open this.</p>' +
+  g.innerHTML = '<img src="/assets/kdn-logo-240.webp" alt="KDN" width="150" style="display:block;margin:0 auto 8px;height:auto"><h1>Admin login</h1><p class="note">Sign in to manage KDN Fitness.</p>' +
     '<div id="gbtn" style="display:flex;justify-content:center;min-height:44px;margin:14px 0"></div><p class="err" id="lerr" role="alert" hidden></p>';
   (function mount(){
     if(!(window.google && google.accounts && google.accounts.id)){

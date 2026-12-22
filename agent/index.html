@@ -6,6 +6,8 @@
 <title>KDN Agent</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
 <link rel="icon" href="/assets/kdn-logo-240.webp">
 <style>
   *{box-sizing:border-box}
@@ -92,6 +94,35 @@
   .seg button[aria-selected="true"]{box-shadow:0 3px 0 #765824}
   input{box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
   .tools input{border-radius:16px}
+
+  /* premium layer */
+  html,body{font-family:"DM Sans",system-ui,sans-serif;background:
+    radial-gradient(800px 420px at 90% -10%,rgba(217,176,100,.20),transparent 60%),
+    radial-gradient(700px 400px at -10% 20%,rgba(90,47,166,.25),transparent 60%),
+    radial-gradient(120% 70% at 50% 0%,#18244a 0%,#0b1220 55%,#05080f 100%) fixed}
+  h1,h3,.top .who b,.tile b,.codecard b{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+  .gate h1{font-size:1.6rem;font-weight:800;background:linear-gradient(180deg,#FFF6E0,#E9CB8C);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo{width:170px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(233,203,140,.25))}
+  .card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(233,203,140,.45);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 0 rgba(0,0,0,.35),0 40px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.18)}
+  .card::before,.gym::before,.codecard::before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#F1D08A,transparent);pointer-events:none}
+  .btn{font-family:"Bricolage Grotesque",system-ui,sans-serif;letter-spacing:.01em;background:linear-gradient(180deg,#FFF4D6 0%,#EBCB86 45%,#C49A4C 100%);border:1px solid rgba(138,106,44,.4)}
+  .top{background:linear-gradient(120deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(233,203,140,.3);border-radius:22px;padding:12px 14px;margin-bottom:18px;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+  .codecard{position:relative;overflow:hidden;background:linear-gradient(125deg,#5A2FA6 0%,#2C5BA8 55%,#1C8C9C 100%)}
+  .codecard::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,231,168,.35),transparent 65%);pointer-events:none}
+  .codecard b{font-size:2rem;letter-spacing:.16em;background:linear-gradient(180deg,#FFFFFF,#FFE7A8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+  .tile{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.22)}
+  .tile::before{content:"";position:absolute;left:-20%;right:-20%;top:-60%;height:100%;background:radial-gradient(closest-side,rgba(255,255,255,.32),transparent);pointer-events:none}
+  .tile:nth-child(1){background:linear-gradient(155deg,#3D6FD1,#1F3F86)}
+  .tile:nth-child(2){background:linear-gradient(155deg,#2FB574,#14643C)}
+  .tile:nth-child(3){background:linear-gradient(155deg,#F0A93A,#B0670E)}
+  .tile:nth-child(4){background:linear-gradient(155deg,#F0607A,#9E2A40)}
+  .tile b{font-size:1.9rem}
+  .gym{position:relative;background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .gym h3{font-weight:800;letter-spacing:-.01em}
+  .plan b{background:linear-gradient(180deg,#FFF1CF,#E0B860);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .pill{box-shadow:0 2px 0 rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
