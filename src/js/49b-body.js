@@ -8,17 +8,21 @@
   function avDiag(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages that also have the 4 three-quarter views */
   function avViews(g,st){ return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
   function avList(g){ return avStages()[g]; }
+  /* 40 frames round the body (every 9 degrees): the 8 real renders plus 4 in-between frames made from them, for a smooth turn.
+     When you let go it settles on the nearest real render, so the still picture is always a sharp one. */
+  function avFrames(g,st){ var vs = avViews(g,st); if(vs.length!==8) return vs.map(function(v){ return {src:avSrc(g,st,v), real:1}; });
+    var L = []; for(var k=0;k<40;k++) L.push(k%5===0 ? {src:avSrc(g,st,vs[k/5]), real:1} : {src:'assets/avatar/i-'+g+'-'+st+'-'+(k<10?'0':'')+k+'.webp?v=1', real:0}); return L; }
   function avSrc(g,st,v){ return 'assets/avatar/b-'+g+'-'+st+'-'+v+'.webp?v=cut2'; }  /* ?v: new version of the renders with the background cut out (old copies stay in phone caches) */
   function avNear(g,bmi){ var L = avList(g), best = L[0]; L.forEach(function(st){ if(Math.abs(avB()[st]-bmi) < Math.abs(avB()[best]-bmi)) best = st; }); return best; }
   /* only the body for this BMI is loaded; small differences inside a stage and your height are shown by gently resizing it */
   function avImgs(g,id,bmi,hcm){ if(myOn()) return myImgs(id,bmi,hcm); var st = avNear(g,bmi), vs = avViews(g,st), h = '';
-    vs.forEach(function(v,vi){ h += '<img class="avim" data-st="'+st+'" data-a="'+(vi*360/vs.length)+'" src="'+avSrc(g,st,v)+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; });
+    avFrames(g,st).forEach(function(f,vi,all){ h += '<img class="avim'+(f.real?'':' avin')+'" data-st="'+st+'" data-a="'+(vi*360/all.length)+'" src="'+f.src+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; });
     /* real height: the frame stands for 190 cm, so a 6 ft man is visibly taller than a 5 ft 3 in woman */
     var k = Math.max(0.7,Math.min(1.02,(hcm||(g==='f'?165:178))/190));
     var sx = k*Math.max(0.95,Math.min(1.05,1+(bmi-avB()[st])*0.014)), sy = k;
     return '<div class="avbox" id="'+id+'" style="--sx:'+sx.toFixed(3)+';--sy:'+sy.toFixed(3)+'">'+h+'</div>'; }
   /* one clean view at a time (no blending, which left ghost outlines) */
-  function avPaint(box,g,bmi,ang){ if(!box) return; if(box.classList.contains('mine')){ myPaint(box,bmi,ang); return; } var st = avNear(g,bmi), n = avViews(g,st).length, step = 360/n;
+  function avPaint(box,g,bmi,ang){ if(!box) return; if(box.classList.contains('mine')){ myPaint(box,bmi,ang); return; } var st = avNear(g,bmi), n = avFrames(g,st).length, step = 360/n;
     ang = ((ang%360)+360)%360; var a0 = (Math.round(ang/step)%n)*step;
     var fr = Math.max(-1,Math.min(1,(((ang-a0+540)%360)-180)/(step/2)));   /* how far between this view and the next: squeeze a little, as a real body narrows while it turns */
     /* blend into the next view only in the middle of the step, so turning is smooth without ghost outlines */
@@ -30,7 +34,10 @@
     var paint = function(){ avPaint(box,g,getBmi(),ang); box.style.setProperty('--tilt',tilt.toFixed(1)+'deg'); };
     box.addEventListener('pointerdown',function(e){ x0 = e.clientX; lastX = e.clientX; box.__mv = 0; if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove',function(e){ if(x0==null) return; var dx = e.clientX-lastX; lastX = e.clientX; box.__mv = (box.__mv||0)+Math.abs(dx); ang -= dx*0.45; tilt = Math.max(-10,Math.min(10,-dx*1.2)); paint(); });
-    var up = function(){ x0 = null; tilt = 0; paint(); };
+    var settle = 0;
+    var up = function(){ x0 = null; tilt = 0; cancelAnimationFrame(settle);
+      var target = Math.round(ang/45)*45;   /* the nearest real render */
+      (function go(){ ang += (target-ang)*0.25; if(Math.abs(target-ang) < 0.6){ ang = target; paint(); return; } paint(); settle = requestAnimationFrame(go); })(); };
     box.addEventListener('pointerup',up); box.addEventListener('pointercancel',up);
     paint();
   }
