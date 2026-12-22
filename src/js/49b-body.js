@@ -3,8 +3,8 @@
      The body shown is always the one your plan expects for today: it changes by itself as the weeks pass. */
   /* Stages by BMI (renders made at 178 cm for men, 165 cm for women): 0=BMI 20, 1=23, 2=26, 3=29, 4=32, 5=36 */
   /* functions, not vars: the home card is drawn at start-up before this part of the file has run */
-  function avB(){ return [20,23,26,29,32,36,17,21.5,24.5,27.5,30.5,34,40,38]; }   /* 13: BMI 38, the first of the new 36-angle renders */   /* 6-12: in-between sizes and very thin / very heavy, used once their renders are in */
-  function avStages(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5,13]}; }   /* stages made so far */
+  function avB(){ return [20,23,26,29,32,36,17,21.5,24.5,27.5,30.5,34,40,38,17,18.5,20,22,24,26,28,30,32.5,35]; }   /* 13: BMI 38, the first of the new 36-angle renders */   /* 6-12: in-between sizes and very thin / very heavy, used once their renders are in */
+  function avStages(){ return {"m":[0,1,2,3,4,5],"f":[14,15,16,17,18,19,20,21,22,23,13]}; }   /* stages made so far */
   function avDiag(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages that also have the 4 three-quarter views */
   function avViews(g,st){ if(st>=13){ var A=[]; for(var a=0;a<360;a+=10) A.push('a'+('00'+a).slice(-3)); return A; } return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
   function avList(g){ return avStages()[g]; }
