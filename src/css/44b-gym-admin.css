@@ -1,0 +1,23 @@
+/* Gym Manager: in-app Admin (gym code, website, web page editor) */
+.admc{text-align:left}
+.admic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:2px 0 10px;
+  background:radial-gradient(circle at 35% 28%,#FFF6DA,#E8C77E 40%,#B48A3E 75%,#7d5d22);box-shadow:0 5px 10px rgba(0,0,0,.35),inset 0 -4px 6px rgba(90,60,10,.45)}
+.admic svg,.admric svg,.admch svg,.admlock svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.admic svg{width:24px;height:24px;stroke:#3b2a0b}
+.admc .gbtn.ghost.wide{margin-top:10px}
+.admgrid{display:flex;flex-direction:column;gap:12px;margin:6px 0 16px}
+.admrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;padding:14px;border-radius:20px;font:inherit;color:#F4EEDF;
+  background:linear-gradient(180deg,#2c3a5e,#172038);border:1px solid rgba(240,214,160,.45);
+  box-shadow:0 5px 0 #0a0f1c,0 12px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .12s,box-shadow .12s}
+.admrow:active{transform:translateY(4px);box-shadow:0 1px 0 #0a0f1c,0 5px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2)}
+.admric{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#FFF6DA,#E8C77E 40%,#B48A3E 75%,#7d5d22);box-shadow:0 3px 6px rgba(0,0,0,.4),inset 0 -3px 4px rgba(90,60,10,.45)}
+.admric svg{width:20px;height:20px;stroke:#3b2a0b}
+.admrt{flex:1;min-width:0}
+.admrt b{display:block;font-size:1rem;color:#FFF6E0}
+.admrt small{display:block;font-size:.8rem;color:#B9C1D4;margin-top:2px}
+.admrt small b{display:inline;font-size:inherit;color:#E9CB8C}
+.admrow em{flex:none;font-style:normal;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:999px;color:#0f2a17;background:linear-gradient(180deg,#b8f0c8,#58c27f)}
+.admch svg{width:18px;height:18px;stroke:#E9CB8C}
+.admlock{display:flex;align-items:center;justify-content:center;gap:8px}
+.admlock svg{width:18px;height:18px;stroke:currentColor}

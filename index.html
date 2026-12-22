@@ -5881,6 +5881,29 @@ body.gymmode .gtop .ghfx .sw{width:45%}
 .sadmx{background:#E9C05A;color:#111;border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.92rem}
 .sadmov iframe{flex:1;width:100%;border:0;background:#0A0D14}
 body.sadmon{overflow:hidden}
+/* Gym Manager: in-app Admin (gym code, website, web page editor) */
+.admc{text-align:left}
+.admic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:2px 0 10px;
+  background:radial-gradient(circle at 35% 28%,#FFF6DA,#E8C77E 40%,#B48A3E 75%,#7d5d22);box-shadow:0 5px 10px rgba(0,0,0,.35),inset 0 -4px 6px rgba(90,60,10,.45)}
+.admic svg,.admric svg,.admch svg,.admlock svg{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.admic svg{width:24px;height:24px;stroke:#3b2a0b}
+.admc .gbtn.ghost.wide{margin-top:10px}
+.admgrid{display:flex;flex-direction:column;gap:12px;margin:6px 0 16px}
+.admrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;padding:14px;border-radius:20px;font:inherit;color:#F4EEDF;
+  background:linear-gradient(180deg,#2c3a5e,#172038);border:1px solid rgba(240,214,160,.45);
+  box-shadow:0 5px 0 #0a0f1c,0 12px 20px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .12s,box-shadow .12s}
+.admrow:active{transform:translateY(4px);box-shadow:0 1px 0 #0a0f1c,0 5px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.2)}
+.admric{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#FFF6DA,#E8C77E 40%,#B48A3E 75%,#7d5d22);box-shadow:0 3px 6px rgba(0,0,0,.4),inset 0 -3px 4px rgba(90,60,10,.45)}
+.admric svg{width:20px;height:20px;stroke:#3b2a0b}
+.admrt{flex:1;min-width:0}
+.admrt b{display:block;font-size:1rem;color:#FFF6E0}
+.admrt small{display:block;font-size:.8rem;color:#B9C1D4;margin-top:2px}
+.admrt small b{display:inline;font-size:inherit;color:#E9CB8C}
+.admrow em{flex:none;font-style:normal;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:999px;color:#0f2a17;background:linear-gradient(180deg,#b8f0c8,#58c27f)}
+.admch svg{width:18px;height:18px;stroke:#E9CB8C}
+.admlock{display:flex;align-items:center;justify-content:center;gap:8px}
+.admlock svg{width:18px;height:18px;stroke:currentColor}
 .adsteps{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:4px 0 6px;scrollbar-width:none}
 .adsteps::-webkit-scrollbar{display:none}
 .adst{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:999px;border:1px solid rgba(233,192,90,.28);background:rgba(255,255,255,.04);color:inherit;font:600 .8rem var(--font-body);white-space:nowrap;cursor:pointer}
@@ -15032,7 +15055,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     });
   }
   function gymLeave(){ gClearSet(); gFlush(); gS.view = 'loading'; document.body.classList.remove('noscroll'); clearTimeout(gTO); }
-  function gLockNow(){ gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.ov = null; document.body.classList.remove('noscroll'); gRender(); window.scrollTo(0,0); }
+  function gLockNow(){ gS.admAt = 0; gS.admChg = false; gFlush(); gS.view = 'login'; gS.pin = ''; gS.err = ''; gS.ov = null; document.body.classList.remove('noscroll'); gRender(); window.scrollTo(0,0); }
 
   /* --- live cameras as the cover (up to 6): grid, one camera, or rotating every 30 seconds --- */
   var GCAMMAX = 12, GROT = 30000;
@@ -15364,7 +15387,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     h += '<div class="gdw-s gdw-desk"><h5 class="gdw-bar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg></i><span>Front desk</span></h5>'+it('att','Attendance','M5 12l5 5 9-10')+mi('cctv')+mi('kiosk')+mi('pass')+mi('cls')+mi('pt')+mi('store')+mi('lock')+'</div>';
     h += '<div class="gdw-s gdw-grow"><h5 class="gdw-bar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18l6-6 4 4 6-8M14 8h6v6"/></svg></i><span>Grow</span></h5>'+it('leads','Enquiries','M4 6h16v10H8l-4 4z')+it('ren','Renewals','M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 1 0 1 5')+mi('yfees')+mi('yref')+mi('yrev')+mi('ypost')+mi('site')+mi('gads')+mi('rep')+mi('bc')+mi('eng')+it('plans','Plans and offers','M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8')+it('studio','Social studio','M4 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4zM17 10l4-2v8l-4-2')+'</div>';
     h += '<div class="gdw-s gdw-train"><h5 class="gdw-bar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></i><span>Training</span></h5>'+it('tlex','Exercises','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('tldi','Diets','M7 3v8a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.7 0-3 2-3 5s1.3 4 3 4v9')+it('tlyo','Yoga','M12 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM4 10l8 2 8-2M12 12v4l-4 6M12 16l4 6')+it('tlma','MMA and martial arts','M7 11V6a2 2 0 0 1 4 0v4M11 9V5a2 2 0 0 1 4 0v6M15 10a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a6 6 0 0 1-6-6v-3a2 2 0 0 1 3-1.7')+'<button type="button" class="gdw-i" data-g="drawer" data-mxopen="1"><svg viewBox="0 0 24 24"><path d="M12 4a2 2 0 1 0 0 .1M8 8h8l-1 6h-6zM9 14l-1 7M15 14l1 7M8 8L5 12M16 8l3 4"/></svg><span>Muscle Explorer</span></button><button type="button" class="gdw-i gdw-pf" data-g="drawer" data-pfstart=""><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 22l1-9-3-4h12l-3 4 1 9M10 13h4"/></svg><span>Pain finder</span><em>New</em></button></div>';
-    h += '<div class="gdw-s gdw-setup"><h5 class="gdw-bar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i><span>Setup</span></h5>'+mi('ybr')+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
+    h += '<div class="gdw-s gdw-setup"><h5 class="gdw-bar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i><span>Setup</span></h5>'+it('admin','Admin: gym code and website','M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3')+''+mi('ybr')+mi('satt')+it('equip','Equipment','M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+it('backup','Backup and export','M12 4v11M7 11l5 5 5-5M5 20h14')+it('settings','Settings','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z')+'<button type="button" class="gdw-i" data-g="edit-gym"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><span>Gym profile</span></button><button type="button" class="gdw-i glogout" data-g="logout"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>Log out</span></button></div>';
     return h+'</aside></div>';
   }
   function gDrawer(open){
@@ -15375,6 +15398,8 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
   }
   function gTabHtml(){
     var t = gS.tab;
+    var ag = typeof admGate==='function' ? admGate(t) : ''; if(ag) return ag;
+    if(t==='admin' && typeof admHubHtml==='function') return admHubHtml();
     if(t==='members'||t==='trainers'||t==='employees') return gPeopleHtml(t);
     var fn = {home:gHomeHtml,money:gMoneyHtml,bills:gMoneyHtml,more:gMoreHtml,rem:gRemHtml,settings:gSetHtml,att:gAttHtml,ren:gRenHtml,plans:gPlansHtml,equip:gEquipHtml,leads:gLeadsHtml,backup:gBackupHtml,studio:stStudioHtml}[t];
     return (fn||zTab(t)||gHomeHtml)();
@@ -17938,6 +17963,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
 
   /* --- actions (all start with "x-z") --- */
   function zAct(a,b,id,v){
+    if(typeof admAct==='function' && admAct(a,b)) return true;
     if(jAct(a,b,id)) return true;
     if(typeof nAct==='function' && nAct(a,b)) return true;
     if(typeof gcAct==='function' && gcAct(a,b)) return true;
@@ -18220,16 +18246,18 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     return h;
   }
   function sAdmin(b){
-    var native = !!window.Capacitor || !/^https?:$/.test(location.protocol) || location.host.replace(/^www\./,'')!=='kdnfitness.com';
+    /* The app (Android / iPhone) and kdnfitness.com open the editor inside the app; only other places (desktop file app) use a browser window. */
+    var cap = !!window.Capacitor, onSite = /^https?:$/.test(location.protocol) && location.host.replace(/^www\./,'')==='kdnfitness.com';
+    var native = !cap && !onSite;
     var w = native ? window.open('about:blank','_blank') : null;
     if(b) b.disabled = true;
     sPost({a:'apptoken',code:G.gym.code,key:jKey()}).then(function(r){
       if(b) b.disabled = false;
       if(!r.ok){ if(w) w.close(); toast(r.error||'Could not open the editor.'); return; }
-      var url = (native?'https://kdnfitness.com':'')+'/'+r.slug+'admin#t='+r.token;
+      var base = onSite ? '' : 'https://kdnfitness.com', url = base+'/'+r.slug+'admin#t='+r.token;
       if(native){ if(w) w.location.href = url; else window.open(url,'_blank'); return; }
       var o = document.createElement('div'); o.className = 'sadmov';
-      o.innerHTML = '<div class="sadmbar"><b>Your web page admin</b><a class="sadmop" href="/'+r.slug+'" target="_blank" rel="noopener">View page</a><button type="button" class="sadmx" aria-label="Close">Done</button></div><iframe title="Web page admin" src="'+url+'"></iframe>';
+      o.innerHTML = '<div class="sadmbar"><b>Your web page admin</b><a class="sadmop" href="'+base+'/'+r.slug+'" target="_blank" rel="noopener">View page</a><button type="button" class="sadmx" aria-label="Close">Done</button></div><iframe title="Web page admin" src="'+url+'"></iframe>';
       document.body.appendChild(o); document.body.classList.add('sadmon');
       o.querySelector('.sadmx').onclick = function(){ o.remove(); document.body.classList.remove('sadmon'); };
     }).catch(function(){ if(b) b.disabled = false; if(w) w.close(); toast('No internet. Connect and try again.'); });
@@ -18505,6 +18533,117 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     h += '<div class="zgrp"><h4>Gym</h4>'+row('data-g="tab" data-t="notif"','M12 4a6 6 0 0 0-6 6v4l-2 3h16l-2-3v-4a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0','Notifications'+(typeof gNotifNew==='function' && gNotifNew() ? ' <em class="gnrow">'+gNotifNew()+'</em>' : ''),'Join requests, enquiries, fees and birthdays')+row('data-g="tab" data-t="more"','M4 7h16M4 12h16M4 17h10','All sections','Front desk, growth, training and setup')+row('data-g="tab" data-t="settings"','M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z','Settings','PIN, theme, reminders')+row('data-g="tab" data-t="backup"','M12 4v11M7 11l5 5 5-5M5 20h14','Backup and export','Keep a copy of your gym data')+'</div>';
     h += '<div class="zgrp"><h4>Account</h4><div class="gplanc"><div><b>'+esc(tn)+'</b><small>'+G.members.length.toLocaleString('en-IN')+(mx<100000?' of '+mx.toLocaleString('en-IN'):'')+' members</small></div></div>'+row('data-g="logout"','M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3','Log out','Your gym data stays safe on this device')+'</div>';
     return h;
+  }
+  /* ==== Gym admin (inside the app) ====
+     One place, locked with an admin password the owner chooses, for the gym code, the gym website and
+     editing the web page. No browser needed: the web page editor opens inside the app. ==== */
+  var ADM_TABS = ['admin','join','site'];
+  var ADM_MIN = 15*60000;
+  function admOk(){ return !!(gS.admAt && Date.now()-gS.admAt < ADM_MIN); }
+  function admHas(){ return !!(G.gym && G.gym.admH && G.gym.admS); }
+  function admTouch(){ if(admOk()) gS.admAt = Date.now(); }
+  function admIc(d){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'; }
+  var ADI = {
+    lock:'M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3',
+    code:'M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 13v3',
+    web:'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+    edit:'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+    key:'M15 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11.5 12.5L3 21M6 18l2 2M8 16l2 2',
+    agent:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-7 8-7s8 3 8 7',
+    chev:'M9 5l7 7-7 7'
+  };
+  /* gate for the admin tabs; returns html or '' when unlocked */
+  function admGate(t){
+    if(ADM_TABS.indexOf(t)<0) return '';
+    if(admOk()){ admTouch(); return ''; }
+    var h = '<div class="ghead2"><h3>Admin</h3><p>Gym code, gym website and your web page, all in one place. Only someone with the admin password can open it.</p></div>';
+    if(!admHas()){
+      return h+'<div class="gcard dark admc"><div class="admic">'+admIc(ADI.key)+'</div><h4>Set your admin password</h4><p class="ghint">You choose it. Keep it different from your 4-digit gym PIN, so staff who open the gym cannot change your website or gym code.</p>'+
+        '<label class="gl2"><span>Admin password</span><input class="gin" id="adm-p1" type="password" autocomplete="new-password" maxlength="64" placeholder="At least 6 characters"></label>'+
+        '<label class="gl2"><span>Type it again</span><input class="gin" id="adm-p2" type="password" autocomplete="new-password" maxlength="64"></label>'+
+        '<p class="gerr" id="adm-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-adm-set" data-t="'+esc(t)+'">Save admin password</button></div>';
+    }
+    if(gS.admForgot){
+      return h+'<div class="gcard dark admc"><div class="admic">'+admIc(ADI.key)+'</div><h4>Forgot the admin password?</h4><p class="ghint">Enter your 4-digit gym PIN. Then choose a new admin password.</p>'+
+        '<label class="gl2"><span>Gym PIN</span><input class="gin pin" id="adm-pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></label>'+
+        '<label class="gl2"><span>New admin password</span><input class="gin" id="adm-p1" type="password" autocomplete="new-password" maxlength="64" placeholder="At least 6 characters"></label>'+
+        '<label class="gl2"><span>Type it again</span><input class="gin" id="adm-p2" type="password" autocomplete="new-password" maxlength="64"></label>'+
+        '<p class="gerr" id="adm-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-adm-reset" data-t="'+esc(t)+'">Save new admin password</button>'+
+        '<button type="button" class="gbtn ghost wide" data-g="x-adm-back">Back</button></div>';
+    }
+    return h+'<div class="gcard dark admc"><div class="admic">'+admIc(ADI.lock)+'</div><h4>Enter the admin password</h4>'+
+      '<label class="gl2"><span>Admin password</span><input class="gin" id="adm-pw" type="password" autocomplete="current-password" maxlength="64"></label>'+
+      '<p class="gerr" id="adm-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-adm-in" data-t="'+esc(t)+'">Open admin</button>'+
+      '<button type="button" class="gbtn ghost wide" data-g="x-adm-forgot">Forgot the admin password?</button></div>';
+  }
+  function admRow(ic,title,sub,attrs,badge){
+    return '<button type="button" class="admrow" '+attrs+'><span class="admric">'+admIc(ic)+'</span><span class="admrt"><b>'+title+'</b><small>'+sub+'</small></span>'+(badge?'<em>'+badge+'</em>':'')+'<span class="admch">'+admIc(ADI.chev)+'</span></button>';
+  }
+  function admHubHtml(){
+    var g = G.gym, site = g.site || (typeof SST!=='undefined' && SST.slug) || '';
+    if(g.code && typeof sLoad==='function') sLoad(false);
+    var canWeb = !(typeof gymHasWebsite==='function' && !gymHasWebsite() && !g.site);
+    var h = '<div class="ghead2"><h3>Admin</h3><p>Everything for your gym’s code and website, right here in the app.</p></div>';
+    h += '<div class="admgrid">';
+    h += admRow(ADI.code,'Gym code',g.code ? 'Your code: <b>'+esc(g.code)+'</b> · members join with it' : 'Not made yet · tap to get it in one tap','data-g="tab" data-t="join"', g.code ? '' : 'New');
+    h += admRow(ADI.web,'Gym website', site ? 'Live at kdnfitness.com/'+esc(site) : (canWeb ? (g.code ? 'Not made yet · tap to create it' : 'Get your gym code first') : 'Comes with Gym Pro and Gym Elite'),'data-g="tab" data-t="site"', site ? 'Live' : '');
+    if(site && g.code) h += admRow(ADI.edit,'Edit your web page','Plans, prices, photos, timings, trainers, offers and more','data-g="x-sadmin"');
+    h += admRow(ADI.agent,'Agent code', g.agent ? 'Linked to agent code <b>'+esc(g.agent)+'</b>' : 'Add the code of the KDN agent who helped you','data-g="edit-gym"');
+    h += admRow(ADI.key,'Change admin password','Choose a new admin password','data-g="x-adm-chg"');
+    h += '</div>';
+    if(gS.admChg){
+      h += '<div class="gcard dark admc"><h4>New admin password</h4><label class="gl2"><span>Current admin password</span><input class="gin" id="adm-old" type="password" autocomplete="current-password" maxlength="64"></label>'+
+        '<label class="gl2"><span>New admin password</span><input class="gin" id="adm-p1" type="password" autocomplete="new-password" maxlength="64" placeholder="At least 6 characters"></label>'+
+        '<label class="gl2"><span>Type it again</span><input class="gin" id="adm-p2" type="password" autocomplete="new-password" maxlength="64"></label>'+
+        '<p class="gerr" id="adm-err" role="alert" hidden></p><div class="gtwo"><button type="button" class="gbtn gold" data-g="x-adm-chgsave">Save</button><button type="button" class="gbtn ghost" data-g="x-adm-chgx">Cancel</button></div></div>';
+    }
+    h += '<button type="button" class="gbtn ghost wide admlock" data-g="x-adm-lock">'+admIc(ADI.lock)+'Lock admin</button>';
+    h += '<p class="ghint">Admin locks by itself after 15 minutes, and whenever the gym is locked.</p>';
+    return h;
+  }
+  function admErr(m){ var e = $('adm-err'); if(e){ e.textContent = m; e.hidden = false; } else toast(m); }
+  function admNew(cb){
+    var p1 = ($('adm-p1')||{}).value || '', p2 = ($('adm-p2')||{}).value || '';
+    if(p1.length < 6){ admErr('Use an admin password of at least 6 characters.'); return; }
+    if(p1 !== p2){ admErr('The two passwords do not match.'); return; }
+    if(G.gym && G.gym.salt){ var pinLike = /^\d{4}$/.test(p1); if(pinLike){ admErr('Use more than 4 digits, so it is not the same as a PIN.'); return; } }
+    var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
+    gHash('adm:'+p1, salt, false, function(hh){ G.gym.admH = hh; G.gym.admS = salt; gSave(); cb(); });
+  }
+  function admGo(t){ gS.admAt = Date.now(); gS.admForgot = false; gS.tab = t || 'admin'; gRender(); window.scrollTo(0,0); }
+  function admAct(a,b){
+    if(a.indexOf('x-adm-')!==0) return false;
+    var t = b && b.getAttribute('data-t') || 'admin';
+    if(a==='x-adm-set'){ admNew(function(){ toast('Admin password saved.'); admGo(t); }); return true; }
+    if(a==='x-adm-in'){
+      var pw = ($('adm-pw')||{}).value || '';
+      if(!pw){ admErr('Enter the admin password.'); return true; }
+      gHash('adm:'+pw, G.gym.admS, false, function(hh){ if(hh===G.gym.admH) admGo(t); else { admErr('Wrong admin password.'); var i = $('adm-pw'); if(i){ i.value = ''; i.focus(); } } });
+      return true;
+    }
+    if(a==='x-adm-forgot'){ gS.admForgot = true; gRender(); return true; }
+    if(a==='x-adm-back'){ gS.admForgot = false; gRender(); return true; }
+    if(a==='x-adm-reset'){
+      var pin = ($('adm-pin')||{}).value || '';
+      if(!/^\d{4}$/.test(pin)){ admErr('Enter your 4-digit gym PIN.'); return true; }
+      gHash(pin, G.gym.salt, false, function(hh){
+        if(hh!==G.gym.hash){ admErr('Wrong gym PIN.'); return; }
+        admNew(function(){ toast('New admin password saved.'); admGo(t); });
+      });
+      return true;
+    }
+    if(a==='x-adm-lock'){ gS.admAt = 0; gS.admChg = false; gS.tab = 'home'; gRender(); window.scrollTo(0,0); toast('Admin locked.'); return true; }
+    if(a==='x-adm-chg'){ gS.admChg = true; gRender(); setTimeout(function(){ var i = $('adm-old'); if(i) i.focus(); },50); return true; }
+    if(a==='x-adm-chgx'){ gS.admChg = false; gRender(); return true; }
+    if(a==='x-adm-chgsave'){
+      var old = ($('adm-old')||{}).value || '';
+      gHash('adm:'+old, G.gym.admS, false, function(hh){
+        if(hh!==G.gym.admH){ admErr('The current admin password is wrong.'); return; }
+        admNew(function(){ gS.admChg = false; toast('Admin password changed.'); admGo('admin'); });
+      });
+      return true;
+    }
+    return true;
   }
   /* ---------- Google Ads helper: the owner runs their own Google ad, step by step ---------- */
   var ADSTEPS = ['Google Maps listing','Your ad text','Area and budget','Where people land','Create the ad on Google','After it goes live'];

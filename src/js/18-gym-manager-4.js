@@ -569,6 +569,7 @@
 
   /* --- actions (all start with "x-z") --- */
   function zAct(a,b,id,v){
+    if(typeof admAct==='function' && admAct(a,b)) return true;
     if(jAct(a,b,id)) return true;
     if(typeof nAct==='function' && nAct(a,b)) return true;
     if(typeof gcAct==='function' && gcAct(a,b)) return true;

@@ -54,16 +54,18 @@
     return h;
   }
   function sAdmin(b){
-    var native = !!window.Capacitor || !/^https?:$/.test(location.protocol) || location.host.replace(/^www\./,'')!=='kdnfitness.com';
+    /* The app (Android / iPhone) and kdnfitness.com open the editor inside the app; only other places (desktop file app) use a browser window. */
+    var cap = !!window.Capacitor, onSite = /^https?:$/.test(location.protocol) && location.host.replace(/^www\./,'')==='kdnfitness.com';
+    var native = !cap && !onSite;
     var w = native ? window.open('about:blank','_blank') : null;
     if(b) b.disabled = true;
     sPost({a:'apptoken',code:G.gym.code,key:jKey()}).then(function(r){
       if(b) b.disabled = false;
       if(!r.ok){ if(w) w.close(); toast(r.error||'Could not open the editor.'); return; }
-      var url = (native?'https://kdnfitness.com':'')+'/'+r.slug+'admin#t='+r.token;
+      var base = onSite ? '' : 'https://kdnfitness.com', url = base+'/'+r.slug+'admin#t='+r.token;
       if(native){ if(w) w.location.href = url; else window.open(url,'_blank'); return; }
       var o = document.createElement('div'); o.className = 'sadmov';
-      o.innerHTML = '<div class="sadmbar"><b>Your web page admin</b><a class="sadmop" href="/'+r.slug+'" target="_blank" rel="noopener">View page</a><button type="button" class="sadmx" aria-label="Close">Done</button></div><iframe title="Web page admin" src="'+url+'"></iframe>';
+      o.innerHTML = '<div class="sadmbar"><b>Your web page admin</b><a class="sadmop" href="'+base+'/'+r.slug+'" target="_blank" rel="noopener">View page</a><button type="button" class="sadmx" aria-label="Close">Done</button></div><iframe title="Web page admin" src="'+url+'"></iframe>';
       document.body.appendChild(o); document.body.classList.add('sadmon');
       o.querySelector('.sadmx').onclick = function(){ o.remove(); document.body.classList.remove('sadmon'); };
     }).catch(function(){ if(b) b.disabled = false; if(w) w.close(); toast('No internet. Connect and try again.'); });
