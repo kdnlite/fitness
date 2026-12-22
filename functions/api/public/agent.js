@@ -1,6 +1,6 @@
 import { json, ensureSchema, now, CORS, preflight, cleanEmail, PLANS } from '../../_lib/kdn.js';
 import {
-  ensureAgents, signToken, readToken, hashPassword, samePassword, googleEmail, tooMany, agentGyms, sha256Hex,
+  ensureAgents, signToken, readToken, hashPassword, samePassword, googleEmail, tooMany, agentGyms, sha256Hex, agentInbox,
 } from '../../_lib/agents.js';
 
 // Agent login and dashboard, plus the gym side of the agent code.
@@ -116,7 +116,19 @@ export async function onRequestPost({ request, env }) {
     if (!p) return no('Please log in again.', 401);
     const ag = await db.prepare('SELECT * FROM agents WHERE code=?').bind(p.c).first();
     if (!ag || ag.status !== 'active') return no('Please log in again.', 401);
-    return json({ ok: true, agent: agentOut(ag), gyms: await agentGyms(db, ag.code), plans: PLANS }, 200, CORS);
+    return json({ ok: true, agent: agentOut(ag), gyms: await agentGyms(db, ag.code), plans: PLANS, msgs: await agentInbox(db, ag.code, ag.created_at) }, 200, CORS);
+  }
+
+  if (a === 'msgs' || a === 'ack') {
+    const p = await readToken(env, TOK, b.token);
+    if (!p) return no('Please log in again.', 401);
+    const ag = await db.prepare('SELECT code, created_at, status FROM agents WHERE code=?').bind(p.c).first();
+    if (!ag || ag.status !== 'active') return no('Please log in again.', 401);
+    if (a === 'ack') {
+      const id = Number(b.id) || 0;
+      if (id) await db.prepare('INSERT OR IGNORE INTO agent_msg_seen (msg_id, agent_code, seen_at) VALUES (?,?,?)').bind(id, ag.code, now()).run();
+    }
+    return json({ ok: true, msgs: await agentInbox(db, ag.code, ag.created_at) }, 200, CORS);
   }
 
   return no('Unknown request.');

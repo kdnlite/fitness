@@ -1,0 +1,2 @@
+/* iPhone zooms into any input under 16px when tapped; keep inputs at 16px on phones and tablets so the page never zooms */
+@media (max-width:900px){input,select,textarea{font-size:16px!important}}

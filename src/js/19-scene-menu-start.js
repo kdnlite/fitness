@@ -142,6 +142,8 @@
   /* ---------- App feel: no pinch or double-tap zoom ---------- */
   ['gesturestart','gesturechange','gestureend'].forEach(function(n){ document.addEventListener(n,function(e){e.preventDefault()},{passive:false}); });
   document.addEventListener('touchmove',function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
+  document.addEventListener('wheel',function(e){ if(e.ctrlKey) e.preventDefault(); },{passive:false});
+  document.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey) && ['+','=','-','_','0'].indexOf(e.key)>=0) e.preventDefault(); });
 
 
   /* ---------- Preview mode (no active plan): menu, library, dishes and gym manager ---------- */

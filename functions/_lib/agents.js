@@ -13,6 +13,8 @@ export async function ensureAgents(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS agents ( code TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, username TEXT UNIQUE, name TEXT, phone TEXT, pass_hash TEXT, pass_salt TEXT, act_hash TEXT, status TEXT NOT NULL DEFAULT \'active\', last_login INTEGER, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL )'),
     db.prepare('CREATE TABLE IF NOT EXISTS agent_gyms ( dev TEXT PRIMARY KEY, agent_code TEXT NOT NULL, kdn TEXT, name TEXT, address TEXT, phone TEXT, phone2 TEXT, email TEXT, app_plan TEXT, app_until INTEGER, history TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL )'),
     db.prepare('CREATE INDEX IF NOT EXISTS idx_agent_gyms_agent ON agent_gyms(agent_code, updated_at)'),
+    db.prepare('CREATE TABLE IF NOT EXISTS agent_msgs ( id INTEGER PRIMARY KEY AUTOINCREMENT, target TEXT NOT NULL, title TEXT, body TEXT NOT NULL, created_at INTEGER NOT NULL )'),
+    db.prepare('CREATE TABLE IF NOT EXISTS agent_msg_seen ( msg_id INTEGER NOT NULL, agent_code TEXT NOT NULL, seen_at INTEGER NOT NULL, PRIMARY KEY (msg_id, agent_code) )'),
   ]);
   ready = true;
 }
@@ -119,4 +121,11 @@ export async function agentGyms(db, code) {
       planSource: r.u_plan ? 'kdn' : (r.app_plan ? 'app' : ''), joined: r.created_at, updated: r.updated_at, history: history.slice(-12).reverse(),
     };
   });
+}
+
+// Messages from the admin that the agent has not tapped OK on yet (target = agent code or 'all').
+export async function agentInbox(db, code, since) {
+  return ((await db.prepare(
+    'SELECT m.id, m.title, m.body, m.created_at FROM agent_msgs m WHERE (m.target=? OR (m.target=\'all\' AND m.created_at>=?)) AND NOT EXISTS (SELECT 1 FROM agent_msg_seen s WHERE s.msg_id=m.id AND s.agent_code=?) ORDER BY m.id LIMIT 20'
+  ).bind(code, since || 0, code).all()).results) || [];
 }

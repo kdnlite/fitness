@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>KDN Agent</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b1220">
@@ -123,6 +123,32 @@
   .gym h3{font-weight:800;letter-spacing:-.01em}
   .plan b{background:linear-gradient(180deg,#FFF1CF,#E0B860);-webkit-background-clip:text;background-clip:text;color:transparent}
   .pill{box-shadow:0 2px 0 rgba(0,0,0,.25)}
+
+html{touch-action:manipulation}body,button,input,select,textarea,a{touch-action:manipulation}@media (max-width:900px){input,select,textarea{font-size:16px!important}}
+
+  /* admin pop-up message */
+  .pop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,14,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:popf .25s ease}
+  .pop-c{position:relative;width:100%;max-width:420px;border-radius:26px;padding:26px 22px 20px;color:#14203A;background:linear-gradient(180deg,#FFFFFF,#FFF8EA);border:1px solid #E2C98F;
+    box-shadow:0 10px 0 #B9954E,0 40px 80px rgba(0,0,0,.55);animation:popc .35s cubic-bezier(.2,.9,.3,1.2)}
+  .pop-c::before{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#D9B064,transparent)}
+  .pop-ic{width:56px;height:56px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:26px;
+    background:radial-gradient(circle at 35% 28%,#FFF6DA,#E8C77E 40%,#B48A3E 75%,#7d5d22);box-shadow:0 6px 12px rgba(0,0,0,.25),inset 0 -4px 6px rgba(90,60,10,.45)}
+  .pop-c small{display:block;text-align:center;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#9A7A36;font-weight:800}
+  .pop-c h2{margin:4px 0 10px;text-align:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.35rem}
+  .pop-c p{margin:0;white-space:pre-wrap;font-size:1rem;line-height:1.55;color:#2B3548;max-height:50vh;overflow:auto}
+  .pop-c .btn{margin-top:20px}
+  .pop-n{margin-top:10px;text-align:center;font-size:.78rem;color:#6B7488}
+  @keyframes popf{from{opacity:0}to{opacity:1}}
+  @keyframes popc{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:none}}
+
+  /* premium+ */
+  @keyframes kshine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  .codecard b{background:linear-gradient(100deg,#FFE7A8 0%,#FFFFFF 30%,#FFE7A8 55%,#FFFFFF 80%,#FFE7A8 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:kshine 7s linear infinite}
+  .gym{transition:transform .18s ease}
+  .gym:hover{transform:translateY(-3px)}
+  .tile b{font-variant-numeric:tabular-nums}
+  .gate .sub{color:#C9D0E0}
+  @media (prefers-reduced-motion:reduce){.codecard b{animation:none}}
 </style>
 </head>
 <body>
@@ -187,7 +213,7 @@
     if(!tok()){ gate(); return; }
     api({a:'me', token:tok()}).then(function(r){
       if(!r.ok){ setTok(''); gate(r.status===401 ? '' : r.error); return; }
-      D = r; draw();
+      D = r; draw(); queueMsgs(r.msgs);
     }).catch(function(){ $('app').innerHTML = '<div class="gate">'+LOGO+'<p class="sub">No internet. <button class="ghost" onclick="location.reload()">Try again</button></p></div>'; });
   }
   function stat(g){
@@ -229,8 +255,36 @@
     $('cp').onclick = function(){ try{ navigator.clipboard.writeText(a.code); this.textContent = 'Copied'; }catch(e){} };
     var qi = $('q'); qi.oninput = function(){ Q = qi.value; var pos = qi.selectionStart; draw(); var n = $('q'); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} };
   }
+  /* ---------- pop-up messages from KDN admin: stay until OK ---------- */
+  var MQ = [], showing = false, poll = null;
+  function queueMsgs(list){
+    (list||[]).forEach(function(m){ if(!MQ.some(function(x){ return x.id===m.id; })) MQ.push(m); });
+    if(!poll) poll = setInterval(function(){ if(!tok()) return; api({a:'msgs', token:tok()}).then(function(r){ if(r.ok) queueMsgs(r.msgs); }).catch(function(){}); }, 45000);
+    nextMsg();
+  }
+  function nextMsg(){
+    if(showing || !MQ.length) return;
+    var m = MQ[0]; showing = true;
+    try{ if(document.hidden && window.Notification && Notification.permission==='granted') new Notification(m.title || 'Message from KDN', {body:m.body, icon:'/assets/kdn-logo-240.webp'}); }catch(e){}
+    try{ if(navigator.vibrate) navigator.vibrate([80,60,80]); }catch(e){}
+    var o = document.createElement('div'); o.className = 'pop'; o.setAttribute('role','alertdialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-labelledby','pop-t');
+    o.innerHTML = '<div class="pop-c"><div class="pop-ic" aria-hidden="true">📣</div><small>Message from KDN</small><h2 id="pop-t">'+esc(m.title || 'Important message')+'</h2><p>'+esc(m.body)+'</p>'+
+      '<button class="btn" type="button" id="pop-ok">OK</button>'+(MQ.length>1?'<div class="pop-n">'+(MQ.length-1)+' more message'+(MQ.length>2?'s':'')+' after this</div>':'')+'</div>';
+    document.body.appendChild(o);
+    var ok = o.querySelector('#pop-ok'); setTimeout(function(){ ok.focus(); }, 50);
+    o.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.preventDefault(); } if(e.key==='Tab'){ e.preventDefault(); ok.focus(); } });
+    ok.onclick = function(){
+      ok.disabled = true;
+      api({a:'ack', id:m.id, token:tok()}).finally(function(){
+        MQ.shift(); o.remove(); showing = false;
+        try{ if(window.Notification && Notification.permission==='default') Notification.requestPermission(); }catch(e){}
+        nextMsg();
+      });
+    };
+  }
   dash();
 })();
 </script>
+<script>/* app feel: no pinch, double-tap or Ctrl zoom */(function(){['gesturestart','gesturechange','gestureend'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','=','-','_','0'].indexOf(e.key)>=0)e.preventDefault()});})();</script>
 </body>
 </html>

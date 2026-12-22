@@ -313,6 +313,20 @@ export async function onRequest(ctx) {
         if (await mailReady(env)) { try { mailed = (await sendMail(env, { to: email, subject: 'Your KDN agent code and activation code', text: actMail({ name, code, email }, act) })).ok !== false; } catch {} }
         return json({ ok: true, code, activation: act, mailed });
       }
+      if (id === 'message' && m === 'POST') {
+        const b = await body(request);
+        const text = String(b.body || '').trim().slice(0, 1500), title = String(b.title || '').trim().slice(0, 80);
+        if (!text) return bad('Write the message.');
+        let target = String(b.to || 'all').toUpperCase();
+        if (target !== 'ALL') { if (!(await db.prepare('SELECT 1 FROM agents WHERE code=?').bind(target).first())) return bad('Agent not found.', 404); }
+        else target = 'all';
+        await db.prepare('INSERT INTO agent_msgs (target,title,body,created_at) VALUES (?,?,?,?)').bind(target, title || null, text, now()).run();
+        return json({ ok: true });
+      }
+      if (id === 'messages' && m === 'GET') {
+        const rows = (await db.prepare("SELECT m.*, (SELECT COUNT(*) FROM agent_msg_seen s WHERE s.msg_id=m.id) AS seen FROM agent_msgs m ORDER BY m.id DESC LIMIT 50").all()).results || [];
+        return json({ items: rows });
+      }
       if (id) {
         const a = await db.prepare('SELECT * FROM agents WHERE code=?').bind(String(id).toUpperCase()).first();
         if (!a) return bad('Agent not found.', 404);

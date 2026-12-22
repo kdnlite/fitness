@@ -578,6 +578,8 @@ p.need{color:var(--muted)}
   .nums b{font-size:.85rem}
 }
 
+/* iPhone zooms into any input under 16px when tapped; keep inputs at 16px on phones and tablets so the page never zooms */
+@media (max-width:900px){input,select,textarea{font-size:16px!important}}
 /* ================= v11: library, Today, paywall ================= */
 body.noscroll{overflow:hidden}
 .scrollx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-inline:-2px;padding-inline:2px}
@@ -19979,6 +19981,8 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
   /* ---------- App feel: no pinch or double-tap zoom ---------- */
   ['gesturestart','gesturechange','gestureend'].forEach(function(n){ document.addEventListener(n,function(e){e.preventDefault()},{passive:false}); });
   document.addEventListener('touchmove',function(e){ if(e.touches && e.touches.length>1) e.preventDefault(); },{passive:false});
+  document.addEventListener('wheel',function(e){ if(e.ctrlKey) e.preventDefault(); },{passive:false});
+  document.addEventListener('keydown',function(e){ if((e.ctrlKey||e.metaKey) && ['+','=','-','_','0'].indexOf(e.key)>=0) e.preventDefault(); });
 
 
   /* ---------- Preview mode (no active plan): menu, library, dishes and gym manager ---------- */
