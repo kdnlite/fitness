@@ -162,7 +162,7 @@
   (function(){
     var snd = $('m-snd'); if(!snd || $('m-lang')) return;
     var b = document.createElement('button'); b.type = 'button'; b.id = 'm-lang'; b.setAttribute('data-notr','1');
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+(kLang()==='hi'?'भाषा: हिंदी · Switch to English':'Language: English · हिंदी में देखें')+'</span>';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>'+(kLang()==='hi'?'भाषा: हिंदी · Switch to English':'Language: English · Switch to Hindi')+'</span>';
     snd.parentNode.insertBefore(b,snd.nextSibling);
     b.addEventListener('click',function(ev){ ev.stopPropagation(); kLangToggle(); });
   })();

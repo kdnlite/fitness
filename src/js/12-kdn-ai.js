@@ -1,6 +1,21 @@
   /* ---------- KDN AI: voice + text assistant (Hindi and English). Runs fully on the device. ----------
      Replies in the language the person spoke, with a short "typing" pause and the most natural voice the device has. */
   var AI = {lang:'hi-IN', rec:null, on:false, heard:'', hi:true, busy:0, hist:[]};
+  /* English until the person picks Hindi themselves */
+  (function(){
+    var hi = false; try{ hi = (localStorage.getItem('kdn.lang')||'en') === 'hi'; }catch(e){}
+    AI.lang = hi ? 'hi-IN' : 'en-IN'; AI.hi = hi;
+    function fix(){
+      var g = document.querySelector('.ailang'); if(!g) return;
+      Array.prototype.forEach.call(g.querySelectorAll('[data-lang]'), function(b){ var on = b.getAttribute('data-lang') === AI.lang; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if(!hi && b.getAttribute('data-lang') === 'hi-IN') b.textContent = 'Hindi + English'; });
+      if(hi) return;
+      var st = document.getElementById('ai-state'); if(st) st.textContent = 'Tap the mic and speak';
+      var ch = document.getElementById('ai-chips'); if(ch) Array.prototype.forEach.call(ch.querySelectorAll('button'), function(b){ if(/[\u0900-\u097F]/.test(b.textContent) || /\b(kar do|bana do|batao)\b/i.test(b.textContent)) b.remove(); });
+      var ch2 = document.getElementById('ai-chips'); if(ch2) ['What should I eat for dinner?','Make me a diet plan','I want to lose belly fat'].forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.textContent = t; ch2.appendChild(b); });
+      var inp = document.getElementById('ai-in'); if(inp) inp.placeholder = 'e.g. weight 56, make my diet, chest exercises';
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  })();
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var HINUM = 'एक दो तीन चार पांच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस इक्कीस बाईस तेईस चौबीस पच्चीस छब्बीस सत्ताईस अट्ठाईस उनतीस तीस इकतीस बत्तीस तैंतीस चौंतीस पैंतीस छत्तीस सैंतीस अड़तीस उनतालीस चालीस इकतालीस बयालीस तैंतालीस चवालीस पैंतालीस छियालीस सैंतालीस अड़तालीस उनचास पचास इक्यावन बावन तिरपन चौवन पचपन छप्पन सत्तावन अट्ठावन उनसठ साठ इकसठ बासठ तिरसठ चौंसठ पैंसठ छियासठ सड़सठ अड़सठ उनहत्तर सत्तर इकहत्तर बहत्तर तिहत्तर चौहत्तर पचहत्तर छिहत्तर सतहत्तर अठहत्तर उन्यासी अस्सी इक्यासी बयासी तिरासी चौरासी पचासी छियासी सत्तासी अट्ठासी नवासी नब्बे इक्यानवे बानवे तिरानवे चौरानवे पचानवे छियानवे सत्तानवे अट्ठानवे निन्यानवे'.split(' ');
   var HIALT = {'पाँच':5,'छः':6,'छे':6,'सतरह':17,'अठ्ठाईस':28,'अठ्ठावन':58,'अठ्ठासी':88,'सडसठ':67,'अडसठ':68,'अडतीस':38,'अडतालीस':48};
