@@ -26421,7 +26421,8 @@ document.addEventListener('click',function(e){
     avFrames(g,st).forEach(function(f,vi,all){ h += '<img class="avim'+(f.real?'':' avin')+'" data-st="'+st+'" data-a="'+(vi*360/all.length)+'" src="'+f.src+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; });
     /* real height: the frame stands for 190 cm, so a 6 ft man is visibly taller than a 5 ft 3 in woman */
     var k = Math.max(0.7,Math.min(1.02,(hcm||(g==='f'?165:178))/190));
-    var sx = k*Math.max(0.95,Math.min(1.05,1+(bmi-avB()[st])*0.014)), sy = k;
+    var d = bmi-avB()[st], wx = d>0 && avB()[st]>=36 ? Math.min(1.45,1+d*0.014) : d<0 && avB()[st]<=20 ? Math.max(0.86,1+d*0.02) : Math.max(0.95,Math.min(1.05,1+d*0.014));   /* beyond the heaviest / thinnest render: widen or narrow it until those renders are in */
+    var sx = k*wx, sy = k;
     return '<div class="avbox" id="'+id+'" style="--sx:'+sx.toFixed(3)+';--sy:'+sy.toFixed(3)+'">'+h+'</div>'; }
   /* one clean view at a time (no blending, which left ghost outlines) */
   function avPaint(box,g,bmi,ang){ if(!box) return; if(box.classList.contains('mine')){ myPaint(box,bmi,ang); return; } var st = avNear(g,bmi), n = avFrames(g,st).length, step = 360/n;
