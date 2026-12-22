@@ -2746,6 +2746,104 @@
     "Wing Chun Front Kick",
     "full textbook execution of the Wing Chun Front Kick, eyes on the target, guard kept up",
     "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "butterflykick",
+    "a",
+    "Butterfly Kick (Xuan Zi)",
+    "full textbook execution of the Butterfly Kick (Xuan Zi), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "cranewingblock",
+    "i",
+    "Crane Wing Block",
+    "full textbook execution of the Crane Wing Block, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "dragonstancestrike",
+    "a",
+    "Dragon Stance Strike",
+    "full textbook execution of the Dragon Stance Strike, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "drunkenfiststance",
+    "a",
+    "Drunken Fist Stance",
+    "full textbook execution of the Drunken Fist Stance, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "eagleclawgrab",
+    "i",
+    "Eagle Claw Grab",
+    "full textbook execution of the Eagle Claw Grab, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "hookhandstrike",
+    "i",
+    "Hook Hand Strike",
+    "full textbook execution of the Hook Hand Strike, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "jumpfrontkick",
+    "a",
+    "Jump Front Kick (Teng Kong Fei Jiao)",
+    "full textbook execution of the Jump Front Kick (Teng Kong Fei Jiao), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "lotuskick",
+    "a",
+    "Lotus Kick",
+    "full textbook execution of the Lotus Kick, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "mantishookhands",
+    "a",
+    "Mantis Hook Hands",
+    "full textbook execution of the Mantis Hook Hands, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "monkeystance",
+    "i",
+    "Monkey Stance",
+    "full textbook execution of the Monkey Stance, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "taijicloudhands",
+    "a",
+    "Taiji Cloud Hands",
+    "full textbook execution of the Taiji Cloud Hands, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "taijisinglewhip",
+    "a",
+    "Taiji Single Whip",
+    "full textbook execution of the Taiji Single Whip, eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "tornadokick",
+    "a",
+    "Tornado Kick (Xuan Feng Jiao)",
+    "full textbook execution of the Tornado Kick (Xuan Feng Jiao), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
+   ],
+   [
+    "upwardblock",
+    "i",
+    "Upward Block (Jia Zhang)",
+    "full textbook execution of the Upward Block (Jia Zhang), eyes on the target, guard kept up",
+    "Kung Fu ready stance, guard up, weight balanced"
    ]
   ]
  },
@@ -2892,6 +2990,146 @@
     "Breakfall Roll",
     "mid forward roll across the right shoulder on the mat, body curled, chin tucked",
     "standing, right foot forward, bending down toward the mat"
+   ],
+   [
+    "360outsidedefence",
+    "b",
+    "360 Outside Defence",
+    "full textbook execution of the 360 Outside Defence, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "bearhugescape",
+    "i",
+    "Bear Hug Escape",
+    "full textbook execution of the Bear Hug Escape, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "elbowstrikebackward",
+    "i",
+    "Elbow Strike Backward",
+    "full textbook execution of the Elbow Strike Backward, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "elbowstrikeforward",
+    "b",
+    "Elbow Strike Forward",
+    "full textbook execution of the Elbow Strike Forward, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "elbowstrikesideways",
+    "i",
+    "Elbow Strike Sideways",
+    "full textbook execution of the Elbow Strike Sideways, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "frontchokedefence",
+    "i",
+    "Front Choke Defence (Pluck)",
+    "full textbook execution of the Front Choke Defence (Pluck), eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "getupfromground",
+    "i",
+    "Get Up from Ground",
+    "full textbook execution of the Get Up from Ground, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "groinkick",
+    "b",
+    "Groin Kick",
+    "full textbook execution of the Groin Kick, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "groundbackpositionkick",
+    "i",
+    "Ground Back Position Kick",
+    "full textbook execution of the Ground Back Position Kick, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "hairgrabdefence",
+    "i",
+    "Hair Grab Defence",
+    "full textbook execution of the Hair Grab Defence, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "headlockescape",
+    "i",
+    "Headlock Escape",
+    "full textbook execution of the Headlock Escape, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "insidedefencevspunch",
+    "i",
+    "Inside Defence vs Punch",
+    "full textbook execution of the Inside Defence vs Punch, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "kneetogroin",
+    "b",
+    "Knee to Groin",
+    "full textbook execution of the Knee to Groin, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "pushdefence",
+    "i",
+    "Push Defence",
+    "full textbook execution of the Push Defence, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "rearchokedefence",
+    "i",
+    "Rear Choke Defence",
+    "full textbook execution of the Rear Choke Defence, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "roundkicktoleg",
+    "i",
+    "Round Kick to Leg",
+    "full textbook execution of the Round Kick to Leg, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "sidechokedefence",
+    "i",
+    "Side Choke Defence",
+    "full textbook execution of the Side Choke Defence, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "sprawldefence",
+    "i",
+    "Sprawl Defence",
+    "full textbook execution of the Sprawl Defence, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "stompkick",
+    "i",
+    "Stomp Kick",
+    "full textbook execution of the Stomp Kick, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
+   ],
+   [
+    "wristrelease",
+    "i",
+    "Wrist Release",
+    "full textbook execution of the Wrist Release, eyes on the target, guard kept up",
+    "Krav Maga ready stance, guard up, weight balanced"
    ]
   ]
  },
