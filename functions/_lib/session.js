@@ -45,7 +45,7 @@ export function loginConfigured(env) {
 // Admin signs in with Google only. The admin's Google email is stored as a hash so it is not
 // written in this public repo; ADMIN_GOOGLE_EMAIL in Cloudflare can change it.
 export const GOOGLE_ADMIN = 'google-admin';
-const ADMIN_EMAIL_SHA = '22cbde119e0c5c7133d8cff1047538b24f5ed4e1897a3f345fddd97f8a9d914d';
+const ADMIN_EMAIL_SHA = '47e5209cc6b9fa92cf7db75b67e3f17f1a5de349f13964793669c388630e8c94';
 export async function isAdminEmail(env, email) {
   const e = String(email || '').trim().toLowerCase();
   if (!e) return false;
