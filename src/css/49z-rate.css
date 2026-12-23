@@ -9,3 +9,10 @@
 .krate-go{width:100%;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:15.5px;color:#0B1220;background:linear-gradient(180deg,#F3DDA2,#D9B86E);box-shadow:0 4px 0 #B8954A}
 .krate-r{display:flex;gap:10px;margin-top:10px}
 .krate-r button{flex:1;border:1.5px solid #E6DCC4;background:#fff;border-radius:12px;padding:11px;font-size:14px;color:#3a4252}
+/* refer a friend sheet */
+.rf-hero{background:linear-gradient(160deg,#13213F,#0B1220);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px}
+.rf-hero b{font-size:21px;line-height:1.2;display:block;color:#F3DDA2}
+.rf-hero p{margin:8px 0 0;color:#C9D1E3;font-size:14px;line-height:1.45}
+.rf-code{display:flex;align-items:center;gap:10px;border:1.5px dashed #D9B86E;border-radius:14px;padding:12px 14px;background:#FFFBF1}
+.rf-code small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a52}
+.rf-code strong{flex:1;font-size:20px;letter-spacing:.06em;color:#0B1220;font-family:ui-monospace,Menlo,monospace}

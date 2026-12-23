@@ -8952,6 +8952,13 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
 .krate-go{width:100%;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:15.5px;color:#0B1220;background:linear-gradient(180deg,#F3DDA2,#D9B86E);box-shadow:0 4px 0 #B8954A}
 .krate-r{display:flex;gap:10px;margin-top:10px}
 .krate-r button{flex:1;border:1.5px solid #E6DCC4;background:#fff;border-radius:12px;padding:11px;font-size:14px;color:#3a4252}
+/* refer a friend sheet */
+.rf-hero{background:linear-gradient(160deg,#13213F,#0B1220);color:#fff;border-radius:18px;padding:18px;margin-bottom:12px}
+.rf-hero b{font-size:21px;line-height:1.2;display:block;color:#F3DDA2}
+.rf-hero p{margin:8px 0 0;color:#C9D1E3;font-size:14px;line-height:1.45}
+.rf-code{display:flex;align-items:center;gap:10px;border:1.5px dashed #D9B86E;border-radius:14px;padding:12px 14px;background:#FFFBF1}
+.rf-code small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a52}
+.rf-code strong{flex:1;font-size:20px;letter-spacing:.06em;color:#0B1220;font-family:ui-monospace,Menlo,monospace}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -22144,7 +22151,7 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
     h += '<button type="button" class="ek-top" data-e="score"><span class="ek-rw">'+(typeof kRings==='function'?kRings(sc):eRing(sc.total))+'<b>'+sc.total+'</b></span><span class="ek-tx"><small>Today’s score</small><b>'+(si.n ? si.n+'-day streak' : 'Start your streak')+(si.today?' <span class="ek-fl" aria-hidden="true">🔥</span>':'')+'</b><span>'+esc(tip)+(si.best>si.n?' · best '+si.best:'')+'</span></span><span class="hx-go" aria-hidden="true">›</span></button>';
     var cups = ''; for(var i=0;i<wg;i++) cups += '<i class="'+(i<wa?'on':'')+'"></i>';
     h += '<div class="ek-wa"><div class="ek-wl"><small>Water</small><b>'+wa+' / '+wg+' glasses</b><span class="ek-cups" aria-hidden="true">'+cups+'</span></div><div class="ek-wb"><button type="button" class="ek-q" data-e="wa-" aria-label="Remove a glass"'+(wa?'':' disabled')+'>−</button><button type="button" class="ek-q add" data-e="wa+" aria-label="Add a glass of water">+</button></div></div>';
-    h += '<div class="ek-links"><button type="button" data-e="badges">'+kIco('<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>')+'Badges <em>'+nb+'/'+kBadges().length+'</em></button><button type="button" data-e="rem">'+kIco('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>')+'Reminders'+(remAnyOn()?' <em>On</em>':'')+'</button>'+(typeof wrCardBtn==='function'?wrCardBtn():'')+'</div>';
+    h += '<div class="ek-links"><button type="button" data-e="badges">'+kIco('<circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/>')+'Badges <em>'+nb+'/'+kBadges().length+'</em></button><button type="button" data-e="rem">'+kIco('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>')+'Reminders'+(remAnyOn()?' <em>On</em>':'')+'</button>'+(typeof wrCardBtn==='function'?wrCardBtn():'')+(typeof refBtn==='function'?refBtn():'')+'</div>';
     if(typeof kWidgetPush==='function') kWidgetPush();
     if(sc.total>=100 && engOf().cel!==t && typeof kCelebrate==='function'){ engOf().cel = t; lsSet(S); setTimeout(kCelebrate,600); }
     return h+'</div>';
@@ -22251,6 +22258,7 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
     else if(a==='wa-') waterAdd(-1);
     else if(a==='score'){ buzz(); eScoreSheet(); }
     else if(a==='badges'){ buzz(); eBadgeSheet(); }
+    else if(a==='refer'){ buzz(); refSheet(); }
     else if(a==='rem'){ buzz(); kSheet('Reminders',remSheet(),'<button type="button" class="hh-gold wide" data-k="close">Done</button>'); }
   });
   $('ksheet').addEventListener('click',function(ev){
@@ -22270,6 +22278,28 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
   $('ksheet').addEventListener('input',function(ev){ if(typeof kSheetInput==='function') kSheetInput(ev); });
   document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && kSheetOpen()) kClose(); });
   /* ==== KDN ENGAGE END ==== */
+  /* ==== REFER A FRIEND (in the app) ==== someone with a paid KDN plan shares their KDN ID; a friend who enters it on the plans
+     screen gets 7 extra days and so do they (coupon kind 'refer' on the server, REFER_DAYS). Not for gym members or gym plans. */
+  function refId(){ if(window.KDN_IOS) return ''; var l = lic(); return l && l.acct && /^KDN-[A-Z0-9]{6}$/.test(l.acct) && l.plan!=='mem' && l.plan!=='gym' ? l.acct : ''; }
+  function refBtn(){ return refId() ? '<button type="button" data-e="refer">'+kIco('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M18 8v6M15 11h6"/>')+'Refer <em>+7 days</em></button>' : ''; }
+  function refMsg(id){ return 'I use KDN Fitness for my diet and workout plan. Use my code '+id+' when you buy a plan at https://kdnfitness.com and we both get 7 extra days.'; }
+  function refSheet(){
+    var id = refId(); if(!id) return;
+    var h = '<div class="rf-hero"><b>Bring a friend,<br>both get a week free</b><p>Your friend enters your code on the plans screen when they buy any KDN plan. You both get 7 extra days.</p></div>'+
+      '<div class="rf-code"><div style="flex:1"><small>Your code</small><strong>'+id+'</strong></div><button type="button" class="hh-btn" data-k="rfcopy">Copy</button></div>'+
+      '<p class="hint">Your friend pays the normal price. The extra days are added after their payment.</p>';
+    kSheet('Refer a friend',h,'<button type="button" class="hh-gold wide" data-k="rfshare">Share my code</button>');
+  }
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-k="rfshare"],[data-k="rfcopy"]'); if(!b) return;
+    var id = refId(); if(!id) return; var msg = refMsg(id);
+    function copy(t){ try{ navigator.clipboard.writeText(t).then(function(){ toast('Copied'); },function(){ toast(t); }); }catch(x){ toast(t); } }
+    if(b.getAttribute('data-k')==='rfcopy'){ copy(id); return; }
+    var SP = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Share;
+    if(SP) SP.share({title:'KDN Fitness', text:msg}).catch(function(){});
+    else if(navigator.share) navigator.share({title:'KDN Fitness', text:msg}).catch(function(){});
+    else copy(msg);
+  });
   /* ==== KDN PROGRESS START ==== weight chart, body measurements, progress photos, weekly report */
   /* ---- weight chart ---- */
   function wRange(v){ if(v) wRange.v = v; return wRange.v || 'all'; }
