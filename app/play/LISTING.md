@@ -5,7 +5,7 @@ App bundle: the latest `KDN-Fitness-1.0.<n>.aab` from https://github.com/kdnlite
 
 ## Main store listing
 
-- **App name (30):** KDN Fitness: Diet & Workout
+- **App name (30):** KDN Fitness & Gym Manager
 - **Short description (80):** Indian diet plans, home & gym workouts, steps and progress in one simple app.
 - **Category:** Health & Fitness
 - **Tags:** Fitness, Diet, Weight loss, Workout, Step counter
