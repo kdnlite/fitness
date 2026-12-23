@@ -155,3 +155,10 @@
   .gmb-s{width:30px;height:30px}
   .gmb-p{width:40px;height:40px}
 }
+
+/* phone home: "Good morning" and the date a little higher; the gym-name card stretched upwards (taller) */
+@media (max-width:1023px){
+  body.gymmode .ghome>.gmx-hi{padding-top:0!important;margin-top:-8px!important}
+  body.gymmode .ghome>.gqt{margin-top:-4px!important;min-height:clamp(260px,calc(100dvh - 480px),380px)!important}
+
+}

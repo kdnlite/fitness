@@ -8138,6 +8138,13 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   .gmb-s{width:30px;height:30px}
   .gmb-p{width:40px;height:40px}
 }
+
+/* phone home: "Good morning" and the date a little higher; the gym-name card stretched upwards (taller) */
+@media (max-width:1023px){
+  body.gymmode .ghome>.gmx-hi{padding-top:0!important;margin-top:-8px!important}
+  body.gymmode .ghome>.gqt{margin-top:-4px!important;min-height:clamp(260px,calc(100dvh - 480px),380px)!important}
+
+}
 /* Phone Gym Manager (<1024px only): gym name lifted with a gold underline and rising sparkles,
    a taller music bar, and the bottom tab's navy used lightly on the Members, Staff, Money and Profile pages. */
 @media (max-width:1023px){
