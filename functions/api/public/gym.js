@@ -1,4 +1,5 @@
 import { json, ensureSchema, now, CORS, preflight } from '../../_lib/kdn.js';
+import { bioSchema, SN } from '../../_lib/bio.js';
 
 // Gym codes: a short code named after the gym (e.g. IRONHOUSE27). Members and trainers enter it at
 // kdnfitness.com/join to send a join request; the owner sees the requests in Gym Manager and adds them.
@@ -10,6 +11,8 @@ import { json, ensureSchema, now, CORS, preflight } from '../../_lib/kdn.js';
 //   POST {a:'done', code, key, ids:[..]} -> {ok}                        (owner removes handled requests)
 //   POST {a:'plan-set', code, key, tok, name, data} -> {ok}               (owner/trainer sends a member's exercises and diet)
 //   POST {a:'plan-del', code, key, tok} -> {ok}                           (owner removes it)
+//   POST {a:'att-set', code, key, tok, name, att} -> {ok}                (owner sends a member's attendance summary to the member's app)
+//   POST {a:'bio-add'|'bio-del', code, key, sn, name} / {a:'bio-list'} / {a:'bio-pull', since} (attendance machines, see functions/iclock)
 //   POST {a:'plan-get', code, tok} -> {ok, gym, name, data, at} | {ok:false, pending}  (member app reads its own plan; tok is a random secret per member)
 const CODE = /^[A-Z0-9]{4,14}$/;
 const TOK = /^[a-z0-9]{10,24}$/;
@@ -126,6 +129,43 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true, at: t }, 200, CORS);
   }
 
+  if (b.a === 'att-set') {
+    const g = await owner(db, code, String(b.key || ''));
+    if (!g) return json({ ok: false, error: 'not owner' }, 200, CORS);
+    const tok = String(b.tok || ''); if (!TOK.test(tok)) return json({ ok: false, error: 'bad member link' }, 200, CORS);
+    const th = await sha('plan:' + tok), a = b.att || {};
+    const att = { m: String(a.m || '').slice(0, 7), p: Math.max(0, Math.min(31, +a.p || 0)), x: Math.max(0, Math.min(31, +a.x || 0)), last: String(a.last || '').slice(0, 10), at: t };
+    const row = await db.prepare('SELECT data FROM gym_plans WHERE code=? AND tok_hash=?').bind(code, th).first();
+    let data = {}; if (row) { try { data = JSON.parse(row.data) || {}; } catch {} }
+    data.me = data.me || {}; data.me.att = att;
+    if (!row) return json({ ok: true, skipped: true }, 200, CORS);   /* only for members whose app already gets their gym details */
+    await db.prepare('UPDATE gym_plans SET data=?, updated_at=? WHERE code=? AND tok_hash=?').bind(JSON.stringify(data), t, code, th).run();
+    return json({ ok: true }, 200, CORS);
+  }
+  if (b.a === 'bio-add' || b.a === 'bio-del' || b.a === 'bio-list' || b.a === 'bio-pull') {
+    const g = await owner(db, code, String(b.key || ''));
+    if (!g) return json({ ok: false, error: 'not owner' }, 200, CORS);
+    await bioSchema(db);
+    const sn = String(b.sn || '').trim();
+    if (b.a === 'bio-add') {
+      if (!SN.test(sn)) return json({ ok: false, error: 'Check the serial number. It is on a sticker on the machine, or in Menu → System info.' }, 200, CORS);
+      const ex = await db.prepare('SELECT code FROM bio_dev WHERE sn=?').bind(sn).first();
+      if (ex && ex.code !== code) return json({ ok: false, error: 'This machine is linked to another gym. Ask KDN support.' }, 200, CORS);
+      const n = await db.prepare('SELECT COUNT(*) AS n FROM bio_dev WHERE code=?').bind(code).first();
+      if (!ex && n && n.n >= 10) return json({ ok: false, error: 'A gym can link up to 10 machines.' }, 200, CORS);
+      await db.prepare('INSERT INTO bio_dev (sn,code,name,added_at) VALUES (?,?,?,?) ON CONFLICT(sn) DO UPDATE SET name=excluded.name').bind(sn, code, String(b.name || '').slice(0, 40), t).run();
+      return json({ ok: true }, 200, CORS);
+    }
+    if (b.a === 'bio-del') { await db.prepare('DELETE FROM bio_dev WHERE sn=? AND code=?').bind(sn, code).run(); await db.prepare('DELETE FROM bio_punch WHERE sn=?').bind(sn).run(); return json({ ok: true }, 200, CORS); }
+    const devs = (await db.prepare('SELECT sn, name, added_at, seen_at FROM bio_dev WHERE code=?').bind(code).all()).results || [];
+    if (b.a === 'bio-list') return json({ ok: true, devices: devs }, 200, CORS);
+    const since = Math.max(0, +b.since || 0), out = [];
+    for (const d of devs) {
+      const r = await db.prepare('SELECT id, sn, pin, ts FROM bio_punch WHERE sn=? AND id>? ORDER BY id LIMIT 1000').bind(d.sn, since).all();
+      (r.results || []).forEach((x) => out.push(x));
+    }
+    return json({ ok: true, devices: devs, punches: out }, 200, CORS);
+  }
   if (b.a === 'plan-get') {
     const tok = String(b.tok || ''); if (!TOK.test(tok)) return json({ ok: false, error: 'Check the link from your gym.' }, 200, CORS);
     if (!(await limit(db, request, 'gymplan', 400))) return json({ ok: false, error: 'Too many checks today. Try again tomorrow.' }, 200, CORS);

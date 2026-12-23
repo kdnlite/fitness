@@ -50,6 +50,7 @@
       + card('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0','Your trainer',esc(o.gym||'Your trainer'),'Approved you')
       + card('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','Training days',d.days?esc(d.days):'Ask your trainer',inf.hours?esc(inf.hours):'')
       + card('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8','Your plan',me.plan?esc(me.plan):'Ask your trainer','')
+      + (me.att ? card('M5 4h14v16H5zM9 2v4M15 2v4M5 9h14M9 13l2 2 4-4','Attendance this month',esc(String(me.att.p))+' days at the gym',(me.att.x?me.att.x+' days off · ':'')+(me.att.last?'last visit '+new Date(me.att.last).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'')) : '')
       + card('M6 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-3-2-3 2-3-2zM9 9h6M9 13h4','Next fee',me.next?new Date(me.next).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'Not set','')
       + '</div>';
     else h += '<div class="mg-tiles">'

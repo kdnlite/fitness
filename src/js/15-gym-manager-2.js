@@ -90,8 +90,9 @@
     toast(e.name+' checked in.'+(st?' Note: '+st+'.':''));
   }
   function gAttHtml(){
+    if(gS.x && gS.x.am && typeof amMarkHtml==='function') return amMarkHtml();
     var today = gK(gToday()), list = (G.att[today]||[]).slice().reverse(), vm = gVisitMap();
-    var h = gSub('Attendance')+'<div class="gcard dark"><label class="gl" for="xa-q">Check in a member</label><label class="gsearch big"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input id="xa-q" type="search" inputmode="search" placeholder="Number, name or mobile" value="'+esc(gS.x.aq||'')+'" autocomplete="off" aria-label="Find member"></label><div id="xa-res">'+gAttRes()+'</div></div>';
+    var h = gSub('Attendance')+(typeof amTopHtml==='function'?amTopHtml():'')+'<div class="gcard dark"><label class="gl" for="xa-q">Check in a member</label><label class="gsearch big"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg><input id="xa-q" type="search" inputmode="search" placeholder="Number, name or mobile" value="'+esc(gS.x.aq||'')+'" autocomplete="off" aria-label="Find member"></label><div id="xa-res">'+gAttRes()+'</div></div>';
     h += '<div class="gcard dark"><h4>Today · '+list.length+' check-in'+(list.length===1?'':'s')+'</h4>';
     if(!list.length) h += '<p class="ghint">No one has checked in yet today.</p>';
     else h += list.slice(0,60).map(function(r){ var e = gFind('members',r[0]); return '<div class="grh gat">'+(e?gAvatar(e,'sm'):'<span class="gav sm">?</span>')+'<div class="gn"><b>'+esc(e?e.name:'(deleted member)')+'</b><small>'+(e?'No. '+e.no:'')+'</small></div><span class="gr"><b>'+gT12(r[1])+'</b></span><button type="button" class="giconb sm" data-g="x-ciundo" data-id="'+r[0]+'" aria-label="Remove this check-in"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'; }).join('');
@@ -287,7 +288,8 @@
   /* --- detail page additions --- */
   function gDetailRows(e){
     var vm = gVisitMap(), tr = e.trainer ? gFind('trainers',e.trainer) : null, last = vm.last[e.id];
-    return gRow('Trainer',tr?esc(tr.name):'—')+(e.batch?gRow('Batch',esc(e.batch)):'')+(e.ptok&&e.linked?gRow('KDN app','Linked · gets plans automatically'):'')+(e.offer?gRow('Offer',esc((G.offers.filter(function(o){return o.id===e.offer})[0]||{name:'—'}).name)):'')+gRow('Visits this month',String(vm.month[e.id]||0))+gRow('Last visit',last?gFmt(last):'Not yet')+(e.freeze?gRow('Status','<span class="gchip soon">Frozen</span>'):'')+zRows(e);
+    var amm = typeof amMonth==='function' ? amMonth(e.id) : null;
+    return (amm ? gRow('This month', '<b class="amp">'+amm.p+' day'+(amm.p===1?'':'s')+' present</b> · <b class="ama">'+amm.x+' absent</b>') : '')+gRow('Trainer',tr?esc(tr.name):'—')+(e.batch?gRow('Batch',esc(e.batch)):'')+(e.ptok&&e.linked?gRow('KDN app','Linked · gets plans automatically'):'')+(e.offer?gRow('Offer',esc((G.offers.filter(function(o){return o.id===e.offer})[0]||{name:'—'}).name)):'')+gRow('Visits this month',String(vm.month[e.id]||0))+gRow('Last visit',last?gFmt(last):'Not yet')+(e.freeze?gRow('Status','<span class="gchip soon">Frozen</span>'):'')+zRows(e);
   }
   function gProgData(e){ return (e.prog||[]).slice().sort(function(a,b){ return a.d<b.d?-1:1; }); }
   function gWtChart(list){
