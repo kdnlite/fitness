@@ -33,6 +33,7 @@
   })();
   if(APPK) document.documentElement.classList.add('app-'+(FITALL ? 'fitall' : APPK));
   function show(id){
+    if(id==='s-gym'){ try{ sessionStorage.removeItem('kdn.fitview'); }catch(e){} }   /* opening the Gym Manager again ends the "See KDN Fitness" view */
     if(APPK==='gym' && (id==='s-landing' || (typeof PERSONAL!=='undefined' && PERSONAL && PERSONAL.indexOf(id)>=0))) id = 's-gym';
     if(APPK==='fit' && !FITALL && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-landing'; }
     if(typeof isMem==='function' && isMem() && MEMLOCK.indexOf(id)>=0){ if(typeof kMemLock==='function') kMemLock(id); return; }
