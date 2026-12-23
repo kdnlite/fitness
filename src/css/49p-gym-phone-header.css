@@ -15,3 +15,11 @@
   body.gymmode #gymroot .gtop .giconb svg{stroke:#B8934A!important;stroke-width:2.2}
   body.gymmode #gymroot .gtop .giconb:active{transform:scale(.94)!important}
 }
+
+/* Computer and big tablets (1024px+): no "KDN Gym Manager" chip next to the gym photo; a small KDN logo with "Gym Manager" sits in the bottom-right corner of the gold gym box instead */
+@media (min-width:1024px){
+  body.gymmode #gymroot .gtop .gkick{display:none!important}
+  body.gymmode #gymroot .gtop .gtin .gkh{display:flex!important;position:absolute;right:16px;bottom:14px;z-index:3;flex-direction:column;align-items:center;gap:3px;pointer-events:none;opacity:.92}
+  body.gymmode #gymroot .gtop .gtin .gkh img{height:20px;width:auto;border-radius:5px;box-shadow:0 0 0 1px rgba(233,207,156,.3)}
+  body.gymmode #gymroot .gtop .gtin .gkh small{font-family:var(--font-mono);font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:#C9A762;line-height:1;white-space:nowrap;padding-left:.22em}
+}
