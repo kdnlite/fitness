@@ -27,6 +27,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=2592000, stale-if-error=2592000
 
+# Store screenshots: the Play Console page reads them to upload
+/assets/play/*
+  Access-Control-Allow-Origin: *
+
 /sw.js
   Cache-Control: no-cache
 
