@@ -8274,15 +8274,24 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
 .monbar .monbtns{display:flex;flex-wrap:wrap;gap:8px}
 .monbar.off{background:rgba(220,120,60,.08);border-color:rgba(220,120,60,.4)}
 
-/* Computer (1024px+): the gold gym box with the music player, and the Menu / Lock side buttons, stay fixed at the top; the bottom bar stays fixed;
-   only the part in between scrolls, so every page changes inside that middle area */
+/* Computer (1024px+):
+   - Home is a still page: it does not scroll.
+   - Other pages scroll normally; once the gold gym box has gone up, a thin bar with the gym name (softly glowing) stays at the top.
+   - Menu and Lock side buttons always stay in place. */
+.gthin{display:none}
 @media (min-width:1024px){
-  body.gymmode{overflow:hidden}
-  body.gymmode #gymroot .gdash{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;overflow:visible}
-  body.gymmode #gymroot .gdash>.gtop{flex:0 0 auto}
-  body.gymmode #gymroot .gdash>#gbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:110px!important;scrollbar-width:thin}
-  body.gymmode #gymroot .gdash>#gbody>*{flex-shrink:0}
+  html.ghome-still,html.ghome-still body.gymmode{overflow:hidden!important;height:100%}
+  body.gymmode #gymroot .gside.gfix{position:fixed!important;top:18px!important;z-index:60}
+  .gthin{display:flex;position:fixed;top:0;z-index:55;height:40px;align-items:center;justify-content:center;border-radius:0 0 16px 16px;
+    background:linear-gradient(180deg,#141a2b,#0b1120);border:1px solid rgba(233,207,156,.35);border-top:0;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);
+    transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .gthin.on{transform:none;pointer-events:auto}
+  .gthin b{font-family:var(--font-display);font-size:.98rem;letter-spacing:.14em;text-transform:uppercase;
+    background:linear-gradient(90deg,#C9A762 0%,#FFF3D1 45%,#E9CF9C 55%,#C9A762 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    animation:gthinGlow 3.2s linear infinite;filter:drop-shadow(0 0 6px rgba(233,207,156,.35))}
+  @keyframes gthinGlow{0%{background-position:120% 0}100%{background-position:-120% 0}}
 }
+@media (prefers-reduced-motion:reduce){.gthin b{animation:none}.gthin{transition:none}}
 /* ===== Member who joined with a gym or trainer code: gym / trainer card on the fitness home ===== */
 .mgc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;margin:14px 0 0;padding:16px 16px 14px;border-radius:26px;color:#fff;
   background:radial-gradient(90% 70% at 80% 10%,rgba(242,212,138,.35),transparent 60%),linear-gradient(160deg,#2A2012,#0F1626 60%,#090D17);
@@ -26724,6 +26733,37 @@ document.addEventListener('click',function(e){
     var b = e.target.closest && e.target.closest('#home .hx-protile, #home .hx-health'); if(!b) return;
     b.classList.add('tap'); setTimeout(function(){ b.classList.remove('tap'); }, 450);
   }, {passive:true});
+  /* Gym Manager on a computer (1024px+): Home stays still; on other pages a thin bar with the gym name appears once the
+     gold gym box has scrolled away, and the Menu / Lock side buttons stay where they are. Phones and tablets are not touched. */
+  (function(){
+    var mq = window.matchMedia ? matchMedia('(min-width:1024px)') : {matches:false};
+    function els(){ var root = document.getElementById('gymroot'); return root && document.body.classList.contains('gymmode') ? {root:root, dash:root.querySelector('.gdash'), top:root.querySelector('.gdash > .gtop')} : null; }
+    function bar(dash){
+      var b = document.querySelector('.gthin');
+      if(!b){ b = document.createElement('div'); b.className = 'gthin'; b.setAttribute('aria-hidden','true'); b.innerHTML = '<b></b>'; document.body.appendChild(b); }
+      var name = (typeof G!=='undefined' && G.gym && G.gym.name) || ''; if(b.firstChild.textContent !== name) b.firstChild.textContent = name;
+      var r = dash.getBoundingClientRect(); b.style.left = Math.round(r.left)+'px'; b.style.width = Math.round(r.width)+'px';
+      return b;
+    }
+    function tick(){
+      var e = els(), on = mq.matches && e && e.dash && e.top;
+      var home = on && typeof gS!=='undefined' && gS.tab==='home' && !gS.ov;
+      document.documentElement.classList.toggle('ghome-still', !!home);
+      var b = document.querySelector('.gthin');
+      if(!on){ if(b) b.classList.remove('on'); return; }
+      if(home && window.scrollY) window.scrollTo(0,0);
+      var r = e.dash.getBoundingClientRect();
+      Array.prototype.forEach.call(e.root.querySelectorAll('.gside'), function(s){
+        if(!s.classList.contains('gfix')){ s.dataset.dx = Math.round(s.getBoundingClientRect().left - r.left); s.classList.add('gfix'); }
+        s.style.left = Math.round(r.left + (+s.dataset.dx||0))+'px'; s.style.right = 'auto';
+      });
+      b = bar(e.dash);
+      b.classList.toggle('on', !home && e.top.getBoundingClientRect().bottom < 6);
+    }
+    window.addEventListener('scroll', tick, {passive:true});
+    window.addEventListener('resize', tick);
+    setInterval(tick, 700);   /* also after page changes and re-draws */
+  })();
   /* ==== KDN NATIVE APP START ====
      Runs only inside the Android app (Capacitor). On the website NATIVE is false and nothing here runs. */
   var NP = NATIVE ? (window.Capacitor.Plugins || {}) : {};
