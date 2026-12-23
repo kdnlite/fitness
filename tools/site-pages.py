@@ -41,7 +41,7 @@ def page(path, title, desc, body, active='', lang='en', head='', jsonld=None):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:image" content="{SITE}/assets/kdn-hero-4k-1200.webp">
 <meta name="theme-color" content="#0B1220">
-<script>(function(){{try{{var t=localStorage.getItem('kdn.theme')||'light';if(t==='light'||(t==='auto'&&!matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('lt')}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var t=localStorage.getItem('kdn.theme')||'auto';if(t==='light'||(t==='auto'&&!matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('lt')}}catch(e){{}}}})();</script>
 <link rel="icon" href="/assets/icon-192.png">
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css?v=11">
@@ -556,6 +556,105 @@ post('how-many-calories-per-day', 'How many calories should you eat in a day?', 
 <div class="note">You do not have to count calories forever. Counting for 1 to 2 weeks teaches you what the right amount looks like. After that, the size of your plate is usually enough.</div>
 <p>The KDN app builds your daily plate from 185 Indian dishes to match your calories, so you do not have to count.</p>
 ''', cover='/'+_DPH['dalrice'])
+
+post('1500-calorie-indian-diet-chart', '1500 calorie Indian diet chart (vegetarian)', 'A simple full day of Indian vegetarian food that adds up to about 1,500 calories, with protein in every meal.', '24 December 2026', 5, f'''
+<p>1,500 calories a day suits many women who want to lose weight, and some smaller or less active men. It is not right for everyone: check your own number in the <a href="/calculators#cal">calorie calculator</a> first. Eating much less than your body needs makes you tired and hungry, and the weight usually comes back.</p>
+<h2>A sample day (about 1,500 calories)</h2>
+<div class="tbl"><table><tr><th>Meal</th><th>What to eat</th><th>About</th></tr>
+<tr><td>Breakfast</td><td>1 plate poha with a handful of peanuts and vegetables, tea with little or no sugar</td><td>~320</td></tr>
+<tr><td>Mid-morning</td><td>1 fruit (apple, guava or orange)</td><td>~80</td></tr>
+<tr><td>Lunch</td><td>2 rotis without ghee, 1 bowl dal, 1 bowl sabzi, salad, 1 small bowl curd</td><td>~510</td></tr>
+<tr><td>Evening</td><td>A small handful of roasted chana and a glass of buttermilk</td><td>~150</td></tr>
+<tr><td>Dinner</td><td>1 bowl vegetable khichdi, raita and a bowl of sabzi</td><td>~440</td></tr>
+<tr><th colspan="2">Total</th><th>~1,500</th></tr></table></div>
+{dish(('poha', 'Poha with peanuts'), ('dalrice', 'Dal with rice or roti'), ('vegkhichdi', 'Vegetable khichdi'))}
+<h2>Why this works</h2>
+<ul><li><b>Protein in every meal:</b> peanuts, dal, curd, chana and buttermilk keep you full for longer and protect your muscles while you lose fat.</li>
+<li><b>Vegetables at lunch and dinner:</b> lots of food on the plate for few calories.</li>
+<li><b>Measured oil and ghee:</b> one teaspoon of oil or ghee is about 45 calories. Cooking with 3 to 4 teaspoons in a whole day is enough.</li></ul>
+<h2>Easy swaps</h2>
+<ul><li>Poha → upma, besan chilla or 2 idlis with sambar.</li>
+<li>Khichdi → moong dal chilla with paneer bhurji.</li>
+<li>Roasted chana → sprouts chaat or a bowl of makhana.</li></ul>
+<div class="note">Hungry all the time, dizzy or very tired? You may need more. Add a roti or a bowl of dal, and check your number again. If you are pregnant, breastfeeding or have diabetes, ask your doctor or dietitian before following a fixed calorie plan.</div>
+<p>The KDN app makes a full 7-day plan like this from 185 Indian dishes, at exactly your calories, with a grocery list.</p>
+''', cover='/'+_DPH['poha'])
+
+post('home-workout-no-equipment', '20-minute home workout for beginners (no equipment)', 'A simple full-body workout you can do at home in 20 minutes, with photos of every exercise.', '24 December 2026', 5, f'''
+<p>You do not need a gym or any equipment to get fitter. This full-body workout takes about 20 minutes. Do it 3 days a week, with a rest day in between.</p>
+<h2>Warm up (3 minutes)</h2>
+<p>March on the spot, roll your shoulders, swing your arms and do a few slow squats.</p>
+<h2>The workout</h2>
+<p>Do each exercise for <b>40 seconds</b>, rest <b>20 seconds</b>, then move to the next. After all six, rest one minute. Do <b>2 rounds</b> in week 1 and 3 rounds from week 3.</p>
+{ex('bodyweightsquat', 'Squats', note='sit back like into a chair, chest up')}
+{ex('kneepushup', 'Knee push-ups', note='body straight from knees to head')}
+{ex('lunge', 'Lunges', f=True, note='step forward, both knees bend to about 90 degrees')}
+{ex('plank', 'Plank', note='hold, keep the hips level')}
+{ex('birddog', 'Bird dog', f=True, note='opposite arm and leg, slow and steady')}
+{ex('wallsit', 'Wall sit', note='back flat on the wall')}
+<h2>Cool down (2 minutes)</h2>
+<p>Gentle stretches for the thighs, calves, chest and shoulders. Breathe slowly.</p>
+<h2>Making it harder</h2>
+<ul><li>Add a round.</li><li>Work 45 seconds and rest 15.</li><li>Move from knee push-ups to full push-ups when 15 knee push-ups feel easy.</li></ul>
+<div class="note">Mild muscle soreness for a day or two is normal. Sharp pain in a joint is not: stop that exercise. If you have heart problems, high blood pressure or a recent injury, check with your doctor first.</div>
+<p>The KDN app gives you a new day-by-day workout for home or the gym, with a timer that guides you through every exercise.</p>
+''', cover='/assets/ex/bodyweightsquat-start.webp')
+
+post('knee-pain-exercises-at-home', 'Knee pain: simple exercises and care at home', 'Why the knee hurts, the gentle exercises physiotherapists often suggest, and when to see a doctor.', '24 December 2026', 6, f'''
+<p>Knee pain is very common, especially after 40. Most everyday knee pain comes from tired or weak thigh muscles, a strained tendon or early wear of the joint. Gentle, regular movement usually helps more than complete rest.</p>
+<h2>See a doctor first if</h2>
+<ul><li>The knee is very swollen, red and hot, or you have a fever.</li>
+<li>You cannot put weight on it, or it gave way or locked after a fall or twist.</li>
+<li>The pain is getting worse, or is not better after 2 weeks of home care.</li></ul>
+<h2>Home care</h2>
+<ul><li><b>Keep moving:</b> short walks on flat ground a few times a day.</li>
+<li><b>Warm compress</b> (a hot water bag in a towel) for 15 to 20 minutes for stiffness. Use a <b>cold pack</b> in a towel for 10 to 15 minutes if it is swollen after activity.</li>
+<li><b>Avoid for now:</b> deep squats, sitting cross-legged on the floor and kneeling on hard floors.</li>
+<li>Use the handrail on stairs: up with the good leg first, down with the painful leg first.</li></ul>
+<h2>Gentle exercises</h2>
+<p>Do these once or twice a day. Some effort is fine, but stop if the pain goes above 4 out of 10.</p>
+<ol><li><b>Thigh squeeze:</b> sit with the leg straight, press the back of the knee down and tighten the thigh. Hold 5 seconds, 10 times.</li>
+<li><b>Knee straightening:</b> sit on a chair, slowly straighten one knee, hold 3 seconds, lower. 10 times each leg.</li>
+<li><b>Sit to stand:</b> stand up from a chair and sit back down slowly, using your hands if needed. 8 to 10 times.</li>
+<li><b>Heel slides:</b> lying down, slide the heel towards you to bend the knee, then straighten. 10 times.</li></ol>
+<p>Strong thigh muscles take load off the knee joint. Most people feel a difference after 4 to 6 weeks of regular practice.</p>
+<div class="note">Not sure what your knee pain is? The <b>Pain finder</b> in the KDN app lets you tap exactly where it hurts and shows the home care, exercises and warning signs for that spot.</div>
+''', cover='/assets/pain/anat/knee.webp')
+
+post('how-much-water-per-day', 'How much water should you drink in a day?', 'A simple way to know if you are drinking enough water, and when you need more.', '24 December 2026', 4, f'''
+<p>There is no single number that is right for everyone. How much water you need depends on your size, the weather and how much you move.</p>
+<h2>A simple starting point</h2>
+<ul><li>Most adults do well with about <b>2 to 3 litres</b> of fluid a day, or roughly <b>8 to 12 glasses</b>.</li>
+<li>Add <b>2 to 3 extra glasses</b> on hot days and for every hour of exercise or sweaty work.</li>
+<li>Tea, milk, buttermilk, dal and fruits also count towards your fluid.</li></ul>
+<h2>The easiest check</h2>
+<p>Look at the colour of your urine. <b>Pale yellow</b> means you are drinking enough. Dark yellow means drink more. Feeling thirsty, a dry mouth, headaches and tiredness can also mean you need more water.</p>
+<h2>Tips that help</h2>
+<ul><li>Drink a glass of water when you wake up and with every meal.</li>
+<li>Keep a bottle where you can see it.</li>
+<li>Drinking water before a meal can help you eat a little less.</li></ul>
+<div class="note">If you have kidney or heart problems, your doctor may want you to drink a set amount, so follow their advice. Drinking huge amounts very fast is not safe either.</div>
+<p>The KDN app sets a daily water goal for your weight and can remind you through the day.</p>
+''', cover='/'+_DPH['watermelonbowl'])
+
+post('10000-steps-a-day', 'Do you really need 10,000 steps a day?', 'What walking does for your health, how many steps are enough, and how to walk more without trying hard.', '24 December 2026', 4, f'''
+<p>10,000 steps is a popular goal, but it is not a magic number. Walking more is good for almost everyone, and the benefits start well before 10,000.</p>
+<h2>How many steps are enough?</h2>
+<ul><li>Large studies find that the risk of early death and heart disease keeps going down as daily steps go up, and then levels off at around <b>8,000 to 10,000 steps for younger adults</b> and around <b>6,000 to 8,000 for people over 60</b>.</li>
+<li>Even <b>going from 3,000 to 5,000</b> steps makes a real difference.</li>
+<li>For weight loss, more steps help, but food matters most.</li></ul>
+<h2>What walking does</h2>
+<ul><li>Helps the heart, blood pressure and blood sugar.</li>
+<li>Burns roughly 30 to 50 calories for every 1,000 steps, depending on your weight and pace.</li>
+<li>Eases stiffness in the back and knees, and lifts your mood.</li></ul>
+<h2>Easy ways to walk more</h2>
+<ul><li>A 10-minute walk after each meal (it also helps blood sugar).</li>
+<li>Walk while you talk on the phone.</li>
+<li>Use the stairs for one or two floors.</li>
+<li>Add 1,000 steps a day each week until you reach your goal.</li></ul>
+<p>The KDN app counts your steps, sets a goal that fits you and turns it into a daily ring and streak.</p>
+''', cover='/assets/ex/lunge-start.webp')
+
 
 BLOG = ('<div class="w nw hero"><div class="eye">Blog</div><h1>Fitness, <span class="sf">made simple</span></h1>'
         '<p class="lead">Honest advice on diet, weight and training, built around Indian food and everyday life.</p></div><div class="w nw"><div class="posts">'
