@@ -46,34 +46,40 @@
         +(inf.about?'<p class="mg-ab">'+esc(inf.about)+'</p>':'')
         +(!inf.phone&&!inf.email&&!inf.address&&!inf.hours&&!inf.about?'<p class="mg-fine">Your gym has not added its contact details yet.</p>':'')+'</div>';
     }
+    var memb = (me.plan||me.next) ? card('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8','Membership',me.plan?esc(me.plan):'Member',me.next?'Next fee '+new Date(me.next).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'') : '';
+    var attC = (me.att ? card('M5 4h14v16H5zM9 2v4M15 2v4M5 9h14M9 13l2 2 4-4','Attendance this month',esc(String(me.att.p))+' days at the gym',(me.att.x?me.att.x+' days off · ':'')+(me.att.last?'last visit '+new Date(me.att.last).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'')) : '');
     if(tr) h += '<div class="mg-tiles">'
-      + card('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0','Your trainer',esc(o.gym||'Your trainer'),'Approved you')
-      + card('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','Training days',d.days?esc(d.days):'Ask your trainer',inf.hours?esc(inf.hours):'')
-      + card('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8','Your plan',me.plan?esc(me.plan):'Ask your trainer','')
-      + (me.att ? card('M5 4h14v16H5zM9 2v4M15 2v4M5 9h14M9 13l2 2 4-4','Attendance this month',esc(String(me.att.p))+' days at the gym',(me.att.x?me.att.x+' days off · ':'')+(me.att.last?'last visit '+new Date(me.att.last).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'')) : '')
-      + card('M6 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-3-2-3 2-3-2zM9 9h6M9 13h4','Next fee',me.next?new Date(me.next).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'Not set','')
+      + card('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0','Your trainer',esc(o.gym||'Your trainer'),inf.phone?esc(inf.phone):'', inf.phone?'<a class="mg-call" href="tel:'+esc(String(inf.phone).replace(/[^\d+]/g,''))+'" aria-label="Call your trainer">'+mgIc('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'</a>':'')
+      + card('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','Your batch',me.batch?esc(me.batch):'Any time',d.days?'Train on '+esc(d.days):'')
+      + card('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','Exercise timing',inf.hours?esc(inf.hours):'Ask your trainer','')
+      + memb + attC
       + '</div>';
     else h += '<div class="mg-tiles">'
       + card('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0','Assigned trainer',me.trainer?esc(me.trainer):'Not assigned yet',me.trainer?'':'Ask at the front desk', me.trainer&&me.tmob?'<a class="mg-call" href="tel:'+esc(String(me.tmob).replace(/[^\d+]/g,''))+'" aria-label="Call '+esc(me.trainer)+'">'+mgIc('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2')+'</a>':'')
       + card('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4','Your batch',me.batch?esc(me.batch):'Any time',d.days?'Train on '+esc(d.days):'')
       + card('M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z','Gym timings',inf.hours?esc(inf.hours):'Ask your gym','')
-      + (me.plan||me.next ? card('M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8','Membership',me.plan?esc(me.plan):'Member',me.next?'Next fee '+new Date(me.next).toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'') : '')
+      + memb + attC
       + '</div>';
     var MSGIC = {track:'M4 20V10M10 20V4M16 20v-7M22 20H2', fee:'M6 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16l-3-2-3 2-3-2zM9 9h6M9 13h4', plan:'M4 5h16v11H8l-4 4zM8 9h8M8 12.5h5'};
     if((d.msgs||[]).length) h += '<div class="mg-card mg-msgs"><h3>'+mgIc('M4 5h16v11H8l-4 4z')+'Messages from your '+(tr?'trainer':'gym')+'</h3>'+d.msgs.slice(0,3).map(function(m){ return '<div class="mg-msg"><i>'+mgIc(MSGIC[m.k]||MSGIC.plan)+'</i><span><b>'+esc(m.x)+'</b><small>'+(m.t?new Date(m.t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'')+'</small></span></div>'; }).join('')+'</div>';
     if(d.music) h += '<button type="button" class="mg-music" data-mg="music"><i>'+mgIc('M9 18V5l11-2v13M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6z')+'</i><span><small>Music from your trainer</small><b>'+esc(d.music)+'</b></span><em>Play</em></button>';
-    var ex = gpExHtml(), di = gpDietHtml();
-    h += '<div class="mg-tabs" role="tablist"><button type="button" role="tab" aria-selected="'+(MG.tab==='ex')+'" class="'+(MG.tab==='ex'?'on':'')+'" data-mg="tab" data-v="ex">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'Workout plan</button><button type="button" role="tab" aria-selected="'+(MG.tab==='di')+'" class="'+(MG.tab==='di'?'on':'')+'" data-mg="tab" data-v="di">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'Diet plan</button></div>';
-    h += '<div class="mg-pane">'+(MG.tab==='ex' ? (ex || '<div class="mg-empty">'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'<b>No workout yet</b><span>Your trainer will add your exercises here. They show up by themselves.</span></div>')
-      : (di || '<div class="mg-empty">'+mgIc('M5 11h14a7 7 0 0 1-14 0zM8 11V7M12 11V5M16 11V7')+'<b>No diet plan yet</b><span>Your '+(tr?'trainer':'gym')+' will add your meals here. They show up by themselves.</span></div>'))+'</div>';
-    h += '<button type="button" class="mg-btn gold wide" data-mg="app">'+(typeof S!=='undefined' && S ? 'Open my fitness app' : 'Set up my fitness app')+'</button><p class="mg-fine cen" style="margin-top:6px">Home, steps, track and music are free'+(tr?'':' with your gym')+'. Your workout and diet come from your trainer.</p>';
+    /* the workout plan lives in the Workout tab (diet in the Diet tab), so here is just a button to it */
+    h += '<button type="button" class="mg-wk" data-mg="wk"><i>'+mgIc('M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12')+'</i><span><small>From your '+(tr?'trainer':'gym')+'</small><b>Workout plan</b></span><em>Open ›</em></button>';
+    h += '<button type="button" class="mg-btn gold wide" data-mg="app">'+(typeof S!=='undefined' && S ? 'Open my fitness app' : 'Set up my fitness app')+'</button>';
     h += '<p class="mg-fine cen">Updated '+(o.at?new Date(o.at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'just now')+' · <button type="button" class="mg-link" data-mg="check">Refresh</button> · <button type="button" class="mg-link" data-mg="leave">'+(tr?'Leave this trainer':'Leave this gym')+'</button></p>';
     return h;
+  }
+  /* free for every member: Pain finder and Muscle explorer */
+  function mgFreeHtml(){
+    var o = gpGet()||{}, tr = o.kind==='tr', who = tr ? 'your trainer' : 'your gym';
+    return '<div class="mg-free"><blockquote class="mg-q">“This is from '+who+', for every member.”</blockquote>'
+      + '<button type="button" class="mg-ft" data-mg="pain"><i>'+mgIc('M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10zM12 8v4M12 15h.01')+'</i><span><b>Pain finder</b><small>Tap the muscle that hurts · recovery plan and exercises</small></span><em>›</em></button>'
+      + '<button type="button" class="mg-ft" data-mg="muscles"><i>'+mgIc('M12 4a2 2 0 1 0 0 .01M8 8h8l-1 6 2 6M8 8l1 6-2 6M12 14v6')+'</i><span><b>Muscle explorer</b><small>See every muscle, what it does and how to train it</small></span><em>›</em></button></div>';
   }
   function mgPaint(){
     var r = $('mygymroot'); if(!r) return;
     var st = mgState();
-    r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+(typeof proPainHtml==='function' ? '<div class="mg-pain">'+proPainHtml(st==='in' ? 'Included for members' : 'Free · New')+'</div>' : '')+'</div>';
+    r.innerHTML = '<div class="mg">'+(st==='in' ? mgInHtml() : st==='wait' ? mgWaitHtml() : mgJoinHtml(st==='no' ? 'Your last request is no longer with the gym. Check the code with your gym and send it again.' : ''))+(st==='in' ? mgFreeHtml() : (typeof proPainHtml==='function' ? '<div class="mg-pain">'+proPainHtml('Free · New')+'</div>' : ''))+'</div>';
   }
   function mgPage(){ mgPaint(); var o = gpGet(); if(o && o.tok) gpLoad(true); }
   /* Home card for a member: their gym or trainer, what was sent today, and the newest message. Taps open My gym. */
@@ -138,6 +144,9 @@
     else if(a==='leave'){ e.preventDefault(); if(confirm('Leave this gym on this phone? Your plans from the gym will be removed from this app.')){ gpSet(null); MG.found = null; mgPaint(); gpPaint(); } }
     else if(a==='paste'){ e.preventDefault(); try{ navigator.clipboard.readText().then(function(t){ var m = String(t||'').match(/[A-Za-z0-9]{4,14}-[A-Za-z0-9]{10,24}/); MG.lc = m ? m[0].toUpperCase() : String(t||'').trim().slice(0,40); mgPaint(); }).catch(function(){ toast('Long-press the box and tap Paste.'); }); }catch(x){ toast('Long-press the box and tap Paste.'); } }
     else if(a==='login'){ e.preventDefault(); mgLogin(); }
+    else if(a==='pain'){ e.preventDefault(); if(typeof pfOpen==='function') pfOpen(''); }
+    else if(a==='muscles'){ e.preventDefault(); if(typeof mxOpen==='function') mxOpen(); }
+    else if(a==='wk'){ e.preventDefault(); var nb = document.querySelector('.bnav [data-nav="ex"]'); if(nb) nb.click(); window.scrollTo(0,0); }
     else if(a==='app'){ e.preventDefault(); if(typeof S!=='undefined' && S && typeof openHome==='function') openHome(); else { show('s-intro'); } window.scrollTo(0,0); }
     else if(a==='music'){ e.preventDefault(); var mu = document.querySelector('[data-go="music"]'); if(mu) mu.click(); else show('s-music'); }
     else if(a==='open'){ e.preventDefault(); mgOpen(); }
@@ -288,3 +297,6 @@
     if(typeof buzz==='function') buzz();
     if(typeof toast==='function') toast('Locked. Pro+ is not part of your '+((gpGet()||{}).kind==='tr'?'trainer':'gym')+' member plan.');
   },true);
+
+  /* tapping a locked preview card in the libraries asks to upgrade */
+  document.addEventListener('click',function(e){ var k = e.target.closest && e.target.closest('.kmlk'); if(!k) return; e.preventDefault(); e.stopPropagation(); if(typeof kMemLock==='function') kMemLock(k.getAttribute('data-kmlk')); },true);

@@ -16,7 +16,7 @@
   var OPENSCR = ['s-landing','s-pay','s-about','s-trainer','s-itrain','s-share','s-mygym'];
   var KPREV = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-pro','s-gym'];
   /* screens a gym member (approved by their gym, no paid plan) cannot open: they ask to upgrade */
-  var MEMLOCK = ['s-library','s-foods','s-yoga','s-senior','s-fight','s-ai','s-family','s-health','s-trainer'];
+  var MEMLOCK = ['s-yoga','s-senior','s-fight','s-ai','s-family','s-health','s-trainer'];
   /* Which Android app this is: 'gym' = KDN Gym Manager, 'fit' = KDN Fitness Tracker, '' = the website (both) */
   var APPK = window.KDN_APP || (function(){ try{ var q = new URLSearchParams(location.search).get('app'); if(/^(gym|fit|desk)$/.test(q||'')) sessionStorage.setItem('kdn.app',q); return sessionStorage.getItem('kdn.app')||''; }catch(e){ return ''; } })();
   if(APPK==='desk') APPK = '';   /* KDN Fitness for Windows shows the full website */

@@ -38,3 +38,18 @@
 .bjlegend{position:absolute;left:12px;bottom:34px;z-index:3;display:flex;gap:10px;font-size:.72rem;color:#E9E2CF}
 .bjlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .bjlegend i.m{background:#C8462E}.bjlegend i.f{background:#F1C75A}
+/* gym members: locked preview cards in the libraries */
+.kmlk{position:relative;display:contents}
+.kmlk>*{position:relative;filter:blur(1.2px) saturate(.7);opacity:.8;cursor:pointer}
+.kmlk>*::after{content:"🔒 Premium";position:absolute;inset:auto 8px 8px auto;z-index:3;font:700 11px/1 system-ui;padding:6px 9px;border-radius:999px;background:#14203A;color:#E9CF9C;filter:none}
+/* My gym: workout button, free tools */
+.mg-wk{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:14px 16px;border-radius:18px;border:1px solid rgba(201,164,92,.45);background:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 rgba(138,106,44,.28),0 8px 14px rgba(14,23,48,.08);color:#14203A}
+.mg-wk i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(180deg,#F7E4B5,#E0BE74)}
+.mg-wk i svg,.mg-ft i svg{width:22px;height:22px;fill:none;stroke:#14203A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mg-wk span{flex:1;display:flex;flex-direction:column}.mg-wk small{font-size:.72rem;color:#9A7A36;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.mg-wk b{font-size:1.05rem}
+.mg-wk em{font-style:normal;font-weight:800;color:#9A7A36}
+.mg-free{margin:16px 0;padding:16px;border-radius:20px;background:linear-gradient(160deg,#22325C,#0E1730);color:#F4EEDF;border:1px solid rgba(233,207,156,.35)}
+.mg-q{margin:0 0 12px;padding:10px 14px;border-left:3px solid #E9CF9C;font-style:italic;font-size:1rem;color:#FFF3D1;background:rgba(233,207,156,.08);border-radius:0 12px 12px 0}
+.mg-ft{display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid rgba(233,207,156,.3);background:rgba(255,255,255,.06);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.mg-ft i{width:38px;height:38px;flex:none;border-radius:11px;display:grid;place-items:center;background:linear-gradient(180deg,#F7E4B5,#E0BE74)}
+.mg-ft span{flex:1;display:flex;flex-direction:column}.mg-ft b{font-size:.98rem}.mg-ft small{font-size:.76rem;color:#C9D3EA}.mg-ft em{font-style:normal;color:#E9CF9C;font-weight:800}

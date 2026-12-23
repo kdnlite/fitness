@@ -47,7 +47,8 @@
 
     /* hero */
     var isPro = sb.on && typeof licPlan==='function' && licPlan()==='pro';
-    var bjTop = isPro && typeof bjCardHtml==='function' ? bjCardHtml(true) : '';
+    var isMemH = typeof isMem==='function' && isMem();
+    var bjTop = (isPro || isMemH) && typeof bjCardHtml==='function' ? bjCardHtml(true) : '';
     var h = '';
     if(bjTop){ h += bjTop; }
     else {
@@ -69,7 +70,7 @@
     if(typeof kBadgeHtml==='function') h += kBadgeHtml();
     if(false) h += '<button type="button" class="hx-protile" data-hm="fight"><span class="hx-prico" aria-hidden="true">♛</span><span><b>Pro+ training</b><small>Martial arts plans · Muay Thai, Boxing, MMA, Karate and more</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
     h += '<div class="hx-grid">';
-    var onPhone = document.documentElement.classList.contains('kdn-native') || (window.matchMedia && matchMedia('(max-width: 819px)').matches);  /* phone: no My plan tile or galleries (they are in Track, Diet and Workout) */
+    var onPhone = !isMemH && (document.documentElement.classList.contains('kdn-native') || (window.matchMedia && matchMedia('(max-width: 819px)').matches));   /* gym members see My plan and the galleries on the phone too */  /* phone: no My plan tile or galleries (they are in Track, Diet and Workout) */
     if(!onPhone) h += '<button type="button" class="hx-tile gold" data-hm="plan">'+hmIco('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>')+'<b>My plan</b><small>Today’s diet, workout and tracker</small></button>';
     if(false) h += '<button type="button" class="hx-tile navy" data-hm="ai">'+hmIco('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')+'<b>KDN AI</b><small>Ask anything · Hindi & English</small></button>';
     if(false) h += '<button type="button" class="hx-tile'+(hmProf?' on':'')+'" data-hm="prof" aria-expanded="'+hmProf+'">'+hmIco('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>')+'<b>My profile</b><small>Your body details and goal</small></button>';
@@ -91,7 +92,7 @@
     if(!onPhone){
     h += '<div class="hx-gals">';
     h += '<button type="button" class="hx-gal" data-hm="foods"><span class="hx-coll">'+fd.map(function(x){return '<span>'+dishPic(x)+'</span>'}).join('')+'</span><span class="hx-galt"><small>Gallery</small><b>Food gallery</b><span>'+DISHES.length+'+ dishes with recipes</span></span></button>';
-    h += '<button type="button" class="hx-gal hxwk" data-hm="library"><span class="hx-coll">'+(exIds.length?exIds:Object.keys(PL).slice(0,4)).slice(0,4).map(function(id){return '<span>'+frame(PL[id][0],gOf())+'</span>'}).join('')+'</span><span class="hx-galt"><small>Gallery</small><b>Workout gallery</b><span>'+EXCOUNT+' exercises by muscle</span></span></button>';
+    h += '<button type="button" class="hx-gal hxwk" data-hm="library"><span class="hx-coll">'+(exIds.length?exIds:Object.keys(PL).slice(0,4)).slice(0,4).map(function(id){return '<span>'+(typeof exPhotoUrl==='function' && exPhotoUrl(id) ? '<img src="'+exPhotoUrl(id)+'" alt="" loading="lazy">' : frame(PL[id][0],gOf()))+'</span>'}).join('')+'</span><span class="hx-galt"><small>Gallery</small><b>Workout gallery</b><span>'+EXCOUNT+' exercises by muscle</span></span></button>';
     h += '</div>';
     }
 
