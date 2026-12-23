@@ -6460,6 +6460,22 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pf-hact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .pf-hact .pf-lvl,.pf-hact .pf-say{position:static}
 .pf-qa{margin:0;padding-left:20px}.pf-qa li{font-size:16px;line-height:1.5;margin:4px 0}
+/* muscle guide player and pain photos */
+.mg{margin:12px 0 4px;background:#fff;border:1.5px solid #E9DDBF;border-radius:18px;padding:10px;color:#0B1220}
+.mg-st{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#fff}
+.mg-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.mg-st img.on{opacity:1}
+.mg-lb{position:absolute;left:10px;top:10px;background:rgba(11,18,32,.82);color:#F3DDA2;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.mg-dots{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mg-dots button{flex:1;min-width:70px;border:1.5px solid #E6DCC4;background:#fff;border-radius:10px;padding:7px 4px;font-size:12px;color:#3a4252}
+.mg-dots button.on{background:#0B1220;color:#F3DDA2;border-color:#0B1220}
+.mg-cap{margin:8px 2px 0;font-size:13.5px;color:#4a5263;min-height:2.6em}
+.mg-tx p{margin:8px 2px 0;font-size:14px;line-height:1.5;color:#2a3242}
+.pf-spin img{width:100%;border-radius:14px;display:block;background:#fff}
+.pf-cr{display:grid;gap:10px}
+.pf-cr figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid #EEE4CC;background:#fff}
+.pf-cr img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+.pf-cr figcaption{padding:9px 11px;font-size:14px;line-height:1.4;color:#2a3242}
 /* ==== Muscle Explorer ==== */
 .mxov{background:radial-gradient(120% 60% at 50% 0%,#1e2b47 0,#0d1424 60%,#080c16 100%);color:#eef2fb;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .mx-wrap{max-width:760px;margin:0 auto;padding:0 0 40px}
@@ -25315,7 +25331,8 @@ document.addEventListener('click',function(e){
       body = '<section class="pf-sec"><h3><span class="pf-si">💡</span> What is going on</h3><p>'+esc(s.w)+'</p>'+(PFTXT[PF.type]?'<p>'+esc(PFTXT[PF.type])+'</p>':'')
         +AL.also.map(function(a){ return '<div class="pf-alsob"><b>Also possible: '+esc(a.c)+'</b><p>'+esc(a.w)+'</p></div>'; }).join('')
         +(PFFN[PF.region]?'<div class="pf-fn"><b>About this part</b><span>'+esc(PFFN[PF.region])+'</span></div>':'')+'</section>'
-        +(typeof pfAnatFull==='function' ? pfAnatFull() : '')
+        +(typeof pfSpotHtml==='function' ? pfSpotHtml() : '')
+        +(typeof pfAnatFull==='function' && !(typeof pfSpotHasInside==='function' && pfSpotHasInside()) ? pfAnatFull() : '')
         +(heat ? '<section class="pf-sec pf-sec0">'+pfCare(heat, heat==='cold'?'🧊 Cold pack':'🔥 Warm compress', heat==='cold'?'Ice or a cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day. Never put ice on bare skin.':'A hot water bag or warm towel for 15 to 20 minutes, 2 or 3 times a day. Wrap it in a cloth; not too hot, and never while sleeping.')+'</section>' : '')
         +(PF.since==='long' ? '<div class="pf-note">You have had this pain for more than 6 weeks, so stage 3 (strength) matters most now, ideally with a physiotherapist.</div>' : '')
         +'<section class="pf-sec"><h3><span class="pf-si">🗓️</span> Your recovery plan</h3><ol class="pf-tl">'
@@ -26002,9 +26019,10 @@ document.addEventListener('click',function(e){
   function mxPaintInfo(){
     var gr = MX.sel ? mxGrp(MX.sel) : null, hi = mxHi(), inf = $('mxinfo'), ls = $('mxlist'); if(!inf || !ls) return;
     if(typeof figG!=='undefined') figG = mxG();
-    inf.innerHTML = gr ? '<h2>'+esc(mxName(gr))+'</h2><p>'+esc(gr.d)+'</p>'
+    inf.innerHTML = gr ? '<h2>'+esc(mxName(gr))+'</h2><p>'+esc(gr.d)+'</p>'+(typeof mgHtml==='function' ? mgHtml(gr.id,mxG()) : '')
       : '<h2>'+(hi?'हर मसल के लिए एक्सरसाइज़':'Find exercises for any muscle')+'</h2><p>'+(hi?'शरीर पर किसी भी मसल को टैप करें या ऊपर से चुनें। हम उसके अंदर ले जाकर मसल दिखाएँगे, फिर उसकी एक्सरसाइज़, योग और स्ट्रेच।':'Tap a muscle on the body or pick one above. We zoom in, show the muscle under the skin, then list the exercises, yoga poses and stretches that work it.')+'</p>';
     ls.innerHTML = gr ? mxList(gr) : '';
+    if(typeof mgStart==='function') mgStart();
     Array.prototype.forEach.call(document.querySelectorAll('#mxchips .cb'),function(c){ var on = c.getAttribute('data-mxm')===MX.sel; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on); });
   }
   function mxShell(){
@@ -26099,6 +26117,60 @@ document.addEventListener('click',function(e){
       +'<span class="pptx"><small>Pro+ · New</small><b>Muscle Explorer</b><em>Tap any muscle on the body, zoom inside it, and get the exercises, yoga and stretches that train it.</em>'
       +'<span class="pcmeta">💪 '+MXG.length+' muscle groups · male and female</span><i class="pcgo">Explore muscles ›</i></span></button>';
   }
+  /* ==== MUSCLE GUIDE and PAIN PHOTOS ====
+     Muscle guide (inside the Muscle explorer): 4 photos of the same KDN model with the same framing, played one into the next:
+     1 outside, 2 under the skin (relaxed), 3 working (contracted), 4 stretched (where strain and pain start).
+     Pain photos (inside the Pain finder "Your plan" tab): the painful structure seen from inside, and the model doing the 2 main home-care steps.
+     Files: assets/mg/mg-<group>-<g>-<1..4>.webp and assets/pain/spot/<region>-<spot>-<g>-<inside|care1|care2>.webp.
+     MGIMG / PFSPOTIMG list the files that exist (version numbers); anything not listed is simply not shown. */
+  var MGIMG = {};
+  var PFSPOTIMG = {};
+  var MGF = [['Outside','What you see in the mirror.'],['Under the skin','The muscle at rest: long, soft fibres lying side by side.'],['Working','The fibres slide over each other and the muscle gets shorter and thicker. That is what moves the bone.'],['Stretched','The muscle is pulled long. A little stretch is healthy; too far or too fast strains the fibres and the tendon, and that is where pain starts (red).']];
+  var MGTX = {
+    shoulders:['The deltoid covers the shoulder like a cap, with front, side and back parts. Under it, four small rotator cuff muscles hold the ball of the arm in its socket.','Pain often comes from the rotator cuff tendons getting pinched when the arm is lifted overhead with weak or tired muscles.'],
+    chest:['The pectorals run from the breastbone to the top of the arm. When they shorten, they push the arm forward and pull it across the body.','Long hours hunched over a phone keep the chest short and tight, which pulls the shoulders forward and strains the upper back.'],
+    biceps:['The biceps start at the shoulder and end on the forearm just below the elbow. When they shorten, the elbow bends and the palm turns up.','Lifting too heavy with a straight arm, or a sudden jerk, can strain the tendon at the elbow or the shoulder.'],
+    triceps:['The triceps run down the back of the upper arm to the point of the elbow. When they shorten, the elbow straightens.','Too many push-ups or dips too soon can irritate the tendon at the point of the elbow.'],
+    forearms:['Many thin muscles run from the elbow to the fingers. The front ones close the hand, the back ones open it and lift the wrist.','Gripping and typing all day overloads the tendons where they join the elbow: tennis or golfer\u2019s elbow.'],
+    abs:['The six-pack runs from the ribs to the pelvis and bends the trunk; the obliques on the sides twist it. A deep layer wraps around like a belt and holds the spine steady.','Weak deep core muscles leave the lower back doing all the work, which is a common cause of back pain.'],
+    traps:['The trapezius is a big diamond from the skull to the mid back. The top part lifts the shoulders and holds the head up.','Looking down at a phone makes the head heavy for the neck: the upper traps stay tight all day and ache.'],
+    upperback:['The lats are the widest muscles of the back and pull the arms down and back. The rhomboids squeeze the shoulder blades together.','Slouching keeps these muscles long and weak, so they tire and ache between the shoulder blades.'],
+    lowback:['The erector spinae run beside the spine from the pelvis to the neck. They keep you upright and straighten the back after bending.','Lifting with a rounded back, or sitting for hours, overloads them; most simple back pain is these muscles and the small spine joints.'],
+    glutes:['The glutes are the biggest muscles in the body. They straighten the hip and keep the pelvis level when you stand on one leg.','When the glutes are weak from sitting, the lower back and knees take the load and start to hurt.'],
+    quads:['The four quadriceps run down the front of the thigh into one tendon over the kneecap. When they shorten, the knee straightens.','Weak quads let the kneecap rub, which is a common cause of front knee pain; strong quads protect the knee.'],
+    hamstrings:['The hamstrings run from the sitting bone to just below the knee. They bend the knee and pull the hip back.','Tight hamstrings tilt the pelvis and pull on the lower back; a sudden sprint can tear them.'],
+    calves:['The calf has two muscles that join into the Achilles tendon at the heel. They lift the heel in every step. The shin muscle in front lifts the toes.','Doing too much running or uphill walking too soon strains the Achilles tendon and the calf.'],
+    hips:['Deep hip muscles turn the leg and keep the hip steady; the hip flexors in front lift the knee.','Long sitting keeps the hip flexors short, which pulls on the lower back and makes the front of the hip ache.']
+  };
+  function mgSrc(id,g,i){ var k = 'mg-'+id+'-'+g+'-'+i; return MGIMG[k] ? 'assets/mg/'+k+'.webp?v='+MGIMG[k] : ''; }
+  function mgHas(id,g){ return [1,2,3,4].every(function(i){ return !!mgSrc(id,g,i); }); }
+  function mgHtml(id,g){
+    if(!mgHas(id,g)) g = g==='f' ? 'm' : 'f'; if(!mgHas(id,g)) return '';
+    var t = MGTX[id] || ['',''];
+    return '<div class="mg" id="mg" data-mg="'+id+'"><div class="mg-st" role="img" aria-label="How this muscle works">'+[1,2,3,4].map(function(i){ return '<img src="'+mgSrc(id,g,i)+'" alt="" class="'+(i===1?'on':'')+'" data-i="'+i+'" draggable="false">'; }).join('')+
+      '<span class="mg-lb">'+MGF[0][0]+'</span></div><div class="mg-dots">'+MGF.map(function(f,i){ return '<button type="button" data-mgi="'+(i+1)+'" class="'+(i===0?'on':'')+'">'+f[0]+'</button>'; }).join('')+'</div>'+
+      '<p class="mg-cap">'+MGF[0][1]+'</p><div class="mg-tx"><p><b>How it works.</b> '+esc(t[0])+'</p><p><b>Why it hurts.</b> '+esc(t[1])+'</p></div></div>';
+  }
+  /* plays 1 → 2 → 3 → 2 → 4 → 2 → … ; a tap on a step stops on it */
+  var MGSEQ = [1,2,3,2,4,2], mgT = null;
+  function mgShow(i){ var el = $('mg'); if(!el) return; Array.prototype.forEach.call(el.querySelectorAll('.mg-st img'),function(im){ im.classList.toggle('on', +im.getAttribute('data-i')===i); });
+    Array.prototype.forEach.call(el.querySelectorAll('.mg-dots button'),function(b){ b.classList.toggle('on', +b.getAttribute('data-mgi')===i); });
+    el.querySelector('.mg-lb').textContent = MGF[i-1][0]; el.querySelector('.mg-cap').textContent = MGF[i-1][1]; }
+  function mgStart(){ clearInterval(mgT); var k = 0; if(!$('mg')) return; if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    mgT = setInterval(function(){ if(!$('mg')){ clearInterval(mgT); return; } k = (k+1) % MGSEQ.length; mgShow(MGSEQ[k]); }, 1900); }
+  document.addEventListener('click',function(e){ var b = e.target.closest && e.target.closest('[data-mgi]'); if(!b) return; clearInterval(mgT); mgShow(+b.getAttribute('data-mgi')); });
+
+  function pfSpotSrc(k,part){ var f = k+'-'+part; return PFSPOTIMG[f] ? 'assets/pain/spot/'+f+'.webp?v='+PFSPOTIMG[f] : ''; }
+  function pfSpotHtml(){
+    if(!PF || !PF.region || !PF.spot) return '';
+    var g = pfG(), k = PF.region+'-'+PF.spot+'-'+g, s = pfSp(); if(!s) return '';
+    var ins = pfSpotSrc(k,'inside'), c1 = pfSpotSrc(k,'care1'), c2 = pfSpotSrc(k,'care2');
+    var h = '';
+    if(ins) h += '<section class="pf-sec pf-spin"><h3><span class="pf-si">🔬</span> Inside your body</h3><img src="'+ins+'" alt="" loading="lazy"><p>The part glowing red is where this pain usually comes from.</p></section>';
+    if(c1 || c2) h += '<section class="pf-sec"><h3><span class="pf-si">🏠</span> Do this at home</h3><div class="pf-cr">'+[[c1,s.d[0]],[c2,s.d[1]]].filter(function(x){ return x[0]; }).map(function(x){ return '<figure><img src="'+x[0]+'" alt="" loading="lazy"><figcaption>'+esc(x[1]||'')+'</figcaption></figure>'; }).join('')+'</div></section>';
+    return h;
+  }
+  function pfSpotHasInside(){ return !!(PF && PF.region && PF.spot && pfSpotSrc(PF.region+'-'+PF.spot+'-'+pfG(),'inside')); }
   /* ---------- Home photo: your own photo (gallery or camera), a cute animal, or the KDN athlete ---------- */
   /* functions, not vars: home is drawn on start-up before this part of the file has run */
   function avKey(){ return 'kdn.avatar.v1'; }

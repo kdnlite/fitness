@@ -110,9 +110,10 @@
   function mxPaintInfo(){
     var gr = MX.sel ? mxGrp(MX.sel) : null, hi = mxHi(), inf = $('mxinfo'), ls = $('mxlist'); if(!inf || !ls) return;
     if(typeof figG!=='undefined') figG = mxG();
-    inf.innerHTML = gr ? '<h2>'+esc(mxName(gr))+'</h2><p>'+esc(gr.d)+'</p>'
+    inf.innerHTML = gr ? '<h2>'+esc(mxName(gr))+'</h2><p>'+esc(gr.d)+'</p>'+(typeof mgHtml==='function' ? mgHtml(gr.id,mxG()) : '')
       : '<h2>'+(hi?'हर मसल के लिए एक्सरसाइज़':'Find exercises for any muscle')+'</h2><p>'+(hi?'शरीर पर किसी भी मसल को टैप करें या ऊपर से चुनें। हम उसके अंदर ले जाकर मसल दिखाएँगे, फिर उसकी एक्सरसाइज़, योग और स्ट्रेच।':'Tap a muscle on the body or pick one above. We zoom in, show the muscle under the skin, then list the exercises, yoga poses and stretches that work it.')+'</p>';
     ls.innerHTML = gr ? mxList(gr) : '';
+    if(typeof mgStart==='function') mgStart();
     Array.prototype.forEach.call(document.querySelectorAll('#mxchips .cb'),function(c){ var on = c.getAttribute('data-mxm')===MX.sel; c.classList.toggle('on',on); c.setAttribute('aria-pressed',on); });
   }
   function mxShell(){

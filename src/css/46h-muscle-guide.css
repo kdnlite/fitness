@@ -1,0 +1,16 @@
+/* muscle guide player and pain photos */
+.mg{margin:12px 0 4px;background:#fff;border:1.5px solid #E9DDBF;border-radius:18px;padding:10px;color:#0B1220}
+.mg-st{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:#fff}
+.mg-st img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.mg-st img.on{opacity:1}
+.mg-lb{position:absolute;left:10px;top:10px;background:rgba(11,18,32,.82);color:#F3DDA2;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.mg-dots{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mg-dots button{flex:1;min-width:70px;border:1.5px solid #E6DCC4;background:#fff;border-radius:10px;padding:7px 4px;font-size:12px;color:#3a4252}
+.mg-dots button.on{background:#0B1220;color:#F3DDA2;border-color:#0B1220}
+.mg-cap{margin:8px 2px 0;font-size:13.5px;color:#4a5263;min-height:2.6em}
+.mg-tx p{margin:8px 2px 0;font-size:14px;line-height:1.5;color:#2a3242}
+.pf-spin img{width:100%;border-radius:14px;display:block;background:#fff}
+.pf-cr{display:grid;gap:10px}
+.pf-cr figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid #EEE4CC;background:#fff}
+.pf-cr img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+.pf-cr figcaption{padding:9px 11px;font-size:14px;line-height:1.4;color:#2a3242}
