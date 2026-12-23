@@ -17,12 +17,16 @@
   function avNear(g,bmi){ var L = avList(g), best = L[0]; L.forEach(function(st){ if(Math.abs(avB()[st]-bmi) < Math.abs(avB()[best]-bmi)) best = st; }); return best; }
   /* only the body for this BMI is loaded; small differences inside a stage and your height are shown by gently resizing it */
   function avImgs(g,id,bmi,hcm){ if(myOn()) return myImgs(id,bmi,hcm); var st = avNear(g,bmi), vs = avViews(g,st), h = '';
-    avFrames(g,st).forEach(function(f,vi,all){ h += '<img class="avim'+(f.real?'':' avin')+'" data-st="'+st+'" data-a="'+(vi*360/all.length)+'" src="'+f.src+'" alt="" decoding="async" loading="'+(vi?'lazy':'eager')+'" draggable="false">'; });
+    avFrames(g,st).forEach(function(f,vi,all){ h += '<img class="avim'+(f.real?'':' avin')+'" data-st="'+st+'" data-a="'+(vi*360/all.length)+'" '+(vi?'data-src':'src')+'="'+f.src+'" alt="" decoding="async" draggable="false">'; });
+    /* only the front view loads with the page; the other angles load a moment later (or at the first touch), so the page opens faster */
+    setTimeout(function(){ avWarm(document.getElementById(id)); }, 2500);
     /* real height: the frame stands for 190 cm, so a 6 ft man is visibly taller than a 5 ft 3 in woman */
     var k = Math.max(0.7,Math.min(1.02,(hcm||(g==='f'?165:178))/190));
     var d = bmi-avB()[st], wx = d>0 && avB()[st]>=36 ? Math.min(1.45,1+d*0.014) : d<0 && avB()[st]<=20 ? Math.max(0.86,1+d*0.02) : Math.max(0.95,Math.min(1.05,1+d*0.014));   /* beyond the heaviest / thinnest render: widen or narrow it until those renders are in */
     var sx = k*wx, sy = k;
     return '<div class="avbox" id="'+id+'" style="--sx:'+sx.toFixed(3)+';--sy:'+sy.toFixed(3)+'">'+h+'</div>'; }
+  function avWarm(box){ if(!box || box.__warm) return; box.__warm = 1; Array.prototype.forEach.call(box.querySelectorAll('img[data-src]'),function(im){ im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }); }
+  document.addEventListener('pointerdown',function(e){ var b = e.target.closest && e.target.closest('.avbox'); if(b) avWarm(b); },true);
   /* one clean view at a time (no blending, which left ghost outlines) */
   function avPaint(box,g,bmi,ang){ if(!box) return; if(box.classList.contains('mine')){ myPaint(box,bmi,ang); return; } var st = avNear(g,bmi), n = avFrames(g,st).length, step = 360/n;
     if(!box.__dec){ box.__dec = 1; var ims = box.querySelectorAll('.avim.avin'), left = ims.length;   /* in-between frames are used only when all are decoded: no blank (blinking) frames */
@@ -31,6 +35,8 @@
     ang = ((ang%360)+360)%360; var a0 = (Math.round(ang/step)%n)*step;
     var fr = Math.max(-1,Math.min(1,(((ang-a0+540)%360)-180)/(step/2)));   /* how far between this view and the next: squeeze a little, as a real body narrows while it turns */
     /* blend into the next view only in the middle of the step, so turning is smooth without ghost outlines */
+    var tgt = box.querySelector('.avim[data-st="'+st+'"][data-a="'+a0+'"]'); if(tgt && !(tgt.complete && tgt.naturalWidth)){ var cur = box.__shown; if(cur!=null) a0 = cur; }   /* that angle hasn't arrived yet: keep the last one shown */
+    box.__shown = a0;
     var a1 = (((a0 + (fr>=0?1:-1)*step) % 360) + 360) % 360, w1 = 0;   /* hard switch (no ghosts); smooth once the 36-angle renders are in */
     Array.prototype.forEach.call(box.querySelectorAll('.avim'),function(im){ if(+im.getAttribute('data-st')!==st){ im.style.opacity = 0; return; } var a = +im.getAttribute('data-a'), o = a===a0 ? 1-w1 : a===a1 ? w1 : 0; im.style.opacity = o.toFixed(3); im.style.transform = ''; }); }
   /* turns only while you drag it, slowly, the way your finger moves; stays still otherwise */
