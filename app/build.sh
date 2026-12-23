@@ -32,6 +32,9 @@ cp -r ../assets www/assets && rm -rf www/assets/vid www/assets/dvid www/assets/v
 rm -f www/assets/music/*.mp3
 find www/assets -name '*.mp4' -delete
 find www/assets/ex www/assets/img -name '*-hd.webp' -delete
+# Play Store limit is 200 MB: exercise, yoga, fight, senior and 3D body photos load from kdnfitness.com in the app
+sed -i -E "s#'assets/(ex|yoga|fight|avatar|senior)/#'https://kdnfitness.com/assets/\1/#g" www/index.html
+rm -rf www/assets/ex www/assets/yoga www/assets/fight www/assets/avatar www/assets/senior
 echo "== web files left in the app: $(du -sh www | cut -f1)"
 sed -i "0,/<meta charset=\"utf-8\">/s//<meta charset=\"utf-8\"><script>window.KDN_APP='${APP}'<\/script>/" www/index.html
 grep -o "window.KDN_APP='[a-z]*'" www/index.html
