@@ -1,7 +1,9 @@
   /* ==== Gym admin (inside the app) ====
      One place, locked with an admin password the owner chooses, for the gym code, the gym website and
      editing the web page. No browser needed: the web page editor opens inside the app. ==== */
-  var ADM_TABS = ['admin','site'];   /* Gym code and join requests opens straight away, no password */
+  var ADM_TABS = ['admin','site','money','bills'];   /* Gym code and join requests opens straight away, no password. Money is locked too (it can be switched off). */
+  function monTab(t){ return t==='money' || t==='bills'; }
+  function monFree(){ var g = G.gym||{}; return !!g.monOff || (g.monUntil && Date.now() < g.monUntil); }
   var ADM_MIN = 15*60000;
   function admOk(){ return !!(gS.admAt && Date.now()-gS.admAt < ADM_MIN); }
   function admHas(){ return !!(G.gym && G.gym.admH && G.gym.admS); }
@@ -19,8 +21,10 @@
   /* gate for the admin tabs; returns html or '' when unlocked */
   function admGate(t){
     if(ADM_TABS.indexOf(t)<0) return '';
-    if(admOk()){ admTouch(); return ''; }
-    var h = '<div class="ghead2"><h3>Admin</h3><p>Gym code, gym website and your web page, all in one place. Only someone with the admin password can open it.</p></div>';
+    if(monTab(t) && (monFree() || gS.monOk)) return '';   /* Money asks every time it is opened */
+    if(!monTab(t) && admOk()){ admTouch(); return ''; }
+    var h = monTab(t) ? '<div class="ghead2"><h3>Money</h3><p>Fees, payments and bills are private. Only someone with the admin password can open them.</p></div>'
+      : '<div class="ghead2"><h3>Admin</h3><p>Gym code, gym website and your web page, all in one place. Only someone with the admin password can open it.</p></div>';
     if(!admHas()){
       return h+'<div class="gcard dark admc"><div class="admic">'+admIc(ADI.key)+'</div><h4>Set your admin password</h4><p class="ghint">You choose it. Keep it different from your 4-digit gym PIN, so staff who open the gym cannot change your website or gym code.</p>'+
         '<label class="gl2"><span>Admin password</span><input class="gin" id="adm-p1" type="password" autocomplete="new-password" maxlength="64" placeholder="At least 6 characters"></label>'+
@@ -37,8 +41,15 @@
     }
     return h+'<div class="gcard dark admc"><div class="admic">'+admIc(ADI.lock)+'</div><h4>Enter the admin password</h4>'+
       '<label class="gl2"><span>Admin password</span><input class="gin" id="adm-pw" type="password" autocomplete="current-password" maxlength="64"></label>'+
-      '<p class="gerr" id="adm-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-adm-in" data-t="'+esc(t)+'">Open admin</button>'+
+      '<p class="gerr" id="adm-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-adm-in" data-t="'+esc(t)+'">'+(monTab(t)?'Open Money':'Open admin')+'</button>'+
       '<button type="button" class="gbtn ghost wide" data-g="x-adm-forgot">Forgot the admin password?</button></div>';
+  }
+  /* top of the Money page: switch its password off, for 2 hours, or back on */
+  function monBar(){
+    var g = G.gym||{};
+    if(g.monOff) return '<div class="monbar off"><span>Money opens without a password.</span><button type="button" class="gbtn gold sm" data-g="x-adm-mon" data-v="on">Turn the password back on</button></div>';
+    if(g.monUntil && Date.now() < g.monUntil){ var m = Math.max(1,Math.round((g.monUntil-Date.now())/60000)); return '<div class="monbar off"><span>Password off for '+(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min')+' more.</span><button type="button" class="gbtn gold sm" data-g="x-adm-mon" data-v="on">Turn it back on now</button></div>'; }
+    return '<div class="monbar"><span>Money is locked with your admin password.</span><span class="monbtns"><button type="button" class="gbtn ghost sm" data-g="x-adm-mon" data-v="2h">Turn off for 2 hours</button><button type="button" class="gbtn ghost sm" data-g="x-adm-mon" data-v="off">Turn off the password for Money</button></span></div>';
   }
   function admRow(ic,title,sub,attrs,badge){
     return '<button type="button" class="admrow" '+attrs+'><span class="admric">'+admIc(ic)+'</span><span class="admrt"><b>'+title+'</b><small>'+sub+'</small></span>'+(badge?'<em>'+badge+'</em>':'')+'<span class="admch">'+admIc(ADI.chev)+'</span></button>';
@@ -74,7 +85,7 @@
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash('adm:'+p1, salt, false, function(hh){ G.gym.admH = hh; G.gym.admS = salt; gSave(); cb(); });
   }
-  function admGo(t){ gS.admAt = Date.now(); gS.admForgot = false; gS.tab = t || 'admin'; gRender(); window.scrollTo(0,0); }
+  function admGo(t){ if(monTab(t)) gS.monOk = true; else gS.admAt = Date.now(); gS.admForgot = false; gS.tab = t || 'admin'; gRender(); window.scrollTo(0,0); }
   function admAct(a,b){
     if(a.indexOf('x-adm-')!==0) return false;
     var t = b && b.getAttribute('data-t') || 'admin';
@@ -85,6 +96,11 @@
       gHash('adm:'+pw, G.gym.admS, false, function(hh){ if(hh===G.gym.admH) admGo(t); else { admErr('Wrong admin password.'); var i = $('adm-pw'); if(i){ i.value = ''; i.focus(); } } });
       return true;
     }
+    if(a==='x-adm-mon'){ var v = b && b.getAttribute('data-v');
+      if(v==='off'){ if(!confirm('Turn off the password for Money? Anyone who opens the gym app will see fees and payments.')) return true; G.gym.monOff = true; G.gym.monUntil = 0; toast('Money opens without a password now.'); }
+      else if(v==='2h'){ G.gym.monOff = false; G.gym.monUntil = Date.now()+2*3600000; toast('Password off for Money for 2 hours.'); }
+      else { G.gym.monOff = false; G.gym.monUntil = 0; gS.monOk = true; toast('Money is locked with the admin password again.'); }
+      gSave(); gRender(); return true; }
     if(a==='x-adm-forgot'){ gS.admForgot = true; gRender(); return true; }
     if(a==='x-adm-back'){ gS.admForgot = false; gRender(); return true; }
     if(a==='x-adm-reset'){

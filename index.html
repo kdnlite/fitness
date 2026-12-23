@@ -8267,6 +8267,22 @@ html.dk .bnav button.on{background:linear-gradient(135deg,#2a2210,#1E2A44);color
   body.gymmode #gymroot .gtop .gtin .gkh img{height:20px;width:auto;border-radius:5px;box-shadow:0 0 0 1px rgba(233,207,156,.3)}
   body.gymmode #gymroot .gtop .gtin .gkh small{font-family:var(--font-mono);font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:#C9A762;line-height:1;white-space:nowrap;padding-left:.22em}
 }
+
+/* Money password bar */
+.monbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1px solid rgba(201,164,92,.45);background:rgba(233,207,156,.08);font-size:.82rem}
+.monbar>span:first-child{font-weight:600}
+.monbar .monbtns{display:flex;flex-wrap:wrap;gap:8px}
+.monbar.off{background:rgba(220,120,60,.08);border-color:rgba(220,120,60,.4)}
+
+/* Computer (1024px+): the gold gym box with the music player, and the Menu / Lock side buttons, stay fixed at the top; the bottom bar stays fixed;
+   only the part in between scrolls, so every page changes inside that middle area */
+@media (min-width:1024px){
+  body.gymmode{overflow:hidden}
+  body.gymmode #gymroot .gdash{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;overflow:visible}
+  body.gymmode #gymroot .gdash>.gtop{flex:0 0 auto}
+  body.gymmode #gymroot .gdash>#gbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:110px!important;scrollbar-width:thin}
+  body.gymmode #gymroot .gdash>#gbody>*{flex-shrink:0}
+}
 /* ===== Member who joined with a gym or trainer code: gym / trainer card on the fitness home ===== */
 .mgc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;margin:14px 0 0;padding:16px 16px 14px;border-radius:26px;color:#fff;
   background:radial-gradient(90% 70% at 80% 10%,rgba(242,212,138,.35),transparent 60%),linear-gradient(160deg,#2A2012,#0F1626 60%,#090D17);
@@ -15868,11 +15884,14 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
   }
   function gTabHtml(){
     var t = gS.tab;
+    if(t!=='money' && t!=='bills') gS.monOk = false;
     var ag = typeof admGate==='function' ? admGate(t) : ''; if(ag) return ag;
     if(t==='admin' && typeof admHubHtml==='function') return admHubHtml();
     if(t==='members'||t==='trainers'||t==='employees') return gPeopleHtml(t);
     var fn = {home:gHomeHtml,money:gMoneyHtml,bills:gMoneyHtml,more:gMoreHtml,rem:gRemHtml,settings:gSetHtml,att:gAttHtml,ren:gRenHtml,plans:gPlansHtml,equip:gEquipHtml,leads:gLeadsHtml,backup:gBackupHtml,studio:stStudioHtml}[t];
-    return (fn||zTab(t)||gHomeHtml)();
+    var out = (fn||zTab(t)||gHomeHtml)();
+    if((t==='money'||t==='bills') && typeof monBar==='function' && G.gym && G.gym.admH) out = monBar()+out;
+    return out;
   }
   function gPeopleHtml(k){
     var K = GKIND[k], h = '';
@@ -16755,7 +16774,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
       +'<span class="gmb-r" aria-hidden="true">'+ic('M9 5l7 7-7 7')+'</span><i class="kmbar" aria-hidden="true"><em></em></i></div>' : '';
     var cams = typeof gCams==='function' ? gCams(g).length : 0;
     return hi+mus+'<div class="gmx-two"><button type="button" class="gmx-b cam" data-g="tab" data-t="cctv"><span class="gmx-live'+(cams?' on':'')+'">'+(cams?'LIVE':'OFF')+'</span><i class="gmx-ico">'+ic('M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5')+'</i><b>CCTV Cameras</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
-      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Your Gym Website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>'+bar;
+      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>'+(g.site && g.name ? esc(g.name)+' Website' : 'Your Gym Website')+'</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>'+bar;
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([
@@ -19007,7 +19026,9 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
   /* ==== Gym admin (inside the app) ====
      One place, locked with an admin password the owner chooses, for the gym code, the gym website and
      editing the web page. No browser needed: the web page editor opens inside the app. ==== */
-  var ADM_TABS = ['admin','site'];   /* Gym code and join requests opens straight away, no password */
+  var ADM_TABS = ['admin','site','money','bills'];   /* Gym code and join requests opens straight away, no password. Money is locked too (it can be switched off). */
+  function monTab(t){ return t==='money' || t==='bills'; }
+  function monFree(){ var g = G.gym||{}; return !!g.monOff || (g.monUntil && Date.now() < g.monUntil); }
   var ADM_MIN = 15*60000;
   function admOk(){ return !!(gS.admAt && Date.now()-gS.admAt < ADM_MIN); }
   function admHas(){ return !!(G.gym && G.gym.admH && G.gym.admS); }
@@ -19025,8 +19046,10 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
   /* gate for the admin tabs; returns html or '' when unlocked */
   function admGate(t){
     if(ADM_TABS.indexOf(t)<0) return '';
-    if(admOk()){ admTouch(); return ''; }
-    var h = '<div class="ghead2"><h3>Admin</h3><p>Gym code, gym website and your web page, all in one place. Only someone with the admin password can open it.</p></div>';
+    if(monTab(t) && (monFree() || gS.monOk)) return '';   /* Money asks every time it is opened */
+    if(!monTab(t) && admOk()){ admTouch(); return ''; }
+    var h = monTab(t) ? '<div class="ghead2"><h3>Money</h3><p>Fees, payments and bills are private. Only someone with the admin password can open them.</p></div>'
+      : '<div class="ghead2"><h3>Admin</h3><p>Gym code, gym website and your web page, all in one place. Only someone with the admin password can open it.</p></div>';
     if(!admHas()){
       return h+'<div class="gcard dark admc"><div class="admic">'+admIc(ADI.key)+'</div><h4>Set your admin password</h4><p class="ghint">You choose it. Keep it different from your 4-digit gym PIN, so staff who open the gym cannot change your website or gym code.</p>'+
         '<label class="gl2"><span>Admin password</span><input class="gin" id="adm-p1" type="password" autocomplete="new-password" maxlength="64" placeholder="At least 6 characters"></label>'+
@@ -19043,8 +19066,15 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     }
     return h+'<div class="gcard dark admc"><div class="admic">'+admIc(ADI.lock)+'</div><h4>Enter the admin password</h4>'+
       '<label class="gl2"><span>Admin password</span><input class="gin" id="adm-pw" type="password" autocomplete="current-password" maxlength="64"></label>'+
-      '<p class="gerr" id="adm-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-adm-in" data-t="'+esc(t)+'">Open admin</button>'+
+      '<p class="gerr" id="adm-err" role="alert" hidden></p><button type="button" class="gbtn gold wide" data-g="x-adm-in" data-t="'+esc(t)+'">'+(monTab(t)?'Open Money':'Open admin')+'</button>'+
       '<button type="button" class="gbtn ghost wide" data-g="x-adm-forgot">Forgot the admin password?</button></div>';
+  }
+  /* top of the Money page: switch its password off, for 2 hours, or back on */
+  function monBar(){
+    var g = G.gym||{};
+    if(g.monOff) return '<div class="monbar off"><span>Money opens without a password.</span><button type="button" class="gbtn gold sm" data-g="x-adm-mon" data-v="on">Turn the password back on</button></div>';
+    if(g.monUntil && Date.now() < g.monUntil){ var m = Math.max(1,Math.round((g.monUntil-Date.now())/60000)); return '<div class="monbar off"><span>Password off for '+(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min')+' more.</span><button type="button" class="gbtn gold sm" data-g="x-adm-mon" data-v="on">Turn it back on now</button></div>'; }
+    return '<div class="monbar"><span>Money is locked with your admin password.</span><span class="monbtns"><button type="button" class="gbtn ghost sm" data-g="x-adm-mon" data-v="2h">Turn off for 2 hours</button><button type="button" class="gbtn ghost sm" data-g="x-adm-mon" data-v="off">Turn off the password for Money</button></span></div>';
   }
   function admRow(ic,title,sub,attrs,badge){
     return '<button type="button" class="admrow" '+attrs+'><span class="admric">'+admIc(ic)+'</span><span class="admrt"><b>'+title+'</b><small>'+sub+'</small></span>'+(badge?'<em>'+badge+'</em>':'')+'<span class="admch">'+admIc(ADI.chev)+'</span></button>';
@@ -19080,7 +19110,7 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
     var salt = Math.random().toString(36).slice(2)+Date.now().toString(36);
     gHash('adm:'+p1, salt, false, function(hh){ G.gym.admH = hh; G.gym.admS = salt; gSave(); cb(); });
   }
-  function admGo(t){ gS.admAt = Date.now(); gS.admForgot = false; gS.tab = t || 'admin'; gRender(); window.scrollTo(0,0); }
+  function admGo(t){ if(monTab(t)) gS.monOk = true; else gS.admAt = Date.now(); gS.admForgot = false; gS.tab = t || 'admin'; gRender(); window.scrollTo(0,0); }
   function admAct(a,b){
     if(a.indexOf('x-adm-')!==0) return false;
     var t = b && b.getAttribute('data-t') || 'admin';
@@ -19091,6 +19121,11 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
       gHash('adm:'+pw, G.gym.admS, false, function(hh){ if(hh===G.gym.admH) admGo(t); else { admErr('Wrong admin password.'); var i = $('adm-pw'); if(i){ i.value = ''; i.focus(); } } });
       return true;
     }
+    if(a==='x-adm-mon'){ var v = b && b.getAttribute('data-v');
+      if(v==='off'){ if(!confirm('Turn off the password for Money? Anyone who opens the gym app will see fees and payments.')) return true; G.gym.monOff = true; G.gym.monUntil = 0; toast('Money opens without a password now.'); }
+      else if(v==='2h'){ G.gym.monOff = false; G.gym.monUntil = Date.now()+2*3600000; toast('Password off for Money for 2 hours.'); }
+      else { G.gym.monOff = false; G.gym.monUntil = 0; gS.monOk = true; toast('Money is locked with the admin password again.'); }
+      gSave(); gRender(); return true; }
     if(a==='x-adm-forgot'){ gS.admForgot = true; gRender(); return true; }
     if(a==='x-adm-back'){ gS.admForgot = false; gRender(); return true; }
     if(a==='x-adm-reset'){

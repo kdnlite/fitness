@@ -481,11 +481,14 @@
   }
   function gTabHtml(){
     var t = gS.tab;
+    if(t!=='money' && t!=='bills') gS.monOk = false;
     var ag = typeof admGate==='function' ? admGate(t) : ''; if(ag) return ag;
     if(t==='admin' && typeof admHubHtml==='function') return admHubHtml();
     if(t==='members'||t==='trainers'||t==='employees') return gPeopleHtml(t);
     var fn = {home:gHomeHtml,money:gMoneyHtml,bills:gMoneyHtml,more:gMoreHtml,rem:gRemHtml,settings:gSetHtml,att:gAttHtml,ren:gRenHtml,plans:gPlansHtml,equip:gEquipHtml,leads:gLeadsHtml,backup:gBackupHtml,studio:stStudioHtml}[t];
-    return (fn||zTab(t)||gHomeHtml)();
+    var out = (fn||zTab(t)||gHomeHtml)();
+    if((t==='money'||t==='bills') && typeof monBar==='function' && G.gym && G.gym.admH) out = monBar()+out;
+    return out;
   }
   function gPeopleHtml(k){
     var K = GKIND[k], h = '';

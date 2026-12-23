@@ -268,7 +268,7 @@
       +'<span class="gmb-r" aria-hidden="true">'+ic('M9 5l7 7-7 7')+'</span><i class="kmbar" aria-hidden="true"><em></em></i></div>' : '';
     var cams = typeof gCams==='function' ? gCams(g).length : 0;
     return hi+mus+'<div class="gmx-two"><button type="button" class="gmx-b cam" data-g="tab" data-t="cctv"><span class="gmx-live'+(cams?' on':'')+'">'+(cams?'LIVE':'OFF')+'</span><i class="gmx-ico">'+ic('M3 7h12v10H3zM15 10.5l6-3.5v10l-6-3.5')+'</i><b>CCTV Cameras</b><small>'+(cams?cams+' camera'+(cams>1?'s':'')+' · watch live':'Add your cameras')+'</small></button>'
-      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>Your Gym Website</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>'+bar;
+      +'<button type="button" class="gmx-b web" data-g="tab" data-t="site"><span class="gmx-live web">'+(g.site?'LIVE':'NEW')+'</span><i class="gmx-orb" aria-hidden="true"><span></span>'+ic('M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18')+'</i><b>'+(g.site && g.name ? esc(g.name)+' Website' : 'Your Gym Website')+'</b><small>'+(g.site?esc('kdnfitness.com/'+g.site):'Your own page with plans and photos')+'</small></button></div>'+bar;
   }
   function gMoreHtml(){
     var rem = gRemCount(), items = zMoreItems().concat([

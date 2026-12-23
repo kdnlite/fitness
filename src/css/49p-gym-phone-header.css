@@ -23,3 +23,19 @@
   body.gymmode #gymroot .gtop .gtin .gkh img{height:20px;width:auto;border-radius:5px;box-shadow:0 0 0 1px rgba(233,207,156,.3)}
   body.gymmode #gymroot .gtop .gtin .gkh small{font-family:var(--font-mono);font-size:7px;letter-spacing:.22em;text-transform:uppercase;color:#C9A762;line-height:1;white-space:nowrap;padding-left:.22em}
 }
+
+/* Money password bar */
+.monbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1px solid rgba(201,164,92,.45);background:rgba(233,207,156,.08);font-size:.82rem}
+.monbar>span:first-child{font-weight:600}
+.monbar .monbtns{display:flex;flex-wrap:wrap;gap:8px}
+.monbar.off{background:rgba(220,120,60,.08);border-color:rgba(220,120,60,.4)}
+
+/* Computer (1024px+): the gold gym box with the music player, and the Menu / Lock side buttons, stay fixed at the top; the bottom bar stays fixed;
+   only the part in between scrolls, so every page changes inside that middle area */
+@media (min-width:1024px){
+  body.gymmode{overflow:hidden}
+  body.gymmode #gymroot .gdash{height:100vh;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box;overflow:visible}
+  body.gymmode #gymroot .gdash>.gtop{flex:0 0 auto}
+  body.gymmode #gymroot .gdash>#gbody{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:110px!important;scrollbar-width:thin}
+  body.gymmode #gymroot .gdash>#gbody>*{flex-shrink:0}
+}
