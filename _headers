@@ -1,14 +1,31 @@
-# Photos have a fingerprint in their name, so they never change: phones may keep them for a year.
-/assets/img/*
-  Cache-Control: public, max-age=31536000, immutable
-
 # Other files in assets (hero video, previews) may be replaced under the same name.
 /assets/*
   Cache-Control: public, max-age=86400
 
+# Photos have a fingerprint in their name, so they never change: phones may keep them for a year.
+/assets/img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # Exercise photos may be loaded from other sites (e.g. as references when making new photos).
+# Exercise, yoga, fight, senior and 3D body photos: the Android app loads them from here, so phones keep them
+# for a week and keep using the saved copy (while it refreshes) for 30 days more, even with slow or no internet.
 /assets/ex/*
   Access-Control-Allow-Origin: *
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000, stale-if-error=2592000
+/assets/yoga/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000, stale-if-error=2592000
+/assets/fight/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000, stale-if-error=2592000
+/assets/senior/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000, stale-if-error=2592000
+/assets/avatar/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000, stale-if-error=2592000
 
 /sw.js
   Cache-Control: no-cache
