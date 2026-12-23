@@ -29,3 +29,12 @@
 #bjav{top:17%!important}
 .avim{transition:opacity .08s linear!important}
 .avim{transition:none!important;will-change:opacity}
+/* body journey: Outside / Inside / where the fat sits */
+.bjmodes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;flex:0 0 auto}
+.bjmodes::-webkit-scrollbar{display:none}
+.bjmodes button{flex:0 0 auto;font:inherit;font-size:.76rem;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid rgba(233,207,156,.35);background:rgba(255,255,255,.06);color:#E9E2CF;cursor:pointer}
+.bjmodes button.on{background:linear-gradient(180deg,#F7E4B5,#E0BE74);color:#14203A;border-color:transparent}
+.bjalt .avim{transition:opacity .15s linear!important}
+.bjlegend{position:absolute;left:12px;bottom:34px;z-index:3;display:flex;gap:10px;font-size:.72rem;color:#E9E2CF}
+.bjlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.bjlegend i.m{background:#C8462E}.bjlegend i.f{background:#F1C75A}

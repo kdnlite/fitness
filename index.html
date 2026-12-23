@@ -8869,6 +8869,15 @@ body.gymmode .gdash>.gbody{animation:kslide .28s ease backwards}
 #bjav{top:17%!important}
 .avim{transition:opacity .08s linear!important}
 .avim{transition:none!important;will-change:opacity}
+/* body journey: Outside / Inside / where the fat sits */
+.bjmodes{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;flex:0 0 auto}
+.bjmodes::-webkit-scrollbar{display:none}
+.bjmodes button{flex:0 0 auto;font:inherit;font-size:.76rem;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid rgba(233,207,156,.35);background:rgba(255,255,255,.06);color:#E9E2CF;cursor:pointer}
+.bjmodes button.on{background:linear-gradient(180deg,#F7E4B5,#E0BE74);color:#14203A;border-color:transparent}
+.bjalt .avim{transition:opacity .15s linear!important}
+.bjlegend{position:absolute;left:12px;bottom:34px;z-index:3;display:flex;gap:10px;font-size:.72rem;color:#E9E2CF}
+.bjlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.bjlegend i.m{background:#C8462E}.bjlegend i.f{background:#F1C75A}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -26465,8 +26474,8 @@ document.addEventListener('click',function(e){
      The body shown is always the one your plan expects for today: it changes by itself as the weeks pass. */
   /* Stages by BMI (renders made at 178 cm for men, 165 cm for women): 0=BMI 20, 1=23, 2=26, 3=29, 4=32, 5=36 */
   /* functions, not vars: the home card is drawn at start-up before this part of the file has run */
-  function avB(){ return [20,23,26,29,32,36,17,21.5,24.5,27.5,30.5,34,40,38,17,18.5,20,22,24,26,28,30,32.5,35]; }   /* 13: BMI 38, the first of the new 36-angle renders */   /* 6-12: in-between sizes and very thin / very heavy, used once their renders are in */
-  function avStages(){ return {"m":[0,1,2,3,4,5],"f":[14,15,16,17,18,19,20,21,22,23,13]}; }   /* stages made so far */
+  function avB(){ return [20,23,26,29,32,36,17,21.5,24.5,27.5,30.5,34,40,38,17,18.5,20,22,24,26,28,30,32.5,35,0,0,0,0,0,0,15,17,18.5,20,22,24,26,28,30,32.5,35,38,41,45,50,55,62,70]; }   /* 30-47: the full 36-angle set, BMI 15 to 70, men and women */   /* 13: BMI 38, the first of the new 36-angle renders */   /* 6-12: in-between sizes and very thin / very heavy, used once their renders are in */
+  function avStages(){ var L = []; for(var i=30;i<=47;i++) L.push(i); return {"m":L,"f":L}; }   /* stages made so far */
   function avDiag(){ return {"m":[0,1,2,3,4,5],"f":[0,1,2,3,4,5]}; }   /* stages that also have the 4 three-quarter views */
   function avViews(g,st){ if(st>=13){ var A=[]; for(var a=0;a<360;a+=10) A.push('a'+('00'+a).slice(-3)); return A; } return avDiag()[g].indexOf(st)>=0 ? ["front","fr","right","br","back","bl","left","fl"] : ["front","right","back","left"]; }
   function avList(g){ return avStages()[g]; }
@@ -26523,11 +26532,30 @@ document.addEventListener('click',function(e){
   function bjWkDate(d,w){ var t = new Date(d.start+'T12:00:00'); t.setDate(t.getDate()+Math.round(w*7)); return t.toLocaleDateString('en-IN',{day:'numeric',month:'short'}); }
   function bjR1(x){ return Math.round(x*10)/10; }
 
+  /* ---- other views in the full screen: inside (muscle and fat, front and side) and where the fat sits (belly or hips and thighs) ---- */
+  var BJM = 'out';
+  function bjAlt(g,st,mode,hcm){
+    var L = mode==='in' ? ['000','090'].map(function(a){ return 'assets/avatar/in-'+g+'-'+st+'-'+a+'.webp?v=1'; })
+      : ['000','090','180','270'].map(function(a){ return 'assets/avatar/sh-'+g+'-'+st+'-'+mode+'-'+a+'.webp?v=1'; });
+    var k = Math.max(0.7,Math.min(1.02,(hcm||(g==='f'?165:178))/190));
+    return '<div class="avbox bjalt" id="bjav" style="--sx:'+k.toFixed(3)+';--sy:'+k.toFixed(3)+'">'+L.map(function(s,i){ return '<img class="avim" data-i="'+i+'" src="'+s+'" alt="" draggable="false" style="opacity:'+(i?0:1)+'" onerror="this.remove()">'; }).join('')+'</div>';
+  }
+  function bjAltSpin(box){
+    if(!box) return; var x0 = null, acc = 0, i = 0;
+    var show = function(){ var ims = box.querySelectorAll('.avim'), n = ims.length; if(!n) return; i = ((i%n)+n)%n; Array.prototype.forEach.call(ims,function(im,j){ im.style.opacity = j===i ? 1 : 0; }); };
+    box.addEventListener('pointerdown',function(e){ x0 = e.clientX; acc = 0; if(box.setPointerCapture) box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointermove',function(e){ if(x0==null) return; acc += e.clientX-x0; x0 = e.clientX; if(Math.abs(acc)>40){ i += acc<0 ? 1 : -1; acc = 0; show(); } });
+    var up = function(){ if(x0!=null && Math.abs(acc)<6 && !box.__mvd){ i++; show(); } x0 = null; };
+    box.addEventListener('pointerup',up); box.addEventListener('pointercancel',function(){ x0 = null; });
+    show();
+  }
   /* ---- full-screen view (fits the screen, no scrolling) ---- */
   function bjHtml(d){
     var kg = bjNow(d), wk = Math.min(d.wks||0, Math.floor(d.nowWk)+1), lose = d.tw<d.sw;
     var h = '<div class="bjtop"><div><small>Pro+ · Body journey</small><b>'+(d.wks ? 'Week '+wk+' of '+d.wks : 'Your body')+'</b></div><button type="button" class="bjx" data-bjx aria-label="Close">×</button></div>';
-    h += '<div class="bjstage">'+avImgs(d.g,'bjav',bjBmi(d,kg),d.h)+'<div class="bjtag"><b>'+bjR1(kg)+' kg</b><small>BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · plan for today</small></div><div class="bjgoal"><small>Goal</small><b>'+bjR1(d.tw)+' kg</b><small>'+(d.wks?'by '+bjWkDate(d,d.wks):'')+'</small></div><p class="bjhint">Drag to turn 360°</p></div>';
+    var stN = avNear(d.g,bjBmi(d,kg)), canShape = avB()[stN]>=24;
+    h += '<div class="bjmodes" role="tablist">'+[['out','Outside'],['in','Inside']].concat(canShape?[['belly','Belly fat'],['lower','Hips & thighs']]:[]).map(function(x){ return '<button type="button" role="tab" data-bjm="'+x[0]+'" class="'+((BJM===x[0]||(!canShape&&x[0]==='out'&&BJM!=='in'))?'on':'')+'">'+x[1]+'</button>'; }).join('')+'</div>';
+    h += '<div class="bjstage">'+(BJM==='out'||(!canShape&&BJM!=='in') ? avImgs(d.g,'bjav',bjBmi(d,kg),d.h) : bjAlt(d.g,stN,BJM,d.h))+(BJM==='in'?'<div class="bjlegend"><span><i class="m"></i>Muscle</span><span><i class="f"></i>Fat</span></div>':'')+'<div class="bjtag"><b>'+bjR1(kg)+' kg</b><small>BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · plan for today</small></div><div class="bjgoal"><small>Goal</small><b>'+bjR1(d.tw)+' kg</b><small>'+(d.wks?'by '+bjWkDate(d,d.wks):'')+'</small></div><p class="bjhint">Drag to turn 360°</p></div>';
     var pct = d.wks ? Math.round(Math.min(1,d.nowWk/d.wks)*100) : 0;
     h += '<div class="bjbar"><i style="width:'+pct+'%"></i></div><div class="bjbarl"><span>Start '+bjR1(d.sw)+' kg</span><span>'+pct+'% of the plan</span><span>Goal '+bjR1(d.tw)+' kg</span></div>';
     var diff = d.last ? d.last.kg - kg : 0, ahead = lose ? diff<0 : diff>0;
@@ -26544,11 +26572,13 @@ document.addEventListener('click',function(e){
     var o = document.createElement('div'); o.className = 'bjov'; o.setAttribute('role','dialog'); o.setAttribute('aria-label','Body journey');
     o.innerHTML = '<div class="bjfull" id="bjfull">'+bjHtml(d)+'</div>';
     document.body.appendChild(o); document.documentElement.classList.add('gai-lock');
-    var wire = function(){ avSpin($('bjav'),d.g,function(){ return bjBmi(d,bjNow(d)); }); };
+    BJM = 'out';
+    var wire = function(){ var b = $('bjav'); if(b && b.classList.contains('bjalt')) bjAltSpin(b); else avSpin(b,d.g,function(){ return bjBmi(d,bjNow(d)); }); };
     wire();
     var shut = function(){ o.classList.add('out'); document.documentElement.classList.remove('gai-lock'); setTimeout(function(){ if(o.parentNode) o.parentNode.removeChild(o); },180); };
     o.addEventListener('click',function(e){
       if(e.target.closest('[data-bjx]')){ shut(); return; }
+      var mb = e.target.closest('[data-bjm]'); if(mb){ BJM = mb.getAttribute('data-bjm'); $('bjfull').innerHTML = bjHtml(d); wire(); return; }
       if(e.target.closest('[data-bjkdn]')){ myForget().then(function(){ d = bjData(); $('bjfull').innerHTML = bjHtml(d); wire(); if(typeof toast==='function') toast('Back to the KDN model.'); }); return; }
       if(e.target.closest('[data-bjme]')){ bjPhotos(); return; }
       if(e.target.closest('[data-bjsave]')){
