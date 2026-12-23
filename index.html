@@ -9779,6 +9779,20 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
     if(pw>=300 && pw<=600){ var st = document.createElement('style'); st.textContent = 'body.gymmode #gymroot{max-width:'+pw+'px!important;margin:0 auto!important;outline:1px dashed #d33}'; document.head.appendChild(st); }
     if(ps) setTimeout(function(){ try{ for(var i=0;i<KMT.length;i++) if(KMT[i].id===ps){ KM.pl='all'; KM.i=i; kmSync(); break; } }catch(e){} },1800);
   }catch(e){} }
+  /* ==== ERROR REPORTS ==== when something breaks on a phone, send the error message (no personal data) to /api/public/err so it
+     shows in the admin dashboard and can be fixed. At most 5 a session, each message once. Not on the local test server. */
+  (function(){
+    if(/^(localhost|127\.)/.test(location.hostname) && !window.Capacitor) return;
+    var sent = {}, n = 0, BASE = (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) ? 'https://kdnfitness.com' : '';
+    function rep(m, s){
+      m = String(m||'').slice(0,300); if(!m || sent[m] || n >= 5 || /Script error\.?$|ResizeObserver|extension:\/\/|Failed to fetch|NetworkError|Load failed|AbortError|cancel/i.test(m)) return; sent[m] = 1; n++;
+      var app = window.KDN_IOS ? 'ios' : (window.KDN_APP || 'web');
+      var body = JSON.stringify({m:m, s:String(s||'').slice(0,1500), p:location.pathname+(document.querySelector('.screen.active')?'#'+document.querySelector('.screen.active').id:''), app:app, v:document.documentElement.getAttribute('data-v')||''});
+      try{ fetch(BASE+'/api/public/err',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){}); }catch(e){}
+    }
+    window.addEventListener('error',function(e){ rep(e.message, e.error && e.error.stack); });
+    window.addEventListener('unhandledrejection',function(e){ var r = e.reason; rep('Promise: '+(r && r.message || r), r && r.stack); });
+  })();
   /* ---------- Food illustrations ---------- */
   function svg(inner){return '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'+inner+'</svg>'}
   function bowl(color,rim){

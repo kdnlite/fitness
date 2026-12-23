@@ -585,7 +585,11 @@ function drawDash(r){
   h += '<section class="dcard dtwo"><div><h2>Active members by plan</h2><ul class="dkv">' + plans.map(function(p){ return '<li><span>'+PLANS[p]+'</span><b>'+(act[p] || 0)+'</b></li>'; }).join('') + '</ul></div><div><h2>Revenue by plan</h2><ul class="dkv">' + plans.map(function(p){ return '<li><span>'+PLANS[p]+'</span><b>'+rupees((r.byPlan || {})[p] || 0)+'</b></li>'; }).join('') + '</ul></div></section>';
   var C = r.coupons || [];
   h += '<section class="dcard"><h2>Coupons</h2>' + (C.length ? '<ul class="dkv">' + C.map(function(c){ var inP = (r.byCoupon || {})[c.code] || 0; return '<li><span><code>'+esc(c.code)+'</code> '+(c.kind === 'percent' ? c.value + '% off' : c.kind === 'days' ? c.value + ' days' : rupees(c.value) + ' off')+(c.active ? '' : ' · off')+'</span><b>'+c.used+(c.max_uses != null ? ' / ' + c.max_uses : '')+' used'+(inP ? ' · '+inP+' here' : '')+'</b></li>'; }).join('') + '</ul>' : '<p class="muted">No coupons yet.</p>') + '</section>';
+  h += '<section class="dcard" id="derr"><h2>App errors (last 7 days)</h2><p class="muted small">Loading…</p></section>';
   $('dash').innerHTML = h;
+  api('errors').then(function(r){ var E = r.errors || [], el = $('derr'); if(!el) return;
+    el.innerHTML = '<h2>App errors (last 7 days)</h2>' + (E.length ? '<ul class="dkv">' + E.map(function(e){ return '<li><span><code>'+esc(e.app)+'</code> '+esc(e.msg)+(e.path ? ' <small class="muted">'+esc(e.path)+'</small>' : '')+(e.stack ? '<details><summary class="muted small">Details</summary><pre style="white-space:pre-wrap;font-size:11px">'+esc(e.stack)+'</pre></details>' : '')+'</span><b>'+e.n+'</b></li>'; }).join('') + '</ul>' : '<p class="muted">No errors reported. 🎉</p>');
+  }).catch(function(){});
 }
 
 /* ================= MAIL ================= */

@@ -69,6 +69,14 @@ export async function onRequest(ctx) {
       return json({ days: Object.values(D), active, byPlan, byCoupon, coupons: coupons.results || [], allTime: { revenue: tot.s, payments: tot.n } });
     }
 
+    // ---------- app errors (reported by the app and website, see /api/public/err) ----------
+    if (res === 'errors' && m === 'GET') {
+      await db.prepare('CREATE TABLE IF NOT EXISTS app_err (day TEXT NOT NULL, app TEXT NOT NULL, msg TEXT NOT NULL, stack TEXT, path TEXT, ver TEXT, n INTEGER NOT NULL DEFAULT 1, last_at INTEGER, PRIMARY KEY (day, app, msg))').run();
+      const from = new Date(now() + 5.5 * 3600000 - 6 * DAY).toISOString().slice(0, 10);
+      const r = await db.prepare('SELECT app, msg, MAX(stack) stack, MAX(path) path, MAX(ver) ver, SUM(n) n, MAX(last_at) last_at FROM app_err WHERE day>=? GROUP BY app, msg ORDER BY n DESC LIMIT 30').bind(from).all();
+      return json({ errors: r.results || [] });
+    }
+
     // ---------- mail ----------
     if (res === 'messages') {
       if (!id && m === 'GET') {
