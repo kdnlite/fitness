@@ -31,6 +31,9 @@
 /assets/play/*
   Access-Control-Allow-Origin: *
 
+/assets/tmp-aab/*
+  Access-Control-Allow-Origin: *
+
 /sw.js
   Cache-Control: no-cache
 
