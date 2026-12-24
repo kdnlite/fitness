@@ -23848,7 +23848,8 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
       var n = 0;
       ((res && res.samples)||[]).forEach(function(x){
         var k = dkey(new Date(x.startDate)), v = Math.round((x.values && x.values.sum) || x.value || 0);
-        if(v>0){ var lg = logOf(k); if(!(lg.st>=v)){ lg.st = v; n++; } lg.hc = v; }
+        /* past days: Health Connect's daily total is exact, so it replaces KDN's own count; today: keep the higher one (KDN may be a few minutes ahead) */
+        if(v>0){ var lg = logOf(k); if(k!==todayKey()){ if(lg.st!==v){ lg.st = v; n++; } } else if(!(lg.st>=v)){ lg.st = v; n++; } lg.hc = v; }
       });
       st.at = Date.now(); lsSet(S);
       if(curScreen==='s-result' && curTab==='steps') renderSteps();
@@ -23898,9 +23899,14 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
     var t = Math.round(r.total||0), boot = r.boot||0, st = S.ks || (S.ks = {}), d = 0;
     var rebooted = st.boot && Math.abs(boot - st.boot) > 120000;   /* the sensor restarts from 0 after a reboot */
     if(st.last!=null) d = rebooted ? t : t - st.last;
-    if(!(d>0) || d>30000) d = 0;
+    /* the app was closed over midnight: these steps belong partly to yesterday. With Health Connect on, its exact daily totals
+       fill both days, so nothing is added here (no double count); without it they go to today. */
+    var lastDay = st.at ? dkey(new Date(st.at)) : null;
+    if(lastDay && lastDay!==todayKey() && S.hc && S.hc.on) d = 0;
+    if(!(d>0) || d>100000) d = 0;
     st.last = t; st.boot = boot; st.at = Date.now();
     if(d>0) addSteps(d); else lsSet(S);
+    if(lastDay && lastDay!==todayKey() && typeof hcSync==='function') hcSync(false);
   }
   window.khwStart = function(ask){
     var P = ksP(); if(!P || KHW.busy) return; KHW.busy = 1;
