@@ -6476,6 +6476,8 @@ html.dk .snmtips{background:#131C30;color:#e8edf5}
 .pf-cr figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid #EEE4CC;background:#fff}
 .pf-cr img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
 .pf-cr figcaption{padding:9px 11px;font-size:14px;line-height:1.4;color:#2a3242}
+.pf-hr{background:#FFF7E6;border:1.5px solid #E9C977;border-radius:14px;padding:11px 13px;margin:0 0 12px;font-size:14px;line-height:1.45;color:#3a2f12}
+.pf-hr b{color:#0B1220}
 /* ==== Muscle Explorer ==== */
 .mxov{background:radial-gradient(120% 60% at 50% 0%,#1e2b47 0,#0d1424 60%,#080c16 100%);color:#eef2fb;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .mx-wrap{max-width:760px;margin:0 auto;padding:0 0 40px}
@@ -25339,7 +25341,7 @@ document.addEventListener('click',function(e){
   function pfDiaryHtml(){
     var c = pfActive(); if(!c) return '';
     var n = pfDayN(c), checked = (c.scores||[]).some(function(x){ return x.d===pfToday(); }), plan = pfPlan(c), step = n<=2?0:n<=4?1:2;
-    return '<div class="pfd"><div class="pfd-top"><small>My recovery plan · Day '+n+' of 7</small><b>'+esc(c.name)+'</b><em>'+esc(c.cause)+'</em></div>'
+    return '<div class="pfd"><div class="pfd-top"><small>My home remedy plan · Day '+n+' of 7</small><b>'+esc(c.name)+'</b><em>'+esc(c.cause)+'</em></div>'
       +pfTrend(c)+pfAdviceDiary(c)
       +(checked ? '' : '<div class="pfd-in"><b>How is the pain today?</b>'+pfMeter(PF.dscore>=0?PF.dscore:((c.scores||[]).slice(-1)[0]||{s:5}).s)+'<button type="button" class="btn pf-next" data-pf="checkin">Save today’s pain</button></div>')
       +'<div class="pfd-plan"><b>Today: '+esc(plan[step].t)+'</b><ul>'+plan[step].i.map(function(x,i){ var k = pfToday()+'-'+i, on = c.done && c.done[k]; return '<li><button type="button" class="pfd-tk'+(on?' on':'')+'" data-pftask="'+k+'">'+(on?'✓':'')+'</button>'+esc(x)+'</li>'; }).join('')+'</ul></div>'
@@ -25365,7 +25367,7 @@ document.addEventListener('click',function(e){
     var o0 = $('pfov'); if(o0 && PF && PF.step===0){ o0.innerHTML = '<div class="pf-in"><div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps"></div><span class="pf-sn">My pain diary</span></div><div class="pf-main">'+pfDiaryHtml()+'</div><div class="pf-nav"><button type="button" class="pf-btn pf-next" data-pf="newcheck">Check a new pain <span>›</span></button></div></div>'; return; }
     var o = $('pfov'); if(!o || !PF) return; var h = '', R = PFR[PF.region], s = pfSp(), lbl = pfLabel();
     var top = '<div class="pf-top"><button type="button" class="pf-x" data-pf="close" aria-label="Close">×</button><div class="pf-steps">'+[1,2,3,4,5,6,7].map(function(i){ return '<i class="'+(i<PF.step?'done':i===PF.step?'on':'')+'"></i>'; }).join('')+'</div><span class="pf-sn">'+(PF.step<=PFSTEPS?'Step '+PF.step+' of '+PFSTEPS:'Your guide')+'</span></div>';
-    if(PF.step===1) h = pfPrevHtml()+'<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle.</p>'+pfBodyHtml();
+    if(PF.step===1) h = pfPrevHtml()+'<h2>Where does it hurt?</h2><p class="pf-sub">Tap the exact spot on the body. We will show you the muscle and simple home remedies. Always consult a doctor about pain.</p>'+pfBodyHtml();
     else if(PF.step===2) h = '<h2>Exactly where in your '+esc((pfSideName()+R.n).toLowerCase())+'?</h2><p class="pf-sub">Tap the spot on the photo, or choose below.</p>'+pfPartHtml();
     else if(PF.step===3) h = '<h2>What does the pain feel like?</h2><p class="pf-sub pf-lbl">'+esc(lbl)+'</p>'+pfCards(PFTYPE,'type');
     else if(PF.step===4) h = '<h2>When is it worse?</h2><p class="pf-sub">Tap all that are true.</p>'+pfCards(PFWHEN,'when',1);
@@ -25430,15 +25432,16 @@ document.addEventListener('click',function(e){
     var vi = at ? at[0] : 0, mk = at && typeof at[1]==='string' ? (PFMU[at[1]] ? at[1] : PFSPMU[at[1]]) : '', mname = at && PFSPN[at[1]] ? PFSPN[at[1]] : mk && PFMU[mk] ? PFMU[mk][3] : '';
     var sevW = {mild:'Mild',mod:'Moderate',bad:'Severe'}[PF.sev]||'', sinceW = (PFSINCE.filter(function(x){ return x[0]===PF.since; })[0]||['',''])[1];
     var typeW = (PFTYPE.filter(function(x){ return x[0]===PF.type; })[0]||['','',''])[2];
-    var LV = F.urgent.length ? ['red','Get medical help now'] : (F.soon.length || PF.sev==='bad' || PF.since==='long') ? ['amber','See a doctor soon'] : ['green','Safe to start home care'];
+    var LV = F.urgent.length ? ['red','Get medical help now'] : (F.soon.length || PF.sev==='bad' || PF.since==='long') ? ['amber','See a doctor soon'] : ['green','Home remedies may help · consult a doctor'];
     var hero = '<div class="pf-hero">'+pfZoom(PF.region,at?vi:0,{spot:at?PF.spot:'',still:1,ch:100,cy:34,smax:2.3})
-      +'<div class="pf-htx"><small>'+esc(pfSideName()+R.n)+' · '+esc(s.n)+'</small>'+(mname?'<span class="pf-hmu">'+esc(mname)+'</span>':'')+'<span class="pf-hof">Often this is</span><h2>'+esc(s.c)+'</h2>'
+      +'<div class="pf-htx"><small>'+esc(pfSideName()+R.n)+' · '+esc(s.n)+'</small>'+(mname?'<span class="pf-hmu">'+esc(mname)+'</span>':'')+'<span class="pf-hof">A common reason (not a diagnosis)</span><h2>'+esc(s.c)+'</h2>'
       +(AL.also.length ? '<div class="pf-also"><span>Also possible</span>'+AL.also.map(function(a){ return '<i>'+esc(a.c)+'</i>'; }).join('')+'</div>' : '')
       +'<div class="pf-hchips">'+(typeW?'<i>'+esc(typeW)+'</i>':'')+(sinceW?'<i>'+esc(sinceW)+'</i>':'')+(PF.score>=0?'<i class="sv-'+PF.sev+'">Pain '+PF.score+'/10</i>':'')+'</div>'
       +'<div class="pf-hact"><span class="pf-lvl '+LV[0]+'">'+(LV[0]==='green'?'✓ ':'⚠️ ')+LV[1]+'</span><button type="button" class="pf-say" data-pf="say">🔊 Listen</button></div></div></div>';
-    PF.say = 'Your '+(pfSideName()+R.n).toLowerCase()+'. Often this is '+s.c+'. '+s.w+' What to do at home: '+s.d.join(' ')+' '+PFDOC;
+    PF.say = 'Your '+(pfSideName()+R.n).toLowerCase()+'. Often this is '+s.c+'. '+s.w+' Home remedies: '+s.d.join(' ')+' Always consult a doctor about your pain. '+PFDOC;
+    var pfNote = '<div class="pf-hr"><b>Home remedies and general wellness tips only.</b> This is not a diagnosis or medical treatment. Always consult a doctor about your pain, and see one soon if it is not better in 2 to 3 days, gets worse, or comes with swelling, fever, numbness or an injury.</div>';
     var urg = F.urgent.length ? '<div class="pf-urgent"><h3>🚨 Please get medical help</h3>'+F.urgent.map(function(u){ return '<p>'+esc(u)+'</p>'; }).join('')+'</div>' : '';
-    var tabs = [['plan','📋','Your plan'],['ex','🏋️','Exercises'],['day','🏠','Daily life'],['doc','🩺','Doctor']];
+    var tabs = [['plan','🏠','Home remedies'],['ex','🏋️','Exercises'],['day','📋','Daily life'],['doc','🩺','Doctor']];
     var tb = '<div class="pf-tabs" role="tablist">'+tabs.map(function(t){ return '<button type="button" role="tab" data-pftab="'+t[0]+'" class="'+(PF.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+(t[0]==='ex'&&exs.length?'<em>'+exs.length+'</em>':'')+(t[0]==='doc'&&F.soon.length?'<em class="r">'+F.soon.length+'</em>':'')+'</button>'; }).join('')+'</div>';
     var body = '';
     if(PF.tab==='plan'){
@@ -25447,16 +25450,16 @@ document.addEventListener('click',function(e){
       st1.push('Relative rest: avoid only what hurts, keep the rest of your body moving.'); if(d[0]) st1.push(d[0]);
       d.slice(1,3).forEach(function(x){ st2.push(x); }); st2.push('Start the gentle exercises in the Exercises tab, slowly, once a day.');
       d.slice(3).forEach(function(x){ st3.push(x); }); st3.push('Add the strengthening exercises, a little more each week.'); st3.push('Go back to sport or the gym slowly: start with about half your usual weight or distance.');
-      body = '<section class="pf-sec"><h3><span class="pf-si">💡</span> What is going on</h3><p>'+esc(s.w)+'</p>'+(PFTXT[PF.type]?'<p>'+esc(PFTXT[PF.type])+'</p>':'')
+      body = '<section class="pf-sec"><h3><span class="pf-si">💡</span> A common reason (not a diagnosis)</h3><p>'+esc(s.w)+'</p>'+(PFTXT[PF.type]?'<p>'+esc(PFTXT[PF.type])+'</p>':'')
         +AL.also.map(function(a){ return '<div class="pf-alsob"><b>Also possible: '+esc(a.c)+'</b><p>'+esc(a.w)+'</p></div>'; }).join('')
         +(PFFN[PF.region]?'<div class="pf-fn"><b>About this part</b><span>'+esc(PFFN[PF.region])+'</span></div>':'')+'</section>'
         +(typeof pfSpotHtml==='function' ? pfSpotHtml() : '')
         +(typeof pfAnatFull==='function' && !(typeof pfSpotHasInside==='function' && pfSpotHasInside()) ? pfAnatFull() : '')
         +(heat ? '<section class="pf-sec pf-sec0">'+pfCare(heat, heat==='cold'?'🧊 Cold pack':'🔥 Warm compress', heat==='cold'?'Ice or a cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day. Never put ice on bare skin.':'A hot water bag or warm towel for 15 to 20 minutes, 2 or 3 times a day. Wrap it in a cloth; not too hot, and never while sleeping.')+'</section>' : '')
         +(PF.since==='long' ? '<div class="pf-note">You have had this pain for more than 6 weeks, so stage 3 (strength) matters most now, ideally with a physiotherapist.</div>' : '')
-        +'<section class="pf-sec"><h3><span class="pf-si">🗓️</span> Your recovery plan</h3><ol class="pf-tl">'
+        +'<section class="pf-sec"><h3><span class="pf-si">🗓️</span> Home remedy routine</h3><ol class="pf-tl">'
         +[['1','Days 1 to 3','Calm it down',st1],['2','Day 4 to week 2','Move it gently',st2],['3','Week 2 to 6','Make it strong',st3]].map(function(t){ return '<li><span class="pf-tln">'+t[0]+'</span><div><small>'+t[1]+'</small><b>'+t[2]+'</b><ul>'+t[3].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></li>'; }).join('')+'</ol></section>'
-        +'<section class="pf-sec"><h3><span class="pf-si">✅</span> What doctors recommend at home</h3><ul class="pf-do">'+s.d.concat(tips).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
+        +'<section class="pf-sec"><h3><span class="pf-si">✅</span> Home remedies and tips</h3><ul class="pf-do">'+s.d.concat(tips).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
     } else if(PF.tab==='ex'){
       body = '<div class="pf-light"><b>Pain rule for exercise</b><div class="pf-lt"><span class="g"><i>0–3</i>Fine, carry on</span><span class="a"><i>4–5</i>Go easier</span><span class="r"><i>6+</i>Stop</span></div><small>Mild discomfort that settles by the next morning is OK. Sharp pain is not.</small></div>'
         +(exs.length ? '<div class="pf-exs">'+exs.map(function(m){ return '<button type="button" class="pf-ex" '+(m.sn?'data-sn="'+m.id+'"':'data-pfex="'+m.id+'"')+'><span class="pf-exi"><img src="'+m.pics[0]+'" alt="" loading="lazy"><img class="e2" src="'+m.pics[1]+'" alt="" loading="lazy"><i class="pf-tag t-'+(PFTAGS[m.tag]||'ge')+'">'+esc(m.tag)+'</i><i class="pf-play">▶</i></span><b>'+esc(m.n)+'</b><small>'+esc(m.dose)+'</small></button>'; }).join('')+'</div>'
@@ -25467,7 +25470,7 @@ document.addEventListener('click',function(e){
       body = '<div class="pf-days">'+cards.map(function(c){ var pic = pfCarePic(c[0]);
           return '<div class="pf-day">'+(pic?'<img src="'+pic+'" alt="" loading="lazy">':'<span class="pf-dayi" aria-hidden="true">'+((typeof PFDAYI!=='undefined' && PFDAYI[c[0]])||'✓')+'</span>')+'<div><b>'+esc(c[1])+'</b><p>'+esc(c[2])+'</p></div></div>'; }).join('')+'</div>'
         +(tips.length ? '<section class="pf-sec"><h3><span class="pf-si">⏰</span> For the times it is worse</h3><ul class="pf-do">'+tips.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>' : '')
-        +'<section class="pf-sec"><h3><span class="pf-si">💊</span> Pain relief</h3><p>A pain-relief gel or tablet can help you keep moving. Many tablets do not suit people with stomach, kidney, heart or blood-pressure problems, or during pregnancy, so ask your pharmacist or doctor which one is safe for you.</p></section>';
+        +'<section class="pf-sec"><h3><span class="pf-si">🩺</span> Medicines</h3><p>KDN does not suggest any medicine. Talk to a doctor before taking anything for pain.</p></section>';
     } else {
       var who = PFWHO[PF.region]||['physio',''];
       body = '<section class="pf-doc">'+pfCare('doctor','🩺 When to see a doctor','')
@@ -25479,7 +25482,7 @@ document.addEventListener('click',function(e){
         +'<button type="button" class="pf-share" data-pf="sharenow">📤 Send this summary to my doctor</button>'
         +'<p class="pf-fine">Advice based on NHS self-care guidance and common physiotherapy practice. It is general information to help at home, not a diagnosis, and does not replace your doctor.</p>';
     }
-    return urg+hero+tb+'<div class="pf-tbody">'+body+'</div>';
+    return pfNote+urg+hero+tb+'<div class="pf-tbody">'+body+'</div>';
   }
   /* a KDN library exercise, opened inside the pain finder */
   function pfExOpen(id){
@@ -25544,7 +25547,7 @@ document.addEventListener('click',function(e){
     var g = pfG(), d = [['fdelt','r'],['knee','l'],['abs','']].map(function(x,i){ var p = pfPt('f',x[0],x[1]); return p ? '<i class="ppd'+(i?' d'+(i+1):'')+'" style="left:'+p[0]+'%;top:'+p[1]+'%"></i>' : ''; }).join('');
     return '<button type="button" class="prpain" data-pfstart="">'
       +'<span class="ppimg"><span class="ppbox"><img src="'+pfFig('f',g)+'" alt="" loading="lazy">'+d+'</span></span>'
-      +'<span class="pptx"><small>'+(tag||'Pro+ · New')+'</small><b>Pain finder</b><em>Tap the exact muscle that hurts. Get a recovery plan, exercises with photos, and know when to see a doctor.</em>'
+      +'<span class="pptx"><small>'+(tag||'Pro+ · New')+'</small><b>Pain finder</b><em>Tap the muscle that hurts. See home remedies, gentle exercises with photos, and when to consult a doctor.</em>'
       +'<span class="pcmeta">🎯 46 muscles · 16 body parts</span><i class="pcgo">Find my pain ›</i></span></button>'+prev;
   }
   /* ==== FOR YOUR FAMILY: MEDITATION (all the Pro+ breathing and meditation sessions, as a tab) ==== */

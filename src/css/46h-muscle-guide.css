@@ -14,3 +14,5 @@
 .pf-cr figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid #EEE4CC;background:#fff}
 .pf-cr img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
 .pf-cr figcaption{padding:9px 11px;font-size:14px;line-height:1.4;color:#2a3242}
+.pf-hr{background:#FFF7E6;border:1.5px solid #E9C977;border-radius:14px;padding:11px 13px;margin:0 0 12px;font-size:14px;line-height:1.45;color:#3a2f12}
+.pf-hr b{color:#0B1220}
