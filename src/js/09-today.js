@@ -75,6 +75,7 @@
   function renderToday(d,r){
     var mn = typeof memNone==='function' && memNone(); $('s-result').classList.toggle('memnone', mn);
     if(mn){ $('p-today').innerHTML = memTrackHtml(); return; }
+    if(typeof isFree==='function' && isFree()){ $('p-today').innerHTML = ''; return; }
     if(viewDow===null || typeof tbHtml==='function') viewDow = todayDow();
     var td = todayDow(), dow = viewDow, isToday = (dow===td);
     pruneLog(); ensureCustom();

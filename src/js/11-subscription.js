@@ -11,6 +11,7 @@
     return l; }
   function memLic(){ try{ var o = typeof gpGet==='function' ? gpGet() : null; if(o && o.code && o.tok && (o.data || o.pending)){ var st = o.seen || o.req || o.fetched || Date.now(); return {plan:'mem', start:st, end:Math.max(st,Date.now())+365*86400000, virt:true, gym:o.gym||''}; } }catch(e){} return null; }
   function isMem(){ var l = lic(); return !!(l && l.plan==='mem'); }
+  function isFree(){ var l = lic(); return !!(l && l.plan==='free' && Date.now() < l.end); }
   function licensed(){ var l = lic(); return !!l && Date.now() < l.end; }
   /* Each licence is for one plan: ind, fam or gym. Older licences without a plan count as Individual. */
   var payPlan = 'ind', payWant = '', payFrom = '', PAYHERO = null;
@@ -21,7 +22,7 @@
     if(planKey(k)==='gym'){ a.textContent = 'KDN Gym Manager'; h.textContent = 'Run your gym from one app'; p.textContent = 'One payment unlocks Gym Manager for 1, 3, 6 or 12 months: members, fees, attendance, trainers, salaries, bills, reports and WhatsApp reminders, with a plan for every size of gym.'; }
     else { a.textContent = PAYHERO[0]; h.textContent = PAYHERO[1]; p.textContent = PAYHERO[2]; }
   }
-  var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym',mem:'Gym member'};
+  var PLANNAME = {ind:'Individual',fam:'Family',pro:'Professional',gym:'Gym',mem:'Gym member',free:'Free'};
   /* Gym Manager has three tiers on the same Gym license: Basic, Pro and Elite (stored as lic.tier) */
   var GYMTIERS = {gym:{k:'basic',n:'Gym Basic',max:600},gymp:{k:'pro',n:'Gym Pro',max:1500},gyme:{k:'elite',n:'Gym Elite',max:0}};
   function planKey(k){ return /^gym/.test(String(k||'')) ? 'gym' : k; }
@@ -52,6 +53,7 @@
     return [[p.d,'days'],[two(p.h),'hours'],[two(p.m),'min'],[two(p.s),'sec']].map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
   }
   function untilTxt(l){
+    if(l && l.plan==='free') return 'no end date (Free plan)';
     var d = new Date(l.end);
     return d.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})+' at '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
   }

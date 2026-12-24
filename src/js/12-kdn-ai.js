@@ -307,6 +307,7 @@
   });
   function openAI(){
     if(typeof isMem==='function' && isMem()){ kMemLock('s-ai'); return; }
+    if(typeof isFree==='function' && isFree()){ freeLock('s-ai'); return; }
     aiReset();
     show('s-ai');
     if(!$('ai-log').children.length){ AI.hi = AI.lang==='hi-IN';

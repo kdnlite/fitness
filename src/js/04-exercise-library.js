@@ -698,7 +698,7 @@
     paintLib();
   }
   function paintLib(){
-    var mem = typeof isMem==='function' && isMem(), kp = !licensed() || mem, ids = libIds(LB), shown = ids.slice(0,kp?(mem?4:2):LB.n), h = '', last = '';
+    var mem = typeof isMem==='function' && (isMem() || isFree()), kp = !licensed() || mem, ids = libIds(LB), shown = ids.slice(0,kp?(mem?4:2):LB.n), h = '', last = '';
     shown.forEach(function(id){
       var mu = EXS[id].mu;
       if(mu!==last){ h += '<h3 class="lgh">'+esc(mu)+'</h3>'; last = mu; }

@@ -37,6 +37,7 @@
     if(APPK==='gym' && (id==='s-landing' || (typeof PERSONAL!=='undefined' && PERSONAL && PERSONAL.indexOf(id)>=0))) id = 's-gym';
     if(APPK==='fit' && !FITALL && id==='s-gym'){ if(S && typeof openHome==='function'){ openHome(); return; } id = 's-landing'; }
     if(typeof isMem==='function' && isMem() && MEMLOCK.indexOf(id)>=0){ if(typeof kMemLock==='function') kMemLock(id); return; }
+    if(typeof isFree==='function' && isFree() && FREELOCK.indexOf(id)>=0){ freeLock(id); return; }
     /* someone joining with a gym or trainer code answers the plan questions before they have any plan */
     var mgFlowOk = typeof MG!=='undefined' && MG && MG.flow && (id==='s-form' || id==='s-review');
     if(!mgFlowOk && OPENSCR.indexOf(id)<0 && KPREV.indexOf(id)<0 && typeof licensed==='function' && !licensed()){ id = 's-pay'; payGateNote(); }

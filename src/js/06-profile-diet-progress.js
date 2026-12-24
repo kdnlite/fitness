@@ -169,6 +169,7 @@
     var td = todayDow(), sel = (dietSel===null ? td : dietSel), isT = sel===td;
     var dt = new Date(); dt.setDate(dt.getDate()+(sel-td));
     if(typeof isMem==='function' && isMem()){ $('p-diet').innerHTML = memPlanHtml('diet',r); return; }
+    if(typeof isFree==='function' && isFree()){ $('p-diet').innerHTML = freeTabHtml('diet'); return; }
     var mp = mealPlan(d,r,sel), fa = fdAdds(sel), addK = 0, addP = 0;
     fa.forEach(function(a){ var x = DISHMAP[a.it.id]; addK += x.k*(a.it.m||1); addP += x.p*(a.it.m||1); });
     var totK = mp.K+addK, totP = mp.P+addP, nM = mp.slots.length+fa.length;
@@ -292,6 +293,7 @@
     var dietWord = {vegan:'vegan',veg:'vegetarian',nonveg:'non-vegetarian',mix:'mixed veg and non-veg'}[d.diet];
     var phPro = typeof licensed==='function' && licensed() && typeof licPlan==='function' && licPlan()==='pro';
     if(typeof tbHtml==='function'){
+      if(typeof isFree==='function' && isFree()) $('hello').innerHTML = freeTabHtml('track'); else
       $('hello').innerHTML = tbHtml(d,r,{pro:phPro,diet:dietWord.charAt(0).toUpperCase()+dietWord.slice(1)});
       $('stats').innerHTML = ''; $('stats').hidden = true;
     } else
@@ -356,7 +358,7 @@
     var list = phFirst(DISHES.filter(function(x){return x.cat===foodCat && libOk(x)}));
     if(foodDiet==='mix'){ var nv = list.filter(function(x){ return x.d==='n'; }), vg = list.filter(function(x){ return x.d!=='n'; }), mx = []; for(var mi=0; mi<Math.max(nv.length,vg.length); mi++){ if(nv[mi]) mx.push(nv[mi]); if(vg[mi]) mx.push(vg[mi]); } list = mx; }
     $('foodcount').textContent = list.length+' '+CATN[foodCat].toLowerCase()+' dishes · '+({vegan:'vegan only (no dairy, egg or meat)',veg:'vegetarian only (no egg, chicken or fish)',nonveg:'non-veg only (egg, chicken, mutton and fish)',mix:'mix of veg and non-veg'}[foodDiet]);
-    var mem = typeof isMem==='function' && isMem(), kp = !licensed() || mem, shownN = kp ? 4 : foodN; $('foodgrid').innerHTML = list.slice(0,shownN).map(dishCard).join('') + (mem && list.length>shownN ? '<div class="kmlk" data-kmlk="s-foods">'+list.slice(shownN,shownN+8).map(dishCard).join('')+'</div>' : '') + (kp && list.length>shownN ? kPrevCard('You are seeing '+shownN+' of '+DISHES.length+' dishes.','Subscribe to a plan or apply your coupon to open all '+DISHES.length+' recipes with nutrition and a daily meal plan set for your body.') : list.length>shownN ? '<button type="button" class="btn ghost more" id="food-more">Show '+Math.min(60,list.length-shownN)+' more ('+(list.length-shownN)+' left)</button>' : '');
+    var mem = typeof isMem==='function' && (isMem() || isFree()), kp = !licensed() || mem, shownN = kp ? 4 : foodN; $('foodgrid').innerHTML = list.slice(0,shownN).map(dishCard).join('') + (mem && list.length>shownN ? '<div class="kmlk" data-kmlk="s-foods">'+list.slice(shownN,shownN+8).map(dishCard).join('')+'</div>' : '') + (kp && list.length>shownN ? kPrevCard('You are seeing '+shownN+' of '+DISHES.length+' dishes.','Subscribe to a plan or apply your coupon to open all '+DISHES.length+' recipes with nutrition and a daily meal plan set for your body.') : list.length>shownN ? '<button type="button" class="btn ghost more" id="food-more">Show '+Math.min(60,list.length-shownN)+' more ('+(list.length-shownN)+' left)</button>' : '');
   }
   var foodN = 60;
   $('foodgrid').addEventListener('click',function(ev){ if(ev.target.closest('#food-more')){ foodN += 60; renderFoods(); } });

@@ -16,3 +16,17 @@
 .rf-code{display:flex;align-items:center;gap:10px;border:1.5px dashed #D9B86E;border-radius:14px;padding:12px 14px;background:#FFFBF1}
 .rf-code small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a52}
 .rf-code strong{flex:1;font-size:20px;letter-spacing:.06em;color:#0B1220;font-family:ui-monospace,Menlo,monospace}
+/* free plan card and locked tabs */
+.frcard{position:relative;background:linear-gradient(160deg,#13213F,#0B1220);color:#fff;border-radius:20px;padding:18px 18px 16px;margin:0 0 14px;border:1.5px solid #D9B86E}
+.frcard h3{margin:2px 0 6px;font-size:21px;color:#F3DDA2}
+.frcard p{margin:0 0 12px;color:#C9D1E3;font-size:14px;line-height:1.45}
+.frtag{position:absolute;right:14px;top:14px;background:#D9B86E;color:#0B1220;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.fr-g{display:flex;justify-content:center;min-height:44px}
+.fr-g .ac-gbtn{width:100%}
+.fr-skip{display:block;width:100%;margin-top:10px;background:none;border:0;color:#F3DDA2;font-size:14px;text-decoration:underline;padding:6px}
+.frlk .btn{margin-top:12px}
+.frex{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.frx{border:1.5px solid #E9DDBF;background:#fff;border-radius:14px;padding:6px;text-align:center}
+.frx img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block}
+.frx b{display:block;font-size:12px;margin-top:5px;color:#0B1220;line-height:1.25}
+.frcard .btn{background:linear-gradient(180deg,#F3DDA2,#D9B86E);color:#0B1220;box-shadow:0 4px 0 #B8954A;border:0}
