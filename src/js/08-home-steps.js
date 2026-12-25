@@ -47,7 +47,7 @@
 
     /* hero */
     var isPro = sb.on && typeof licPlan==='function' && licPlan()==='pro';
-    var isMemH = typeof isMem==='function' && isMem();
+    var isMemH = typeof isMem==='function' && (isMem() || isFree());
     var bjTop = (isPro || isMemH) && typeof bjCardHtml==='function' ? bjCardHtml(true) : '';
     var h = '';
     if(bjTop){ h += bjTop; }
@@ -60,6 +60,7 @@
     /* subscription timer */
     var memH = typeof isMem==='function' && isMem() && typeof mgMemCard==='function';
     if(memH) h += mgMemCard();
+    else if(typeof isFree==='function' && isFree()) h += '<button type="button" class="hx-protile frup" data-frpay><span class="hx-prico" aria-hidden="true">♛</span><span><b>Free plan</b><small>Unlock your diet plan, full workouts, Track and KDN AI</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
     else if(!(bjTop && sb.on)) h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<span class="hx-badge xpro hx-badge-in"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span>':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small.replace(/^Professional plan · /,''))+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
     if(!memH && typeof mgHomeCard==='function') h += mgHomeCard();
     if(typeof kmHomeCard==='function') h += kmHomeCard(isPro, !!(bjTop && sb.on));

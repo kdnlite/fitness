@@ -13221,7 +13221,7 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
 
     /* hero */
     var isPro = sb.on && typeof licPlan==='function' && licPlan()==='pro';
-    var isMemH = typeof isMem==='function' && isMem();
+    var isMemH = typeof isMem==='function' && (isMem() || isFree());
     var bjTop = (isPro || isMemH) && typeof bjCardHtml==='function' ? bjCardHtml(true) : '';
     var h = '';
     if(bjTop){ h += bjTop; }
@@ -13234,6 +13234,7 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
     /* subscription timer */
     var memH = typeof isMem==='function' && isMem() && typeof mgMemCard==='function';
     if(memH) h += mgMemCard();
+    else if(typeof isFree==='function' && isFree()) h += '<button type="button" class="hx-protile frup" data-frpay><span class="hx-prico" aria-hidden="true">♛</span><span><b>Free plan</b><small>Unlock your diet plan, full workouts, Track and KDN AI</small></span><span class="hx-go" aria-hidden="true">›</span></button>';
     else if(!(bjTop && sb.on)) h += '<button type="button" class="hx-sub'+(sb.on?'':' off')+(isPro?' xpro':'')+'" data-hm="sub"><span class="hx-subl"><small>'+(isPro?'<span class="hx-badge xpro hx-badge-in"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span>':'With KDN for')+'</small>'+(isPro ? '<b class="hx-subp">'+esc(sb.small.replace(/^Professional plan · /,''))+'</b>' : '<b id="hx-cd">'+sb.big+'</b><span>'+esc(sb.small)+'</span>')+'</span><span class="hx-go" aria-hidden="true">›</span>'+(sb.on?'<i class="hx-subbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i>':'')+'</button>';
     if(!memH && typeof mgHomeCard==='function') h += mgHomeCard();
     if(typeof kmHomeCard==='function') h += kmHomeCard(isPro, !!(bjTop && sb.on));
@@ -14412,8 +14413,8 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
     $('bnav').hidden = !on;
     document.body.classList.toggle('hasnav',on);
     if(!on) return;
-    var isP = typeof fPro==='function' && fPro(), isM = !isP && typeof isMem==='function' && isMem();
-    var bp = $('bn-pro'); if(bp) bp.hidden = !(isP || isM); /* members see Pro+ with every option locked */
+    var isP = typeof fPro==='function' && fPro(), isM = !isP && typeof isMem==='function' && isMem(), isF = !isP && typeof isFree==='function' && isFree();
+    var bp = $('bn-pro'); if(bp) bp.hidden = !(isP || isM || isF); /* members see Pro+ with every option locked */
     var bg = $('bn-gym'); if(bg){ bg.hidden = !isM; if(isM){ var gk = (gpGet()||{}).kind==='tr'; bg.querySelector('span').textContent = gk ? 'My trainer' : 'My gym'; } }
     var key = curScreen==='s-home' ? 'home' : curScreen==='s-result' ? curTab : (curScreen==='s-fight' || curScreen==='s-pro' || (curScreen==='s-yoga' && typeof fPro==='function' && fPro())) ? 'pro' : curScreen==='s-mygym' ? 'mygym' : '';
     Array.prototype.forEach.call($('bnav').querySelectorAll('button'),function(b){
@@ -27032,7 +27033,7 @@ document.addEventListener('click',function(e){
     paint();
   }
 
-  function bjOk(){ return (typeof fPro==='function' && fPro()) || (typeof isMem==='function' && isMem()); }   /* gym members get the body model too */
+  function bjOk(){ return (typeof fPro==='function' && fPro()) || (typeof isMem==='function' && isMem()) || (typeof isFree==='function' && isFree()); }   /* gym members get the body model too */
   function bjData(){
     if(typeof S==='undefined' || !S || typeof calc!=='function') return null;
     var r = calc(S), sw = S.startWeight>0 ? S.startWeight : S.weight, wks = r.weeks>0 ? r.weeks : 0;
@@ -27260,10 +27261,10 @@ document.addEventListener('click',function(e){
     var kg = bjNow(d), wk = Math.min(d.wks||0,Math.floor(d.nowWk)+1), pct = d.wks ? Math.round(Math.min(1,d.nowWk/d.wks)*100) : 0;
     return '<div class="bjhome'+(top?' top':'')+'"><i class="bjshine" aria-hidden="true"></i>'
       +'<div class="bjhs"><i class="bjspot" aria-hidden="true"></i><i class="bjplat" aria-hidden="true"></i>'+avImgs(d.g,'bjhav',bjBmi(d,kg),d.h)+'</div>'
-      +'<div class="bjht"><span class="bjhi">'+bjGreet()+(S&&S.name?', <b>'+esc(S.name)+'</b>':'')+'</span><small>'+((typeof isMem==='function' && isMem()) ? ((gpGet()||{}).kind==='tr' ? 'Trainer member' : 'Gym member')+' · '+esc((gpGet()||{}).gym||'')+'' : 'Pro+ · Body journey')+'</small><b>'+bjR1(kg)+'<em> kg</em></b><span class="bjbmi">BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · your body today</span>'
+      +'<div class="bjht"><span class="bjhi">'+bjGreet()+(S&&S.name?', <b>'+esc(S.name)+'</b>':'')+'</span><small>'+((typeof isMem==='function' && isMem()) ? ((gpGet()||{}).kind==='tr' ? 'Trainer member' : 'Gym member')+' · '+esc((gpGet()||{}).gym||'')+'' : (typeof isFree==='function' && isFree()) ? 'Free plan · Body journey' : 'Pro+ · Body journey')+'</small><b>'+bjR1(kg)+'<em> kg</em></b><span class="bjbmi">BMI '+bjR1(kg/Math.pow(d.h/100,2))+' · your body today</span>'
       +(d.wks ? '<span class="bjwk">Week '+wk+' of '+d.wks+'</span><i class="bjmini"><em style="width:'+pct+'%"></em></i><span class="bjgl">Goal <b>'+bjR1(d.tw)+' kg</b> by '+bjWkDate(d,d.wks)+'</span>' : '')
       +'<button type="button" class="bjopen" data-bjopen>Open ›</button><em class="bjdrag">↔ Drag the body to turn it</em></div>'
-      +(top && typeof hmSubTxt==='function' && !(typeof isMem==='function' && isMem()) ? (function(){ var sb = hmSubTxt(); return sb.on ? '<button type="button" class="bjplan" data-hm="sub"><span class="bjpb"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span><span class="bjpt">'+esc(sb.small.replace(/^Professional plan · /,''))+'</span><span class="bjpgo" aria-hidden="true">›</span><i class="bjpbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i></button>' : ''; })() : '')
+      +(top && typeof hmSubTxt==='function' && !(typeof isMem==='function' && isMem()) && !(typeof isFree==='function' && isFree()) ? (function(){ var sb = hmSubTxt(); return sb.on ? '<button type="button" class="bjplan" data-hm="sub"><span class="bjpb"><span aria-hidden="true">♛</span>Pro+ · Professional plan</span><span class="bjpt">'+esc(sb.small.replace(/^Professional plan · /,''))+'</span><span class="bjpgo" aria-hidden="true">›</span><i class="bjpbar"><em style="width:'+Math.round(sb.pct*100)+'%"></em></i></button>' : ''; })() : '')
       +'</div>';
   }
   /* Track tab ("Your plan"): the body sits where the profile photo was */
