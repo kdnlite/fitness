@@ -461,14 +461,14 @@
     var pfNote = '<div class="pf-hr"><b>Home remedies and general wellness tips only.</b> This is not a diagnosis or medical treatment. Always consult a doctor about your pain, and see one soon if it is not better in 2 to 3 days, gets worse, or comes with swelling, fever, numbness or an injury.</div>';
     var urg = F.urgent.length ? '<div class="pf-urgent"><h3>🚨 Please get medical help</h3>'+F.urgent.map(function(u){ return '<p>'+esc(u)+'</p>'; }).join('')+'</div>' : '';
     var tabs = [['plan','🏠','Home remedies'],['ex','🏋️','Exercises'],['day','📋','Daily life'],['doc','🩺','Doctor']];
-    var tb = '<div class="pf-tabs" role="tablist">'+tabs.map(function(t){ return '<button type="button" role="tab" data-pftab="'+t[0]+'" class="'+(PF.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+(t[0]==='ex'&&exs.length?'<em>'+exs.length+'</em>':'')+(t[0]==='doc'&&F.soon.length?'<em class="r">'+F.soon.length+'</em>':'')+'</button>'; }).join('')+'</div>';
+    var tb = '<div class="pf-tabs" role="tablist">'+tabs.map(function(t){ return '<button type="button" role="tab" data-pftab="'+t[0]+'" class="'+(PF.tab===t[0]?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+(t[0]==='ex'&&exs.length&&!NATIVE?'<em>'+exs.length+'</em>':'')+(t[0]==='doc'&&F.soon.length?'<em class="r">'+F.soon.length+'</em>':'')+'</button>'; }).join('')+'</div>';
     var body = '';
     if(PF.tab==='plan'){
       var d = s.d.slice(), st1 = [], st2 = [], st3 = [];
       st1.push(heat==='cold' ? 'Cold pack wrapped in a towel, 10 to 15 minutes, up to 3 times a day.' : heat==='heat' ? 'Warm compress (hot water bag in a towel), 15 to 20 minutes, 2 or 3 times a day.' : 'Rest the hand or limb in a comfortable position; avoid what brings on the tingling.');
       st1.push('Relative rest: avoid only what hurts, keep the rest of your body moving.'); if(d[0]) st1.push(d[0]);
-      d.slice(1,3).forEach(function(x){ st2.push(x); }); st2.push('Start the gentle exercises in the Exercises tab, slowly, once a day.');
-      d.slice(3).forEach(function(x){ st3.push(x); }); st3.push('Add the strengthening exercises, a little more each week.'); st3.push('Go back to sport or the gym slowly: start with about half your usual weight or distance.');
+      d.slice(1,3).forEach(function(x){ st2.push(x); }); st2.push(NATIVE ? 'Ask a doctor or physiotherapist which gentle exercises suit you.' : 'Start the gentle exercises in the Exercises tab, slowly, once a day.');
+      d.slice(3).forEach(function(x){ st3.push(x); }); if(!NATIVE) st3.push('Add the strengthening exercises, a little more each week.'); st3.push('Go back to sport or the gym slowly: start with about half your usual weight or distance.');
       body = '<section class="pf-sec"><h3><span class="pf-si">💡</span> A common reason (not a diagnosis)</h3><p>'+esc(s.w)+'</p>'+(PFTXT[PF.type]?'<p>'+esc(PFTXT[PF.type])+'</p>':'')
         +AL.also.map(function(a){ return '<div class="pf-alsob"><b>Also possible: '+esc(a.c)+'</b><p>'+esc(a.w)+'</p></div>'; }).join('')
         +(PFFN[PF.region]?'<div class="pf-fn"><b>About this part</b><span>'+esc(PFFN[PF.region])+'</span></div>':'')+'</section>'
@@ -479,6 +479,11 @@
         +'<section class="pf-sec"><h3><span class="pf-si">🗓️</span> Home remedy routine</h3><ol class="pf-tl">'
         +[['1','Days 1 to 3','Calm it down',st1],['2','Day 4 to week 2','Move it gently',st2],['3','Week 2 to 6','Make it strong',st3]].map(function(t){ return '<li><span class="pf-tln">'+t[0]+'</span><div><small>'+t[1]+'</small><b>'+t[2]+'</b><ul>'+t[3].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div></li>'; }).join('')+'</ol></section>'
         +'<section class="pf-sec"><h3><span class="pf-si">✅</span> Home remedies and tips</h3><ul class="pf-do">'+s.d.concat(tips).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
+    } else if(PF.tab==='ex' && NATIVE){
+      /* Android/iPhone app: no exercises for pain here (they are on the website) */
+      body = '<section class="pf-sec pf-web"><h3><span class="pf-si">🌐</span> Exercises for this pain</h3><p>You can see the exercises for this pain, with photos and a printable PDF, on our website <b>kdnfitness.com</b>. Log in there with the same account you use in this app.</p>'
+        +'<button type="button" class="btn" data-pfweb>Open kdnfitness.com</button><p class="pf-small">Please consult a doctor or physiotherapist before starting exercises for pain.</p></section>'
+        +'<section class="pf-sec"><h3><span class="pf-si">🚫</span> Avoid for now</h3><ul class="pf-no">'+s.a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></section>';
     } else if(PF.tab==='ex'){
       body = '<div class="pf-light"><b>Pain rule for exercise</b><div class="pf-lt"><span class="g"><i>0–3</i>Fine, carry on</span><span class="a"><i>4–5</i>Go easier</span><span class="r"><i>6+</i>Stop</span></div><small>Mild discomfort that settles by the next morning is OK. Sharp pain is not.</small></div>'
         +(exs.length ? '<div class="pf-exs">'+exs.map(function(m){ return '<button type="button" class="pf-ex" '+(m.sn?'data-sn="'+m.id+'"':'data-pfex="'+m.id+'"')+'><span class="pf-exi"><img src="'+m.pics[0]+'" alt="" loading="lazy"><img class="e2" src="'+m.pics[1]+'" alt="" loading="lazy"><i class="pf-tag t-'+(PFTAGS[m.tag]||'ge')+'">'+esc(m.tag)+'</i><i class="pf-play">▶</i></span><b>'+esc(m.n)+'</b><small>'+esc(m.dose)+'</small></button>'; }).join('')+'</div>'
@@ -587,3 +592,5 @@
     var c = $('sncare'); if(c) c.innerHTML = '';
   };
   /* ==== PAIN FINDER END ==== */
+
+  document.addEventListener('click',function(e){ if(e.target.closest && e.target.closest('[data-pfweb]')) window.open('https://kdnfitness.com/?pf=1'); });
