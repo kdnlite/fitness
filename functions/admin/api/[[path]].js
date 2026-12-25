@@ -69,6 +69,13 @@ export async function onRequest(ctx) {
       return json({ days: Object.values(D), active, byPlan, byCoupon, coupons: coupons.results || [], allTime: { revenue: tot.s, payments: tot.n } });
     }
 
+    // ---------- reported AI answers (see /api/public/ai-report) ----------
+    if (res === 'ai-reports' && m === 'GET') {
+      await db.prepare('CREATE TABLE IF NOT EXISTS ai_report (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, reason TEXT NOT NULL, app TEXT, answer TEXT NOT NULL)').run();
+      const r = await db.prepare('SELECT at, reason, app, answer FROM ai_report ORDER BY id DESC LIMIT 30').all();
+      return json({ reports: r.results || [] });
+    }
+
     // ---------- app errors (reported by the app and website, see /api/public/err) ----------
     if (res === 'errors' && m === 'GET') {
       await db.prepare('CREATE TABLE IF NOT EXISTS app_err (day TEXT NOT NULL, app TEXT NOT NULL, msg TEXT NOT NULL, stack TEXT, path TEXT, ver TEXT, n INTEGER NOT NULL DEFAULT 1, last_at INTEGER, PRIMARY KEY (day, app, msg))').run();

@@ -30,3 +30,6 @@
 .frx img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block}
 .frx b{display:block;font-size:12px;margin-top:5px;color:#0B1220;line-height:1.25}
 .frcard .btn{background:linear-gradient(180deg,#F3DDA2,#D9B86E);color:#0B1220;box-shadow:0 4px 0 #B8954A;border:0}
+/* report an AI answer */
+.amsg .airep{display:block;margin-top:6px;background:none;border:0;padding:2px 0;font-size:12px;color:#8a93a6;text-decoration:underline;cursor:pointer}
+.amsg .airep:disabled{text-decoration:none;color:#3a8a5a}

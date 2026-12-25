@@ -204,7 +204,8 @@
         var a = String(x.o.a||'').trim(); if(!a){ t.remove(); fb(); return; }
         AI.hist.push({u:raw,a:a}); if(AI.hist.length>12) AI.hist.shift();
         var hiA = /[ऀ-ॿ]/.test(a);
-        var html = '<span class="who">KDN AI</span><span>'+esc(a).replace(/\n+/g,'<br>')+'</span>';
+        var html = '<span class="who">KDN AI</span><span class="aitx">'+esc(a).replace(/\n+/g,'<br>')+'</span>';
+        html += '<button type="button" class="airep" data-airep aria-label="Report this answer">⚑ Report</button>';
         if(opt.btn) html += '<button type="button" class="abtn" data-ai="'+opt.btn[0]+'"'+(opt.btn[3]?' data-v="'+esc(opt.btn[3])+'"':'')+'>'+esc(hiA && opt.btn[2] ? opt.btn[2] : opt.btn[1])+'</button>';
         t.className = 'amsg a'; t.innerHTML = html; t.scrollIntoView({behavior:'smooth',block:'nearest'});
         aiSpeak(a.replace(/•/g,''),hiA);

@@ -8991,6 +8991,9 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
 .frx img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block}
 .frx b{display:block;font-size:12px;margin-top:5px;color:#0B1220;line-height:1.25}
 .frcard .btn{background:linear-gradient(180deg,#F3DDA2,#D9B86E);color:#0B1220;box-shadow:0 4px 0 #B8954A;border:0}
+/* report an AI answer */
+.amsg .airep{display:block;margin-top:6px;background:none;border:0;padding:2px 0;font-size:12px;color:#8a93a6;text-decoration:underline;cursor:pointer}
+.amsg .airep:disabled{text-decoration:none;color:#3a8a5a}
 </style>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -14907,7 +14910,8 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
         var a = String(x.o.a||'').trim(); if(!a){ t.remove(); fb(); return; }
         AI.hist.push({u:raw,a:a}); if(AI.hist.length>12) AI.hist.shift();
         var hiA = /[ऀ-ॿ]/.test(a);
-        var html = '<span class="who">KDN AI</span><span>'+esc(a).replace(/\n+/g,'<br>')+'</span>';
+        var html = '<span class="who">KDN AI</span><span class="aitx">'+esc(a).replace(/\n+/g,'<br>')+'</span>';
+        html += '<button type="button" class="airep" data-airep aria-label="Report this answer">⚑ Report</button>';
         if(opt.btn) html += '<button type="button" class="abtn" data-ai="'+opt.btn[0]+'"'+(opt.btn[3]?' data-v="'+esc(opt.btn[3])+'"':'')+'>'+esc(hiA && opt.btn[2] ? opt.btn[2] : opt.btn[1])+'</button>';
         t.className = 'amsg a'; t.innerHTML = html; t.scrollIntoView({behavior:'smooth',block:'nearest'});
         aiSpeak(a.replace(/•/g,''),hiA);
@@ -15062,6 +15066,25 @@ body.gymmode[data-gt="dark"] .amdone{background:rgba(16,22,38,.92)}
   });
 
 
+  /* ==== REPORT AN AI ANSWER ==== every answer written by the AI has a small Report button (Google Play rule for AI chat).
+     The person picks a reason; the answer text and the reason go to /api/public/ai-report (not the question, no name, no ID). */
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-airep]'); if(!b) return;
+    var msg = b.closest('.amsg'), tx = msg && msg.querySelector('.aitx'); if(!tx || b.disabled) return;
+    var old = document.getElementById('airepw'); if(old) old.remove();
+    var w = document.createElement('div'); w.id = 'airepw'; w.className = 'kml'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label','Report this answer');
+    w.innerHTML = '<div class="kml-c"><h3>Report this answer</h3><p>What is wrong with it?</p>'
+      +[['wrong','Wrong or unsafe advice'],['offensive','Offensive or harmful'],['other','Something else']].map(function(r){ return '<button type="button" class="kml-b" data-airr="'+r[0]+'">'+r[1]+'</button>'; }).join('')
+      +'<button type="button" class="kml-b" data-airr="x">Cancel</button></div>';
+    document.body.appendChild(w);
+    w.addEventListener('click',function(ev){
+      var r = ev.target.closest('[data-airr]'); if(ev.target===w || (r && r.getAttribute('data-airr')==='x')){ w.remove(); return; } if(!r) return;
+      var reason = r.getAttribute('data-airr'); w.remove();
+      b.disabled = true; b.textContent = '✓ Reported';
+      try{ fetch(kApi('/api/public/ai-report'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({a:tx.textContent.slice(0,2000),r:reason,app:window.KDN_IOS?'ios':(window.KDN_APP||'web')})}).catch(function(){}); }catch(x){}
+      toast('Thanks. We will check this answer.');
+    });
+  });
   /* ---------- Plans: Individual, Family and Gym (3 months each, 20% off) ---------- */
   var PLANS = {
     ind:{was:'₹999',now:'₹799',save:'₹200',sub:'3-month plan<br>for 1 person',ticks:['Calorie and protein targets set for your body','Daily meals from 185 Indian dishes','1,100+ exercises with male and female demos','Medicine reminders, medical records and period tracker','Step tracker, weekly check-ins and KDN AI']},
